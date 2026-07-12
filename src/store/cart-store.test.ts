@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cartSubtotal } from "@/lib/cart";
 import { mergeCartPersistedState, migrateCartPersistedState } from "./cart-store";
+import { catalog } from "@/lib/catalog";
 
 const current = {
   lines: [],
@@ -26,11 +27,14 @@ describe("cart persistence", () => {
   });
 
   it("does not install a mixed-currency hydrated state that crashes totals", () => {
+    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+    const variant = product.variants[0];
+    const authoritative = { ...line, productHandle: product.handle, variantId: variant.id };
     const restored = mergeCartPersistedState({
-      lines: [line, { ...line, variantId: "aud", currencyCode: "AUD" }],
+      lines: [authoritative, { ...line, variantId: "aud", currencyCode: "AUD" }],
     }, current);
 
-    expect(restored.lines).toEqual([line]);
+    expect(restored.lines).toEqual([{ ...authoritative, title: product.title, variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode, image: product.image }]);
     expect(() => cartSubtotal(restored.lines)).not.toThrow();
   });
 });

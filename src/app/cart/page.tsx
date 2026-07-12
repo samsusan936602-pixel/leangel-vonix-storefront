@@ -20,7 +20,7 @@ export default function CartPage() {
           <div className="line-controls"><button aria-label={`Decrease quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity - 1)}><Minus/></button><span>{line.quantity}</span><button aria-label={`Increase quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity + 1)}><Plus/></button></div>
           <button onClick={() => removeLine(line.variantId)}>Remove</button>
         </div><strong>{formatter.format(line.price * line.quantity)}</strong></div>)}</div>
-        <aside className="order-card"><h2>Order summary</h2><div><span>Subtotal</span><strong>{formatter.format(subtotal)}</strong></div><div><span>Shipping</span><span>Calculated next</span></div><p>Taxes are an estimate until a live commerce backend is connected.</p><Link href="/checkout" className="button button-full">Checkout</Link></aside>
+        <aside className="order-card"><h2>Order summary</h2><div><span>Subtotal</span><strong>{formatter.format(subtotal)}</strong></div><div><span>Delivery</span><span>Shown at checkout</span></div><p>Your final order summary appears before confirmation.</p><Link href="/checkout" className="button button-full">Checkout</Link></aside>
       </div>}
   </div>;
 }

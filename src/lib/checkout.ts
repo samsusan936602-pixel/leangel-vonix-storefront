@@ -28,6 +28,23 @@ export interface CheckoutConfirmation {
   itemCount: number;
 }
 
+export function parseCheckoutConfirmation(value: string | null): CheckoutConfirmation | null {
+  if (!value || value.length > 1_000) return null;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    const keys = Object.keys(parsed).sort();
+    if (keys.join(",") !== "createdAt,currencyCode,id,itemCount,total") return null;
+    const confirmation = parsed as Record<string, unknown>;
+    if (typeof confirmation.id !== "string" || !/^QNS-[A-Z0-9]{8}$/.test(confirmation.id) ||
+      typeof confirmation.createdAt !== "string" || !Number.isFinite(Date.parse(confirmation.createdAt)) ||
+      typeof confirmation.currencyCode !== "string" || !/^[A-Z]{3}$/.test(confirmation.currencyCode) ||
+      typeof confirmation.total !== "number" || !Number.isFinite(confirmation.total) || confirmation.total < 0 || confirmation.total > 1_000_000 ||
+      typeof confirmation.itemCount !== "number" || !Number.isInteger(confirmation.itemCount) || confirmation.itemCount < 1 || confirmation.itemCount > 1_000) return null;
+    return confirmation as unknown as CheckoutConfirmation;
+  } catch { return null; }
+}
+
 export function validateCheckout(fields: CheckoutFields): CheckoutErrors {
   const errors: CheckoutErrors = {};
   if (!/^\S+@\S+\.\S+$/.test(fields.email)) errors.email = "Enter a valid email address.";

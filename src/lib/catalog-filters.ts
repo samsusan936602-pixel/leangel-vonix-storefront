@@ -41,13 +41,7 @@ const timeOptions: FilterOption<TimeFilter>[] = [
   { value: "7-to-10", label: "7–10 hours" },
   { value: "11-plus", label: "11+ hours" },
 ];
-const materialOptions: FilterOption<string>[] = [
-  { value: "natural-cotton-yarn", label: "Natural cotton yarn" },
-  { value: "linen-fabric", label: "Linen fabric" },
-  { value: "artist-watercolor", label: "Artist watercolor" },
-  { value: "air-dry-clay", label: "Air-dry clay" },
-  { value: "archival-paper", label: "Archival paper" },
-];
+const materialOptions: FilterOption<string>[] = [];
 
 export const catalogFilterOptions = {
   categories: categoryOptions,
@@ -73,7 +67,7 @@ const readSupported = <T extends string>(raw: string | null, options: readonly F
   return options.map(({ value }) => value).filter((value) => requested.has(value));
 };
 
-export function parseCatalogFilterState(params: URLSearchParams): CatalogFilterState {
+export function parseCatalogFilterState(params: URLSearchParams, products?: Product[]): CatalogFilterState {
   const sort = params.get("sort");
   return {
     query: (params.get("q") ?? "").trim(),
@@ -82,12 +76,12 @@ export function parseCatalogFilterState(params: URLSearchParams): CatalogFilterS
     prices: readSupported(params.get("price"), priceOptions),
     levels: readSupported(params.get("level"), levelOptions),
     times: readSupported(params.get("time"), timeOptions),
-    materials: readSupported(params.get("material"), materialOptions),
+    materials: readSupported(params.get("material"), products ? deriveMaterialOptions(products) : materialOptions),
     sort: sort === "price-low" || sort === "price-high" ? sort : "featured",
   };
 }
 
-export function serializeCatalogFilterState(state: CatalogFilterState): URLSearchParams {
+export function serializeCatalogFilterState(state: CatalogFilterState, products?: Product[]): URLSearchParams {
   const normalized = parseCatalogFilterState(new URLSearchParams({
     q: state.query,
     currency: state.currency,
@@ -97,7 +91,7 @@ export function serializeCatalogFilterState(state: CatalogFilterState): URLSearc
     time: state.times.join(","),
     material: state.materials.join(","),
     sort: state.sort,
-  }));
+  }), products);
   const params = new URLSearchParams();
   if (normalized.query) params.set("q", normalized.query);
   if (normalized.currency) params.set("currency", normalized.currency);
@@ -111,6 +105,9 @@ export function serializeCatalogFilterState(state: CatalogFilterState): URLSearc
 }
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const deriveMaterialOptions = (products: Product[]): FilterOption<string>[] => Array.from(new Map(
+  products.flatMap((product) => product.materials ?? []).map((label) => [slugify(label), label.trim()] as const)
+).entries()).filter(([value, label]) => value && label).sort(([a], [b]) => a.localeCompare(b)).map(([value, label]) => ({ value, label }));
 const lowerProjectHours = (value?: string): number | null => {
   if (!value) return null;
   const match = value.match(/\d+/);
@@ -154,7 +151,6 @@ export function filterAndSortProducts(products: Product[], state: CatalogFilterS
 export function getAvailableFilterOptions(products: Product[], currency: string) {
   const categories = new Set(products.map((product) => product.category));
   const levels = new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []));
-  const materials = new Set(products.flatMap((product) => product.materials ?? []).map(slugify));
   const hasTime = products.some((product) => lowerProjectHours(product.projectHours) !== null);
   return {
     categories: categoryOptions.filter((option) => categories.has(option.value)),
@@ -164,14 +160,15 @@ export function getAvailableFilterOptions(products: Product[], currency: string)
     })),
     levels: levelOptions.filter((option) => levels.has(option.value)),
     times: hasTime ? timeOptions : [],
-    materials: materialOptions.filter((option) => materials.has(option.value)),
+    materials: deriveMaterialOptions(products),
   };
 }
 
 export function getFacetCounts(products: Product[], state: CatalogFilterState) {
-  return (Object.keys(catalogFilterOptions) as FilterGroupKey[]).reduce((groups, group) => {
+  const optionGroups = { ...catalogFilterOptions, materials: deriveMaterialOptions(products) };
+  return (Object.keys(optionGroups) as FilterGroupKey[]).reduce((groups, group) => {
     const base = { ...state, [group]: [] } as CatalogFilterState;
-    groups[group] = Object.fromEntries(catalogFilterOptions[group].map((option) => [
+    groups[group] = Object.fromEntries(optionGroups[group].map((option) => [
       option.value,
       filterAndSortProducts(products, { ...base, [group]: [option.value] } as CatalogFilterState).length,
     ]));
@@ -183,9 +180,10 @@ export function countActiveFilters(state: CatalogFilterState): number {
   return state.categories.length + state.prices.length + state.levels.length + state.times.length + state.materials.length;
 }
 
-export function describeActiveFilters(state: CatalogFilterState) {
-  return (Object.keys(catalogFilterOptions) as FilterGroupKey[]).flatMap((group) =>
-    catalogFilterOptions[group]
+export function describeActiveFilters(state: CatalogFilterState, products: Product[] = []) {
+  const optionGroups = { ...catalogFilterOptions, materials: deriveMaterialOptions(products) };
+  return (Object.keys(optionGroups) as FilterGroupKey[]).flatMap((group) =>
+    optionGroups[group]
       .filter((option) => (state[group] as string[]).includes(option.value))
       .map((option) => ({ group, value: option.value, label: option.label })),
   );

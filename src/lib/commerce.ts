@@ -2,6 +2,7 @@ import { createCheckoutQuote, validateCheckout } from "./checkout";
 import type { CheckoutConfirmation, CheckoutFields, CheckoutQuote } from "./checkout";
 import type { CartLine, CraftCategory, Product } from "./types";
 import { catalog, getProduct, getProductsByCategory } from "./catalog";
+import { reconcileCartLines } from "./cart";
 
 export interface ProductQuery { category?: CraftCategory; search?: string; limit?: number }
 export interface SubmitCheckoutInput {
@@ -24,14 +25,16 @@ export class LocalCommerceAdapter implements CommerceAdapter {
   async getProduct(handle: string) { return getProduct(handle) ?? null; }
   async submitCheckout(input: SubmitCheckoutInput): Promise<CheckoutConfirmation> {
     if (Object.keys(validateCheckout(input.fields)).length) throw new Error("Checkout fields are invalid");
-    const quote = createCheckoutQuote(input.lines);
+    const lines = reconcileCartLines(input.lines, catalog);
+    if (!lines.length || lines.length !== input.lines.length) throw new Error("Cart contents are no longer available");
+    const quote = createCheckoutQuote(lines);
     if (JSON.stringify(quote) !== JSON.stringify(input.quote)) throw new Error("Checkout quote is invalid");
     return {
       id: `QNS-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
       createdAt: new Date().toISOString(),
       currencyCode: input.quote.currencyCode,
       total: input.quote.total,
-      itemCount: input.lines.reduce((sum, line) => sum + line.quantity, 0),
+      itemCount: lines.reduce((sum, line) => sum + line.quantity, 0),
     };
   }
 }

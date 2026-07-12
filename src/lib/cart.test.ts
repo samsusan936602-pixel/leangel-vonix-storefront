@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { addCartItem, cartSubtotal, updateCartItem, validateCartLines } from "./cart";
+import { catalog } from "./catalog";
+import { addCartItem, cartSubtotal, reconcileCartLines, updateCartItem, validateCartLines } from "./cart";
 
 const line = {
   variantId: "v-1",
@@ -53,5 +54,33 @@ describe("cart", () => {
       { ...line, currencyCode: "USD" },
       { ...line, variantId: "aud", currencyCode: "AUD" },
     ])).toThrow("Mixed currencies cannot be totaled");
+  });
+
+  it("reconciles restored lines against authoritative catalog data", () => {
+    const product = catalog[0];
+    const variant = product.variants[0];
+    const tampered = { ...line, productHandle: product.handle, variantId: variant.id, title: "Fake", variantTitle: "Fake", price: 0.01, currencyCode: "CAD", image: "/fake.jpg" };
+    expect(reconcileCartLines([tampered], catalog)).toEqual([{
+      productHandle: product.handle, variantId: variant.id, title: product.title,
+      variantTitle: variant.title, price: variant.price.amount,
+      currencyCode: variant.price.currencyCode, image: product.image, quantity: 1,
+    }]);
+  });
+
+  it("does not let a tampered first-line currency discard later canonical lines", () => {
+    const products = catalog.filter((product) => product.variants[0]?.availableForSale && product.variants[0].price.currencyCode === "USD").slice(0, 2);
+    const restored = products.map((product, index) => ({ ...line, productHandle: product.handle, variantId: product.variants[0].id, currencyCode: index === 0 ? "CAD" : "USD" }));
+    expect(reconcileCartLines(restored, catalog)).toHaveLength(2);
+  });
+
+  it("drops stale, unavailable, malformed, and conflicting reconciled lines", () => {
+    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+    const variant = product.variants[0];
+    const valid = { ...line, productHandle: product.handle, variantId: variant.id };
+    const unavailableProduct = { ...product, variants: [{ ...variant, availableForSale: false }] };
+    expect(reconcileCartLines([valid], [unavailableProduct])).toEqual([]);
+    expect(reconcileCartLines([{ ...valid, productHandle: "missing" }], catalog)).toEqual([]);
+    expect(reconcileCartLines([{ ...valid, quantity: 0 }], catalog)).toEqual([]);
+    expect(reconcileCartLines([valid, { ...valid, variantId: catalog.find((p) => p.variants[0]?.price.currencyCode !== variant.price.currencyCode)?.variants[0].id ?? "missing", productHandle: catalog.find((p) => p.variants[0]?.price.currencyCode !== variant.price.currencyCode)?.handle ?? "missing" }], catalog)).toHaveLength(1);
   });
 });

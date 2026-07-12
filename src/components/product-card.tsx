@@ -3,14 +3,14 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { canAddToCart } from "@/lib/catalog-public";
+import { getDefaultPurchasableVariant } from "@/lib/catalog-public";
 import type { Product } from "@/lib/types";
 import { useCartStore } from "@/store/cart-store";
 
 export function ProductCard({ product }: { product: Product }) {
   const addProduct = useCartStore((state) => state.addProduct);
-  const purchasable = canAddToCart(product);
-  const variant = purchasable ? product.variants[0] : undefined;
+  const variant = getDefaultPurchasableVariant(product);
+  const purchasable = Boolean(variant);
   const price = variant
     ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
     : "Unavailable";
@@ -18,7 +18,7 @@ export function ProductCard({ product }: { product: Product }) {
     <div className="product-image-wrap">
       <Link href={`/products/${product.handle}`}><Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight}/></Link>
       {purchasable && (
-        <button className="quick-add" onClick={() => addProduct(product)}>Quick add</button>
+        <button className="quick-add" onClick={() => addProduct(product, variant)}>Quick add</button>
       )}
     </div>
     <div className="product-meta"><span>{product.categoryLabel}</span>{product.projectHours && <span>{product.projectHours}</span>}</div>

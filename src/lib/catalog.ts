@@ -11,7 +11,6 @@ const categoryLabels: Record<CraftCategory, string> = {
 };
 
 const rawCatalog = catalogData as CatalogProduct[];
-export const catalogDataForTesting = rawCatalog;
 export const catalog: Product[] = rawCatalog.map(toPublicProduct);
 
 export function getProductsByCategory(category: CraftCategory): Product[] {

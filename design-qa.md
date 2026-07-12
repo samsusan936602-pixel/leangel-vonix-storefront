@@ -130,4 +130,12 @@ Real catalog replacement result: passed for local pre-launch review; blocked fro
 
 Checkout confirmation and persisted state remain browser-local by approved design. This QA did not test or claim any external payment, server order creation, email delivery, inventory reservation, shipment, or fulfillment side effect.
 
+### Final-review recovery and integrity pass — 2026-07-13
+
+- Re-ran the production static export at 1440 × 1000 and 390 × 844 after catalog-authoritative cart reconciliation, explicit multi-variant purchasing, checkout retry safety, and visitor-copy corrections.
+- Recaptured and visually accepted `qa/screenshots/production-cart-1440x1000.png`, `qa/screenshots/production-cart-390x844.png`, and `qa/screenshots/production-confirmation-1440x1000.png`. Cart delivery copy is neutral and unclipped at both viewports; the refreshed confirmation remains centered, readable, and free of unsupported operational claims.
+- The browser journey now reloads `/checkout` after confirmation and verifies the same validated browser-session order identifier remains visible. Malformed confirmation payloads are covered by component tests and are discarded.
+- Playwright static-export QA passed 3/3 tests with 0 collected console errors, 0 page errors, no horizontal overflow, loaded visible images, working keyboard focus containment/restoration, and no visitor-visible `before launch`, `backend`, or `taxes calculated` copy.
+- Checkout and confirmation remain browser-local; no external commerce side effect was exercised or claimed.
+
 Production storefront frontend result: passed local frontend browser QA.

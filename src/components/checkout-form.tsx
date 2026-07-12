@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { CheckCircle } from "@phosphor-icons/react";
-import { useRef, useState, type FormEvent } from "react";
-import { createCheckoutQuote, validateCheckout } from "@/lib/checkout";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout } from "@/lib/checkout";
 import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib/checkout";
 import { commerce } from "@/lib/commerce";
 import { useCartStore } from "@/store/cart-store";
@@ -30,8 +30,19 @@ export function CheckoutForm() {
   const [fields, setFields] = useState(initialFields);
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [confirmation, setConfirmation] = useState<CheckoutConfirmation | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const submittingRef = useRef(false);
+  const submitErrorRef = useRef<HTMLDivElement>(null);
   const refs = useRef<Partial<Record<keyof CheckoutFields, HTMLInputElement | HTMLSelectElement | null>>>({});
   const quote = lines.length ? createCheckoutQuote(lines) : null;
+
+  useEffect(() => {
+    const stored = sessionStorage.getItem("qns-checkout-confirmation");
+    const parsed = parseCheckoutConfirmation(stored);
+    if (parsed) setConfirmation(parsed);
+    else if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
+  }, []);
 
   const updateField = (field: keyof CheckoutFields, value: string) => {
     setFields((current) => ({ ...current, [field]: value }));
@@ -39,6 +50,7 @@ export function CheckoutForm() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingRef.current) return;
     const nextErrors = validateCheckout(fields);
     setErrors(nextErrors);
     const firstInvalid = fieldOrder.find((field) => nextErrors[field]);
@@ -47,10 +59,21 @@ export function CheckoutForm() {
       return;
     }
     if (!quote || !lines.length) return;
-    const result = await commerce.submitCheckout({ fields, lines, quote });
-    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify(result));
-    clear();
-    setConfirmation(result);
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    setSubmitError("");
+    try {
+      const result = await commerce.submitCheckout({ fields, lines, quote });
+      sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify(result));
+      clear();
+      setConfirmation(result);
+    } catch {
+      setSubmitError("We couldn't confirm your order. Please review your details and try again.");
+      requestAnimationFrame(() => submitErrorRef.current?.focus());
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const fieldProps = (field: keyof CheckoutFields) => ({
@@ -79,6 +102,7 @@ export function CheckoutForm() {
     <section className="checkout-form">
       <Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link>
       <form noValidate onSubmit={handleSubmit}>
+        {submitError && <div ref={submitErrorRef} className="checkout-submit-error" role="alert" tabIndex={-1}>{submitError}</div>}
         <fieldset>
           <legend>Contact</legend>
           <label htmlFor="checkout-email">Email</label>
@@ -100,7 +124,7 @@ export function CheckoutForm() {
           <legend>Shipping method</legend>
           <label className="shipping-choice"><input type="radio" checked readOnly /><span>Ground shipping</span><strong>{quote?.shipping ? formatMoney(quote.shipping, quote.currencyCode) : "Free"}</strong></label>
         </fieldset>
-        <button className="button button-full" type="submit" disabled={!quote}>Place order{quote ? ` · ${formatMoney(quote.total, quote.currencyCode)}` : ""}</button>
+        <button className="button button-full" type="submit" disabled={!quote || isSubmitting}>{isSubmitting ? "Confirming order" : "Place order"}{quote ? ` · ${formatMoney(quote.total, quote.currencyCode)}` : ""}</button>
       </form>
     </section>
     <aside className="checkout-summary">

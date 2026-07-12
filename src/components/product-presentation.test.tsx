@@ -1,9 +1,10 @@
 import React from "react";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { catalog } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { ProductDetail } from "./product-detail";
+import { useCartStore } from "@/store/cart-store";
 
 afterEach(cleanup);
 
@@ -57,5 +58,21 @@ describe("visitor-safe product presentation", () => {
     expect(screen.queryByText("Materials")).not.toBeInTheDocument();
     expect(screen.queryByText("Included")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /wishlist|save/i })).not.toBeInTheDocument();
+  });
+
+  it("uses a later purchasable variant and lets detail select valid variants", () => {
+    const base = catalog[0].variants[0];
+    const product = { ...catalog[0], variants: [
+      { ...base, id: "sold-out", title: "Sold out", availableForSale: false, price: { amount: 10, currencyCode: "USD" } },
+      { ...base, id: "sage", title: "Sage", availableForSale: true, price: { amount: 25, currencyCode: "USD" } },
+      { ...base, id: "moss", title: "Moss", availableForSale: true, price: { amount: 30, currencyCode: "USD" } },
+    ] };
+    const { rerender } = render(<ProductCard product={product} />);
+    expect(screen.getByText("$25.00")).toBeInTheDocument();
+    rerender(<ProductDetail product={product} />);
+    fireEvent.click(screen.getByRole("button", { name: "Moss" }));
+    expect(screen.getByRole("button", { name: /add to cart.*30\.00/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /add to cart/i }));
+    expect(useCartStore.getState().lines[0].variantId).toBe("moss");
   });
 });

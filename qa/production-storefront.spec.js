@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 
 const baseURL = process.env.QA_BASE_URL || "http://localhost:3001";
-const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved/i;
+const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved|before launch|backend|taxes calculated/i;
 test.setTimeout(120_000);
 
 function runtimeErrors(page) {
@@ -115,6 +115,10 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await page.getByRole("button", { name: /place order/i }).click();
   await expect(page.getByRole("heading", { name: "Order confirmed" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/paid|email sent|shipped|reserved|fulfilled/i);
+  const confirmationText = await page.getByText(/^ORDER QNS-/).textContent();
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: "Order confirmed" })).toBeVisible();
+  await expect(page.getByText(confirmationText)).toBeVisible();
   await page.screenshot({ path: "qa/screenshots/production-confirmation-1440x1000.png" });
   expect(errors).toEqual([]);
 });

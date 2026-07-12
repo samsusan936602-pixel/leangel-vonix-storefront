@@ -1,4 +1,4 @@
-import type { CatalogProduct, Product } from "./types";
+import type { CatalogProduct, Product, ProductVariant } from "./types";
 
 export interface CatalogFacets {
   levels: NonNullable<Product["skillLevel"]>[];
@@ -33,14 +33,19 @@ export function toPublicProduct(raw: CatalogProduct): Product {
   };
 }
 
-export function canAddToCart(product: Product): boolean {
-  const variant = product.variants[0];
-  return Boolean(
-    product.availability === "available" &&
-    variant && variant.id && variant.sku && variant.availableForSale &&
+export function isPurchasableVariant(variant: ProductVariant | undefined): variant is ProductVariant {
+  return Boolean(variant && variant.id && variant.sku && variant.availableForSale &&
     Number.isFinite(variant.price.amount) && variant.price.amount >= 0 &&
-    /^[A-Z]{3}$/.test(variant.price.currencyCode),
-  );
+    /^[A-Z]{3}$/.test(variant.price.currencyCode));
+}
+
+export function getDefaultPurchasableVariant(product: Product): ProductVariant | undefined {
+  if (product.availability !== "available") return undefined;
+  return product.variants.find(isPurchasableVariant);
+}
+
+export function canAddToCart(product: Product): boolean {
+  return getDefaultPurchasableVariant(product) !== undefined;
 }
 
 export function getCatalogCurrencies(products: Product[]): string[] {

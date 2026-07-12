@@ -1,4 +1,5 @@
-import type { CartLine } from "./types";
+import { isPurchasableVariant } from "./catalog-public";
+import type { CartLine, Product } from "./types";
 
 type NewCartLine = Omit<CartLine, "quantity">;
 
@@ -10,9 +11,9 @@ export function cartCurrency(lines: CartLine[]): string | null {
   return lines[0]?.currencyCode ?? null;
 }
 
-export function validateCartLines(value: unknown): CartLine[] {
+function parseCartLines(value: unknown): CartLine[] {
   if (!Array.isArray(value)) return [];
-  const valid = value.filter((line): line is CartLine => Boolean(
+  return value.filter((line): line is CartLine => Boolean(
     line && typeof line === "object" &&
     typeof line.variantId === "string" &&
     typeof line.productHandle === "string" &&
@@ -23,8 +24,25 @@ export function validateCartLines(value: unknown): CartLine[] {
     typeof line.currencyCode === "string" && /^[A-Z]{3}$/.test(line.currencyCode) &&
     Number.isInteger(line.quantity) && line.quantity > 0,
   ));
+}
+
+export function validateCartLines(value: unknown): CartLine[] {
+  const valid = parseCartLines(value);
   const currency = valid[0]?.currencyCode;
   return currency ? valid.filter((line) => line.currencyCode === currency) : [];
+}
+
+export function reconcileCartLines(value: unknown, products: Product[]): CartLine[] {
+  const reconciled = parseCartLines(value).flatMap((line) => {
+    const product = products.find((entry) => entry.handle === line.productHandle);
+    const variant = product?.variants.find((entry) => entry.id === line.variantId);
+    if (!product || product.availability !== "available" || !isPurchasableVariant(variant)) return [];
+    return [{ variantId: variant.id, productHandle: product.handle, title: product.title,
+      variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode,
+      image: product.image, quantity: line.quantity }];
+  });
+  const currency = reconciled[0]?.currencyCode;
+  return currency ? reconciled.filter((line) => line.currencyCode === currency) : [];
 }
 
 export function addCartItem(lines: CartLine[], item: NewCartLine, quantity = 1): AddCartItemResult {

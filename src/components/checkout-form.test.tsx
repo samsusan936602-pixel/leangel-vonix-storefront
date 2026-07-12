@@ -1,17 +1,21 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as React from "react";
 import { useCartStore } from "@/store/cart-store";
 import { CheckoutForm } from "./checkout-form";
+import { commerce } from "@/lib/commerce";
+import { catalog } from "@/lib/catalog";
 
+const checkoutProduct = catalog.find((product) => product.variants.some((variant) => variant.availableForSale && variant.price.currencyCode === "USD"))!;
+const checkoutVariant = checkoutProduct.variants.find((variant) => variant.availableForSale && variant.price.currencyCode === "USD")!;
 const line = {
-  variantId: "v-1",
-  productHandle: "starter",
-  title: "Starter kit",
-  variantTitle: "Sage",
-  price: 39.99,
-  currencyCode: "USD",
-  image: "/test.jpg",
+  variantId: checkoutVariant.id,
+  productHandle: checkoutProduct.handle,
+  title: checkoutProduct.title,
+  variantTitle: checkoutVariant.title,
+  price: checkoutVariant.price.amount,
+  currencyCode: checkoutVariant.price.currencyCode,
+  image: checkoutProduct.image,
   quantity: 2,
 };
 
@@ -55,5 +59,33 @@ describe("CheckoutForm", () => {
     expect(screen.queryByText(/paid|email sent|shipped|reserved|demo/i)).not.toBeInTheDocument();
     await waitFor(() => expect(sessionStorage.getItem("qns-checkout-confirmation")).not.toBeNull());
     expect(useCartStore.getState().lines).toEqual([]);
+  });
+
+  it("submits once while pending and recovers from adapter failure", async () => {
+    let reject!: (error: Error) => void;
+    const pending = new Promise<never>((_, rejectPromise) => { reject = rejectPromise; });
+    const submit = vi.spyOn(commerce, "submitCheckout").mockReturnValueOnce(pending);
+    render(<CheckoutForm />);
+    fillValidCheckoutFields();
+    const button = screen.getByRole("button", { name: /place order/i });
+    fireEvent.click(button); fireEvent.click(button);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(button).toBeDisabled();
+    reject(new Error("nope"));
+    expect(await screen.findByRole("alert")).toHaveFocus();
+    expect(useCartStore.getState().lines).toEqual([line]);
+    expect(button).not.toBeDisabled();
+    submit.mockRestore();
+  });
+
+  it("restores only a valid minimal confirmation after refresh", async () => {
+    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "QNS-1234ABCD", createdAt: new Date().toISOString(), currencyCode: "USD", total: 87.93, itemCount: 2 }));
+    render(<CheckoutForm />);
+    expect(await screen.findByRole("heading", { name: "Order confirmed" })).toBeInTheDocument();
+    cleanup();
+    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "x", total: 1e99, extra: "bad" }));
+    render(<CheckoutForm />);
+    expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+    expect(sessionStorage.getItem("qns-checkout-confirmation")).toBeNull();
   });
 });

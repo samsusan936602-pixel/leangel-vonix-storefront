@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogDataForTesting } from "./catalog";
+import { rawCatalogFixtures as catalogDataForTesting } from "@/test/catalog-fixtures";
 import {
   canAddToCart,
   deriveCatalogFacets,

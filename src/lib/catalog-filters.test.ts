@@ -24,7 +24,7 @@ describe("catalog filter query state", () => {
       prices: ["60-plus"],
       levels: ["beginner"],
       times: ["7-to-10"],
-      materials: ["archival-paper"],
+      materials: [],
       sort: "price-high",
     });
   });
@@ -73,6 +73,16 @@ describe("catalog filtering", () => {
     const options = getAvailableFilterOptions(catalog, "USD");
     expect(options.materials).toEqual([]);
     expect(options.times).toEqual([]);
+  });
+
+  it("derives a deterministic option for every legitimate catalog material", () => {
+    const products = [{ ...catalog[0], materials: ["Washi Paper"] }, { ...catalog[1], materials: ["Alpaca Wool", "Washi Paper"] }];
+    expect(getAvailableFilterOptions(products, "").materials).toEqual([
+      { value: "alpaca-wool", label: "Alpaca Wool" },
+      { value: "washi-paper", label: "Washi Paper" },
+    ]);
+    const state = parseCatalogFilterState(new URLSearchParams("material=washi-paper"), products);
+    expect(filterAndSortProducts(products, state)).toHaveLength(2);
   });
 
   it("filters with the selected-currency variant when it is not first", () => {

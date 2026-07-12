@@ -8,6 +8,8 @@ import ForgotPasswordPage from "@/app/forgot-password/page";
 import PrivacyChoicesPage from "@/app/privacy-choices/page";
 import ContactPage from "@/app/contact/page";
 import RegisterPage from "@/app/register/page";
+import AccessibilityPage from "@/app/accessibility/page";
+import CartPage from "@/app/cart/page";
 import PolicyPage from "@/app/policies/[policy]/page";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -64,10 +66,13 @@ describe("visitor copy", () => {
     ["contact", React.createElement(ContactPage)],
     ["registration", React.createElement(RegisterPage)],
     ["FAQ", React.createElement(FAQPage)],
+    ["accessibility", React.createElement(AccessibilityPage)],
+    ["cart", React.createElement(CartPage)],
   ])("keeps the directly accessible %s surface neutral and non-interactive", (_name, page) => {
     const { container } = render(page);
     expect(container.textContent).not.toMatch(forbidden);
     expect(container.querySelector("form")).not.toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/before launch|backend|taxes calculated/i);
   });
 
   it("describes only filters supported by the current collection", () => {

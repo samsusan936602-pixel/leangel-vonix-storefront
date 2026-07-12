@@ -2,15 +2,16 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { addCartItem, updateCartItem, validateCartLines } from "@/lib/cart";
-import { canAddToCart } from "@/lib/catalog-public";
-import type { CartLine, Product } from "@/lib/types";
+import { addCartItem, reconcileCartLines, updateCartItem } from "@/lib/cart";
+import { isPurchasableVariant } from "@/lib/catalog-public";
+import { catalog } from "@/lib/catalog";
+import type { CartLine, Product, ProductVariant } from "@/lib/types";
 
 interface CartState {
   lines: CartLine[];
   open: boolean;
   message: "currency-mismatch" | null;
-  addProduct: (product: Product) => boolean;
+  addProduct: (product: Product, variant?: ProductVariant) => boolean;
   removeLine: (variantId: string) => void;
   updateQuantity: (variantId: string, quantity: number) => void;
   setOpen: (open: boolean) => void;
@@ -24,16 +25,16 @@ export function migrateCartPersistedState(_persisted: unknown, _version: number)
 
 export function mergeCartPersistedState<T extends { lines: CartLine[] }>(persisted: unknown, current: T): T {
   const saved = persisted as { lines?: unknown } | null;
-  return { ...current, lines: validateCartLines(saved?.lines) };
+  return { ...current, lines: reconcileCartLines(saved?.lines, catalog) };
 }
 
 export const useCartStore = create<CartState>()(persist((set, get) => ({
   lines: [],
   open: false,
   message: null,
-  addProduct: (product) => {
-    if (!canAddToCart(product)) return false;
-    const variant = product.variants[0];
+  addProduct: (product, selectedVariant) => {
+    const variant = selectedVariant ?? product.variants.find(isPurchasableVariant);
+    if (product.availability !== "available" || !isPurchasableVariant(variant) || !product.variants.some((item) => item.id === variant.id)) return false;
     const result = addCartItem(get().lines, {
       variantId: variant.id,
       productHandle: product.handle,

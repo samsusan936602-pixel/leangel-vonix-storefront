@@ -64,7 +64,7 @@ export function CartDrawer() {
         <div className="drawer-lines">{lines.map((line) => <div className="drawer-line" key={line.variantId}>
           <Image src={line.image} alt="" width={110} height={110}/><div><h3>{line.title}</h3><small>{line.variantTitle}</small><div className="line-controls"><button onClick={() => updateQuantity(line.variantId, line.quantity - 1)} aria-label="Decrease quantity"><Minus/></button><span>{line.quantity}</span><button onClick={() => updateQuantity(line.variantId, line.quantity + 1)} aria-label="Increase quantity"><Plus/></button><strong>{formatter.format(line.price * line.quantity)}</strong></div><button onClick={() => removeLine(line.variantId)}>Remove</button></div>
         </div>)}</div>
-        <div className="drawer-summary"><div><span>Subtotal</span><strong>{formatter.format(cartSubtotal(lines))}</strong></div><p>Shipping and taxes calculated at checkout.</p><Link href="/checkout" onClick={() => setOpen(false)} className="button button-full">Continue to checkout</Link><Link href="/cart" onClick={() => setOpen(false)} className="text-link">View cart</Link></div>
+        <div className="drawer-summary"><div><span>Subtotal</span><strong>{formatter.format(cartSubtotal(lines))}</strong></div><p>Delivery details are shown during checkout.</p><Link href="/checkout" onClick={() => setOpen(false)} className="button button-full">Continue to checkout</Link><Link href="/cart" onClick={() => setOpen(false)} className="text-link">View cart</Link></div>
       </>}
     </aside>
   </div></>;

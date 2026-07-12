@@ -82,7 +82,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
 
   useEffect(() => {
     const syncFromLocation = () => {
-      const next = parseCatalogFilterState(new URLSearchParams(window.location.search));
+      const next = parseCatalogFilterState(new URLSearchParams(window.location.search), products);
       if (!next.currency && currencies.length > 1) next.currency = currencies[0];
       setFilters(next);
       if (countActiveFilters(next)) setFiltersOpen(true);
@@ -90,7 +90,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
     syncFromLocation();
     window.addEventListener("popstate", syncFromLocation);
     return () => window.removeEventListener("popstate", syncFromLocation);
-  }, [currencies]);
+  }, [currencies, products]);
 
   useEffect(() => {
     if (!mobileFiltersOpen) return;
@@ -130,9 +130,9 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
   }, [mobileFiltersOpen]);
 
   const updateFilters = (next: CatalogFilterState) => {
-    const normalized = parseCatalogFilterState(serializeCatalogFilterState(next));
+    const normalized = parseCatalogFilterState(serializeCatalogFilterState(next, products), products);
     setFilters(normalized);
-    const query = serializeCatalogFilterState(normalized).toString();
+    const query = serializeCatalogFilterState(normalized, products).toString();
     window.history.replaceState({}, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
   };
 
@@ -152,9 +152,9 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
   const filtered = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
   const visible = filtered.slice(0, visibleLimit);
   const counts = useMemo(() => getFacetCounts(products, filters), [products, filters]);
-  const normalizedFilters = serializeCatalogFilterState(filters).toString();
+  const normalizedFilters = serializeCatalogFilterState(filters, products).toString();
   useEffect(() => setVisibleLimit(24), [normalizedFilters]);
-  const activeFilters = describeActiveFilters(filters);
+  const activeFilters = describeActiveFilters(filters, products);
   const activeCount = countActiveFilters(filters);
 
   return (

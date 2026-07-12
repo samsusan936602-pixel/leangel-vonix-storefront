@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalog, catalogDataForTesting, getFeaturedProducts, getProductsByCategory } from "./catalog";
+import { catalog, getFeaturedProducts, getProductsByCategory } from "./catalog";
+import { rawCatalogFixtures as catalogDataForTesting } from "@/test/catalog-fixtures";
 
 describe("catalog", () => {
   it("contains at least twenty unique SKUs in each craft category", () => {
