@@ -20,12 +20,35 @@ describe("ShopGrid catalog filters", () => {
     expect(screen.getByText(/thoughtfully curated kits$/i)).toBeInTheDocument();
   });
 
+  it("shows only data-backed facets and loads products in batches", () => {
+    render(<ShopGrid products={catalog} />);
+    fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
+    expect(screen.queryByText("Project time")).not.toBeInTheDocument();
+    expect(screen.queryByText("Material")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(24);
+    fireEvent.click(screen.getByRole("button", { name: /load more/i }));
+    expect(screen.getAllByRole("article")).toHaveLength(48);
+  });
+
+  it("selects a currency before price filtering", () => {
+    render(<ShopGrid products={catalog} />);
+    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
+    expect(window.location.search).toContain("currency=AUD");
+    expect(screen.getByText("3 thoughtfully curated kits")).toBeInTheDocument();
+  });
+
+  it("shows data-backed facet result counts", () => {
+    render(<ShopGrid products={catalog} />);
+    fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
+    expect(screen.getAllByText("20", { selector: ".catalog-facet-count" }).length).toBeGreaterThan(0);
+  });
+
   it("updates results, chips, and the URL", () => {
     render(<ShopGrid products={catalog} />);
     fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Bookbinding" }));
     expect(screen.getByRole("button", { name: "Remove Bookbinding filter" })).toBeInTheDocument();
-    expect(window.location.search).toBe("?category=bookbinding");
+    expect(window.location.search).toBe("?currency=USD&category=bookbinding");
     expect(screen.queryByText("Soft Sage Coasters Kit")).not.toBeInTheDocument();
   });
 
@@ -35,8 +58,8 @@ describe("ShopGrid catalog filters", () => {
       target: { value: "no-product-has-this-name" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
-    expect(window.location.search).toBe("");
-    expect(screen.getByText("100 thoughtfully curated kits")).toBeInTheDocument();
+    expect(window.location.search).toBe("?currency=USD");
+    expect(screen.getByText("97 thoughtfully curated kits")).toBeInTheDocument();
   });
 
   it("closes the mobile filter dialog with Escape and restores trigger focus", () => {

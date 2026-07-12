@@ -4,25 +4,31 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Funnel, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { ProductCard } from "./product-card";
 import {
-  catalogFilterOptions,
   countActiveFilters,
   describeActiveFilters,
   emptyCatalogFilterState,
   filterAndSortProducts,
+  getAvailableFilterOptions,
+  getFacetCounts,
   parseCatalogFilterState,
   serializeCatalogFilterState,
   type CatalogFilterState,
   type CatalogSort,
   type FilterGroupKey,
 } from "@/lib/catalog-filters";
+import { getCatalogCurrencies } from "@/lib/catalog-public";
 import type { Product } from "@/lib/types";
 
 function FilterGroups({
   filters,
   onToggle,
+  options,
+  counts,
 }: {
   filters: CatalogFilterState;
   onToggle: (group: FilterGroupKey, value: string) => void;
+  options: ReturnType<typeof getAvailableFilterOptions>;
+  counts: ReturnType<typeof getFacetCounts>;
 }) {
   const labels: Record<FilterGroupKey, string> = {
     categories: "Category",
@@ -34,17 +40,19 @@ function FilterGroups({
 
   return (
     <div className="catalog-filter-groups">
-      {(Object.keys(catalogFilterOptions) as FilterGroupKey[]).map((group) => (
+      {(Object.keys(options) as FilterGroupKey[]).filter((group) => options[group].length).map((group) => (
         <fieldset key={group}>
           <legend>{labels[group]}</legend>
-          {(catalogFilterOptions[group] as readonly { value: string; label: string }[]).map((option) => (
+          {(options[group] as readonly { value: string; label: string }[]).map((option) => (
             <label key={option.value}>
               <input
                 type="checkbox"
+                aria-label={option.label}
                 checked={(filters[group] as string[]).includes(option.value)}
                 onChange={() => onToggle(group, option.value)}
               />
               <span>{option.label}</span>
+              <span className="catalog-facet-count">{counts[group][option.value]}</span>
             </label>
           ))}
         </fieldset>
@@ -54,7 +62,10 @@ function FilterGroups({
 }
 
 export function ShopGrid({ products, title = "All creative kits" }: { products: Product[]; title?: string }) {
+  const currencies = useMemo(() => getCatalogCurrencies(products), [products]);
+  const options = useMemo(() => getAvailableFilterOptions(products), [products]);
   const [filters, setFilters] = useState<CatalogFilterState>(emptyCatalogFilterState);
+  const [visibleLimit, setVisibleLimit] = useState(24);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
@@ -63,13 +74,14 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
   useEffect(() => {
     const syncFromLocation = () => {
       const next = parseCatalogFilterState(new URLSearchParams(window.location.search));
+      if (!next.currency && currencies.length > 1) next.currency = currencies[0];
       setFilters(next);
       if (countActiveFilters(next)) setFiltersOpen(true);
     };
     syncFromLocation();
     window.addEventListener("popstate", syncFromLocation);
     return () => window.removeEventListener("popstate", syncFromLocation);
-  }, []);
+  }, [currencies]);
 
   useEffect(() => {
     if (!mobileFiltersOpen) return;
@@ -124,8 +136,15 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
     updateFilters(rawNext);
   };
 
-  const clearAll = () => updateFilters(emptyCatalogFilterState);
-  const visible = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
+  const clearAll = () => updateFilters({
+    ...emptyCatalogFilterState,
+    currency: filters.currency || (currencies.length > 1 ? currencies[0] : ""),
+  });
+  const filtered = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
+  const visible = filtered.slice(0, visibleLimit);
+  const counts = useMemo(() => getFacetCounts(products, filters), [products, filters]);
+  const normalizedFilters = serializeCatalogFilterState(filters).toString();
+  useEffect(() => setVisibleLimit(24), [normalizedFilters]);
   const activeFilters = describeActiveFilters(filters);
   const activeCount = countActiveFilters(filters);
 
@@ -134,7 +153,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
       <div className="shop-heading">
         <p className="eyebrow">THE COMPLETE COLLECTION</p>
         <h1>{title}</h1>
-        <p>Real products gathered from public maker listings, with source details preserved for review before launch.</p>
+        <p>Thoughtfully selected creative kits for quiet, hands-on making.</p>
       </div>
       <div className="shop-toolbar">
         <label className="shop-search">
@@ -173,10 +192,18 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
             <option value="price-high">Price: high to low</option>
           </select>
         </label>
+        {currencies.length > 1 && (
+          <label className="catalog-currency">
+            Currency
+            <select aria-label="Catalog currency" value={filters.currency} onChange={(event) => updateFilters({ ...filters, currency: event.target.value, prices: [] })}>
+              {currencies.map((currency) => <option key={currency}>{currency}</option>)}
+            </select>
+          </label>
+        )}
       </div>
       {filtersOpen && (
         <div className="catalog-filter-panel">
-          <FilterGroups filters={filters} onToggle={toggleFilter} />
+          <FilterGroups filters={filters} onToggle={toggleFilter} options={options} counts={counts} />
         </div>
       )}
       {mobileFiltersOpen && (
@@ -198,12 +225,12 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
               <button aria-label="Close filters" onClick={() => setMobileFiltersOpen(false)}><X /></button>
             </div>
             <div className="catalog-filter-drawer-body">
-              <FilterGroups filters={filters} onToggle={toggleFilter} />
+              <FilterGroups filters={filters} onToggle={toggleFilter} options={options} counts={counts} />
             </div>
             <div className="catalog-filter-drawer-actions">
               <button className="catalog-filter-clear" onClick={clearAll}>Clear</button>
               <button className="button catalog-filter-apply" onClick={() => setMobileFiltersOpen(false)}>
-                Show {visible.length} {visible.length === 1 ? "kit" : "kits"}
+                Show {filtered.length} {filtered.length === 1 ? "kit" : "kits"}
               </button>
             </div>
           </div>
@@ -224,7 +251,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
           <button className="catalog-filter-clear" onClick={clearAll}>Clear all</button>
         </div>
       )}
-      <p className="result-count" aria-live="polite">{visible.length} thoughtfully curated kits</p>
+      <p className="result-count" aria-live="polite">{filtered.length} thoughtfully curated kits</p>
       {visible.length ? (
         <div className="product-grid shop-products">
           {visible.map((product) => <ProductCard key={product.id} product={product} />)}
@@ -235,6 +262,9 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
           <p>Try a broader search or clear the selected filters.</p>
           <button className="button" onClick={clearAll}>Clear all filters</button>
         </div>
+      )}
+      {visibleLimit < filtered.length && (
+        <button className="button catalog-load-more" onClick={() => setVisibleLimit((limit) => limit + 24)}>Load more</button>
       )}
     </div>
   );

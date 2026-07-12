@@ -3,6 +3,8 @@ import { catalog } from "./catalog";
 import {
   emptyCatalogFilterState,
   filterAndSortProducts,
+  getAvailableFilterOptions,
+  getFacetCounts,
   parseCatalogFilterState,
   serializeCatalogFilterState,
 } from "./catalog-filters";
@@ -17,6 +19,7 @@ describe("catalog filter query state", () => {
 
     expect(state).toEqual({
       query: "journal",
+      currency: "",
       categories: ["bookbinding"],
       prices: ["60-plus"],
       levels: ["beginner"],
@@ -24,6 +27,12 @@ describe("catalog filter query state", () => {
       materials: ["archival-paper"],
       sort: "price-high",
     });
+  });
+
+  it("round-trips a selected currency", () => {
+    const state = parseCatalogFilterState(new URLSearchParams("currency=AUD"));
+    expect(state.currency).toBe("AUD");
+    expect(serializeCatalogFilterState(state).toString()).toBe("currency=AUD");
   });
 
   it("serializes values in stable catalog order and omits defaults", () => {
@@ -41,6 +50,40 @@ describe("catalog filter query state", () => {
 });
 
 describe("catalog filtering", () => {
+  it("does not match products with unknown time to a time range", () => {
+    const product = { ...catalog[0], projectHours: undefined };
+    expect(filterAndSortProducts([product], {
+      ...emptyCatalogFilterState,
+      times: ["up-to-6"],
+    })).toEqual([]);
+  });
+
+  it("filters and sorts prices only inside the selected currency", () => {
+    const usd = { ...catalog[0], id: "usd", variants: [{ ...catalog[0].variants[0], price: { amount: 50, currencyCode: "USD" } }] };
+    const aud = { ...catalog[1], id: "aud", variants: [{ ...catalog[1].variants[0], price: { amount: 10, currencyCode: "AUD" } }] };
+    const result = filterAndSortProducts([usd, aud], {
+      ...emptyCatalogFilterState,
+      currency: "USD",
+      sort: "price-low",
+    });
+    expect(result.map((product) => product.id)).toEqual(["usd"]);
+  });
+
+  it("omits filter groups that have no catalog values", () => {
+    const options = getAvailableFilterOptions(catalog);
+    expect(options.materials).toEqual([]);
+    expect(options.times).toEqual([]);
+  });
+
+  it("counts each facet against the other active filters", () => {
+    const counts = getFacetCounts(catalog, {
+      ...emptyCatalogFilterState,
+      categories: ["bookbinding"],
+    });
+    expect(counts.categories.bookbinding).toBe(20);
+    expect(counts.categories.crochet).toBe(20);
+    expect(counts.levels.beginner).toBeGreaterThan(0);
+  });
   it("handles products with omitted optional visitor facts", () => {
     const product = {
       ...catalog[0],
