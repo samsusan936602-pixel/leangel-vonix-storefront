@@ -32,6 +32,11 @@ export function CartDrawer() {
       if (!elements.length) return;
       const first = elements[0];
       const last = elements.at(-1)!;
+      if (!drawerRef.current?.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
