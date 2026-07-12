@@ -1,0 +1,149 @@
+import type { CraftCategory, Product } from "./types";
+
+export type PriceFilter = "under-40" | "40-60" | "60-plus";
+export type TimeFilter = "up-to-6" | "7-to-10" | "11-plus";
+export type SkillFilter = Product["skillLevel"];
+export type CatalogSort = "featured" | "price-low" | "price-high";
+export type FilterGroupKey = "categories" | "prices" | "levels" | "times" | "materials";
+
+export interface CatalogFilterState {
+  query: string;
+  categories: CraftCategory[];
+  prices: PriceFilter[];
+  levels: SkillFilter[];
+  times: TimeFilter[];
+  materials: string[];
+  sort: CatalogSort;
+}
+
+type FilterOption<T extends string> = { value: T; label: string };
+
+const categoryOptions: FilterOption<CraftCategory>[] = [
+  { value: "crochet", label: "Crochet" },
+  { value: "embroidery", label: "Embroidery" },
+  { value: "painting", label: "Painting" },
+  { value: "clay", label: "Clay Craft" },
+  { value: "bookbinding", label: "Bookbinding" },
+];
+const priceOptions: FilterOption<PriceFilter>[] = [
+  { value: "under-40", label: "Under $40" },
+  { value: "40-60", label: "$40–59.99" },
+  { value: "60-plus", label: "$60+" },
+];
+const levelOptions: FilterOption<SkillFilter>[] = [
+  { value: "beginner", label: "Beginner" },
+  { value: "confident-beginner", label: "Confident beginner" },
+  { value: "intermediate", label: "Intermediate" },
+];
+const timeOptions: FilterOption<TimeFilter>[] = [
+  { value: "up-to-6", label: "Up to 6 hours" },
+  { value: "7-to-10", label: "7–10 hours" },
+  { value: "11-plus", label: "11+ hours" },
+];
+const materialOptions: FilterOption<string>[] = [
+  { value: "natural-cotton-yarn", label: "Natural cotton yarn" },
+  { value: "linen-fabric", label: "Linen fabric" },
+  { value: "artist-watercolor", label: "Artist watercolor" },
+  { value: "air-dry-clay", label: "Air-dry clay" },
+  { value: "archival-paper", label: "Archival paper" },
+];
+
+export const catalogFilterOptions = {
+  categories: categoryOptions,
+  prices: priceOptions,
+  levels: levelOptions,
+  times: timeOptions,
+  materials: materialOptions,
+} as const;
+
+export const emptyCatalogFilterState: CatalogFilterState = {
+  query: "",
+  categories: [],
+  prices: [],
+  levels: [],
+  times: [],
+  materials: [],
+  sort: "featured",
+};
+
+const readSupported = <T extends string>(raw: string | null, options: readonly FilterOption<T>[]): T[] => {
+  const requested = new Set((raw ?? "").split(",").filter(Boolean));
+  return options.map(({ value }) => value).filter((value) => requested.has(value));
+};
+
+export function parseCatalogFilterState(params: URLSearchParams): CatalogFilterState {
+  const sort = params.get("sort");
+  return {
+    query: (params.get("q") ?? "").trim(),
+    categories: readSupported(params.get("category"), categoryOptions),
+    prices: readSupported(params.get("price"), priceOptions),
+    levels: readSupported(params.get("level"), levelOptions),
+    times: readSupported(params.get("time"), timeOptions),
+    materials: readSupported(params.get("material"), materialOptions),
+    sort: sort === "price-low" || sort === "price-high" ? sort : "featured",
+  };
+}
+
+export function serializeCatalogFilterState(state: CatalogFilterState): URLSearchParams {
+  const normalized = parseCatalogFilterState(new URLSearchParams({
+    q: state.query,
+    category: state.categories.join(","),
+    price: state.prices.join(","),
+    level: state.levels.join(","),
+    time: state.times.join(","),
+    material: state.materials.join(","),
+    sort: state.sort,
+  }));
+  const params = new URLSearchParams();
+  if (normalized.query) params.set("q", normalized.query);
+  if (normalized.categories.length) params.set("category", normalized.categories.join(","));
+  if (normalized.prices.length) params.set("price", normalized.prices.join(","));
+  if (normalized.levels.length) params.set("level", normalized.levels.join(","));
+  if (normalized.times.length) params.set("time", normalized.times.join(","));
+  if (normalized.materials.length) params.set("material", normalized.materials.join(","));
+  if (normalized.sort !== "featured") params.set("sort", normalized.sort);
+  return params;
+}
+
+const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const lowerProjectHours = (value: string) => Number.parseInt(value.match(/\d+/)?.[0] ?? "0", 10);
+
+const matchesPrice = (price: number, filter: PriceFilter) =>
+  filter === "under-40" ? price < 40 : filter === "40-60" ? price >= 40 && price < 60 : price >= 60;
+const matchesTime = (hours: number, filter: TimeFilter) =>
+  filter === "up-to-6" ? hours <= 6 : filter === "7-to-10" ? hours >= 7 && hours <= 10 : hours >= 11;
+
+export function filterAndSortProducts(products: Product[], state: CatalogFilterState): Product[] {
+  const query = state.query.toLowerCase();
+  const result = products.filter((product) => {
+    const price = product.variants[0]?.price.amount;
+    const materialSlugs = product.materials.map(slugify);
+    return (
+      (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
+      (!state.categories.length || state.categories.includes(product.category)) &&
+      (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
+      (!state.levels.length || state.levels.includes(product.skillLevel)) &&
+      (!state.times.length || state.times.some((filter) => matchesTime(lowerProjectHours(product.projectHours), filter))) &&
+      (!state.materials.length || state.materials.some((material) => materialSlugs.includes(material)))
+    );
+  });
+  if (state.sort === "price-low") {
+    return [...result].sort((a, b) => a.variants[0].price.amount - b.variants[0].price.amount);
+  }
+  if (state.sort === "price-high") {
+    return [...result].sort((a, b) => b.variants[0].price.amount - a.variants[0].price.amount);
+  }
+  return result;
+}
+
+export function countActiveFilters(state: CatalogFilterState): number {
+  return state.categories.length + state.prices.length + state.levels.length + state.times.length + state.materials.length;
+}
+
+export function describeActiveFilters(state: CatalogFilterState) {
+  return (Object.keys(catalogFilterOptions) as FilterGroupKey[]).flatMap((group) =>
+    catalogFilterOptions[group]
+      .filter((option) => (state[group] as string[]).includes(option.value))
+      .map((option) => ({ group, value: option.value, label: option.label })),
+  );
+}

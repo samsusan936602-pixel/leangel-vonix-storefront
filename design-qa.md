@@ -1,0 +1,104 @@
+# Design QA — Quiet Nature Studio
+
+- Source visual truth: `C:\Users\app\.codex\generated_images\019f4f7a-f2ca-7470-a6fc-d89a5f6a13b5\exec-996f8e4f-f593-4d79-b6be-22318a178952.png`
+- Desktop implementation: `D:\codex-project\web8\output\playwright\.playwright-cli\page-2026-07-11T11-30-20-620Z.png`
+- Mobile implementation: `D:\codex-project\web8\output\playwright\.playwright-cli\page-2026-07-11T11-26-17-834Z.png`
+- Same-canvas comparison: `D:\codex-project\web8\output\playwright\design-comparison.jpg`
+- Desktop viewport/state: 1440 × 1000, home page, empty cart
+- Mobile viewport/state: 390 × 844, home page, navigation closed
+
+## Full-view comparison evidence
+
+The implementation preserves the selected concept's parchment/forest palette, quiet botanical photography, large editorial serif headline, restrained sans-serif navigation, left editorial hero panel, adult maker subject, shop-by-mood sequence, five-category commerce grid, product cards, slow-evening story, and dark forest footer. The generated production hero and five square kit photographs share the source's natural window light, tactile material focus, and mature—not child-directed—art direction.
+
+The implementation deliberately omits the mock's illustrated torn-paper and botanical edge drawings because substituting them with CSS or hand-authored SVG artwork would violate the asset-fidelity rule. The solid paper panel keeps equivalent hierarchy without introducing a fake asset.
+
+## Focused comparison evidence
+
+- Hero: Cormorant Garamond closely matches the source's high-contrast editorial serif; Manrope supplies the compact UI labels. The 680 px desktop hero now exposes the next section cue in a 1000 px viewport and matches the source's page rhythm more closely.
+- Product imagery: all five visible kit categories use dedicated high-resolution raster assets with consistent crop, palette, light, and surface treatment. No placeholder, watermark, CSS drawing, or inline SVG asset is present.
+- Mobile: the 390 px capture shows no horizontal overflow, clipped heading, hidden CTA, or off-screen persistent action. The menu collapses to a 44 px-class icon target and the hero hierarchy remains intact.
+- Controls: Phosphor icons use a consistent outline family. Quick add, cart drawer, quantity controls, filtering, auth demo, privacy choices, and checkout controls expose real focusable elements and visible states.
+
+## Findings and comparison history
+
+### Iteration 1
+
+- [P2] Desktop hero occupied nearly the full 1000 px viewport, delaying the source's shop-by-mood cue.
+  - Fix: limited the desktop hero to 680 px while retaining the source crop and paper panel.
+  - Post-fix evidence: `page-2026-07-11T11-30-20-620Z.png` shows the shop-by-mood divider within the first viewport.
+- [P2] Browser console reported a missing default favicon.
+  - Fix: declared a real generated raster icon in Next metadata.
+  - Post-fix evidence: Playwright console check after reload returned 0 errors and 0 warnings.
+- [P3] The selected mock includes decorative torn-paper/botanical illustration edges.
+  - Decision: accepted as non-blocking; the implementation uses a clean paper surface rather than an inaccurate code-drawn substitute.
+
+## Required fidelity surfaces
+
+- Fonts and typography: passed. Display/body families, scale, line height, weight, and letter spacing preserve the concept hierarchy at desktop and mobile.
+- Spacing and layout rhythm: passed after the 680 px hero correction. Section margins, five-column desktop product rhythm, and mobile two-column commerce density are coherent.
+- Colors and tokens: passed. Forest `#24483A`, parchment `#F3EEE4`, lavender `#8C7A96`, moss `#A8B395`, apricot `#D99370`, and charcoal `#242624` are implemented as shared tokens with sufficient primary text contrast.
+- Image quality and asset fidelity: passed. Six high-resolution generated raster assets are present with correct subject matter and no watermarks.
+- Copy and content: passed. Adult, beginner-friendly, screen-free positioning is consistent; demo commerce, reviews, policies, payment, and contact behavior are disclosed rather than represented as live.
+- Responsiveness: passed at 1440 × 1000 and 390 × 844 for the primary home state.
+- Accessibility: passed for semantic landmarks, heading order, labels, keyboard-reachable core controls, alternative text, reduced-motion handling, and visible focus via browser defaults. Ongoing launch QA remains required after real services and content are connected.
+
+## Primary interactions tested
+
+1. Home-page first quick-add opened the cart and persisted one correct variant at $39.99.
+2. Cart drawer exposed quantity controls, subtotal, full cart, and checkout navigation.
+3. Checkout accepted labeled contact and Colorado delivery fields, displayed shipping and estimated state tax, required demo/legal acknowledgement, and intentionally exposed no payment-card inputs.
+4. Demo order confirmation rendered and cleared the cart.
+5. Browser console was checked after the final desktop reload: 0 errors, 0 warnings.
+
+## Follow-up polish
+
+- P3: commission original botanical/torn-paper edge illustrations if the final brand wants exact decorative fidelity; add them only as licensed raster assets.
+- P3: replace the project name and all launch placeholders after trademark, domain, company-address, legal, tax, and operational review.
+
+final result: passed
+
+## Catalog filters — 2026-07-12
+
+- Accepted desktop evidence: `D:\codex-project\web8\output\playwright\catalog-filters-desktop-1440x1000.png`
+- Accepted mobile evidence: `D:\codex-project\web8\output\playwright\catalog-filters-mobile-390x844.png`
+- Desktop viewport/state: 1440 × 1000, filter panel open with Bookbinding, `$40–59.99`, Beginner, and Up to 6 hours selected; normalized URL `?category=bookbinding&price=40-60&level=beginner&time=up-to-6`; 7 matching kits.
+- Mobile viewport/state: 390 × 844, right-side filter dialog open with Bookbinding and Beginner selected; normalized URL `?category=bookbinding&level=beginner`; sticky action reads `Show 18 kits`.
+
+### Interaction and accessibility verification
+
+- URL restoration: passed. Reload restored all four desktop controls, their active chips, and the 7-item result set. Route-level Back returned from the filtered shop to `/`; Forward returned to the filtered URL and restored Bookbinding, Beginner, and the 18-item result set.
+- Active chips and removal: passed. All four selected desktop filters rendered removable action labels. Removing `$40–59.99` removed the URL parameter and increased the result count from 7 to 9.
+- Clear recovery and empty state: passed. A no-match search displayed `No kits found`; `Clear all filters` removed the query and filters and restored all 100 products.
+- Mobile dialog: passed. The drawer exposes `role="dialog"`, `aria-modal="true"`, and the accessible name `Filter kits`; the result action closed the drawer without discarding selected filters.
+- Keyboard and focus: passed. Opening focused the close control, Shift+Tab wrapped to the final Apply control, Escape closed the drawer, and focus returned to the mobile trigger. Backdrop dismissal also restored focus and background scrolling.
+- Responsive layout: passed. `document.documentElement.scrollWidth > window.innerWidth` returned `false` at both 1440 × 1000 and 390 × 844. Both screenshots were opened and visually inspected; the desktop panel retains the approved parchment/forest editorial direction, and the mobile drawer has no clipped labels, controls, or sticky actions.
+- Reduced motion: passed. With `prefers-reduced-motion: reduce`, the drawer reported `0s` transition and animation durations.
+- Browser console: passed with 0 errors in the desktop and mobile flows. The existing Next.js development-only LCP image warning remained non-blocking and is unrelated to catalog filtering.
+- Automated regression: 100 unique Demo SKUs and all existing catalog/cart invariants remain covered; the production static export generated 126 pages.
+
+### Local-feature limit
+
+Shopify inventory, real variants, real reviews, backend search, and server-side product fetching were not tested because they remain explicitly outside this local frontend feature.
+
+Catalog filters result: passed
+
+## Real catalog replacement — 2026-07-12
+
+- Desktop evidence: `D:\codex-project\web8\qa\screenshots\real-catalog-1440x1000.png`
+- Mobile evidence: `D:\codex-project\web8\qa\screenshots\real-catalog-390x844.png`
+- Source ledger: `D:\codex-project\web8\data\scraped\license-audit.json`
+- Imported catalog: 100 unique products and SKUs, balanced at 20 each for crochet, embroidery, painting, clay craft, and bookbinding.
+- Public listing sources: DMC (40), Lightwish (20), Sculpd (10), TALAS (20), Nirii (7), and Sunday & Clay (3).
+- Image gate: every locally stored product image is at least 1200 × 1200; the minimum accepted dimensions are 1200 × 1200. Product pages preserve the original listing and image URLs.
+- Rights state: every record is explicitly `scraped-pending-license`. Commercial-use permission must be obtained and recorded before any public launch.
+
+### Real-browser verification
+
+- Desktop 1440 × 1000: passed category filtering, normalized URL restoration, route-level Back navigation, clear-all recovery, no-match empty state, sourced product detail, original-listing link, zero horizontal overflow, and zero console/page errors.
+- Mobile 390 × 844: passed URL restoration, filter dialog opening, Tab/Shift+Tab keyboard operation, Escape dismissal, focus restoration, category replacement, apply action, image loading, zero horizontal overflow, and zero console/page errors.
+- Visual inspection: the real photography remains compatible with the confirmed mature natural botanical direction. Product cards keep the parchment/forest hierarchy, legible two-column mobile density, and clear product-first crops. No synthetic review scores or demo-photography labels remain.
+- Data honesty: unspecified skill and time values are omitted from product presentation; zero/unverified reviews are hidden; price currency is preserved from the source listing (USD or AUD); unavailable source variants are disabled.
+- Automated browser QA: `qa/real-catalog.spec.js` passed 2/2 scenarios. Unit/component regression passed 24/24 tests; typecheck and the 126-page production build passed.
+
+Real catalog replacement result: passed for local pre-launch review; blocked from publication until source permissions are obtained.

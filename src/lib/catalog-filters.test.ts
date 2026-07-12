@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+import { catalog } from "./catalog";
+import {
+  emptyCatalogFilterState,
+  filterAndSortProducts,
+  parseCatalogFilterState,
+  serializeCatalogFilterState,
+} from "./catalog-filters";
+
+describe("catalog filter query state", () => {
+  it("parses supported values and ignores unknown values", () => {
+    const state = parseCatalogFilterState(
+      new URLSearchParams(
+        "q=journal&category=bookbinding,unknown&price=60-plus&level=beginner&time=7-to-10&material=archival-paper&sort=price-high",
+      ),
+    );
+
+    expect(state).toEqual({
+      query: "journal",
+      categories: ["bookbinding"],
+      prices: ["60-plus"],
+      levels: ["beginner"],
+      times: ["7-to-10"],
+      materials: ["archival-paper"],
+      sort: "price-high",
+    });
+  });
+
+  it("serializes values in stable catalog order and omits defaults", () => {
+    const query = serializeCatalogFilterState({
+      ...emptyCatalogFilterState,
+      categories: ["bookbinding", "crochet"],
+      prices: ["60-plus", "under-40"],
+      levels: ["confident-beginner", "beginner"],
+    });
+
+    expect(query.toString()).toBe(
+      "category=crochet%2Cbookbinding&price=under-40%2C60-plus&level=beginner%2Cconfident-beginner",
+    );
+  });
+});
+
+describe("catalog filtering", () => {
+  it("uses OR within a family and AND between families", () => {
+    const result = filterAndSortProducts(catalog, {
+      ...emptyCatalogFilterState,
+      categories: ["crochet", "bookbinding"],
+      prices: ["under-40", "40-60"],
+      levels: ["beginner"],
+    });
+
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every((product) => ["crochet", "bookbinding"].includes(product.category))).toBe(true);
+    expect(result.every((product) => product.variants[0].price.amount < 60)).toBe(true);
+    expect(result.every((product) => product.skillLevel === "beginner")).toBe(true);
+  });
+
+  it("sorts a filtered result without mutating the catalog", () => {
+    const originalFirst = catalog[0];
+    const result = filterAndSortProducts(catalog, {
+      ...emptyCatalogFilterState,
+      categories: ["painting"],
+      sort: "price-high",
+    });
+
+    expect(result[0].variants[0].price.amount).toBeGreaterThanOrEqual(
+      result.at(-1)!.variants[0].price.amount,
+    );
+    expect(catalog[0]).toBe(originalFirst);
+  });
+
+  it.each([
+    [39.99, "under-40"],
+    [40, "40-60"],
+    [59.99, "40-60"],
+    [60, "60-plus"],
+  ] as const)("places $%s in the %s price band", (amount, price) => {
+    const product = {
+      ...catalog[0],
+      variants: [{ ...catalog[0].variants[0], price: { amount, currencyCode: "USD" as const } }],
+    };
+
+    expect(filterAndSortProducts([product], {
+      ...emptyCatalogFilterState,
+      prices: [price],
+    })).toEqual([product]);
+  });
+
+  it.each([
+    [6, "up-to-6"],
+    [7, "7-to-10"],
+    [10, "7-to-10"],
+    [11, "11-plus"],
+  ] as const)("places a %s-hour project in the %s time band", (hours, time) => {
+    const product = { ...catalog[0], projectHours: `${hours}–${hours + 2} hrs` };
+
+    expect(filterAndSortProducts([product], {
+      ...emptyCatalogFilterState,
+      times: [time],
+    })).toEqual([product]);
+  });
+});
