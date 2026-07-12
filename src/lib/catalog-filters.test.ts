@@ -69,6 +69,11 @@ describe("catalog filtering", () => {
     expect(result.map((product) => product.id)).toEqual(["usd"]);
   });
 
+  it("excludes products without an active purchasable variant even without a currency", () => {
+    const invalid = { ...catalog[0], variants: [{ ...catalog[0].variants[0], availableForSale: false }] };
+    expect(filterAndSortProducts([invalid], emptyCatalogFilterState)).toEqual([]);
+  });
+
   it("omits filter groups that have no catalog values", () => {
     const options = getAvailableFilterOptions(catalog, "USD");
     expect(options.materials).toEqual([]);
@@ -130,8 +135,8 @@ describe("catalog filtering", () => {
       ...emptyCatalogFilterState,
       categories: ["bookbinding"],
     });
-    expect(counts.categories.bookbinding).toBe(20);
-    expect(counts.categories.crochet).toBe(20);
+    expect(counts.categories.bookbinding).toBe(19);
+    expect(counts.categories.crochet).toBe(14);
     expect(counts.levels.beginner).toBeGreaterThan(0);
   });
   it("handles products with omitted optional visitor facts", () => {

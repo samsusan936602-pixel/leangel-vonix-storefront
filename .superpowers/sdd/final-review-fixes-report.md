@@ -45,3 +45,33 @@ Port 3001 was occupied by an unrelated Python directory server and returned a di
 ## Concerns
 
 - No external payment, server order, email, inventory, shipment, or fulfillment service exists or was tested, per approved scope.
+
+## Second final-review wave — 2026-07-13
+
+Implemented:
+
+- Stored confirmation restoration now occurs only when the reconciled cart is empty. A live cart removes the old confirmation and renders checkout.
+- Added shared `getActivePurchasableVariant(product, currency?)`; currency discovery, filtering, sorting, price facets, ShopGrid card resolution, card display, and Quick add now use only the same structurally valid available variant.
+- `addProduct` treats the caller variant as an ID request only, resolves that ID inside `product.variants`, and uses canonical title, price, currency, and availability.
+
+RED command:
+
+`npm test -- src/components/checkout-form.test.tsx src/store/cart-store.test.ts src/lib/catalog-public.test.ts src/components/shop-grid.test.tsx`
+
+Result: 4 expected failures — old confirmation rendered over a live cart; active resolver missing; ShopGrid passed no active variant; tampered variant price/currency/title entered the cart.
+
+GREEN command:
+
+`npm test -- src/components/checkout-form.test.tsx src/store/cart-store.test.ts src/lib/catalog-public.test.ts src/lib/catalog-filters.test.ts src/components/shop-grid.test.tsx src/components/product-presentation.test.tsx`
+
+Result: 6 files passed, 52 tests passed.
+
+Fresh full verification:
+
+- Additional RED: `npm test -- src/lib/catalog-filters.test.ts` proved a no-currency product with only an unavailable variant was still included. GREEN requires an active purchasable variant in every filtering context.
+- `npm test`: 11 files passed, 90 tests passed.
+- `npm run typecheck`: exit 0.
+- `npm run build`: exit 0, 126/126 static pages.
+- Playwright browser RED: stale QA expected unavailable `Victoria Sponge` to remain in USD results; resolver correctly removed it.
+- Playwright browser GREEN: final fresh run 3/3 passed in 24.7s, including completed order → refresh confirmation → add another item → revisit checkout and see a new checkout form.
+- Inspected recaptured desktop/mobile shop evidence; 82 USD results, consistent cards, no clipping/loading defects.

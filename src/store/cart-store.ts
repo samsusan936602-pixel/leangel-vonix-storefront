@@ -33,8 +33,9 @@ export const useCartStore = create<CartState>()(persist((set, get) => ({
   open: false,
   message: null,
   addProduct: (product, selectedVariant) => {
-    const variant = selectedVariant ?? product.variants.find(isPurchasableVariant);
-    if (product.availability !== "available" || !isPurchasableVariant(variant) || !product.variants.some((item) => item.id === variant.id)) return false;
+    const requestedId = selectedVariant?.id;
+    const variant = requestedId ? product.variants.find((item) => item.id === requestedId) : product.variants.find(isPurchasableVariant);
+    if (product.availability !== "available" || !isPurchasableVariant(variant)) return false;
     const result = addCartItem(get().lines, {
       variantId: variant.id,
       productHandle: product.handle,

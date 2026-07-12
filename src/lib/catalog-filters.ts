@@ -1,4 +1,5 @@
 import type { CraftCategory, Product } from "./types";
+import { getActivePurchasableVariant } from "./catalog-public";
 
 export type PriceFilter = "under-40" | "40-60" | "60-plus";
 export type TimeFilter = "up-to-6" | "7-to-10" | "11-plus";
@@ -120,7 +121,7 @@ const matchesTime = (hours: number, filter: TimeFilter) =>
   filter === "up-to-6" ? hours <= 6 : filter === "7-to-10" ? hours >= 7 && hours <= 10 : hours >= 11;
 
 const variantForCurrency = (product: Product, currency: string) =>
-  currency ? product.variants.find((variant) => variant.price.currencyCode === currency) : product.variants[0];
+  getActivePurchasableVariant(product, currency || undefined);
 
 export function filterAndSortProducts(products: Product[], state: CatalogFilterState): Product[] {
   const query = state.query.toLowerCase();
@@ -131,7 +132,7 @@ export function filterAndSortProducts(products: Product[], state: CatalogFilterS
     const projectHours = product.projectHours;
     return (
       (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
-      (!state.currency || variant !== undefined) &&
+      variant !== undefined &&
       (!state.categories.length || state.categories.includes(product.category)) &&
       (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
       (!state.levels.length || (product.skillLevel !== undefined && state.levels.includes(product.skillLevel))) &&

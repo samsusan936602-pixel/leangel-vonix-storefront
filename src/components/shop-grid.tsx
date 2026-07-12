@@ -17,6 +17,7 @@ import {
   type FilterGroupKey,
 } from "@/lib/catalog-filters";
 import { deriveCatalogFacets, getCatalogCurrencies } from "@/lib/catalog-public";
+import { getActivePurchasableVariant } from "@/lib/catalog-public";
 import type { Product } from "@/lib/types";
 
 function FilterGroups({
@@ -262,7 +263,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
       <p className="result-count" aria-live="polite">{filtered.length} thoughtfully curated kits</p>
       {visible.length ? (
         <div className="product-grid shop-products">
-          {visible.map((product) => <ProductCard key={product.id} product={product} />)}
+          {visible.map((product) => <ProductCard key={product.id} product={product} variant={getActivePurchasableVariant(product, filters.currency || undefined) ?? null} />)}
         </div>
       ) : (
         <div className="no-results">

@@ -5,7 +5,7 @@ import { catalog } from "@/lib/catalog";
 import { ShopGrid } from "./shop-grid";
 
 vi.mock("./product-card", () => ({
-  ProductCard: ({ product }: { product: { title: string } }) => <article>{product.title}</article>,
+  ProductCard: ({ product, variant }: { product: { title: string }; variant?: { id: string; price: { currencyCode: string } } }) => <article data-variant={variant?.id} data-currency={variant?.price.currencyCode}>{product.title}</article>,
 }));
 
 describe("ShopGrid catalog filters", () => {
@@ -37,10 +37,24 @@ describe("ShopGrid catalog filters", () => {
     expect(screen.getByText("3 thoughtfully curated kits")).toBeInTheDocument();
   });
 
+  it("passes the exact active-currency purchasable variant to cards", () => {
+    const base = catalog[0].variants[0];
+    const product = { ...catalog[0], variants: [
+      { ...base, id: "aud", price: { amount: 10, currencyCode: "AUD" } },
+      { ...base, id: "bad-usd", availableForSale: false, price: { amount: 1, currencyCode: "USD" } },
+      { ...base, id: "usd", price: { amount: 25, currencyCode: "USD" } },
+    ] };
+    render(<ShopGrid products={[product]} />);
+    expect(screen.getByRole("article")).toHaveAttribute("data-variant", "aud");
+    window.history.replaceState({}, "", "/shop?currency=USD");
+    cleanup(); render(<ShopGrid products={[product]} />);
+    expect(screen.getByRole("article")).toHaveAttribute("data-variant", "usd");
+  });
+
   it("shows data-backed facet result counts", () => {
     render(<ShopGrid products={catalog} />);
     fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
-    expect(screen.getByRole("checkbox", { name: "Under $40, 75 results" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Under $40, 63 results" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Price (USD)" })).toBeInTheDocument();
     fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
     expect(screen.queryByRole("checkbox", { name: /Under \$40/ })).not.toBeInTheDocument();
@@ -72,7 +86,7 @@ describe("ShopGrid catalog filters", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
     expect(window.location.search).toBe("?currency=USD");
-    expect(screen.getByText("97 thoughtfully curated kits")).toBeInTheDocument();
+    expect(screen.getByText("82 thoughtfully curated kits")).toBeInTheDocument();
   });
 
   it("closes the mobile filter dialog with Escape and restores trigger focus", () => {
@@ -92,7 +106,7 @@ describe("ShopGrid catalog filters", () => {
     render(<ShopGrid products={catalog} />);
     fireEvent.click(screen.getByRole("button", { name: "Open mobile filters" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Bookbinding" }));
-    fireEvent.click(screen.getByRole("button", { name: "Show 20 kits" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show 19 kits" }));
 
     expect(screen.queryByRole("dialog", { name: "Filter kits" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Open mobile filters" }));

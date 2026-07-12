@@ -75,4 +75,17 @@ describe("visitor-safe product presentation", () => {
     fireEvent.click(screen.getByRole("button", { name: /add to cart/i }));
     expect(useCartStore.getState().lines[0].variantId).toBe("moss");
   });
+
+  it("card displays and adds exactly the resolved currency variant", () => {
+    const base = catalog[0].variants[0];
+    const aud = { ...base, id: "aud-card", price: { amount: 10, currencyCode: "AUD" } };
+    const usd = { ...base, id: "usd-card", price: { amount: 25, currencyCode: "USD" } };
+    const product = { ...catalog[0], variants: [aud, usd] };
+    useCartStore.setState({ lines: [], open: false, message: null });
+    render(<ProductCard product={product} variant={usd} />);
+    expect(screen.getByText("$25.00")).toBeInTheDocument();
+    expect(screen.queryByText(/A\$10\.00/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /quick add/i }));
+    expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: "usd-card", currencyCode: "USD", price: 25 });
+  });
 });

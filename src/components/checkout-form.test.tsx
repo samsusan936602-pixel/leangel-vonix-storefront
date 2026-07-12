@@ -79,6 +79,7 @@ describe("CheckoutForm", () => {
   });
 
   it("restores only a valid minimal confirmation after refresh", async () => {
+    useCartStore.setState({ lines: [], open: false, message: null });
     sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "QNS-1234ABCD", createdAt: new Date().toISOString(), currencyCode: "USD", total: 87.93, itemCount: 2 }));
     render(<CheckoutForm />);
     expect(await screen.findByRole("heading", { name: "Order confirmed" })).toBeInTheDocument();
@@ -86,6 +87,14 @@ describe("CheckoutForm", () => {
     sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "x", total: 1e99, extra: "bad" }));
     render(<CheckoutForm />);
     expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+    expect(sessionStorage.getItem("qns-checkout-confirmation")).toBeNull();
+  });
+
+  it("ignores an old confirmation when a reconciled cart has items", () => {
+    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "QNS-1234ABCD", createdAt: new Date().toISOString(), currencyCode: "USD", total: 87.93, itemCount: 2 }));
+    render(<CheckoutForm />);
+    expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /place order/i })).toBeInTheDocument();
     expect(sessionStorage.getItem("qns-checkout-confirmation")).toBeNull();
   });
 });

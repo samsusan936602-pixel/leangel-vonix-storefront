@@ -138,4 +138,10 @@ Checkout confirmation and persisted state remain browser-local by approved desig
 - Playwright static-export QA passed 3/3 tests with 0 collected console errors, 0 page errors, no horizontal overflow, loaded visible images, working keyboard focus containment/restoration, and no visitor-visible `before launch`, `backend`, or `taxes calculated` copy.
 - Checkout and confirmation remain browser-local; no external commerce side effect was exercised or claimed.
 
+### Active-currency and repeat-checkout pass — 2026-07-13
+
+- The desktop journey now completes an order, reloads its confirmation, adds a new catalog item, and revisits checkout. The live reconciled cart takes precedence and a fresh checkout form is shown instead of the prior confirmation.
+- Active-currency collection results now include only structurally valid available variants. Recaptured desktop and mobile collection evidence shows 82 USD products and consistent USD card prices/actions; unavailable or invalid matching variants do not contribute to results or facets.
+- Fresh static-export QA passed 3/3 tests with the existing console, page-error, overflow, image, reduced-motion, and keyboard invariants intact.
+
 Production storefront frontend result: passed local frontend browser QA.

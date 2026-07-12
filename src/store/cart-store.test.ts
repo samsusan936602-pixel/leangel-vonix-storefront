@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cartSubtotal } from "@/lib/cart";
-import { mergeCartPersistedState, migrateCartPersistedState } from "./cart-store";
+import { mergeCartPersistedState, migrateCartPersistedState, useCartStore } from "./cart-store";
 import { catalog } from "@/lib/catalog";
 
 const current = {
@@ -36,5 +36,13 @@ describe("cart persistence", () => {
 
     expect(restored.lines).toEqual([{ ...authoritative, title: product.title, variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode, image: product.image }]);
     expect(() => cartSubtotal(restored.lines)).not.toThrow();
+  });
+
+  it("uses the canonical product variant rather than caller-controlled fields", () => {
+    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+    const canonical = product.variants[0];
+    useCartStore.setState({ lines: [], open: false, message: null });
+    useCartStore.getState().addProduct(product, { ...canonical, title: "Fake", availableForSale: true, price: { amount: 0.01, currencyCode: "CAD" } });
+    expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: canonical.id, variantTitle: canonical.title, price: canonical.price.amount, currencyCode: canonical.price.currencyCode });
   });
 });

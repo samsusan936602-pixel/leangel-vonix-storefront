@@ -40,8 +40,12 @@ export function isPurchasableVariant(variant: ProductVariant | undefined): varia
 }
 
 export function getDefaultPurchasableVariant(product: Product): ProductVariant | undefined {
+  return getActivePurchasableVariant(product);
+}
+
+export function getActivePurchasableVariant(product: Product, currency?: string): ProductVariant | undefined {
   if (product.availability !== "available") return undefined;
-  return product.variants.find(isPurchasableVariant);
+  return product.variants.find((variant) => isPurchasableVariant(variant) && (!currency || variant.price.currencyCode === currency));
 }
 
 export function canAddToCart(product: Product): boolean {
@@ -50,7 +54,7 @@ export function canAddToCart(product: Product): boolean {
 
 export function getCatalogCurrencies(products: Product[]): string[] {
   return [...new Set(products.flatMap((product) =>
-    product.variants.map((variant) => variant.price.currencyCode),
+    product.variants.filter(isPurchasableVariant).map((variant) => variant.price.currencyCode),
   ))];
 }
 

@@ -39,10 +39,14 @@ export function CheckoutForm() {
 
   useEffect(() => {
     const stored = sessionStorage.getItem("qns-checkout-confirmation");
+    if (lines.length) {
+      if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
+      return;
+    }
     const parsed = parseCheckoutConfirmation(stored);
     if (parsed) setConfirmation(parsed);
     else if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
-  }, []);
+  }, [lines.length]);
 
   const updateField = (field: keyof CheckoutFields, value: string) => {
     setFields((current) => ({ ...current, [field]: value }));

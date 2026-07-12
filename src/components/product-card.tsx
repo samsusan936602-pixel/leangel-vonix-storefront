@@ -3,13 +3,13 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getDefaultPurchasableVariant } from "@/lib/catalog-public";
-import type { Product } from "@/lib/types";
+import { getDefaultPurchasableVariant, isPurchasableVariant } from "@/lib/catalog-public";
+import type { Product, ProductVariant } from "@/lib/types";
 import { useCartStore } from "@/store/cart-store";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, variant: resolvedVariant }: { product: Product; variant?: ProductVariant | null }) {
   const addProduct = useCartStore((state) => state.addProduct);
-  const variant = getDefaultPurchasableVariant(product);
+  const variant = resolvedVariant === null ? undefined : isPurchasableVariant(resolvedVariant) ? resolvedVariant : getDefaultPurchasableVariant(product);
   const purchasable = Boolean(variant);
   const price = variant
     ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
