@@ -75,3 +75,30 @@ Fresh full verification:
 - Playwright browser RED: stale QA expected unavailable `Victoria Sponge` to remain in USD results; resolver correctly removed it.
 - Playwright browser GREEN: final fresh run 3/3 passed in 24.7s, including completed order → refresh confirmation → add another item → revisit checkout and see a new checkout form.
 - Inspected recaptured desktop/mobile shop evidence; 82 USD results, consistent cards, no clipping/loading defects.
+
+## Final targeted unavailable-product fix — 2026-07-13
+
+- Split structural currency matching (`getCurrencyVariant`) from active purchasing (`getActivePurchasableVariant`).
+- Ordinary category/search browsing requires a structurally valid currency-matching variant and preserves unavailable products.
+- Price filters and price facets require purchasable variants. Low/high price sorts keep unavailable products after all priced products.
+- ShopGrid passes the preferred purchasable variant or structurally valid unavailable fallback to ProductCard; unavailable cards show no price from another currency and no Quick add.
+
+RED:
+
+`npm test -- src/lib/catalog-public.test.ts src/lib/catalog-filters.test.ts src/components/product-presentation.test.tsx`
+
+Result: 3 expected failures — structural resolver missing, unavailable ordinary result removed, unavailable product absent from sorted results.
+
+GREEN:
+
+`npm test -- src/lib/catalog-public.test.ts src/lib/catalog-filters.test.ts src/components/product-presentation.test.tsx src/components/shop-grid.test.tsx`
+
+Result: 4 files passed, 48 tests passed.
+
+Final verification:
+
+- `npm test`: 11 files passed, 93 tests passed.
+- `npm run typecheck`: exit 0.
+- `npm run build`: exit 0, 126/126 static pages.
+- Playwright: 3/3 passed in 21.0s; `Victoria Sponge` visible, `Unavailable`, zero Quick add; repeat-checkout scenario retained.
+- Collection screenshot evidence inspected; ordinary USD count restored to 97 and unavailable presentation remains honest.

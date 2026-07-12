@@ -69,9 +69,18 @@ describe("catalog filtering", () => {
     expect(result.map((product) => product.id)).toEqual(["usd"]);
   });
 
-  it("excludes products without an active purchasable variant even without a currency", () => {
+  it("keeps unavailable products with a structurally valid variant in ordinary browsing", () => {
     const invalid = { ...catalog[0], variants: [{ ...catalog[0].variants[0], availableForSale: false }] };
-    expect(filterAndSortProducts([invalid], emptyCatalogFilterState)).toEqual([]);
+    expect(filterAndSortProducts([invalid], emptyCatalogFilterState)).toEqual([invalid]);
+  });
+
+  it("excludes unavailable products from price filters and sorts them after priced products", () => {
+    const base = catalog[0].variants[0];
+    const unavailable = { ...catalog[0], id: "unavailable", variants: [{ ...base, availableForSale: false, price: { amount: 1, currencyCode: "USD" } }] };
+    const available = { ...catalog[1], id: "available", variants: [{ ...catalog[1].variants[0], availableForSale: true, price: { amount: 50, currencyCode: "USD" } }] };
+    expect(filterAndSortProducts([unavailable, available], { ...emptyCatalogFilterState, currency: "USD", prices: ["under-40"] })).toEqual([]);
+    expect(filterAndSortProducts([unavailable, available], { ...emptyCatalogFilterState, currency: "USD", sort: "price-low" }).map(({ id }) => id)).toEqual(["available", "unavailable"]);
+    expect(filterAndSortProducts([unavailable, available], { ...emptyCatalogFilterState, currency: "USD", sort: "price-high" }).map(({ id }) => id)).toEqual(["available", "unavailable"]);
   });
 
   it("omits filter groups that have no catalog values", () => {
@@ -135,8 +144,8 @@ describe("catalog filtering", () => {
       ...emptyCatalogFilterState,
       categories: ["bookbinding"],
     });
-    expect(counts.categories.bookbinding).toBe(19);
-    expect(counts.categories.crochet).toBe(14);
+    expect(counts.categories.bookbinding).toBe(20);
+    expect(counts.categories.crochet).toBe(20);
     expect(counts.levels.beginner).toBeGreaterThan(0);
   });
   it("handles products with omitted optional visitor facts", () => {

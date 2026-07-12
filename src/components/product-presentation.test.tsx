@@ -88,4 +88,11 @@ describe("visitor-safe product presentation", () => {
     fireEvent.click(screen.getByRole("button", { name: /quick add/i }));
     expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: "usd-card", currencyCode: "USD", price: 25 });
   });
+
+  it("card keeps a valid unavailable currency variant visible without price or Quick add", () => {
+    const unavailable = { ...catalog[0].variants[0], availableForSale: false };
+    render(<ProductCard product={{ ...catalog[0], variants: [unavailable] }} variant={unavailable} />);
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
+  });
 });

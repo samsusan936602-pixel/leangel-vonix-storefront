@@ -6,6 +6,7 @@ import {
   getCatalogCurrencies,
   toPublicProduct,
   getActivePurchasableVariant,
+  getCurrencyVariant,
 } from "./catalog-public";
 
 describe("public catalog projection", () => {
@@ -53,5 +54,13 @@ describe("public catalog projection", () => {
     expect(getActivePurchasableVariant(synthetic, "AUD")?.id).toBe("aud");
     expect(getActivePurchasableVariant(synthetic, "CAD")).toBeUndefined();
     expect(getCatalogCurrencies([synthetic])).toEqual(["AUD", "USD"]);
+  });
+
+  it("separates a valid currency variant from a purchasable variant", () => {
+    const product = toPublicProduct(catalogDataForTesting[0]);
+    const base = product.variants[0];
+    const unavailable = { ...product, variants: [{ ...base, availableForSale: false, price: { amount: 30, currencyCode: "USD" } }] };
+    expect(getCurrencyVariant(unavailable, "USD")?.price.amount).toBe(30);
+    expect(getActivePurchasableVariant(unavailable, "USD")).toBeUndefined();
   });
 });

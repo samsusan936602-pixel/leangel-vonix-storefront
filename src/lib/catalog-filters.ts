@@ -1,5 +1,5 @@
 import type { CraftCategory, Product } from "./types";
-import { getActivePurchasableVariant } from "./catalog-public";
+import { getActivePurchasableVariant, getCurrencyVariant } from "./catalog-public";
 
 export type PriceFilter = "under-40" | "40-60" | "60-plus";
 export type TimeFilter = "up-to-6" | "7-to-10" | "11-plus";
@@ -122,17 +122,20 @@ const matchesTime = (hours: number, filter: TimeFilter) =>
 
 const variantForCurrency = (product: Product, currency: string) =>
   getActivePurchasableVariant(product, currency || undefined);
+const browseVariantForCurrency = (product: Product, currency: string) =>
+  getCurrencyVariant(product, currency || undefined);
 
 export function filterAndSortProducts(products: Product[], state: CatalogFilterState): Product[] {
   const query = state.query.toLowerCase();
   const result = products.filter((product) => {
-    const variant = variantForCurrency(product, state.currency);
-    const price = variant?.price.amount;
+    const browseVariant = browseVariantForCurrency(product, state.currency);
+    const purchasableVariant = variantForCurrency(product, state.currency);
+    const price = purchasableVariant?.price.amount;
     const materialSlugs = (product.materials ?? []).map(slugify);
     const projectHours = product.projectHours;
     return (
       (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
-      variant !== undefined &&
+      browseVariant !== undefined &&
       (!state.categories.length || state.categories.includes(product.category)) &&
       (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
       (!state.levels.length || (product.skillLevel !== undefined && state.levels.includes(product.skillLevel))) &&
@@ -141,12 +144,20 @@ export function filterAndSortProducts(products: Product[], state: CatalogFilterS
     );
   });
   if (state.sort === "price-low") {
-    return [...result].sort((a, b) => variantForCurrency(a, state.currency)!.price.amount - variantForCurrency(b, state.currency)!.price.amount);
+    return [...result].sort((a, b) => comparePurchasablePrices(a, b, state.currency, 1));
   }
   if (state.sort === "price-high") {
-    return [...result].sort((a, b) => variantForCurrency(b, state.currency)!.price.amount - variantForCurrency(a, state.currency)!.price.amount);
+    return [...result].sort((a, b) => comparePurchasablePrices(a, b, state.currency, -1));
   }
   return result;
+}
+
+function comparePurchasablePrices(a: Product, b: Product, currency: string, direction: 1 | -1) {
+  const aPrice = variantForCurrency(a, currency)?.price.amount;
+  const bPrice = variantForCurrency(b, currency)?.price.amount;
+  if (aPrice === undefined) return bPrice === undefined ? 0 : 1;
+  if (bPrice === undefined) return -1;
+  return (aPrice - bPrice) * direction;
 }
 
 export function getAvailableFilterOptions(products: Product[], currency: string) {

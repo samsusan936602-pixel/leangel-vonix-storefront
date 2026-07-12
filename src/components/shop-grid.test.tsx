@@ -86,7 +86,7 @@ describe("ShopGrid catalog filters", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
     expect(window.location.search).toBe("?currency=USD");
-    expect(screen.getByText("82 thoughtfully curated kits")).toBeInTheDocument();
+    expect(screen.getByText("97 thoughtfully curated kits")).toBeInTheDocument();
   });
 
   it("closes the mobile filter dialog with Escape and restores trigger focus", () => {
@@ -106,7 +106,7 @@ describe("ShopGrid catalog filters", () => {
     render(<ShopGrid products={catalog} />);
     fireEvent.click(screen.getByRole("button", { name: "Open mobile filters" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Bookbinding" }));
-    fireEvent.click(screen.getByRole("button", { name: "Show 19 kits" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show 20 kits" }));
 
     expect(screen.queryByRole("dialog", { name: "Filter kits" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Open mobile filters" }));

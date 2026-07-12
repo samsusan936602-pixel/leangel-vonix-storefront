@@ -33,10 +33,18 @@ export function toPublicProduct(raw: CatalogProduct): Product {
   };
 }
 
-export function isPurchasableVariant(variant: ProductVariant | undefined): variant is ProductVariant {
-  return Boolean(variant && variant.id && variant.sku && variant.availableForSale &&
+export function isStructurallyValidVariant(variant: ProductVariant | undefined): variant is ProductVariant {
+  return Boolean(variant && variant.id && variant.sku &&
     Number.isFinite(variant.price.amount) && variant.price.amount >= 0 &&
     /^[A-Z]{3}$/.test(variant.price.currencyCode));
+}
+
+export function isPurchasableVariant(variant: ProductVariant | undefined): variant is ProductVariant {
+  return Boolean(isStructurallyValidVariant(variant) && variant.availableForSale);
+}
+
+export function getCurrencyVariant(product: Product, currency?: string): ProductVariant | undefined {
+  return product.variants.find((variant) => isStructurallyValidVariant(variant) && (!currency || variant.price.currencyCode === currency));
 }
 
 export function getDefaultPurchasableVariant(product: Product): ProductVariant | undefined {

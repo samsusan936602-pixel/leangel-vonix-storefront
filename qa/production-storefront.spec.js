@@ -77,7 +77,9 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
   await expect(page.locator(".product-card")).toHaveCount(24);
   const unavailableCard = page.locator(".product-card").filter({ has: page.getByRole("heading", { name: "Victoria Sponge" }) });
-  await expect(unavailableCard).toHaveCount(0);
+  await expect(unavailableCard).toHaveCount(1);
+  await expect(unavailableCard).toContainText("Unavailable");
+  await expect(unavailableCard.getByRole("button", { name: /quick add/i })).toHaveCount(0);
   await assertPageHealth(page);
   await page.screenshot({ path: "qa/screenshots/production-shop-1440x1000.png" });
 

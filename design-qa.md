@@ -144,4 +144,10 @@ Checkout confirmation and persisted state remain browser-local by approved desig
 - Active-currency collection results now include only structurally valid available variants. Recaptured desktop and mobile collection evidence shows 82 USD products and consistent USD card prices/actions; unavailable or invalid matching variants do not contribute to results or facets.
 - Fresh static-export QA passed 3/3 tests with the existing console, page-error, overflow, image, reduced-motion, and keyboard invariants intact.
 
+### Unavailable browsing preservation — 2026-07-13
+
+- Ordinary USD category/search browsing again shows 97 structurally valid products. `Victoria Sponge` remains visible with `Unavailable` and no Quick add control.
+- Price facets and price sorting use purchasable variants only; unavailable products do not enter price bands and appear after priced products when sorting.
+- Fresh static-export QA passed 3/3 tests; the recaptured collection evidence was inspected and remains unclipped and currency-consistent.
+
 Production storefront frontend result: passed local frontend browser QA.
