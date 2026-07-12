@@ -1,6 +1,6 @@
 const faqs = [
   ["Who are these projects for?", "Quiet Nature Studio is a collection of creative projects for adults."],
-  ["How can I explore the collection?", "Browse all projects or use the category, skill level, project time, material, price, and search filters on the shop page."],
+  ["How can I explore the collection?", "Browse all projects or use the category, skill level, price, currency, and search filters on the shop page."],
   ["Can I keep track of a project?", "Add a project to your cart to keep it available while you continue browsing on this device."],
   ["Where can I find project details?", "Each project page presents the currently available description, images, and catalog details."],
 ] as const;

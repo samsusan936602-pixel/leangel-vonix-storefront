@@ -31,3 +31,14 @@ Complete. Visitor-facing development language and unsupported operational claims
 
 - The policy routes remain intentionally limited informational pages until real merchant operations and reviewed policies exist.
 - Existing unused CSS selectors with development-oriented class names remain to avoid unrelated visual stylesheet cleanup; they do not render visitor copy.
+
+## Review follow-up
+
+- Limited FAQ filter copy to the controls rendered for the current catalog: category, skill level, price, currency, and search.
+- Replaced unsupported homepage quality claims and the footer lifestyle claim with catalog-backed project-discovery copy.
+- Corrected the visible footer copyright symbol.
+- Expanded the rendered guard to reject the reviewed claims, verify the copyright, and cover Contact plus Register/AuthForm surfaces.
+- TDD RED: the expanded guard failed on the homepage claims and unsupported FAQ facet list before implementation.
+- TDD GREEN: the focused guard passed 13/13 tests.
+- Focused regression passed 26/26 tests across 3 files with no unhandled errors after adding explicit test cleanup.
+- Full verification passed 74/74 tests across 11 files; `npm run typecheck` and `git diff --check` passed.

@@ -1,11 +1,13 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import React from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
 import FAQPage from "@/app/faq/page";
 import AccountPage from "@/app/account/page";
 import ForgotPasswordPage from "@/app/forgot-password/page";
 import PrivacyChoicesPage from "@/app/privacy-choices/page";
+import ContactPage from "@/app/contact/page";
+import RegisterPage from "@/app/register/page";
 import PolicyPage from "@/app/policies/[policy]/page";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -26,19 +28,24 @@ class TestIntersectionObserver {
 }
 
 Object.assign(globalThis, { React, IntersectionObserver: TestIntersectionObserver });
+afterEach(cleanup);
 
 const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval/i;
+const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
 
 describe("visitor copy", () => {
   it("does not render internal or unsupported language on primary visitor surfaces", () => {
     const { container, rerender } = render(React.createElement(Home));
     expect(container.textContent).not.toMatch(forbidden);
+    expect(container.textContent).not.toMatch(unsupportedClaims);
 
     rerender(React.createElement(ShopGrid, { products: catalog }));
     expect(container.textContent).not.toMatch(forbidden);
 
     rerender(React.createElement(Footer));
     expect(container.textContent).not.toMatch(forbidden);
+    expect(container.textContent).not.toMatch(unsupportedClaims);
+    expect(container).toHaveTextContent("© 2026 Quiet Nature Studio");
   });
 
   it("does not expose unfinished global entry points", () => {
@@ -54,11 +61,19 @@ describe("visitor copy", () => {
     ["account", React.createElement(AccountPage)],
     ["password reset", React.createElement(ForgotPasswordPage)],
     ["privacy controls", React.createElement(PrivacyChoicesPage)],
+    ["contact", React.createElement(ContactPage)],
+    ["registration", React.createElement(RegisterPage)],
     ["FAQ", React.createElement(FAQPage)],
   ])("keeps the directly accessible %s surface neutral and non-interactive", (_name, page) => {
     const { container } = render(page);
     expect(container.textContent).not.toMatch(forbidden);
     expect(container.querySelector("form")).not.toBeInTheDocument();
+  });
+
+  it("describes only filters supported by the current collection", () => {
+    const { container } = render(React.createElement(FAQPage));
+    expect(container).toHaveTextContent(/category, skill level, price, currency, and search filters/i);
+    expect(container.textContent).not.toMatch(/project time|material filters/i);
   });
 
   it.each(["privacy", "terms", "shipping", "refund"])("keeps the %s policy informational", async (policy) => {
