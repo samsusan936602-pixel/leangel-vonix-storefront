@@ -47,7 +47,7 @@ function FilterGroups({
             <label key={option.value}>
               <input
                 type="checkbox"
-                aria-label={group === "prices" ? `${option.label}, ${counts[group][option.value]} results` : option.label}
+                aria-label={group === "prices" ? `${option.label}, ${counts[group][option.value]} ${counts[group][option.value] === 1 ? "result" : "results"}` : option.label}
                 checked={(filters[group] as string[]).includes(option.value)}
                 onChange={() => onToggle(group, option.value)}
               />
