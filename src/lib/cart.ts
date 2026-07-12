@@ -12,7 +12,7 @@ export function cartCurrency(lines: CartLine[]): string | null {
 
 export function validateCartLines(value: unknown): CartLine[] {
   if (!Array.isArray(value)) return [];
-  return value.filter((line): line is CartLine => Boolean(
+  const valid = value.filter((line): line is CartLine => Boolean(
     line && typeof line === "object" &&
     typeof line.variantId === "string" &&
     typeof line.productHandle === "string" &&
@@ -23,6 +23,8 @@ export function validateCartLines(value: unknown): CartLine[] {
     typeof line.currencyCode === "string" && /^[A-Z]{3}$/.test(line.currencyCode) &&
     Number.isInteger(line.quantity) && line.quantity > 0,
   ));
+  const currency = valid[0]?.currencyCode;
+  return currency ? valid.filter((line) => line.currencyCode === currency) : [];
 }
 
 export function addCartItem(lines: CartLine[], item: NewCartLine, quantity = 1): AddCartItemResult {

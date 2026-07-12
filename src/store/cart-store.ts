@@ -18,6 +18,15 @@ interface CartState {
   clear: () => void;
 }
 
+export function migrateCartPersistedState(_persisted: unknown, _version: number): { lines: CartLine[] } {
+  return { lines: [] };
+}
+
+export function mergeCartPersistedState<T extends { lines: CartLine[] }>(persisted: unknown, current: T): T {
+  const saved = persisted as { lines?: unknown } | null;
+  return { ...current, lines: validateCartLines(saved?.lines) };
+}
+
 export const useCartStore = create<CartState>()(persist((set, get) => ({
   lines: [],
   open: false,
@@ -49,9 +58,7 @@ export const useCartStore = create<CartState>()(persist((set, get) => ({
 }), {
   name: "qns-cart",
   version: 2,
+  migrate: migrateCartPersistedState,
   partialize: (state) => ({ lines: state.lines }),
-  merge: (persisted, current) => {
-    const saved = persisted as { lines?: unknown } | null;
-    return { ...current, lines: validateCartLines(saved?.lines) };
-  },
+  merge: mergeCartPersistedState,
 }));

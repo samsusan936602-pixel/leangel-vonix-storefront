@@ -35,3 +35,24 @@ GREEN command: `npm test -- src/lib/cart.test.ts src/lib/catalog-public.test.ts`
 - No Task 5 drawer focus or cart error UI work was started.
 - No dependency or external-service changes were made.
 - `.playwright-cli/` and `test-results/` remain untracked and are excluded from the task commit.
+
+## Review Fix: Hydration and Migration Safety
+
+The original report overstated "validated migration": the first implementation validated current-version state in `merge`, but did not supply Zustand's explicit `migrate` callback and allowed individually valid mixed-currency lines to survive hydration.
+
+The review fix adds both safeguards:
+
+- `validateCartLines` deterministically retains only valid lines matching the first valid line's currency.
+- Zustand uses an explicit `migrate` callback that drops pre-v2 persisted lines because their currency cannot be safely recovered.
+- The store's actual `merge` helper validates hydrated lines before installing them.
+
+Review RED command: `npm test -- src/lib/cart.test.ts src/store/cart-store.test.ts`
+
+- Exit code: 1.
+- Result: 3 intended failures proving mixed currencies survived validation and the explicit merge/migrate helpers were absent.
+
+Review GREEN command: `npm test -- src/lib/cart.test.ts src/store/cart-store.test.ts`
+
+- Exit code: 0.
+- Result: 2 files passed, 8 tests passed.
+- `npm run typecheck`: exit 0.

@@ -40,6 +40,14 @@ describe("cart", () => {
     ])).toHaveLength(1);
   });
 
+  it("retains only the first currency when restored lines are mixed", () => {
+    expect(validateCartLines([
+      line,
+      { ...line, variantId: "aud", currencyCode: "AUD" },
+      { ...line, variantId: "usd-2" },
+    ])).toEqual([line, { ...line, variantId: "usd-2" }]);
+  });
+
   it("never totals mixed currencies", () => {
     expect(() => cartSubtotal([
       { ...line, currencyCode: "USD" },
