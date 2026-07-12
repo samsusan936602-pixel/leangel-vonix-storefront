@@ -60,6 +60,7 @@ export interface CartLine {
   title: string;
   variantTitle: string;
   price: number;
+  currencyCode: string;
   image: string;
   quantity: number;
 }

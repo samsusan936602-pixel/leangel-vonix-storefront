@@ -2,33 +2,56 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { addCartItem, updateCartItem } from "@/lib/cart";
+import { addCartItem, updateCartItem, validateCartLines } from "@/lib/cart";
+import { canAddToCart } from "@/lib/catalog-public";
 import type { CartLine, Product } from "@/lib/types";
 
 interface CartState {
   lines: CartLine[];
   open: boolean;
-  addProduct: (product: Product) => void;
+  message: "currency-mismatch" | null;
+  addProduct: (product: Product) => boolean;
+  removeLine: (variantId: string) => void;
   updateQuantity: (variantId: string, quantity: number) => void;
   setOpen: (open: boolean) => void;
+  clearMessage: () => void;
   clear: () => void;
 }
 
-export const useCartStore = create<CartState>()(persist((set) => ({
+export const useCartStore = create<CartState>()(persist((set, get) => ({
   lines: [],
   open: false,
-  addProduct: (product) => set((state) => ({
-    lines: addCartItem(state.lines, {
-      variantId: product.variants[0].id,
+  message: null,
+  addProduct: (product) => {
+    if (!canAddToCart(product)) return false;
+    const variant = product.variants[0];
+    const result = addCartItem(get().lines, {
+      variantId: variant.id,
       productHandle: product.handle,
       title: product.title,
-      variantTitle: product.variants[0].title,
-      price: product.variants[0].price.amount,
+      variantTitle: variant.title,
+      price: variant.price.amount,
+      currencyCode: variant.price.currencyCode,
       image: product.image,
-    }),
-    open: true,
-  })),
+    });
+    if (!result.ok) {
+      set({ message: result.reason });
+      return false;
+    }
+    set({ lines: result.lines, open: true, message: null });
+    return true;
+  },
+  removeLine: (variantId) => set((state) => ({ lines: state.lines.filter((line) => line.variantId !== variantId) })),
   updateQuantity: (variantId, quantity) => set((state) => ({ lines: updateCartItem(state.lines, variantId, quantity) })),
   setOpen: (open) => set({ open }),
-  clear: () => set({ lines: [] }),
-}), { name: "qns-cart", partialize: (state) => ({ lines: state.lines }) }));
+  clearMessage: () => set({ message: null }),
+  clear: () => set({ lines: [], message: null }),
+}), {
+  name: "qns-cart",
+  version: 2,
+  partialize: (state) => ({ lines: state.lines }),
+  merge: (persisted, current) => {
+    const saved = persisted as { lines?: unknown } | null;
+    return { ...current, lines: validateCartLines(saved?.lines) };
+  },
+}));
