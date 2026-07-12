@@ -1,12 +1,18 @@
+import { createCheckoutQuote, validateCheckout } from "./checkout";
+import type { CheckoutConfirmation, CheckoutFields, CheckoutQuote } from "./checkout";
 import type { CartLine, CraftCategory, Product } from "./types";
 import { catalog, getProduct, getProductsByCategory } from "./catalog";
 
 export interface ProductQuery { category?: CraftCategory; search?: string; limit?: number }
-export interface CheckoutResult { checkoutUrl: string | null; demo: boolean; message: string }
+export interface SubmitCheckoutInput {
+  fields: CheckoutFields;
+  lines: CartLine[];
+  quote: CheckoutQuote;
+}
 export interface CommerceAdapter {
   listProducts(query?: ProductQuery): Promise<Product[]>;
   getProduct(handle: string): Promise<Product | null>;
-  createCheckout(lines: CartLine[]): Promise<CheckoutResult>;
+  submitCheckout(input: SubmitCheckoutInput): Promise<CheckoutConfirmation>;
 }
 
 export class LocalCommerceAdapter implements CommerceAdapter {
@@ -16,8 +22,17 @@ export class LocalCommerceAdapter implements CommerceAdapter {
     return filtered.slice(0, query.limit ?? filtered.length);
   }
   async getProduct(handle: string) { return getProduct(handle) ?? null; }
-  async createCheckout(lines: CartLine[]): Promise<CheckoutResult> {
-    return { checkoutUrl: null, demo: true, message: lines.length ? "Demo checkout ready" : "Cart is empty" };
+  async submitCheckout(input: SubmitCheckoutInput): Promise<CheckoutConfirmation> {
+    if (Object.keys(validateCheckout(input.fields)).length) throw new Error("Checkout fields are invalid");
+    const quote = createCheckoutQuote(input.lines);
+    if (JSON.stringify(quote) !== JSON.stringify(input.quote)) throw new Error("Checkout quote is invalid");
+    return {
+      id: `QNS-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+      createdAt: new Date().toISOString(),
+      currencyCode: input.quote.currencyCode,
+      total: input.quote.total,
+      itemCount: input.lines.reduce((sum, line) => sum + line.quantity, 0),
+    };
   }
 }
 

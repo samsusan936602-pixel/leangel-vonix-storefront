@@ -1,8 +1,112 @@
 "use client";
-import { useState } from "react";
+
 import Link from "next/link";
-import { CheckCircle, Lock } from "@phosphor-icons/react";
-import { cartSubtotal } from "@/lib/cart";
+import { CheckCircle } from "@phosphor-icons/react";
+import { useRef, useState, type FormEvent } from "react";
+import { createCheckoutQuote, validateCheckout } from "@/lib/checkout";
+import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib/checkout";
+import { commerce } from "@/lib/commerce";
 import { useCartStore } from "@/store/cart-store";
 
-export function CheckoutForm(){const lines=useCartStore((s)=>s.lines);const clear=useCartStore((s)=>s.clear);const [complete,setComplete]=useState(false);const subtotal=cartSubtotal(lines);const shipping=subtotal>=75?0:7.95;const tax=Number((subtotal*.029).toFixed(2));if(complete)return <div className="checkout-success"><CheckCircle weight="thin"/><p className="eyebrow">DEMO ORDER QNS-08264</p><h1>Your quiet time is planned.</h1><p>This was a front-end demonstration. No order, account, payment, or personal information was submitted.</p><Link href="/" className="button">Return home</Link></div>;return <div className="checkout-shell"><section className="checkout-form"><Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link><div className="demo-alert"><Lock/>Demo checkout — information stays in this browser and is not submitted.</div><form onSubmit={(e)=>{e.preventDefault();setComplete(true);clear()}}><fieldset><legend>Contact</legend><label>Email<input type="email" required autoComplete="email"/></label><label className="checkbox"><input type="checkbox"/> Email me occasional studio notes (optional)</label></fieldset><fieldset><legend>Delivery</legend><div className="form-grid"><label>First name<input required autoComplete="given-name"/></label><label>Last name<input required autoComplete="family-name"/></label><label className="wide">Address<input required autoComplete="street-address"/></label><label>City<input required autoComplete="address-level2"/></label><label>State<select required defaultValue="CO"><option value="CO">Colorado</option><option value="CA">California</option><option value="NY">New York</option></select></label><label>ZIP code<input required pattern="[0-9]{5}" inputMode="numeric" autoComplete="postal-code"/></label></div></fieldset><fieldset><legend>Shipping method</legend><label className="shipping-choice"><input type="radio" checked readOnly/><span>Ground shipping<small>Estimated 4–7 business days</small></span><strong>{shipping?`$${shipping.toFixed(2)}`:"FREE"}</strong></label></fieldset><fieldset><legend>Payment demonstration</legend><div className="fake-payment"><Lock/><div><strong>Secure payment placeholder</strong><p>Card fields are intentionally disabled until a PCI-compliant hosted checkout is connected.</p></div></div></fieldset><label className="checkbox legal-check"><input type="checkbox" required/> I understand this is a demo and agree to the <Link href="/policies/terms">Terms</Link> and <Link href="/policies/privacy">Privacy Policy</Link>.</label><button className="button button-full" type="submit" disabled={!lines.length}>Place demo order · ${(subtotal+shipping+tax).toFixed(2)}</button></form></section><aside className="checkout-summary"><h2>Order summary</h2>{lines.map(line=><div className="checkout-line" key={line.variantId}><img src={line.image} alt=""/><span>{line.title}<small>{line.variantTitle} · Qty {line.quantity}</small></span><strong>${(line.price*line.quantity).toFixed(2)}</strong></div>)}<div className="totals"><p><span>Subtotal</span><strong>${subtotal.toFixed(2)}</strong></p><p><span>Shipping</span><strong>{shipping?`$${shipping.toFixed(2)}`:"Free"}</strong></p><p><span>Estimated Colorado state tax</span><strong>${tax.toFixed(2)}</strong></p><p className="total"><span>Total</span><strong>${(subtotal+shipping+tax).toFixed(2)}</strong></p></div></aside></div>}
+const initialFields: CheckoutFields = {
+  email: "",
+  firstName: "",
+  lastName: "",
+  address: "",
+  city: "",
+  region: "",
+  postalCode: "",
+};
+
+const fieldOrder: (keyof CheckoutFields)[] = ["email", "firstName", "lastName", "address", "city", "region", "postalCode"];
+
+function formatMoney(amount: number, currencyCode: string) {
+  return new Intl.NumberFormat(undefined, { style: "currency", currency: currencyCode }).format(amount);
+}
+
+export function CheckoutForm() {
+  const lines = useCartStore((state) => state.lines);
+  const clear = useCartStore((state) => state.clear);
+  const [fields, setFields] = useState(initialFields);
+  const [errors, setErrors] = useState<CheckoutErrors>({});
+  const [confirmation, setConfirmation] = useState<CheckoutConfirmation | null>(null);
+  const refs = useRef<Partial<Record<keyof CheckoutFields, HTMLInputElement | HTMLSelectElement | null>>>({});
+  const quote = lines.length ? createCheckoutQuote(lines) : null;
+
+  const updateField = (field: keyof CheckoutFields, value: string) => {
+    setFields((current) => ({ ...current, [field]: value }));
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const nextErrors = validateCheckout(fields);
+    setErrors(nextErrors);
+    const firstInvalid = fieldOrder.find((field) => nextErrors[field]);
+    if (firstInvalid) {
+      refs.current[firstInvalid]?.focus();
+      return;
+    }
+    if (!quote || !lines.length) return;
+    const result = await commerce.submitCheckout({ fields, lines, quote });
+    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify(result));
+    clear();
+    setConfirmation(result);
+  };
+
+  const fieldProps = (field: keyof CheckoutFields) => ({
+    value: fields[field],
+    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => updateField(field, event.target.value),
+    "aria-invalid": Boolean(errors[field]),
+    "aria-describedby": errors[field] ? `checkout-${field}-error` : undefined,
+  });
+
+  const errorFor = (field: keyof CheckoutFields) => errors[field]
+    ? <p id={`checkout-${field}-error`} className="field-error">{errors[field]}</p>
+    : null;
+
+  if (confirmation) {
+    return <section className="checkout-success">
+      <CheckCircle weight="thin" />
+      <p className="eyebrow">ORDER {confirmation.id}</p>
+      <h1>Order confirmed</h1>
+      <p>Your order summary is ready.</p>
+      <p>{confirmation.itemCount} items · {formatMoney(confirmation.total, confirmation.currencyCode)}</p>
+      <Link href="/" className="button">Return home</Link>
+    </section>;
+  }
+
+  return <div className="checkout-shell">
+    <section className="checkout-form">
+      <Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link>
+      <form noValidate onSubmit={handleSubmit}>
+        <fieldset>
+          <legend>Contact</legend>
+          <label htmlFor="checkout-email">Email</label>
+          <input id="checkout-email" ref={(element) => { refs.current.email = element; }} type="email" autoComplete="email" {...fieldProps("email")} />
+          {errorFor("email")}
+        </fieldset>
+        <fieldset>
+          <legend>Delivery</legend>
+          <div className="form-grid">
+            <div><label htmlFor="checkout-firstName">First name</label><input id="checkout-firstName" ref={(element) => { refs.current.firstName = element; }} autoComplete="given-name" {...fieldProps("firstName")} />{errorFor("firstName")}</div>
+            <div><label htmlFor="checkout-lastName">Last name</label><input id="checkout-lastName" ref={(element) => { refs.current.lastName = element; }} autoComplete="family-name" {...fieldProps("lastName")} />{errorFor("lastName")}</div>
+            <div className="wide"><label htmlFor="checkout-address">Address</label><input id="checkout-address" ref={(element) => { refs.current.address = element; }} autoComplete="street-address" {...fieldProps("address")} />{errorFor("address")}</div>
+            <div><label htmlFor="checkout-city">City</label><input id="checkout-city" ref={(element) => { refs.current.city = element; }} autoComplete="address-level2" {...fieldProps("city")} />{errorFor("city")}</div>
+            <div><label htmlFor="checkout-region">State</label><select id="checkout-region" ref={(element) => { refs.current.region = element; }} autoComplete="address-level1" {...fieldProps("region")}><option value="">Select state</option><option value="CO">Colorado</option><option value="CA">California</option><option value="NY">New York</option></select>{errorFor("region")}</div>
+            <div><label htmlFor="checkout-postalCode">ZIP code</label><input id="checkout-postalCode" ref={(element) => { refs.current.postalCode = element; }} inputMode="numeric" autoComplete="postal-code" {...fieldProps("postalCode")} />{errorFor("postalCode")}</div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Shipping method</legend>
+          <label className="shipping-choice"><input type="radio" checked readOnly /><span>Ground shipping</span><strong>{quote?.shipping ? formatMoney(quote.shipping, quote.currencyCode) : "Free"}</strong></label>
+        </fieldset>
+        <button className="button button-full" type="submit" disabled={!quote}>Place order{quote ? ` · ${formatMoney(quote.total, quote.currencyCode)}` : ""}</button>
+      </form>
+    </section>
+    <aside className="checkout-summary">
+      <h2>Order summary</h2>
+      {lines.map((line) => <div className="checkout-line" key={line.variantId}><img src={line.image} alt="" /><span>{line.title}<small>{line.variantTitle} · Qty {line.quantity}</small></span><strong>{formatMoney(line.price * line.quantity, line.currencyCode)}</strong></div>)}
+      {quote && <div className="totals"><p><span>Subtotal</span><strong>{formatMoney(quote.subtotal, quote.currencyCode)}</strong></p><p><span>Shipping</span><strong>{quote.shipping ? formatMoney(quote.shipping, quote.currencyCode) : "Free"}</strong></p><p className="total"><span>Total</span><strong>{formatMoney(quote.total, quote.currencyCode)}</strong></p></div>}
+    </aside>
+  </div>;
+}
