@@ -24,6 +24,36 @@ async function assertPageHealth(page) {
   expect(images.every((image) => image.complete && image.width > 0 && image.height > 0)).toBe(true);
 }
 
+async function expectWithinViewport(page, locator) {
+  const bounds = await locator.boundingBox();
+  const viewport = page.viewportSize();
+  expect(bounds).not.toBeNull();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.y).toBeGreaterThanOrEqual(0);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+}
+
+async function expectFocusTrapWrap(page, dialog) {
+  const selector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+  await expect.poll(() => dialog.evaluate((node) => node.contains(document.activeElement))).toBe(true);
+  await expect.poll(() => dialog.evaluate((node, focusableSelector) => document.activeElement === node.querySelector(focusableSelector), selector)).toBe(true);
+  await page.keyboard.press("Shift+Tab");
+  await expect.poll(() => dialog.evaluate((node, focusableSelector) => {
+    const focusable = [...node.querySelectorAll(focusableSelector)];
+    return node.contains(document.activeElement) && document.activeElement === focusable.at(-1);
+  }, selector)).toBe(true);
+  await page.keyboard.press("Tab");
+  await expect.poll(() => dialog.evaluate((node, focusableSelector) => document.activeElement === node.querySelector(focusableSelector), selector)).toBe(true);
+}
+
+async function expectWheelScrollLocked(page) {
+  const before = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+}
+
 test("desktop storefront journey and production evidence", async ({ page }) => {
   const errors = runtimeErrors(page);
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -46,7 +76,10 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await expect(page).toHaveURL(restoredURL);
   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
   await expect(page.locator(".product-card")).toHaveCount(24);
-  await expect(page.locator(".product-card:not(:has(.quick-add)) .quick-add")).toHaveCount(0);
+  const unavailableCard = page.locator(".product-card").filter({ has: page.getByRole("heading", { name: "Victoria Sponge" }) });
+  await expect(unavailableCard).toHaveCount(1);
+  await expect(unavailableCard).toContainText("Unavailable");
+  await expect(unavailableCard.getByRole("button", { name: /quick add/i })).toHaveCount(0);
   await assertPageHealth(page);
   await page.screenshot({ path: "qa/screenshots/production-shop-1440x1000.png" });
 
@@ -62,11 +95,14 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await expect(cart).not.toContainText(/USD.*AUD|AUD.*USD/);
   await page.screenshot({ path: "qa/screenshots/production-cart-1440x1000.png" });
   await cart.getByRole("link", { name: /continue to checkout/i }).click();
-  await expect(page.getByRole("button", { name: /place order/i })).toBeVisible();
+  const placeOrder = page.getByRole("button", { name: /place order/i });
+  await expect(placeOrder).toBeVisible();
   await assertPageHealth(page);
+  await placeOrder.scrollIntoViewIfNeeded();
+  await expectWithinViewport(page, placeOrder);
   await page.screenshot({ path: "qa/screenshots/production-checkout-1440x1000.png" });
 
-  await page.getByRole("button", { name: /place order/i }).click();
+  await placeOrder.click();
   await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();
   await expect(page.getByText("Enter a valid email address.")).toBeVisible();
   await page.getByRole("textbox", { name: "Email" }).fill("maker@example.com");
@@ -88,29 +124,33 @@ test("mobile filter and cart keyboard flow and production evidence", async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, 300));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   const filterTrigger = page.getByRole("button", { name: "Open mobile filters" });
   await filterTrigger.click();
   const filterDialog = page.getByRole("dialog", { name: "Filter kits" });
   await expect(filterDialog).toBeVisible();
   expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
-  await page.keyboard.press("Shift+Tab");
-  await expect(filterDialog).toContainText("Filter kits");
+  await expectFocusTrapWrap(page, filterDialog);
+  await expectWheelScrollLocked(page);
+  await expectWithinViewport(page, filterDialog.locator(".catalog-filter-drawer-actions"));
   await page.keyboard.press("Escape");
   await expect(filterTrigger).toBeFocused();
   expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
+  await page.evaluate(() => window.scrollTo(0, 0));
   await assertPageHealth(page);
   await page.screenshot({ path: "qa/screenshots/production-shop-390x844.png" });
 
+  await page.evaluate(() => window.scrollTo(0, 600));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.getByRole("button", { name: /quick add/i }).first().click();
   const cart = page.getByRole("dialog", { name: "Shopping cart" });
   await expect(cart).toBeVisible();
-  const cartBounds = await cart.boundingBox();
-  expect(cartBounds.x).toBeGreaterThanOrEqual(0);
-  expect(cartBounds.x + cartBounds.width).toBeLessThanOrEqual(390);
+  await expectWithinViewport(page, cart);
   expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
-  await expect(cart).toBeVisible();
+  await expectFocusTrapWrap(page, cart);
+  await expectWheelScrollLocked(page);
+  await expectWithinViewport(page, cart.locator(".drawer-summary .button"));
   await page.screenshot({ path: "qa/screenshots/production-cart-390x844.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: /cart with 1 items/i })).toBeFocused();

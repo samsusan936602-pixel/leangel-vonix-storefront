@@ -44,9 +44,16 @@ describe("ShopGrid catalog filters", () => {
     expect(screen.getByRole("group", { name: "Price (USD)" })).toBeInTheDocument();
     fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
     expect(screen.queryByRole("checkbox", { name: /Under \$40/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("checkbox", { name: "$40–59.99, 1 result" })).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "$60+, 2 results" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Price (AUD)" })).toBeInTheDocument();
+  });
+
+  it("uses singular result copy for a facet count of one", () => {
+    render(<ShopGrid products={catalog} />);
+    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
+
+    expect(screen.getByRole("checkbox", { name: "$40–59.99, 1 result" })).toBeInTheDocument();
   });
 
   it("updates results, chips, and the URL", () => {

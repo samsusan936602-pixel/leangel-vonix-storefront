@@ -110,7 +110,7 @@ Real catalog replacement result: passed for local pre-launch review; blocked fro
 - Desktop collection, 1440 × 1000: `qa/screenshots/production-shop-1440x1000.png` — 24-card initial batch, currency control, loaded viewport images, and no horizontal overflow.
 - Desktop product, 1440 × 1000: `qa/screenshots/production-product-1440x1000.png` — loaded product image, visitor-safe facts, price, and available add-to-cart control.
 - Desktop cart, 1440 × 1000: `qa/screenshots/production-cart-1440x1000.png` — open modal drawer with one USD line, quantity controls, subtotal, and checkout action.
-- Desktop checkout, 1440 × 1000: `qa/screenshots/production-checkout-1440x1000.png` — labeled contact/delivery fields, one shipping presentation, single-currency summary, and place-order action.
+- Desktop checkout, 1440 × 1000: `qa/screenshots/production-checkout-1440x1000.png` — lower delivery fields, one shipping presentation, and the full `Place order · $24.44` action visibly inside the captured viewport.
 - Desktop confirmation, 1440 × 1000: `qa/screenshots/production-confirmation-1440x1000.png` — browser-session order identifier, item count, total, and return-home action with no payment, transmission, inventory, email, shipping, or fulfillment claim.
 - Mobile collection, 390 × 844: `qa/screenshots/production-shop-390x844.png` — toolbar and two-column cards with loaded viewport images and no horizontal overflow.
 - Mobile cart, 390 × 844: `qa/screenshots/production-cart-390x844.png` — settled open drawer with complete title, close control, price, and unclipped sticky checkout/view-cart actions.
@@ -119,9 +119,10 @@ Real catalog replacement result: passed for local pre-launch review; blocked fro
 
 - Desktop journey passed home, collection, product, quick add, cart, checkout first-error focus, valid form submission, and confirmation. The empty submit focused Email and exposed its associated validation message.
 - URL restoration passed for `?category=bookbinding`; the checked filter and URL survived route navigation plus Back/Forward traversal.
-- Mobile filter and cart dialogs passed Escape dismissal, trigger focus restoration, Tab/Shift+Tab containment checks, and body-scroll lock/restoration. The cart's settled bounding box remained within the 390px viewport.
+- Mobile filter and cart dialogs passed Escape dismissal and trigger focus restoration. `document.activeElement` remained inside each dialog; Shift+Tab wrapped first-to-last and Tab wrapped last-to-first. From recorded non-zero page positions, attempted wheel scrolling left `window.scrollY` unchanged while each dialog was open, and normal scrolling resumed after close.
+- Mobile sticky actions passed explicit viewport geometry checks: the filter action region and cart checkout button had non-negative top/left bounds and right/bottom edges no greater than 390 × 844.
 - Reduced motion passed: checked transition durations resolved to zero with `prefers-reduced-motion: reduce`. Evidence captures were made in reduced-motion mode to avoid transitional/cropped states.
-- Runtime invariants passed with 0 console errors and 0 page errors, no horizontal document overflow at either viewport, no visitor-visible forbidden development language, no Quick add on unavailable products, no mixed-currency cart total, and positive natural dimensions for all viewport-visible images.
+- Runtime invariants passed with 0 console errors and 0 page errors, no horizontal document overflow at either viewport, no visitor-visible forbidden development language, and no mixed-currency cart total. The stable `Victoria Sponge` unavailable card rendered `Unavailable` and contained zero Quick add buttons. All viewport-visible images had positive natural dimensions.
 - Accessible facet copy passed the singular/plural rule: `1 result` and plural `results` otherwise.
 - All eight accepted screenshots were opened at original resolution and visually inspected. A transitional mobile-cart capture was rejected and recaptured after animations were disabled; only the settled image listed above is accepted.
 
