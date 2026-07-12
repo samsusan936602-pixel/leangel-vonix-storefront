@@ -19,7 +19,7 @@ export default function SearchPage() {
     <h1>What would you like to make?</h1>
     <label className="big-search">
       <span className="sr-only">Search products</span>
-      <input autoFocus value={q} onChange={(event) => setQ(event.target.value)} placeholder="Try embroidery or beginner" />
+      <input autoFocus value={q} onChange={(event) => setQ(event.target.value)} placeholder="Try “embroidery” or “beginner”" />
     </label>
     {q && <p className="result-count">{results.length} results</p>}
     <div className="product-grid shop-products">

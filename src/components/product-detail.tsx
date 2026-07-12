@@ -10,12 +10,14 @@ import { useCartStore } from "@/store/cart-store";
 
 export function ProductDetail({ product }: { product: Product }) {
   const add = useCartStore((state) => state.addProduct);
-  const variant = product.variants[0];
-  const price = new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount);
   const purchasable = canAddToCart(product);
+  const variant = purchasable ? product.variants[0] : undefined;
+  const price = variant
+    ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
+    : "Unavailable";
   const hasSkill = Boolean(product.skillLevel);
   const hasTime = Boolean(product.projectHours);
-  const hasVariantChoice = variant.title !== "Default" && Object.keys(variant.selectedOptions).length > 0;
+  const hasVariantChoice = Boolean(variant && variant.title !== "Default" && Object.keys(variant.selectedOptions).length > 0);
 
   return <div className="product-page">
     <div className="breadcrumbs"><Link href="/shop">Shop</Link><span>/</span><Link href={`/shop/${product.category}`}>{product.categoryLabel}</Link><span>/</span><span>{product.title}</span></div>
@@ -32,7 +34,7 @@ export function ProductDetail({ product }: { product: Product }) {
           {hasSkill && <span><strong>Skill level</strong>{product.skillLevel?.replace("-", " ")}</span>}
           {hasTime && <span><strong>Project time</strong>{product.projectHours}</span>}
         </div>}
-        {hasVariantChoice && <fieldset><legend>Option</legend><button className="variant-choice" aria-pressed="true"><Check /> {variant.title}</button></fieldset>}
+        {hasVariantChoice && variant && <fieldset><legend>Option</legend><button className="variant-choice" aria-pressed="true"><Check /> {variant.title}</button></fieldset>}
         <div className="buy-row">
           <button className="button" onClick={() => add(product)} disabled={!purchasable}>
             {purchasable ? `Add to cart · ${price}` : "Unavailable"}

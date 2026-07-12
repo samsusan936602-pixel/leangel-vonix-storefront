@@ -9,11 +9,15 @@ import { useCartStore } from "@/store/cart-store";
 
 export function ProductCard({ product }: { product: Product }) {
   const addProduct = useCartStore((state) => state.addProduct);
-  const price = new Intl.NumberFormat("en-US", { style: "currency", currency: product.variants[0].price.currencyCode }).format(product.variants[0].price.amount);
+  const purchasable = canAddToCart(product);
+  const variant = purchasable ? product.variants[0] : undefined;
+  const price = variant
+    ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
+    : "Unavailable";
   return <article className="product-card">
     <div className="product-image-wrap">
       <Link href={`/products/${product.handle}`}><Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight}/></Link>
-      {canAddToCart(product) && (
+      {purchasable && (
         <button className="quick-add" onClick={() => addProduct(product)}>Quick add</button>
       )}
     </div>

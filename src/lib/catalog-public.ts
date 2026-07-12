@@ -7,18 +7,29 @@ export interface CatalogFacets {
 }
 
 export function toPublicProduct(raw: CatalogProduct): Product {
-  const { source: _source, rating: _rating, reviewCount: _reviewCount, ...safe } = raw;
   return {
-    ...safe,
-    tagline: safe.tagline || undefined,
-    skillLevel: safe.skillLevel === "not-specified" ? undefined : safe.skillLevel,
-    projectHours: safe.projectHours === "Not specified" ? undefined : safe.projectHours,
-    materials: safe.materials?.length ? safe.materials : undefined,
-    includes: safe.includes?.length ? safe.includes : undefined,
-    colors: safe.colors?.length ? safe.colors : undefined,
-    availability: safe.variants.some((variant) => variant.availableForSale)
+    id: raw.id,
+    handle: raw.handle,
+    title: raw.title,
+    brand: raw.brand || undefined,
+    tagline: raw.tagline || undefined,
+    description: raw.description,
+    category: raw.category,
+    categoryLabel: raw.categoryLabel,
+    skillLevel: raw.skillLevel === "not-specified" ? undefined : raw.skillLevel,
+    projectHours: raw.projectHours === "Not specified" ? undefined : raw.projectHours,
+    materials: raw.materials?.length ? raw.materials : undefined,
+    includes: raw.includes?.length ? raw.includes : undefined,
+    image: raw.image,
+    imageWidth: raw.imageWidth,
+    imageHeight: raw.imageHeight,
+    imageAlt: raw.imageAlt,
+    colors: raw.colors?.length ? raw.colors : undefined,
+    featured: raw.featured,
+    availability: raw.variants.some((variant) => variant.availableForSale)
       ? "available"
       : "unavailable",
+    variants: raw.variants,
   };
 }
 

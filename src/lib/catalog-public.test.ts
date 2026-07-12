@@ -14,6 +14,14 @@ describe("public catalog projection", () => {
     expect(JSON.stringify(product)).not.toMatch(/license|fetchedAt|pageUrl|imageUrl/i);
   });
 
+  it("does not project newly added internal fields", () => {
+    const raw = { ...catalogDataForTesting[0], internalNote: "do not publish" };
+    const product = toPublicProduct(raw);
+
+    expect(product).not.toHaveProperty("internalNote");
+    expect(JSON.stringify(product)).not.toContain("do not publish");
+  });
+
   it("requires a complete available variant before allowing add to cart", () => {
     const product = toPublicProduct(catalogDataForTesting[0]);
     expect(canAddToCart(product)).toBe(product.variants[0].availableForSale);

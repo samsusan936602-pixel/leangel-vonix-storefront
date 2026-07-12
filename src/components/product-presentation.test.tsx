@@ -26,6 +26,32 @@ describe("visitor-safe product presentation", () => {
     expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
   });
 
+  it("renders products with no variants as unavailable without throwing", () => {
+    const product = { ...catalog[0], variants: [] };
+    const { rerender } = render(<ProductCard product={product} />);
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
+
+    rerender(<ProductDetail product={product} />);
+    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+  });
+
+  it("renders invalid currency and price variants as unavailable without throwing", () => {
+    const invalidCurrency = {
+      ...catalog[0],
+      variants: [{ ...catalog[0].variants[0], price: { amount: 10, currencyCode: "INVALID" } }],
+    };
+    const invalidPrice = {
+      ...catalog[0],
+      variants: [{ ...catalog[0].variants[0], price: { amount: Number.NaN, currencyCode: "USD" } }],
+    };
+    const { rerender } = render(<ProductCard product={invalidCurrency} />);
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+
+    rerender(<ProductDetail product={invalidPrice} />);
+    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+  });
+
   it("omits empty facts and non-functional wishlist controls", () => {
     render(<ProductDetail product={{ ...catalog[0], materials: undefined, includes: undefined }} />);
     expect(screen.queryByText("Materials")).not.toBeInTheDocument();
