@@ -25,7 +25,7 @@ export function Header() {
       <div className="header-actions">
         <Link href="/search" aria-label="Search"><MagnifyingGlass size={22}/></Link>
         <Link href="/account" aria-label="Account"><User size={22}/></Link>
-        <button onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
+        <button id="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
         <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><List size={25}/></button>
       </div>
     </header>
