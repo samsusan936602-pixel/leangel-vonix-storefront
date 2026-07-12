@@ -40,7 +40,13 @@ describe("ShopGrid catalog filters", () => {
   it("shows data-backed facet result counts", () => {
     render(<ShopGrid products={catalog} />);
     fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
-    expect(screen.getAllByText("20", { selector: ".catalog-facet-count" }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("checkbox", { name: "Under $40, 75 results" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Price (USD)" })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
+    expect(screen.queryByRole("checkbox", { name: /Under \$40/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "$40–59.99, 1 results" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "$60+, 2 results" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Price (AUD)" })).toBeInTheDocument();
   });
 
   it("updates results, chips, and the URL", () => {

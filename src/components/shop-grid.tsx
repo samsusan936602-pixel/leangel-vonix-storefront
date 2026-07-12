@@ -16,7 +16,7 @@ import {
   type CatalogSort,
   type FilterGroupKey,
 } from "@/lib/catalog-filters";
-import { getCatalogCurrencies } from "@/lib/catalog-public";
+import { deriveCatalogFacets, getCatalogCurrencies } from "@/lib/catalog-public";
 import type { Product } from "@/lib/types";
 
 function FilterGroups({
@@ -32,7 +32,7 @@ function FilterGroups({
 }) {
   const labels: Record<FilterGroupKey, string> = {
     categories: "Category",
-    prices: "Price",
+    prices: filters.currency ? `Price (${filters.currency})` : "Price",
     levels: "Skill level",
     times: "Project time",
     materials: "Material",
@@ -47,7 +47,7 @@ function FilterGroups({
             <label key={option.value}>
               <input
                 type="checkbox"
-                aria-label={option.label}
+                aria-label={group === "prices" ? `${option.label}, ${counts[group][option.value]} results` : option.label}
                 checked={(filters[group] as string[]).includes(option.value)}
                 onChange={() => onToggle(group, option.value)}
               />
@@ -63,13 +63,22 @@ function FilterGroups({
 
 export function ShopGrid({ products, title = "All creative kits" }: { products: Product[]; title?: string }) {
   const currencies = useMemo(() => getCatalogCurrencies(products), [products]);
-  const options = useMemo(() => getAvailableFilterOptions(products), [products]);
+  const catalogFacets = useMemo(() => deriveCatalogFacets(products), [products]);
   const [filters, setFilters] = useState<CatalogFilterState>(emptyCatalogFilterState);
   const [visibleLimit, setVisibleLimit] = useState(24);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const options = useMemo(() => {
+    const available = getAvailableFilterOptions(products, filters.currency);
+    return {
+      ...available,
+      levels: catalogFacets.levels.length ? available.levels : [],
+      times: catalogFacets.times.length ? available.times : [],
+      materials: catalogFacets.materials.length ? available.materials : [],
+    };
+  }, [products, filters.currency, catalogFacets]);
 
   useEffect(() => {
     const syncFromLocation = () => {

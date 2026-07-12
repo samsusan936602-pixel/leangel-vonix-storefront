@@ -70,9 +70,49 @@ describe("catalog filtering", () => {
   });
 
   it("omits filter groups that have no catalog values", () => {
-    const options = getAvailableFilterOptions(catalog);
+    const options = getAvailableFilterOptions(catalog, "USD");
     expect(options.materials).toEqual([]);
     expect(options.times).toEqual([]);
+  });
+
+  it("filters with the selected-currency variant when it is not first", () => {
+    const product = {
+      ...catalog[0],
+      variants: [
+        { ...catalog[0].variants[0], id: "aud", price: { amount: 10, currencyCode: "AUD" } },
+        { ...catalog[0].variants[0], id: "usd", price: { amount: 65, currencyCode: "USD" } },
+      ],
+    };
+    expect(filterAndSortProducts([product], {
+      ...emptyCatalogFilterState,
+      currency: "USD",
+      prices: ["60-plus"],
+    })).toEqual([product]);
+  });
+
+  it("sorts by selected-currency variants when they are not first", () => {
+    const high = { ...catalog[0], id: "high", variants: [
+      { ...catalog[0].variants[0], id: "high-aud", price: { amount: 1, currencyCode: "AUD" } },
+      { ...catalog[0].variants[0], id: "high-usd", price: { amount: 80, currencyCode: "USD" } },
+    ] };
+    const low = { ...catalog[1], id: "low", variants: [
+      { ...catalog[1].variants[0], id: "low-aud", price: { amount: 100, currencyCode: "AUD" } },
+      { ...catalog[1].variants[0], id: "low-usd", price: { amount: 20, currencyCode: "USD" } },
+    ] };
+    expect(filterAndSortProducts([high, low], {
+      ...emptyCatalogFilterState,
+      currency: "USD",
+      sort: "price-low",
+    }).map(({ id }) => id)).toEqual(["low", "high"]);
+  });
+
+  it("offers only price bands backed by the selected currency", () => {
+    expect(getAvailableFilterOptions(catalog, "USD").prices.map(({ value }) => value)).toEqual([
+      "under-40", "40-60", "60-plus",
+    ]);
+    expect(getAvailableFilterOptions(catalog, "AUD").prices.map(({ value }) => value)).toEqual([
+      "40-60", "60-plus",
+    ]);
   });
 
   it("counts each facet against the other active filters", () => {

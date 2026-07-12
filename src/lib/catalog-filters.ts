@@ -122,16 +122,19 @@ const matchesPrice = (price: number, filter: PriceFilter) =>
 const matchesTime = (hours: number, filter: TimeFilter) =>
   filter === "up-to-6" ? hours <= 6 : filter === "7-to-10" ? hours >= 7 && hours <= 10 : hours >= 11;
 
+const variantForCurrency = (product: Product, currency: string) =>
+  currency ? product.variants.find((variant) => variant.price.currencyCode === currency) : product.variants[0];
+
 export function filterAndSortProducts(products: Product[], state: CatalogFilterState): Product[] {
   const query = state.query.toLowerCase();
   const result = products.filter((product) => {
-    const price = product.variants[0]?.price.amount;
-    const currency = product.variants[0]?.price.currencyCode;
+    const variant = variantForCurrency(product, state.currency);
+    const price = variant?.price.amount;
     const materialSlugs = (product.materials ?? []).map(slugify);
     const projectHours = product.projectHours;
     return (
       (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
-      (!state.currency || currency === state.currency) &&
+      (!state.currency || variant !== undefined) &&
       (!state.categories.length || state.categories.includes(product.category)) &&
       (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
       (!state.levels.length || (product.skillLevel !== undefined && state.levels.includes(product.skillLevel))) &&
@@ -140,22 +143,25 @@ export function filterAndSortProducts(products: Product[], state: CatalogFilterS
     );
   });
   if (state.sort === "price-low") {
-    return [...result].sort((a, b) => a.variants[0].price.amount - b.variants[0].price.amount);
+    return [...result].sort((a, b) => variantForCurrency(a, state.currency)!.price.amount - variantForCurrency(b, state.currency)!.price.amount);
   }
   if (state.sort === "price-high") {
-    return [...result].sort((a, b) => b.variants[0].price.amount - a.variants[0].price.amount);
+    return [...result].sort((a, b) => variantForCurrency(b, state.currency)!.price.amount - variantForCurrency(a, state.currency)!.price.amount);
   }
   return result;
 }
 
-export function getAvailableFilterOptions(products: Product[]) {
+export function getAvailableFilterOptions(products: Product[], currency: string) {
   const categories = new Set(products.map((product) => product.category));
   const levels = new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []));
   const materials = new Set(products.flatMap((product) => product.materials ?? []).map(slugify));
   const hasTime = products.some((product) => lowerProjectHours(product.projectHours) !== null);
   return {
     categories: categoryOptions.filter((option) => categories.has(option.value)),
-    prices: products.length ? priceOptions : [],
+    prices: priceOptions.filter((option) => products.some((product) => {
+      const variant = variantForCurrency(product, currency);
+      return variant !== undefined && matchesPrice(variant.price.amount, option.value);
+    })),
     levels: levelOptions.filter((option) => levels.has(option.value)),
     times: hasTime ? timeOptions : [],
     materials: materialOptions.filter((option) => materials.has(option.value)),
