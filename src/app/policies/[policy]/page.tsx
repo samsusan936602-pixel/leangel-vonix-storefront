@@ -1,9 +1,49 @@
 import { notFound } from "next/navigation";
-const policies={
- privacy:{title:"Privacy Policy",updated:"July 11, 2026",intro:"This implementation-ready draft explains how the future Colorado merchant should describe its data practices. The current static demo does not transmit account, checkout, payment, contact, or newsletter data.",sections:[["Information we collect","When connected to a commerce backend, the store may process contact details, shipping and billing information, order history, device data, and your communications. Payment credentials must be handled by a PCI-compliant hosted provider and not stored by this frontend."],["How information is used","To provide orders and support, maintain security, meet legal obligations, improve the store with consent, and send marketing only when requested."],["Colorado privacy rights","Eligible Colorado consumers may request access, correction, deletion, and a portable copy of personal data, and may opt out of sale, targeted advertising, and certain profiling. The live service must provide an appeal process and recognize supported universal opt-out signals, including Global Privacy Control."],["Retention and sharing","The live policy must name retention periods or criteria, categories of processors, and every category of data shared. Data must not be retained longer than necessary."],["Contact","Before launch, insert the verified legal company name, Colorado mailing address, privacy email, and telephone number here."]]},
- terms:{title:"Terms of Use",updated:"July 11, 2026",intro:"These terms are a launch draft for legal review. This site is currently a demonstration and does not accept real orders.",sections:[["Using the site","You must use the service lawfully and provide accurate information. The store is designed for a general adult audience and is not directed to children under 13."],["Products and pricing","Descriptions, materials, availability, prices, promotions, and images must be accurate when the live catalog launches. Demo products and reviews are clearly labeled and are not offers for sale."],["Orders","A live order is accepted only after payment authorization and merchant confirmation. The merchant may cancel and promptly refund orders it cannot fulfill."],["Reviews","Customers retain the right to share honest reviews. Final terms must not prohibit or penalize lawful negative feedback."],["Legal review","Governing law, dispute resolution, warranty limits, and company identification must be approved by Colorado counsel before launch."]]},
- shipping:{title:"Shipping Policy",updated:"July 11, 2026",intro:"The following operational targets are not active promises in this demo.",sections:[["Processing","Proposed processing time: 1–3 business days. Publish this only after fulfillment capacity is verified."],["Delivery","Live checkout must show the carrier, cost, and a reasonable delivery estimate before purchase."],["Delays","If the merchant cannot ship within the promised time—or within 30 days when no time is stated—it must request the customer’s consent to the delay or issue a prompt refund, consistent with the FTC Mail, Internet, or Telephone Order Merchandise Rule."],["Address changes","Customers should contact support before fulfillment. The live policy must state whether rerouting fees apply."]]},
- refund:{title:"Return & Refund Policy",updated:"July 11, 2026",intro:"Proposed policy for operational and legal approval before launch.",sections:[["Return window","Unopened, unused materials may be requested for return within 30 days of delivery. Final exclusions must be stated clearly before purchase."],["Damaged or incorrect kits","Customers should contact support with the order number and photos. Verified damaged or incorrect goods should receive replacement or refund options without hidden fees."],["Refund timing","The live policy must identify inspection timing, refund method, and when customers can expect funds to appear."],["How to start","Insert the live support email, return authorization process, and verified return address before launch."]]},
+
+const policies = {
+  privacy: {
+    title: "Privacy Information",
+    intro: "Information about the current onsite browsing experience.",
+    sections: [
+      ["Browsing", "The project collection can be viewed without creating an account."],
+      ["Cart", "Cart selections are kept in this browser so they remain available while you browse."],
+      ["Forms", "This site does not provide account, newsletter, or privacy-request forms."],
+    ],
+  },
+  terms: {
+    title: "Site Information",
+    intro: "General information about using Quiet Nature Studio.",
+    sections: [
+      ["Using the site", "Browse project pages, use collection filters, and keep selected projects in your cart."],
+      ["Catalog details", "Project pages present the descriptions, images, and catalog details currently available on the site."],
+      ["Availability", "A project can be added to the cart only when its catalog entry is marked as purchasable."],
+    ],
+  },
+  shipping: {
+    title: "Shipping Information",
+    intro: "Shipping arrangements are not provided through the current onsite experience.",
+    sections: [
+      ["Project discovery", "Browse the collection and open a project page to review its available catalog details."],
+      ["Cart", "Use the cart to keep track of projects while browsing."],
+    ],
+  },
+  refund: {
+    title: "Returns Information",
+    intro: "A returns workflow is not provided through the current onsite experience.",
+    sections: [
+      ["Project details", "Review the information presented on each project page before adding it to the cart."],
+      ["Browsing", "Return to the collection at any time to compare other projects."],
+    ],
+  },
 } as const;
-export function generateStaticParams(){return Object.keys(policies).map(policy=>({policy}))}
-export default async function PolicyPage({params}:{params:Promise<{policy:string}>}){const {policy}=await params;const content=policies[policy as keyof typeof policies];if(!content)notFound();return <article className="policy-page"><p className="eyebrow">LEGAL & STORE POLICIES</p><h1>{content.title}</h1><p className="policy-updated">Last updated: {content.updated}</p><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}<div className="legal-note">This draft is not legal advice. Colorado counsel, a privacy professional, and a tax adviser must review it against the real company, services, vendors, and sales footprint before launch.</div></article>}
+
+export function generateStaticParams() {
+  return Object.keys(policies).map((policy) => ({ policy }));
+}
+
+export default async function PolicyPage({ params }: { params: Promise<{ policy: string }> }) {
+  const { policy } = await params;
+  const content = policies[policy as keyof typeof policies];
+  if (!content) notFound();
+  return <article className="policy-page"><p className="eyebrow">SITE INFORMATION</p><h1>{content.title}</h1><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</article>;
+}

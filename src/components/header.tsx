@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { List, MagnifyingGlass, ShoppingBag, User, X } from "@phosphor-icons/react";
+import { List, MagnifyingGlass, ShoppingBag, X } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useCartStore } from "@/store/cart-store";
 import { CartDrawer } from "./cart-drawer";
@@ -24,7 +24,6 @@ export function Header() {
       </nav>
       <div className="header-actions">
         <Link href="/search" aria-label="Search"><MagnifyingGlass size={22}/></Link>
-        <Link href="/account" aria-label="Account"><User size={22}/></Link>
         <button id="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
         <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><List size={25}/></button>
       </div>

@@ -1,1 +1,10 @@
-export default function ContactPage(){return <div className="standard-page narrow"><p className="eyebrow">CONTACT</p><h1>We’re here to help.</h1><p>This demo storefront is not operated by a real merchant. Before launch, replace the project contact details below with the Colorado company’s verified information.</p><form className="contact-form"><label>Name<input required/></label><label>Email<input required type="email"/></label><label>How can we help?<textarea rows={6} required/></label><button className="button" type="button">Demo form — not submitted</button></form></div>}
+import Link from "next/link";
+
+export default function ContactPage() {
+  return <div className="standard-page narrow">
+    <p className="eyebrow">QUIET NATURE STUDIO</p>
+    <h1>Keep exploring</h1>
+    <p>Browse the collection and find a creative project for your next quiet moment.</p>
+    <Link href="/shop" className="button">Explore kits</Link>
+  </div>;
+}

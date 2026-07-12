@@ -162,7 +162,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
       <div className="shop-heading">
         <p className="eyebrow">THE COMPLETE COLLECTION</p>
         <h1>{title}</h1>
-        <p>Thoughtfully selected creative kits for quiet, hands-on making.</p>
+        <p>Explore creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p>
       </div>
       <div className="shop-toolbar">
         <label className="shop-search">
@@ -171,7 +171,6 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
           <input
             value={filters.query}
             onChange={(event) => updateFilters({ ...filters, query: event.target.value })}
-            placeholder="Search kits"
           />
         </label>
         <button

@@ -8,8 +8,8 @@ const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-displ
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: { default: "Quiet Nature Studio | Creative Kits for Screen-Free Hobbies", template: "%s | Quiet Nature Studio" },
-  description: "Thoughtful adult craft kits for crochet, embroidery, painting, clay craft, and bookbinding.",
+  title: { default: "Quiet Nature Studio | Creative Projects for Adults", template: "%s | Quiet Nature Studio" },
+  description: "Creative projects for crochet, embroidery, painting, clay craft, and bookbinding.",
   icons: { icon: "/images/embroidery-kit.jpg" },
 };
 

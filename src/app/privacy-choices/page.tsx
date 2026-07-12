@@ -1,3 +1,10 @@
-"use client";
-import { useState } from "react";
-export default function PrivacyChoices(){const [saved,setSaved]=useState(false);return <div className="standard-page narrow"><p className="eyebrow">COLORADO PRIVACY CENTER</p><h1>Your privacy choices</h1><p>The current demo does not load advertising or analytics trackers. This interface reserves the controls required when those services are connected.</p><div className="privacy-box"><label><span><strong>Essential storage</strong><small>Required for cart and accessibility preferences.</small></span><input type="checkbox" checked readOnly/></label><label><span><strong>Analytics</strong><small>Off until you choose to allow measurement.</small></span><input type="checkbox"/></label><label><span><strong>Targeted advertising / sale</strong><small>Off by default. A live site must also honor supported Global Privacy Control signals.</small></span><input type="checkbox"/></label><button className="button" onClick={()=>setSaved(true)}>Save choices</button>{saved&&<p role="status">Your demo preferences have been saved in this session.</p>}</div><h2>Colorado consumer requests</h2><p>The live service will provide verified requests for access, correction, deletion, portability, opt-out, and appeal. Company contact information and a secure request endpoint must be inserted before launch.</p></div>}
+import Link from "next/link";
+
+export default function PrivacyChoicesPage() {
+  return <div className="standard-page narrow">
+    <p className="eyebrow">QUIET NATURE STUDIO</p>
+    <h1>Browse at your pace</h1>
+    <p>Explore the collection and save your next project in your cart.</p>
+    <Link href="/shop" className="button">Explore kits</Link>
+  </div>;
+}

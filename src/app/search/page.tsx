@@ -5,12 +5,12 @@ import { ProductCard } from "@/components/product-card";
 import { catalog } from "@/lib/catalog";
 
 export default function SearchPage() {
-  const [q, setQ] = useState("");
-  const results = q
+  const [query, setQuery] = useState("");
+  const results = query
     ? catalog
       .filter((product) => (
         product.title + product.categoryLabel + (product.materials ?? []).join(" ")
-      ).toLowerCase().includes(q.toLowerCase()))
+      ).toLowerCase().includes(query.toLowerCase()))
       .slice(0, 20)
     : [];
 
@@ -19,9 +19,9 @@ export default function SearchPage() {
     <h1>What would you like to make?</h1>
     <label className="big-search">
       <span className="sr-only">Search products</span>
-      <input autoFocus value={q} onChange={(event) => setQ(event.target.value)} placeholder="Try “embroidery” or “beginner”" />
+      <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} />
     </label>
-    {q && <p className="result-count">{results.length} results</p>}
+    {query && <p className="result-count">{results.length} results</p>}
     <div className="product-grid shop-products">
       {results.map((product) => <ProductCard key={product.id} product={product} />)}
     </div>

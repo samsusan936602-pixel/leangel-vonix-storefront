@@ -1,2 +1,10 @@
-const faqs=[["Are these kits for children?","No. The catalog, tools, project pacing, and instructions are designed for adults and older general audiences."],["What is included?","Every product page lists the exact materials, tools, printed guide, and lesson format included in that kit."],["When will my order ship?","This is a demonstration storefront. Live processing and delivery commitments will appear only after fulfillment operations are connected."],["Can I return a kit?","The proposed launch policy allows unopened materials to be returned within 30 days. Final terms require legal and operational approval."]];
-export default function FAQPage(){return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([q,a])=><details className="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>}
+const faqs = [
+  ["Who are these projects for?", "Quiet Nature Studio is a collection of creative projects for adults."],
+  ["How can I explore the collection?", "Browse all projects or use the category, skill level, project time, material, price, and search filters on the shop page."],
+  ["Can I keep track of a project?", "Add a project to your cart to keep it available while you continue browsing on this device."],
+  ["Where can I find project details?", "Each project page presents the currently available description, images, and catalog details."],
+] as const;
+
+export default function FAQPage() {
+  return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([question, answer]) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
+}
