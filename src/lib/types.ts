@@ -14,30 +14,39 @@ export interface ProductVariant {
   availableForSale: boolean;
 }
 
+export type ProductAvailability = "available" | "unavailable";
+
 export interface Product {
   id: string;
   handle: string;
   title: string;
-  tagline: string;
+  brand?: string;
+  tagline?: string;
   description: string;
   category: CraftCategory;
   categoryLabel: string;
-  skillLevel: "beginner" | "confident-beginner" | "intermediate" | "not-specified";
-  projectHours: string;
-  materials: string[];
-  includes: string[];
+  skillLevel?: "beginner" | "confident-beginner" | "intermediate";
+  projectHours?: string;
+  materials?: string[];
+  includes?: string[];
   image: string;
   imageWidth: number;
   imageHeight: number;
   imageAlt: string;
-  colors: string[];
+  colors?: string[];
+  featured: boolean;
+  availability: ProductAvailability;
+  variants: ProductVariant[];
+}
+
+export interface CatalogProduct extends Omit<Product, "availability" | "skillLevel" | "projectHours"> {
+  skillLevel: Product["skillLevel"] | "not-specified";
+  projectHours: string;
   rating: number;
   reviewCount: number;
-  featured: boolean;
-  variants: ProductVariant[];
   source: {
     type: "scraped-pending-license";
-    license: "Pending commercial-use approval before launch";
+    license: string;
     pageUrl: string;
     imageUrl: string;
     licenseUrl: string;

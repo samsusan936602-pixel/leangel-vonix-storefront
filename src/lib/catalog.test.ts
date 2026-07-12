@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalog, getFeaturedProducts, getProductsByCategory } from "./catalog";
+import { catalog, catalogDataForTesting, getFeaturedProducts, getProductsByCategory } from "./catalog";
 
 describe("catalog", () => {
   it("contains at least twenty unique SKUs in each craft category", () => {
@@ -19,7 +19,7 @@ describe("catalog", () => {
   });
 
   it("uses traceable scraped products and local high-resolution images", () => {
-    catalog.forEach((product) => {
+    catalogDataForTesting.forEach((product) => {
       expect(product.source.type).toBe("scraped-pending-license");
       expect(product.source.pageUrl).toMatch(/^https:\/\//);
       expect(product.source.fetchedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);

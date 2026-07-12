@@ -1,5 +1,6 @@
 import catalogData from "@/data/real-catalog.json";
-import type { CraftCategory, Product } from "./types";
+import { toPublicProduct } from "./catalog-public";
+import type { CatalogProduct, CraftCategory, Product } from "./types";
 
 const categoryLabels: Record<CraftCategory, string> = {
   crochet: "Crochet",
@@ -9,7 +10,9 @@ const categoryLabels: Record<CraftCategory, string> = {
   bookbinding: "Bookbinding",
 };
 
-export const catalog = catalogData as Product[];
+const rawCatalog = catalogData as CatalogProduct[];
+export const catalogDataForTesting = rawCatalog;
+export const catalog: Product[] = rawCatalog.map(toPublicProduct);
 
 export function getProductsByCategory(category: CraftCategory): Product[] {
   return catalog.filter((product) => product.category === category);

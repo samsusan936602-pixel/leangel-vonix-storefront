@@ -2,7 +2,7 @@ import type { CraftCategory, Product } from "./types";
 
 export type PriceFilter = "under-40" | "40-60" | "60-plus";
 export type TimeFilter = "up-to-6" | "7-to-10" | "11-plus";
-export type SkillFilter = Product["skillLevel"];
+export type SkillFilter = NonNullable<Product["skillLevel"]>;
 export type CatalogSort = "featured" | "price-low" | "price-high";
 export type FilterGroupKey = "categories" | "prices" | "levels" | "times" | "materials";
 
@@ -117,13 +117,14 @@ export function filterAndSortProducts(products: Product[], state: CatalogFilterS
   const query = state.query.toLowerCase();
   const result = products.filter((product) => {
     const price = product.variants[0]?.price.amount;
-    const materialSlugs = product.materials.map(slugify);
+    const materialSlugs = (product.materials ?? []).map(slugify);
+    const projectHours = product.projectHours;
     return (
       (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
       (!state.categories.length || state.categories.includes(product.category)) &&
       (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
-      (!state.levels.length || state.levels.includes(product.skillLevel)) &&
-      (!state.times.length || state.times.some((filter) => matchesTime(lowerProjectHours(product.projectHours), filter))) &&
+      (!state.levels.length || (product.skillLevel !== undefined && state.levels.includes(product.skillLevel))) &&
+      (!state.times.length || (projectHours !== undefined && state.times.some((filter) => matchesTime(lowerProjectHours(projectHours), filter)))) &&
       (!state.materials.length || state.materials.some((material) => materialSlugs.includes(material)))
     );
   });

@@ -41,6 +41,23 @@ describe("catalog filter query state", () => {
 });
 
 describe("catalog filtering", () => {
+  it("handles products with omitted optional visitor facts", () => {
+    const product = {
+      ...catalog[0],
+      skillLevel: undefined,
+      projectHours: undefined,
+      materials: undefined,
+    };
+
+    expect(filterAndSortProducts([product], emptyCatalogFilterState)).toEqual([product]);
+    expect(filterAndSortProducts([product], {
+      ...emptyCatalogFilterState,
+      levels: ["beginner"],
+      times: ["up-to-6"],
+      materials: ["archival-paper"],
+    })).toEqual([]);
+  });
+
   it("uses OR within a family and AND between families", () => {
     const result = filterAndSortProducts(catalog, {
       ...emptyCatalogFilterState,

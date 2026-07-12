@@ -7,18 +7,29 @@ import { ProductDetail } from "./product-detail";
 
 afterEach(cleanup);
 
-describe("sourced product presentation", () => {
-  const unreviewed = { ...catalog[0], rating: 0, reviewCount: 0 };
-
-  it("does not present unverified ratings as customer reviews", () => {
-    render(<ProductCard product={unreviewed} />);
-    expect(screen.queryByText("(0)")).not.toBeInTheDocument();
+describe("visitor-safe product presentation", () => {
+  it("does not expose internal catalog provenance", () => {
+    render(<ProductDetail product={catalog[0]} />);
+    expect(screen.queryByText(/license|permission|original product|captured|listing/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /original product/i })).not.toBeInTheDocument();
   });
 
-  it("does not show demo photography or invented fulfillment copy", () => {
-    render(<ProductDetail product={unreviewed} />);
-    expect(screen.queryByText(/generated demo photography/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/demo reviews/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/free u\.s\. shipping/i)).not.toBeInTheDocument();
+  it("does not allow unavailable products through card or detail controls", () => {
+    const unavailable = {
+      ...catalog[0],
+      availability: "unavailable" as const,
+      variants: [{ ...catalog[0].variants[0], availableForSale: false }],
+    };
+    const { rerender } = render(<ProductCard product={unavailable} />);
+    expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
+    rerender(<ProductDetail product={unavailable} />);
+    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+  });
+
+  it("omits empty facts and non-functional wishlist controls", () => {
+    render(<ProductDetail product={{ ...catalog[0], materials: undefined, includes: undefined }} />);
+    expect(screen.queryByText("Materials")).not.toBeInTheDocument();
+    expect(screen.queryByText("Included")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /wishlist|save/i })).not.toBeInTheDocument();
   });
 });
