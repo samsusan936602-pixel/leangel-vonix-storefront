@@ -6,6 +6,11 @@ export interface CatalogFacets {
   materials: string[];
 }
 
+export interface VerifiedOptionGroup {
+  name: string;
+  values: string[];
+}
+
 export function toPublicProduct(raw: CatalogProduct): Product {
   return {
     id: raw.id,
@@ -58,6 +63,16 @@ export function getActivePurchasableVariant(product: Product, currency?: string)
 
 export function canAddToCart(product: Product): boolean {
   return getDefaultPurchasableVariant(product) !== undefined;
+}
+
+export function getVerifiedOptionGroups(product: Product): VerifiedOptionGroup[] {
+  const names = [...new Set(product.variants.flatMap((variant) => Object.keys(variant.selectedOptions)))];
+  return names.map((name) => ({
+    name,
+    values: [...new Set(product.variants.flatMap((variant) =>
+      variant.selectedOptions[name] ? [variant.selectedOptions[name]] : [],
+    ))],
+  })).filter((group) => group.values.length > 0);
 }
 
 export function getCatalogCurrencies(products: Product[]): string[] {

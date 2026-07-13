@@ -4,17 +4,18 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "@phosphor-icons/react";
-import { getDefaultPurchasableVariant, isPurchasableVariant } from "@/lib/catalog-public";
+import { getDefaultPurchasableVariant, getVerifiedOptionGroups, isPurchasableVariant } from "@/lib/catalog-public";
 import type { Product } from "@/lib/types";
 import { useCartStore } from "@/store/cart-store";
 
 export function ProductDetail({ product }: { product: Product }) {
   const add = useCartStore((state) => state.addProduct);
-  const variants = product.variants.filter(isPurchasableVariant);
+  const variants = product.variants;
+  const optionGroups = getVerifiedOptionGroups(product);
   const defaultVariant = getDefaultPurchasableVariant(product);
   const [selectedId, setSelectedId] = useState(defaultVariant?.id ?? "");
   const variant = variants.find((item) => item.id === selectedId) ?? defaultVariant;
-  const purchasable = Boolean(variant);
+  const purchasable = isPurchasableVariant(variant) && product.availability === "available";
   const price = variant
     ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
     : "Unavailable";
@@ -37,7 +38,22 @@ export function ProductDetail({ product }: { product: Product }) {
           {hasSkill && <span><strong>Skill level</strong>{product.skillLevel?.replace("-", " ")}</span>}
           {hasTime && <span><strong>Project time</strong>{product.projectHours}</span>}
         </div>}
-        {hasVariantChoice && variant && <fieldset><legend>Option</legend>{variants.map((option) => <button key={option.id} className="variant-choice" aria-pressed={option.id === variant.id} onClick={() => setSelectedId(option.id)}>{option.id === variant.id && <Check />} {option.title}</button>)}</fieldset>}
+        {hasVariantChoice && <fieldset className="variant-options">
+          <legend>Options</legend>
+          {optionGroups.length > 0 && <div className="variant-option-groups">
+            {optionGroups.map((group) => <span key={group.name}><strong>{group.name}</strong>{group.values.join(", ")}</span>)}
+          </div>}
+          <div className="variant-option-list">
+            {variants.map((option) => <button
+              key={option.id}
+              type="button"
+              className="variant-choice"
+              aria-pressed={option.id === variant?.id}
+              disabled={!isPurchasableVariant(option) || product.availability !== "available"}
+              onClick={() => setSelectedId(option.id)}
+            >{option.id === variant?.id && <Check aria-hidden="true" />} {option.title}</button>)}
+          </div>
+        </fieldset>}
         <div className="buy-row">
           <button className="button" onClick={() => variant && add(product, variant)} disabled={!purchasable}>
             {purchasable ? `Add to cart · ${price}` : "Unavailable"}

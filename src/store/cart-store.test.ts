@@ -45,4 +45,14 @@ describe("cart persistence", () => {
     useCartStore.getState().addProduct(product, { ...canonical, title: "Fake", availableForSale: true, price: { amount: 0.01, currencyCode: "CAD" } });
     expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: canonical.id, variantTitle: canonical.title, price: canonical.price.amount, currencyCode: canonical.price.currencyCode });
   });
+
+  it("rejects an unavailable verified variant selected by id", () => {
+    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+    const unavailable = { ...product.variants[0], id: "sold-out", availableForSale: false };
+    const withUnavailable = { ...product, variants: [...product.variants, unavailable] };
+    useCartStore.setState({ lines: [], open: false, message: null });
+
+    expect(useCartStore.getState().addProduct(withUnavailable, unavailable)).toBe(false);
+    expect(useCartStore.getState().lines).toEqual([]);
+  });
 });

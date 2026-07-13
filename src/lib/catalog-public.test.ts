@@ -7,6 +7,7 @@ import {
   toPublicProduct,
   getActivePurchasableVariant,
   getCurrencyVariant,
+  getVerifiedOptionGroups,
 } from "./catalog-public";
 
 describe("public catalog projection", () => {
@@ -62,5 +63,23 @@ describe("public catalog projection", () => {
     const unavailable = { ...product, variants: [{ ...base, availableForSale: false, price: { amount: 30, currencyCode: "USD" } }] };
     expect(getCurrencyVariant(unavailable, "USD")?.price.amount).toBe(30);
     expect(getActivePurchasableVariant(unavailable, "USD")).toBeUndefined();
+  });
+
+  it("derives option groups only from verified variant selections", () => {
+    const product = toPublicProduct(catalogDataForTesting[0]);
+    const base = product.variants[0];
+    const multiVariant = {
+      ...product,
+      variants: [
+        { ...base, id: "small-sage", title: "Small / Sage", selectedOptions: { Size: "Small", Color: "Sage" }, availableForSale: true },
+        { ...base, id: "large-sage", title: "Large / Sage", selectedOptions: { Size: "Large", Color: "Sage" }, price: { amount: 48, currencyCode: "USD" }, availableForSale: true },
+        { ...base, id: "small-clay", title: "Small / Clay", selectedOptions: { Size: "Small", Color: "Clay" }, availableForSale: false },
+      ],
+    };
+
+    expect(getVerifiedOptionGroups(multiVariant)).toEqual([
+      { name: "Size", values: ["Small", "Large"] },
+      { name: "Color", values: ["Sage", "Clay"] },
+    ]);
   });
 });
