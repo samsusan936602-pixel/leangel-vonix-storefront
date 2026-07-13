@@ -15,8 +15,13 @@ import CartPage from "@/app/cart/page";
 import PolicyPage from "@/app/policies/[policy]/page";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { CartDrawer } from "@/components/cart-drawer";
+import { CheckoutForm } from "@/components/checkout-form";
+import { ProductDetail } from "@/components/product-detail";
 import { ShopGrid } from "@/components/shop-grid";
 import { catalog } from "./catalog";
+import { assertEnglishVisitorCopy } from "./english-copy";
+import { useCartStore } from "@/store/cart-store";
 
 vi.mock("next/font/google", () => ({
   Cormorant_Garamond: () => ({ variable: "--font-display" }),
@@ -43,6 +48,46 @@ const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|
 const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
 
 describe("visitor copy", () => {
+  it("keeps representative commerce, help, and policy surfaces English-only", async () => {
+    const baseVariant = catalog[0].variants[0];
+    const meaningfulProduct = {
+      ...catalog[0],
+      variants: [{ ...baseVariant, id: "english-option", title: "Ocean blue", selectedOptions: { Color: "Ocean blue" } }],
+    };
+    useCartStore.setState({
+      lines: [{
+        variantId: "english-option",
+        productHandle: meaningfulProduct.handle,
+        title: meaningfulProduct.title,
+        variantTitle: "Ocean blue",
+        price: baseVariant.price.amount,
+        currencyCode: baseVariant.price.currencyCode,
+        image: meaningfulProduct.image,
+        quantity: 1,
+      }],
+      open: true,
+      message: null,
+    });
+    const policies = await Promise.all(["privacy", "terms", "shipping", "refund"].map((policy) =>
+      PolicyPage({ params: Promise.resolve({ policy }) }),
+    ));
+    const { container } = render(React.createElement(
+      React.Fragment,
+      null,
+      React.createElement(Header),
+      React.createElement(Footer),
+      React.createElement(ProductDetail, { product: meaningfulProduct }),
+      React.createElement(CartDrawer),
+      React.createElement(CheckoutForm),
+      React.createElement(FAQPage),
+      React.createElement(ContactPage),
+      React.createElement(AccessibilityPage),
+      ...policies,
+    ));
+
+    assertEnglishVisitorCopy(container.textContent ?? "");
+  });
+
   it("uses LEANGEL VONIX branding and omits the old public brand", () => {
     const { container } = render(React.createElement(React.Fragment, null, React.createElement(Header), React.createElement(Footer)));
     expect(container).toHaveTextContent("LEANGEL VONIX");
