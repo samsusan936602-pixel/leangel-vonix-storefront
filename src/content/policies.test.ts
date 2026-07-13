@@ -6,6 +6,7 @@ import { faqContent, policyContent } from "./policies";
 const rendered = JSON.stringify({ policyContent, faqContent });
 const checkoutLine = (price: number): CartLine => ({
   variantId: "policy-contract",
+  sku: "POLICY-CONTRACT",
   productHandle: "policy-contract",
   title: "Policy contract",
   variantTitle: "Default",
@@ -50,7 +51,7 @@ describe("public policy content", () => {
     const emptyFields: CheckoutFields = { email: "", firstName: "", lastName: "", address: "", city: "", region: "", postalCode: "" };
     const requiredCheckoutFields = Object.keys(validateCheckout(emptyFields));
     const confirmation = parseCheckoutConfirmation(JSON.stringify({
-      id: "QNS-ABCD1234",
+      id: "LVX-ABCD1234",
       createdAt: "2026-07-13T00:00:00.000Z",
       currencyCode: "USD",
       total: 20,
@@ -85,5 +86,47 @@ describe("public policy content", () => {
 
   it("omits unset and unsupported claims", () => {
     expect(rendered).not.toMatch(/support email|business hours|coming soon|before launch|live backend|free shipping|guaranteed delivery|instant refund/i);
+  });
+
+  it("covers every Shipping Policy requirement on that page", () => {
+    const shipping = JSON.stringify(policyContent.shipping);
+    for (const requirement of [
+      /valid United States delivery addresses/i, /accurate delivery information/i,
+      /delivery dates.*estimates.*expressly guaranteed/i,
+      /address change.*cancellation.*before fulfillment/i, /carrier delays/i, /lost packages/i,
+      /visibly damaged/i, /incorrect deliver/i, /delay.*cancellation.*refund obligations/i,
+    ]) expect(shipping).toMatch(requirement);
+  });
+
+  it("covers every Returns lifecycle requirement on that page", () => {
+    const returns = JSON.stringify(policyContent.refund);
+    for (const requirement of [
+      /without authorization/i, /after the window/i, /opened/i, /used/i, /altered/i,
+      /damaged after delivery/i, /missing original contents/i, /order and shipment information/i,
+      /photograph/i, /original shipping charge/i, /original payment method.*real payment/i,
+      /call/i, /7 calendar days/i,
+    ]) expect(returns).toMatch(requirement);
+    expect(returns).not.toMatch(/write to|written authorization/i);
+  });
+
+  it("covers every Privacy requirement on that page", () => {
+    const privacy = JSON.stringify(policyContent.privacy);
+    for (const requirement of [
+      /security.*cannot be guaranteed|security limitations/i, /safely/i,
+      /confirmation.*sessionStorage.*browser tab/i, /delete|deletion/i,
+      /does not use cookies/i, /children|under 13/i, /adults/i,
+      /updated.*effective date/i,
+      /no targeted advertising/i, /does not sell personal data/i,
+    ]) expect(privacy).toMatch(requirement);
+  });
+
+  it("covers every Terms requirement on that page", () => {
+    const terms = JSON.stringify(policyContent.terms);
+    for (const requirement of [
+      /future.*actual order.*accepted/i, /third-party content|third-party links/i,
+      /disclaimer/i, /limitation/i, /Colorado law/i, /jurisdiction/i, /changes.*effective date/i,
+      /owns and operates/i, /adults.*general audience/i,
+    ]) expect(terms).toMatch(requirement);
+    expect(terms).not.toMatch(/subscription|auto-renew|arbitration|marketing consent/i);
   });
 });

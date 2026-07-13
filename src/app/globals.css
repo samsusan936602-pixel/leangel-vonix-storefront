@@ -38,7 +38,7 @@
 .variant-sku{display:flex;gap:8px;color:#6f6a62;font-size:11px}.variant-sku strong{color:var(--forest);letter-spacing:.08em}
 
 /* Footer and company pages */
-.footer-main{grid-template-columns:minmax(220px,1.35fr) repeat(5,minmax(110px,1fr));gap:clamp(24px,3vw,52px)}
+.footer-main{grid-template-columns:minmax(220px,1.35fr) repeat(4,minmax(110px,1fr));gap:clamp(24px,3vw,52px)}
 .footer-group{display:flex;min-width:0;flex-direction:column;gap:12px;font-size:12px;line-height:1.55}.footer-group h3,.footer-group-label{margin:0 0 12px;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.15em}.footer-group a{width:max-content;max-width:100%}.footer-contact{font-style:normal}.footer-contact span{overflow-wrap:anywhere}.footer-phone,.company-phone{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .company-page>p{max-width:650px}.contact-topics,.merchant-details{margin-top:48px;padding-top:34px;border-top:1px solid #d5cdc0}.contact-topics ul{padding-left:20px;line-height:2}.merchant-details p{overflow-wrap:anywhere}
 .about-page{display:grid;grid-template-columns:1fr 1fr}.about-intro,.about-company{padding:clamp(70px,9vw,140px) 6vw}.about-intro{display:flex;flex-direction:column;justify-content:center}.about-intro h1{font-size:clamp(54px,6vw,88px);line-height:.92;margin:18px 0 30px}.about-intro>p:not(.eyebrow),.about-company p{max-width:620px;line-height:1.9}.about-image{position:relative;min-height:680px}.about-image img{object-fit:cover}.about-company{grid-column:1/-1;background:var(--parchment)}.about-company h2{font-size:clamp(38px,4vw,56px);margin:18px 0 24px}.about-company p{overflow-wrap:anywhere}

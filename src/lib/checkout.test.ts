@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createCheckoutQuote, validateCheckout } from "./checkout";
+import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout } from "./checkout";
 
 const valid = {
   email: "maker@example.com",
@@ -13,6 +13,7 @@ const valid = {
 
 const line = {
   variantId: "v",
+  sku: "KIT-DEFAULT",
   productHandle: "p",
   title: "Kit",
   variantTitle: "Default",
@@ -30,6 +31,12 @@ describe("checkout domain", () => {
     });
   });
 
+  it("accepts only states and DC for the United States delivery region", () => {
+    expect(validateCheckout({ ...valid, region: "WA" }).region).toBeUndefined();
+    expect(validateCheckout({ ...valid, region: "DC" }).region).toBeUndefined();
+    expect(validateCheckout({ ...valid, region: "XX" }).region).toBe("Select a valid U.S. state or the District of Columbia.");
+  });
+
   it("creates a currency-preserving presentation quote", () => {
     expect(createCheckoutQuote([line])).toEqual({
       currencyCode: "USD",
@@ -43,5 +50,11 @@ describe("checkout domain", () => {
     expect(() => createCheckoutQuote([])).toThrow("Cart is empty");
     expect(() => createCheckoutQuote([line, { ...line, variantId: "v-2", currencyCode: "CAD" }]))
       .toThrow("Mixed currencies cannot be totaled");
+  });
+
+  it("accepts only LEANGEL VONIX-derived confirmation identifiers", () => {
+    const confirmation = { id: "LVX-ABCD1234", createdAt: "2026-07-13T00:00:00.000Z", currencyCode: "USD", total: 40, itemCount: 1 };
+    expect(parseCheckoutConfirmation(JSON.stringify(confirmation))).toEqual(confirmation);
+    expect(parseCheckoutConfirmation(JSON.stringify({ ...confirmation, id: "QNS-ABCD1234" }))).toBeNull();
   });
 });

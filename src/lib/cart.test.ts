@@ -4,6 +4,7 @@ import { addCartItem, cartSubtotal, reconcileCartLines, updateCartItem, validate
 
 const line = {
   variantId: "v-1",
+  sku: "STARTER-SAGE",
   productHandle: "starter",
   title: "Starter kit",
   variantTitle: "Sage",
@@ -59,9 +60,9 @@ describe("cart", () => {
   it("reconciles restored lines against authoritative catalog data", () => {
     const product = catalog[0];
     const variant = product.variants[0];
-    const tampered = { ...line, productHandle: product.handle, variantId: variant.id, title: "Fake", variantTitle: "Fake", price: 0.01, currencyCode: "CAD", image: "/fake.jpg" };
+    const tampered = { ...line, productHandle: product.handle, variantId: variant.id, sku: "FAKE", title: "Fake", variantTitle: "Fake", price: 0.01, currencyCode: "CAD", image: "/fake.jpg" };
     expect(reconcileCartLines([tampered], catalog)).toEqual([{
-      productHandle: product.handle, variantId: variant.id, title: product.title,
+      productHandle: product.handle, variantId: variant.id, sku: variant.sku, title: product.title,
       variantTitle: variant.title, price: variant.price.amount,
       currencyCode: variant.price.currencyCode, image: product.image, quantity: 1,
     }]);

@@ -1,4 +1,4 @@
-# Design QA — Quiet Nature Studio
+# Design QA — LEANGEL VONIX
 
 - Source visual truth: `C:\Users\app\.codex\generated_images\019f4f7a-f2ca-7470-a6fc-d89a5f6a13b5\exec-996f8e4f-f593-4d79-b6be-22318a178952.png`
 - Desktop implementation: `D:\codex-project\web8\output\playwright\.playwright-cli\page-2026-07-11T11-30-20-620Z.png`
@@ -195,5 +195,16 @@ $env:NODE_PATH='C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_
 ```
 
   Portable bootstrap: `npm install --no-save --package-lock=false @playwright/test`, `npx playwright install chromium`, set `QA_BASE_URL`, then run `npx playwright test qa/production-storefront.spec.js --workers=1`.
+
+## 2026-07-13 Final whole-range review fixes
+
+- Public and persisted identity now uses LEANGEL VONIX-derived `LVX-XXXXXXXX` confirmation identifiers, `leangel-vonix-cart`, and `leangel-vonix-checkout-confirmation`. The old cart and confirmation keys are removed safely and cannot restore stale state.
+- Canonical cart lines now retain the catalog SKU. Hydration and checkout reconciliation replace caller-controlled or persisted SKU values with the current canonical variant SKU; stale, unavailable, removed, malformed, or wrong-currency variants still fail closed.
+- Footer evidence shows exactly four labeled groups: Shop, Customer Care, Legal, and Company. Desktop and 390px captures show the complete designed membership, legal identity, mailing address, phone, and United States scope without a fifth group, email, or hours.
+- Contact now lists the complete phone topics and asks callers to have relevant order or product details available. Checkout offers all 50 states and the District of Columbia; the browser journey completed with Washington.
+- Shipping, Returns, Privacy, Terms, and Accessibility captures were refreshed for the expanded requirement matrices. Legal and operational review remains required before relying on public policy copy.
+- The English visitor boundary rejects Han characters, U+FFFD, and common UTF-8 mojibake patterns in visible text, accessibility names, image alternatives, titles, placeholders, and exported metadata. Browser QA rejects legacy identity, non-English text, blank support fields, overflow, console errors, and page errors.
+- Original-resolution evidence inspected: `production-footer-1440x1000.png`, `production-footer-390x844.png`, `production-contact-1440x1000.png`, `production-shipping-1440x1000.png`, `production-returns-1440x1000.png`, `production-privacy-1440x1000.png`, `production-terms-1440x1000.png`, `production-accessibility-1440x1000.png`, `production-cart-1440x1000.png`, `production-checkout-1440x1000.png`, `production-confirmation-1440x1000.png`, and `production-product-1440x1000.png`. No loading, clipping, old-brand, mixed-language, blank-field, or horizontal-overflow state was accepted.
+- Fresh static export generated 126/126 pages. The production Playwright journey passed 3/3 against `http://localhost:4173` with the machine-local cached Playwright runner and one worker.
 
 - TDD browser evidence: the route-specific merchant selector first failed RED on Contact because no address field hook existed; the stricter image-health run later reproduced RED on a late visible image. The semantic hook and bounded readiness polling produced GREEN focused desktop runs before the final complete 3/3 run.

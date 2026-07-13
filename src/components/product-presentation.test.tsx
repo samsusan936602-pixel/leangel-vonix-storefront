@@ -115,6 +115,7 @@ describe("visitor-safe product presentation", () => {
     fireEvent.click(screen.getByRole("button", { name: /add to cart/i }));
     expect(useCartStore.getState().lines[0]).toEqual({
       variantId: "large-sage",
+      sku: "LARGE-SAGE-SKU",
       productHandle: product.handle,
       title: product.title,
       variantTitle: "Default",

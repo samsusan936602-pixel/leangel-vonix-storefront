@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 const baseURL = process.env.QA_BASE_URL || "http://localhost:3001";
 const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved|before launch|backend|taxes calculated/i;
-const oldBrand = /Quiet Nature/i;
+const legacyIdentity = /Quiet Nature|QNS/i;
 const nonEnglish = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]|(?:\u00E2\u20AC|\u00C3.|\u00EF\u00BF\u00BD|\uFFFD)/;
 const merchant = {
   legalName: "LEANGEL VONIX INC",
@@ -11,11 +11,11 @@ const merchant = {
   phoneHref: "tel:+16546549889",
 };
 const footerRoutes = [
-  ["All Kits", "/shop"], ["Crochet", "/shop/crochet"], ["Embroidery", "/shop/embroidery"],
+  ["All Products", "/shop"], ["Crochet", "/shop/crochet"], ["Embroidery", "/shop/embroidery"],
   ["Painting", "/shop/painting"], ["Clay Craft", "/shop/clay"], ["Bookbinding", "/shop/bookbinding"],
-  ["FAQ", "/faq"], ["Shipping Policy", "/policies/shipping"], ["Returns and Refunds", "/policies/refund"],
-  ["Accessibility", "/accessibility"], ["Privacy Policy", "/policies/privacy"], ["Terms of Use", "/policies/terms"],
-  ["About LEANGEL VONIX", "/about"], ["Contact Us", "/contact"],
+  ["Contact", "/contact"], ["Frequently Asked Questions", "/faq"], ["Shipping Policy", "/policies/shipping"], ["Returns and Refunds", "/policies/refund"],
+  ["Accessibility Statement", "/accessibility"], ["Privacy Policy", "/policies/privacy"], ["Terms of Use", "/policies/terms"],
+  ["About LEANGEL VONIX", "/about"],
 ];
 const reviewRoutes = [
   { route: "/contact", heading: "How can we help?", screenshot: "production-contact-1440x1000.png", factSelectors: [".merchant-details strong", { selector: ".merchant-details > p:first-of-type", expectedLines: [merchant.legalName, merchant.address] }, 'a[href^="tel:"]'] },
@@ -65,9 +65,21 @@ async function assertExactMerchantFacts(page, routeContent, selectors) {
 
 async function assertPageHealth(page) {
   await expect(page.locator("body")).not.toContainText(forbidden);
-  await expect(page.locator("body")).not.toContainText(oldBrand);
+  await expect(page.locator("body")).not.toContainText(legacyIdentity);
   const visibleText = await page.locator("body").innerText();
   expect(visibleText).not.toMatch(nonEnglish);
+  const visitorBoundaryValues = await page.evaluate(() => [
+    document.title,
+    ...Array.from(document.querySelectorAll('meta[name="description"], [aria-label], [alt], [title], [placeholder]')).flatMap((node) =>
+      ["content", "aria-label", "alt", "title", "placeholder"].flatMap((attribute) => {
+        const value = node.getAttribute(attribute);
+        return value === null ? [] : [value];
+      })),
+  ]);
+  for (const value of visitorBoundaryValues) {
+    expect(value).not.toMatch(nonEnglish);
+    expect(value).not.toMatch(legacyIdentity);
+  }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   let visibleImages = [];
@@ -97,8 +109,8 @@ async function assertBrandAndFooter(page) {
   const footer = page.locator("footer");
   await expect(page.locator("header")).toContainText("LEANGEL VONIX");
   await expect(footer).toContainText("LEANGEL VONIX");
-  await expect(page.locator("header")).not.toContainText(oldBrand);
-  await expect(footer).not.toContainText(oldBrand);
+  await expect(page.locator("header")).not.toContainText(legacyIdentity);
+  await expect(footer).not.toContainText(legacyIdentity);
   await assertNoBlankSupportFields(footer);
 }
 
@@ -153,6 +165,10 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
 
   const footer = page.locator("footer");
   await footer.scrollIntoViewIfNeeded();
+  await expect(footer.locator("nav.footer-group > h3")).toHaveText(["Shop", "Customer Care", "Legal", "Company"]);
+  await expect(footer.getByRole("navigation", { name: "Shop" }).getByRole("link")).toHaveText(["All Products", "Crochet", "Embroidery", "Painting", "Clay Craft", "Bookbinding"]);
+  await expect(footer.getByRole("navigation", { name: "Customer Care" }).getByRole("link")).toHaveText(["Contact", "Frequently Asked Questions", "Shipping Policy", "Returns and Refunds", "Accessibility Statement"]);
+  await expect(footer.getByRole("navigation", { name: "Legal" }).getByRole("link")).toHaveText(["Privacy Policy", "Terms of Use"]);
   await expectHorizontalBounds(page, footer);
   await page.screenshot({ path: "qa/screenshots/production-footer-1440x1000.png" });
 
@@ -233,16 +249,16 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();
   await expect(page.getByText("Enter a valid email address.")).toBeVisible();
   await page.getByRole("textbox", { name: "Email" }).fill("maker@example.com");
-  await page.getByRole("textbox", { name: "First name" }).fill("Quiet");
+  await page.getByRole("textbox", { name: "First name" }).fill("Lea");
   await page.getByRole("textbox", { name: "Last name" }).fill("Maker");
   await page.getByRole("textbox", { name: "Address" }).fill("123 Forest Lane");
   await page.getByRole("textbox", { name: "City" }).fill("Boulder");
-  await page.getByRole("combobox", { name: "State" }).selectOption("CO");
+  await page.getByRole("combobox", { name: "State" }).selectOption("WA");
   await page.getByRole("textbox", { name: "ZIP code" }).fill("80301");
   await page.getByRole("button", { name: /place order/i }).click();
   await expect(page.getByRole("heading", { name: "Order confirmed" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/paid|email sent|shipped|reserved|fulfilled/i);
-  const confirmationText = await page.getByText(/^ORDER QNS-/).textContent();
+  const confirmationText = await page.getByText(/^ORDER LVX-/).textContent();
   await page.reload({ waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: "Order confirmed" })).toBeVisible();
   await expect(page.getByText(confirmationText)).toBeVisible();

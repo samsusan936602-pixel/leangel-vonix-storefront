@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { cartSubtotal } from "@/lib/cart";
-import { mergeCartPersistedState, migrateCartPersistedState, useCartStore } from "./cart-store";
+import { clearLegacyCartStorage, mergeCartPersistedState, migrateCartPersistedState, useCartStore } from "./cart-store";
 import { catalog } from "@/lib/catalog";
+import type { CartLine } from "@/lib/types";
 
-const current = {
+const current: { lines: CartLine[]; open: boolean; message: null } = {
   lines: [],
   open: false,
   message: null,
@@ -11,6 +12,7 @@ const current = {
 
 const line = {
   variantId: "v-1",
+  sku: "STARTER-SAGE",
   productHandle: "starter",
   title: "Starter kit",
   variantTitle: "Sage",
@@ -21,6 +23,11 @@ const line = {
 };
 
 describe("cart persistence", () => {
+  it("removes the stale legacy cart namespace", () => {
+    localStorage.setItem("qns-cart", JSON.stringify({ state: { lines: [line] } }));
+    clearLegacyCartStorage();
+    expect(localStorage.getItem("qns-cart")).toBeNull();
+  });
   it("drops legacy lines without recoverable currency on version mismatch", () => {
     const legacy = { lines: [{ ...line, currencyCode: undefined }] };
     expect(migrateCartPersistedState(legacy, 1)).toEqual({ lines: [] });
@@ -34,7 +41,7 @@ describe("cart persistence", () => {
       lines: [authoritative, { ...line, variantId: "aud", currencyCode: "AUD" }],
     }, current);
 
-    expect(restored.lines).toEqual([{ ...authoritative, title: product.title, variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode, image: product.image }]);
+    expect(restored.lines).toEqual([{ ...authoritative, sku: variant.sku, title: product.title, variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode, image: product.image }]);
     expect(() => cartSubtotal(restored.lines)).not.toThrow();
   });
 
@@ -42,8 +49,17 @@ describe("cart persistence", () => {
     const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
     const canonical = product.variants[0];
     useCartStore.setState({ lines: [], open: false, message: null });
-    useCartStore.getState().addProduct(product, { ...canonical, title: "Fake", availableForSale: true, price: { amount: 0.01, currencyCode: "CAD" } });
-    expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: canonical.id, variantTitle: canonical.title, price: canonical.price.amount, currencyCode: canonical.price.currencyCode });
+    useCartStore.getState().addProduct(product, { ...canonical, sku: "FAKE-SKU", title: "Fake", availableForSale: true, price: { amount: 0.01, currencyCode: "CAD" } });
+    expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: canonical.id, sku: canonical.sku, variantTitle: canonical.title, price: canonical.price.amount, currencyCode: canonical.price.currencyCode });
+  });
+
+  it("rederives a tampered persisted SKU from the canonical variant", () => {
+    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+    const variant = product.variants[0];
+    const restored = mergeCartPersistedState({ lines: [{ ...line, productHandle: product.handle, variantId: variant.id, sku: "TAMPERED" }] }, current);
+
+    expect(restored.lines).toHaveLength(1);
+    expect(restored.lines[0].sku).toBe(variant.sku);
   });
 
   it("rejects an unavailable verified variant selected by id", () => {

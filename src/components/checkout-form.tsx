@@ -8,6 +8,10 @@ import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib
 import { commerce } from "@/lib/commerce";
 import { useCartStore } from "@/store/cart-store";
 import { merchant } from "@/config/merchant";
+import { US_STATES_AND_DC } from "@/config/us-states";
+
+const CONFIRMATION_STORAGE_KEY = "leangel-vonix-checkout-confirmation";
+const LEGACY_CONFIRMATION_STORAGE_KEY = "qns-checkout-confirmation";
 
 const initialFields: CheckoutFields = {
   email: "",
@@ -39,14 +43,15 @@ export function CheckoutForm() {
   const quote = lines.length ? createCheckoutQuote(lines) : null;
 
   useEffect(() => {
-    const stored = sessionStorage.getItem("qns-checkout-confirmation");
+    sessionStorage.removeItem(LEGACY_CONFIRMATION_STORAGE_KEY);
+    const stored = sessionStorage.getItem(CONFIRMATION_STORAGE_KEY);
     if (lines.length) {
-      if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
+      if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
       return;
     }
     const parsed = parseCheckoutConfirmation(stored);
     if (parsed) setConfirmation(parsed);
-    else if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
+    else if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
   }, [lines.length]);
 
   useEffect(() => {
@@ -73,7 +78,7 @@ export function CheckoutForm() {
     setSubmitError("");
     try {
       const result = await commerce.submitCheckout({ fields, lines, quote });
-      sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify(result));
+      sessionStorage.setItem(CONFIRMATION_STORAGE_KEY, JSON.stringify(result));
       clear();
       setConfirmation(result);
     } catch {
@@ -124,7 +129,7 @@ export function CheckoutForm() {
             <div><label htmlFor="checkout-lastName">Last name</label><input id="checkout-lastName" ref={(element) => { refs.current.lastName = element; }} autoComplete="family-name" {...fieldProps("lastName")} />{errorFor("lastName")}</div>
             <div className="wide"><label htmlFor="checkout-address">Address</label><input id="checkout-address" ref={(element) => { refs.current.address = element; }} autoComplete="street-address" {...fieldProps("address")} />{errorFor("address")}</div>
             <div><label htmlFor="checkout-city">City</label><input id="checkout-city" ref={(element) => { refs.current.city = element; }} autoComplete="address-level2" {...fieldProps("city")} />{errorFor("city")}</div>
-            <div><label htmlFor="checkout-region">State</label><select id="checkout-region" ref={(element) => { refs.current.region = element; }} autoComplete="address-level1" {...fieldProps("region")}><option value="">Select state</option><option value="CO">Colorado</option><option value="CA">California</option><option value="NY">New York</option></select>{errorFor("region")}</div>
+            <div><label htmlFor="checkout-region">State</label><select id="checkout-region" ref={(element) => { refs.current.region = element; }} autoComplete="address-level1" {...fieldProps("region")}><option value="">Select state</option>{US_STATES_AND_DC.map(([code, name]) => <option value={code} key={code}>{name}</option>)}</select>{errorFor("region")}</div>
             <div><label htmlFor="checkout-postalCode">ZIP code</label><input id="checkout-postalCode" ref={(element) => { refs.current.postalCode = element; }} inputMode="numeric" autoComplete="postal-code" {...fieldProps("postalCode")} />{errorFor("postalCode")}</div>
           </div>
         </fieldset>

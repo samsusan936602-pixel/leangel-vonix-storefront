@@ -30,7 +30,7 @@ export class LocalCommerceAdapter implements CommerceAdapter {
     const quote = createCheckoutQuote(lines);
     if (JSON.stringify(quote) !== JSON.stringify(input.quote)) throw new Error("Checkout quote is invalid");
     return {
-      id: `QNS-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+      id: `LVX-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
       createdAt: new Date().toISOString(),
       currencyCode: input.quote.currencyCode,
       total: input.quote.total,

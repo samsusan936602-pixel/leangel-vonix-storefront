@@ -56,6 +56,7 @@ export interface CatalogProduct extends Omit<Product, "availability" | "skillLev
 
 export interface CartLine {
   variantId: string;
+  sku: string;
   productHandle: string;
   title: string;
   variantTitle: string;

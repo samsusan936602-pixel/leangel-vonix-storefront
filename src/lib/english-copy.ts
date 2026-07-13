@@ -4,6 +4,7 @@ export interface EnglishCopyViolation {
 }
 
 const han = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/gu;
+const mojibake = /\uFFFD|(?:Ã.|Â.|â€.|ï¿½)/gu;
 const damagedTokens = ["璺?", "閳?", "鑴?", "婕?", "锟?"];
 
 export function findEnglishCopyViolations(value: string): EnglishCopyViolation[] {
@@ -21,6 +22,10 @@ export function findEnglishCopyViolations(value: string): EnglishCopyViolation[]
       }
       index = value.indexOf(token, index + token.length);
     }
+  }
+
+  for (const match of value.matchAll(mojibake)) {
+    violations.push({ token: match[0], index: match.index ?? 0 });
   }
 
   return violations.sort((a, b) => a.index - b.index);

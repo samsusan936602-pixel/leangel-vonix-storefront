@@ -25,4 +25,9 @@ describe("English visitor copy", () => {
     expect(() => assertEnglishVisitorCopy("English 锟?"))
       .toThrow(/Non-English or damaged visitor copy/);
   });
+
+  it.each(["broken \uFFFD text", "FranÃ§ais", "itâ€™s broken", "price Â£20"])(
+    "rejects replacement characters and common mojibake: %s",
+    (value) => expect(findEnglishCopyViolations(value)).not.toEqual([]),
+  );
 });

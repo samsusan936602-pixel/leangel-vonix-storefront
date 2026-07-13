@@ -19,6 +19,15 @@ interface CartState {
   clear: () => void;
 }
 
+const CART_STORAGE_KEY = "leangel-vonix-cart";
+const LEGACY_CART_STORAGE_KEY = "qns-cart";
+
+export function clearLegacyCartStorage(): void {
+  if (typeof localStorage !== "undefined") localStorage.removeItem(LEGACY_CART_STORAGE_KEY);
+}
+
+clearLegacyCartStorage();
+
 export function migrateCartPersistedState(_persisted: unknown, _version: number): { lines: CartLine[] } {
   return { lines: [] };
 }
@@ -38,6 +47,7 @@ export const useCartStore = create<CartState>()(persist((set, get) => ({
     if (product.availability !== "available" || !isPurchasableVariant(variant)) return false;
     const result = addCartItem(get().lines, {
       variantId: variant.id,
+      sku: variant.sku,
       productHandle: product.handle,
       title: product.title,
       variantTitle: variant.title,
@@ -58,7 +68,7 @@ export const useCartStore = create<CartState>()(persist((set, get) => ({
   clearMessage: () => set({ message: null }),
   clear: () => set({ lines: [], message: null }),
 }), {
-  name: "qns-cart",
+  name: CART_STORAGE_KEY,
   version: 2,
   migrate: migrateCartPersistedState,
   partialize: (state) => ({ lines: state.lines }),

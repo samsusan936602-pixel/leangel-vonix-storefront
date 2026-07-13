@@ -6,6 +6,7 @@ import { useCartStore } from "@/store/cart-store";
 
 const line = {
   variantId: "v-1",
+  sku: "STARTER-SAGE",
   productHandle: "starter",
   title: "Starter kit",
   variantTitle: "Sage",

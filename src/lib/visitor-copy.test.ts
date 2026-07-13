@@ -57,6 +57,7 @@ describe("visitor copy", () => {
     useCartStore.setState({
       lines: [{
         variantId: "english-option",
+        sku: baseVariant.sku,
         productHandle: meaningfulProduct.handle,
         title: meaningfulProduct.title,
         variantTitle: "Ocean blue",
@@ -85,7 +86,13 @@ describe("visitor copy", () => {
       ...policies,
     ));
 
-    assertEnglishVisitorCopy(container.textContent ?? "");
+    const visitorValues = [
+      container.textContent ?? "",
+      ...Array.from(container.querySelectorAll("[aria-label], [alt], [title], [placeholder]"), (node) =>
+        ["aria-label", "alt", "title", "placeholder"].map((attribute) => node.getAttribute(attribute) ?? "").join(" ")),
+      JSON.stringify(metadata),
+    ];
+    visitorValues.forEach(assertEnglishVisitorCopy);
   });
 
   it("uses LEANGEL VONIX branding and omits the old public brand", () => {
@@ -96,6 +103,7 @@ describe("visitor copy", () => {
       default: "LEANGEL VONIX | Creative Projects for Adults",
       template: "%s | LEANGEL VONIX",
     });
+    expect(JSON.stringify(metadata)).not.toMatch(/QNS/i);
   });
 
   it("does not render internal or unsupported language on primary visitor surfaces", () => {
@@ -130,17 +138,49 @@ describe("visitor copy", () => {
       "Legal",
       "Company",
     ]);
-    expect(screen.getByRole("link", { name: "Crochet" })).toHaveAttribute("href", "/shop/crochet");
-    expect(screen.getByRole("link", { name: "Shipping Policy" })).toHaveAttribute("href", "/policies/shipping");
-    expect(screen.getByRole("link", { name: "Returns and Refunds" })).toHaveAttribute("href", "/policies/refund");
-    expect(screen.getByRole("link", { name: "About LEANGEL VONIX" })).toHaveAttribute("href", "/about");
+    const groups = Array.from(container.querySelectorAll("nav.footer-group"));
+    expect(groups.map((group) => ({
+      heading: group.querySelector("h3")?.textContent,
+      links: Array.from(group.querySelectorAll("a"), (link) => link.textContent),
+    }))).toEqual([
+      { heading: "Shop", links: ["All Products", "Crochet", "Embroidery", "Painting", "Clay Craft", "Bookbinding"] },
+      { heading: "Customer Care", links: ["Contact", "Frequently Asked Questions", "Shipping Policy", "Returns and Refunds", "Accessibility Statement"] },
+      { heading: "Legal", links: ["Privacy Policy", "Terms of Use"] },
+      { heading: "Company", links: ["About LEANGEL VONIX", "654-654-9889"] },
+    ]);
     const legal = screen.getByRole("navigation", { name: "Legal" });
     expect(within(legal).getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/policies/privacy");
     expect(within(legal).getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/policies/terms");
     const company = screen.getByRole("navigation", { name: "Company" });
     expect(within(company).queryByRole("link", { name: /privacy policy|terms of use/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    expect(within(company).getByText("LEANGEL VONIX INC")).toBeInTheDocument();
+    expect(within(company).getByText("909 Nocturne Dr, Salt Lake City, UT 84116, United States")).toBeInTheDocument();
+    expect(within(company).getByText("Serving the United States.")).toBeInTheDocument();
+    expect(container.querySelectorAll(".footer-group")).toHaveLength(4);
     expect(screen.queryByText(/email|support hours/i)).not.toBeInTheDocument();
+  });
+
+  it("lists the complete phone-only Contact topics and caller preparation", () => {
+    const { container } = render(React.createElement(ContactPage));
+    expect(Array.from(container.querySelectorAll(".contact-topics li"), (item) => item.textContent)).toEqual([
+      "Product questions",
+      "Order questions",
+      "Return requests",
+      "Damaged, defective, or incorrect items",
+      "Privacy requests",
+      "Accessibility feedback",
+    ]);
+    expect(container).toHaveTextContent(/have relevant order or product details available/i);
+    expect(container.textContent).not.toMatch(/email|form|hours|response time|written/i);
+  });
+
+  it("describes accessibility support without overclaiming", () => {
+    const { container } = render(React.createElement(AccessibilityPage));
+    for (const requirement of [/zoom/i, /reflow/i, /error feedback/i, /alternative text|alt text/i, /device.*browser/i]) {
+      expect(container.textContent).toMatch(requirement);
+    }
+    expect(container.textContent).not.toMatch(/certified|guaranteed response|within \d+ (?:hours|days)/i);
   });
 
   it.each([

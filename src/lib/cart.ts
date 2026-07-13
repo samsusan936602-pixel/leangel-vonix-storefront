@@ -16,6 +16,7 @@ function parseCartLines(value: unknown): CartLine[] {
   return value.filter((line): line is CartLine => Boolean(
     line && typeof line === "object" &&
     typeof line.variantId === "string" &&
+    typeof line.sku === "string" && line.sku.length > 0 &&
     typeof line.productHandle === "string" &&
     typeof line.title === "string" &&
     typeof line.variantTitle === "string" &&
@@ -37,7 +38,7 @@ export function reconcileCartLines(value: unknown, products: Product[]): CartLin
     const product = products.find((entry) => entry.handle === line.productHandle);
     const variant = product?.variants.find((entry) => entry.id === line.variantId);
     if (!product || product.availability !== "available" || !isPurchasableVariant(variant)) return [];
-    return [{ variantId: variant.id, productHandle: product.handle, title: product.title,
+    return [{ variantId: variant.id, sku: variant.sku, productHandle: product.handle, title: product.title,
       variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode,
       image: product.image, quantity: line.quantity }];
   });
