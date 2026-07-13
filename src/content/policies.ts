@@ -12,7 +12,7 @@ const customerReturnShipping = merchant.changeOfMindReturnShipping === "customer
   ? "The customer is responsible for return shipping for a change-of-mind return."
   : "The merchant is responsible for return shipping for a change-of-mind return.";
 const merchantErrorShipping = merchant.merchantErrorReturnShipping === "merchant"
-  ? `${merchant.legalName} will cover reasonable return shipping for a verified damaged, defective, or incorrect item.`
+  ? `${merchant.legalName} will cover return shipping for a verified damaged, defective, or incorrect item.`
   : "The customer is responsible for return shipping for a damaged, defective, or incorrect item.";
 
 export const policyContent: Record<PolicyKey, PolicyPageContent> = {
@@ -23,9 +23,13 @@ export const policyContent: Record<PolicyKey, PolicyPageContent> = {
     sections: [
       { heading: "Information used on this site", paragraphs: [
         "You can browse the collection without creating an account. The site stores cart selections in your browser on your device so they can remain available as you move between pages.",
-        "The current site does not provide account, newsletter, contact, checkout, or privacy-request forms and does not collect payment information or process payments.",
+        "The checkout form accepts an email address and delivery address. Entered values are held in browser component state during the current page session.",
+        "Submitting the form creates only a local browser-session confirmation. Confirmation metadata is stored in sessionStorage for that browser tab; the entered email and delivery address are not included in that confirmation metadata.",
       ] },
       { heading: "Sharing and retention", paragraphs: ["No external analytics, advertising, account, checkout, or payment services are connected to the current site. Cart selections remain in the browser on your device until you clear them through the site or your browser storage controls."] },
+      { heading: "No external checkout processing", paragraphs: [
+        "The current checkout does not transmit entered values to a server. It does not create an external order, process a payment, send an email, or begin fulfillment.",
+      ] },
       { heading: "Colorado privacy rights", paragraphs: [
         `Where Colorado law applies, Colorado residents may contact ${merchant.legalName} to ask about applicable rights concerning personal data. Because the current site does not provide an online request form, call ${merchant.phone} or write to ${address}. We may need information sufficient to understand and verify a request.`,
         "Rights and exceptions depend on the circumstances and applicable law. This policy does not provide legal advice.",
