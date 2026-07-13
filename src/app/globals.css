@@ -34,3 +34,4 @@
 
 /* Verified product variants */
 .variant-options{display:grid;gap:14px;margin:24px 0}.variant-option-groups{display:flex;flex-wrap:wrap;gap:12px 24px;color:#6f6a62;font-size:11px}.variant-option-groups span{display:flex;gap:7px}.variant-option-groups strong{color:var(--forest);text-transform:uppercase;letter-spacing:.07em}.variant-option-list{display:flex;flex-wrap:wrap;gap:10px}.variant-choice{min-height:44px;cursor:pointer}.variant-choice[aria-pressed="true"]{border-color:var(--forest);background:var(--parchment)}.variant-choice:disabled{cursor:not-allowed;opacity:.5}.variant-choice:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
+.variant-sku{display:flex;gap:8px;color:#6f6a62;font-size:11px}.variant-sku strong{color:var(--forest);letter-spacing:.08em}

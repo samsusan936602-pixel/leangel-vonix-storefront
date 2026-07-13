@@ -99,19 +99,30 @@ describe("visitor-safe product presentation", () => {
   it("selects a verified complete variant and keeps unavailable combinations visible", () => {
     const base = catalog[0].variants[0];
     const product = { ...catalog[0], variants: [
-      { ...base, id: "small-sage", title: "Small / Sage", selectedOptions: { Size: "Small", Color: "Sage" }, availableForSale: true },
-      { ...base, id: "large-sage", title: "Large / Sage", selectedOptions: { Size: "Large", Color: "Sage" }, price: { amount: 48, currencyCode: "USD" }, availableForSale: true },
-      { ...base, id: "small-clay", title: "Small / Clay", selectedOptions: { Size: "Small", Color: "Clay" }, availableForSale: false },
+      { ...base, id: "small-sage", sku: "SMALL-SAGE-SKU", title: "Default", selectedOptions: { Size: "Small", Color: "Sage" }, availableForSale: true },
+      { ...base, id: "large-sage", sku: "LARGE-SAGE-SKU", title: "Default", selectedOptions: { Size: "Large", Color: "Sage" }, price: { amount: 48, currencyCode: "USD" }, availableForSale: true },
+      { ...base, id: "small-clay", sku: "SMALL-CLAY-SKU", title: "Default", selectedOptions: { Size: "Small", Color: "Clay" }, availableForSale: false },
     ] };
     useCartStore.setState({ lines: [], open: false, message: null });
 
     render(<ProductDetail product={product} />);
     expect(screen.getByRole("group", { name: "Options" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /small \/ clay/i })).toBeDisabled();
+    expect(screen.getByText("SMALL-SAGE-SKU")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /large \/ sage/i }));
     expect(screen.getByText("$48.00")).toBeInTheDocument();
+    expect(screen.getByText("LARGE-SAGE-SKU")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /add to cart/i }));
-    expect(useCartStore.getState().lines[0].variantId).toBe("large-sage");
+    expect(useCartStore.getState().lines[0]).toEqual({
+      variantId: "large-sage",
+      productHandle: product.handle,
+      title: product.title,
+      variantTitle: "Default",
+      price: 48,
+      currencyCode: "USD",
+      image: product.image,
+      quantity: 1,
+    });
   });
 
   it("does not show an options selector for a single Default variant", () => {
@@ -123,5 +134,19 @@ describe("visitor-safe product presentation", () => {
 
     render(<ProductDetail product={product} />);
     expect(screen.queryByRole("group", { name: "Options" })).not.toBeInTheDocument();
+  });
+
+  it("shows the selected canonical SKU and updates it with the variant", () => {
+    const base = catalog[0].variants[0];
+    const product = { ...catalog[0], variants: [
+      { ...base, id: "small", sku: "SMALL-SKU", title: "Small" },
+      { ...base, id: "large", sku: "LARGE-SKU", title: "Large" },
+    ] };
+
+    render(<ProductDetail product={product} />);
+    expect(screen.getByText("SMALL-SKU")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Large" }));
+    expect(screen.getByText("LARGE-SKU")).toBeInTheDocument();
+    expect(screen.queryByText("SMALL-SKU")).not.toBeInTheDocument();
   });
 });

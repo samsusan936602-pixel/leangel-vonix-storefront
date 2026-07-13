@@ -75,6 +75,13 @@ export function getVerifiedOptionGroups(product: Product): VerifiedOptionGroup[]
   })).filter((group) => group.values.length > 0);
 }
 
+export function getVerifiedVariantLabel(variant: ProductVariant): string {
+  const selectedValues = Object.values(variant.selectedOptions).filter(Boolean);
+  return selectedValues.length > 0
+    ? selectedValues.join(" / ")
+    : variant.title.trim() || variant.sku;
+}
+
 export function getCatalogCurrencies(products: Product[]): string[] {
   return [...new Set(products.flatMap((product) =>
     product.variants.filter(isPurchasableVariant).map((variant) => variant.price.currencyCode),

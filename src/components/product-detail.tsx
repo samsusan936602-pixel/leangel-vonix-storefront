@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "@phosphor-icons/react";
-import { getDefaultPurchasableVariant, getVerifiedOptionGroups, isPurchasableVariant } from "@/lib/catalog-public";
+import { getDefaultPurchasableVariant, getVerifiedOptionGroups, getVerifiedVariantLabel, isPurchasableVariant } from "@/lib/catalog-public";
 import type { Product } from "@/lib/types";
 import { useCartStore } from "@/store/cart-store";
 
@@ -33,6 +33,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <p className="eyebrow">{product.categoryLabel}{hasSkill && ` · ${product.skillLevel?.replace("-", " ")}`}</p>
         <h1>{product.title}</h1>
         <p className="detail-price">{price}</p>
+        {variant && <p className="variant-sku"><strong>SKU</strong><span>{variant.sku}</span></p>}
         {product.tagline && <p className="tagline">{product.tagline}</p>}
         {(hasSkill || hasTime) && <div className="detail-facts">
           {hasSkill && <span><strong>Skill level</strong>{product.skillLevel?.replace("-", " ")}</span>}
@@ -51,7 +52,7 @@ export function ProductDetail({ product }: { product: Product }) {
               aria-pressed={option.id === variant?.id}
               disabled={!isPurchasableVariant(option) || product.availability !== "available"}
               onClick={() => setSelectedId(option.id)}
-            >{option.id === variant?.id && <Check aria-hidden="true" />} {option.title}</button>)}
+            >{option.id === variant?.id && <Check aria-hidden="true" />} {getVerifiedVariantLabel(option)}</button>)}
           </div>
         </fieldset>}
         <div className="buy-row">
