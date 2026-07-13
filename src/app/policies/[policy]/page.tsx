@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { merchant } from "@/config/merchant";
 
 const policies = {
   privacy: {
@@ -12,7 +13,7 @@ const policies = {
   },
   terms: {
     title: "Site Information",
-    intro: "General information about using Quiet Nature Studio.",
+    intro: `General information about using ${merchant.brandName}.`,
     sections: [
       ["Using the site", "Browse project pages, use collection filters, and keep selected projects in your cart."],
       ["Catalog details", "Project pages present the descriptions, images, and catalog details currently available on the site."],

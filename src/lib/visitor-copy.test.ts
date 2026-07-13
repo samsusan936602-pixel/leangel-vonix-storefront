@@ -2,6 +2,8 @@ import { cleanup, render, screen } from "@testing-library/react";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
+import AboutPage from "@/app/about/page";
+import { metadata } from "@/app/layout";
 import FAQPage from "@/app/faq/page";
 import AccountPage from "@/app/account/page";
 import ForgotPasswordPage from "@/app/forgot-password/page";
@@ -15,6 +17,11 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ShopGrid } from "@/components/shop-grid";
 import { catalog } from "./catalog";
+
+vi.mock("next/font/google", () => ({
+  Cormorant_Garamond: () => ({ variable: "--font-display" }),
+  Manrope: () => ({ variable: "--font-sans" }),
+}));
 
 vi.mock("@/components/reveal", async () => {
   const { createElement } = await import("react");
@@ -40,7 +47,10 @@ describe("visitor copy", () => {
     const { container } = render(React.createElement(React.Fragment, null, React.createElement(Header), React.createElement(Footer)));
     expect(container).toHaveTextContent("LEANGEL VONIX");
     expect(container.textContent).not.toMatch(/Quiet Nature/i);
-    expect(document.title).not.toMatch(/Quiet Nature/i);
+    expect(metadata.title).toEqual({
+      default: "LEANGEL VONIX | Creative Projects for Adults",
+      template: "%s | LEANGEL VONIX",
+    });
   });
 
   it("does not render internal or unsupported language on primary visitor surfaces", () => {
@@ -75,11 +85,13 @@ describe("visitor copy", () => {
     ["FAQ", React.createElement(FAQPage)],
     ["accessibility", React.createElement(AccessibilityPage)],
     ["cart", React.createElement(CartPage)],
+    ["about", React.createElement(AboutPage)],
   ])("keeps the directly accessible %s surface neutral and non-interactive", (_name, page) => {
     const { container } = render(page);
     expect(container.textContent).not.toMatch(forbidden);
     expect(container.querySelector("form")).not.toBeInTheDocument();
     expect(container.textContent).not.toMatch(/before launch|backend|taxes calculated/i);
+    expect(container.textContent).not.toMatch(/Quiet Nature/i);
   });
 
   it("describes only filters supported by the current collection", () => {
@@ -93,5 +105,6 @@ describe("visitor copy", () => {
     const { container } = render(page);
     expect(container.textContent).not.toMatch(forbidden);
     expect(container.textContent).not.toMatch(/processing time|return(?:ed)? within 30 days|insert the|before launch|when connected|live (?:site|service|policy|checkout|order)/i);
+    expect(container.textContent).not.toMatch(/Quiet Nature/i);
   });
 });
