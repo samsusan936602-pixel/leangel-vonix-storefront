@@ -178,3 +178,22 @@ Production storefront frontend result: passed local frontend browser QA.
 - Internal gate: legal counsel and operational owners must still review and approve merchant facts, service area, shipping estimate language, return rules, privacy disclosures, terms, accessibility statement, and support operations before launch.
 
 LEANGEL VONIX brand/variants/policies result: passed local browser and evidence review, subject to legal and operational approval.
+
+### Full-page evidence and assertion hardening follow-up - 2026-07-13
+
+- Customer-care/legal and product evidence was recaptured with complete document framing. The legacy `1440x1000` filenames are retained for continuity, but the accepted pixel sizes are Contact 1440x1293, Shipping 1440x1982, Returns 1440x2002, Privacy 1440x2235, Terms 1440x1945, Accessibility 1440x1608, Product 1440x1847, verified variant 1440x1847, and Checkout 1440x1563.
+- Every reviewed Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility main-content surface now receives a line-aware rejection of label-only `Email:` and `Support hours:` fields; the same rejection also runs against the full body and footer.
+- Merchant facts are asserted once each through route-specific semantic fields, with exact legal name, address, phone text, and normalized telephone `href`. Duplicate or conflicting values in those reviewed fields fail the browser test. Contact exposes its centralized address through the explicit `data-merchant-address` field hook.
+- Shop capture waits for at least four product images and requires exactly the first four to be complete with positive natural width and height. The generic visible-image health gate now polls for at most five seconds and reports the failing route, image URL, alt text, completion state, and natural dimensions instead of racing a valid lazy load.
+- Chromium's full-page compositor can paint the negatively positioned, unfocused skip link. Checkout first proves the link is unfocused at `top: -50px`, then applies a screenshot-only visibility rule to that unfocused link so the accepted full-document capture represents its actual hidden state.
+- Exact local PowerShell browser command used (the npm-cache hash and Node installation path are machine-specific):
+
+```powershell
+$env:QA_BASE_URL='http://localhost:4173'
+$env:NODE_PATH='C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules'
+& 'D:\Program Files\nodejs\node.exe' 'C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules\@playwright\test\cli.js' test qa/production-storefront.spec.js --workers=1
+```
+
+  Portable bootstrap: `npm install --no-save --package-lock=false @playwright/test`, `npx playwright install chromium`, set `QA_BASE_URL`, then run `npx playwright test qa/production-storefront.spec.js --workers=1`.
+
+- TDD browser evidence: the route-specific merchant selector first failed RED on Contact because no address field hook existed; the stricter image-health run later reproduced RED on a late visible image. The semantic hook and bounded readiness polling produced GREEN focused desktop runs before the final complete 3/3 run.

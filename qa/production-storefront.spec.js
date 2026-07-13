@@ -4,7 +4,12 @@ const baseURL = process.env.QA_BASE_URL || "http://localhost:3001";
 const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved|before launch|backend|taxes calculated/i;
 const oldBrand = /Quiet Nature/i;
 const nonEnglish = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]|(?:\u00E2\u20AC|\u00C3.|\u00EF\u00BF\u00BD|\uFFFD)/;
-const merchantFacts = ["LEANGEL VONIX INC", "909 Nocturne Dr, Salt Lake City, UT 84116, United States", "654-654-9889"];
+const merchant = {
+  legalName: "LEANGEL VONIX INC",
+  address: "909 Nocturne Dr, Salt Lake City, UT 84116, United States",
+  phone: "654-654-9889",
+  phoneHref: "tel:+16546549889",
+};
 const footerRoutes = [
   ["All Kits", "/shop"], ["Crochet", "/shop/crochet"], ["Embroidery", "/shop/embroidery"],
   ["Painting", "/shop/painting"], ["Clay Craft", "/shop/clay"], ["Bookbinding", "/shop/bookbinding"],
@@ -13,13 +18,14 @@ const footerRoutes = [
   ["About LEANGEL VONIX", "/about"], ["Contact Us", "/contact"],
 ];
 const reviewRoutes = [
-  ["/contact", "How can we help?", "production-contact-1440x1000.png"],
-  ["/faq", "Frequently asked questions"], ["/policies/shipping", "Shipping Policy", "production-shipping-1440x1000.png"],
-  ["/policies/refund", "Returns and Refunds", "production-returns-1440x1000.png"],
-  ["/policies/privacy", "Privacy Policy", "production-privacy-1440x1000.png"],
-  ["/policies/terms", "Terms of Use", "production-terms-1440x1000.png"],
-  ["/accessibility", "Accessibility statement", "production-accessibility-1440x1000.png"],
-  ["/about", "Make room for making."],
+  { route: "/contact", heading: "How can we help?", screenshot: "production-contact-1440x1000.png", factSelectors: [".merchant-details strong", ".merchant-details [data-merchant-address]", 'a[href^="tel:"]'] },
+  { route: "/faq", heading: "Frequently asked questions", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
+  { route: "/policies/shipping", heading: "Shipping Policy", screenshot: "production-shipping-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
+  { route: "/policies/refund", heading: "Returns and Refunds", screenshot: "production-returns-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
+  { route: "/policies/privacy", heading: "Privacy Policy", screenshot: "production-privacy-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
+  { route: "/policies/terms", heading: "Terms of Use", screenshot: "production-terms-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
+  { route: "/accessibility", heading: "Accessibility statement", screenshot: "production-accessibility-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
+  { route: "/about", heading: "Make room for making.", factSelectors: [".about-company > h2", ".about-company > p:nth-of-type(2)", '.about-company > a[href^="tel:"]'] },
 ];
 test.setTimeout(120_000);
 
@@ -30,6 +36,26 @@ function runtimeErrors(page) {
   return errors;
 }
 
+async function assertNoBlankSupportFields(locator) {
+  const lines = (await locator.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  expect(lines.some((line) => /^(?:(?:support )?email|support hours):?$/i.test(line))).toBe(false);
+}
+
+async function assertExactMerchantFacts(page, routeContent, selectors) {
+  const expected = [merchant.legalName, merchant.address, merchant.phone];
+  for (let index = 0; index < selectors.length; index += 1) {
+    const field = routeContent.locator(selectors[index]);
+    await expect(field).toHaveCount(1);
+    await expect(field).toHaveText(expected[index]);
+  }
+  const phoneLinks = routeContent.locator('a[href^="tel:"]');
+  await expect(phoneLinks).toHaveCount(1);
+  await expect(phoneLinks).toHaveAttribute("href", merchant.phoneHref);
+  for (const fact of expected) await expect(routeContent.getByText(fact, { exact: true })).toHaveCount(1);
+  await assertNoBlankSupportFields(routeContent);
+  await assertNoBlankSupportFields(page.locator("body"));
+}
+
 async function assertPageHealth(page) {
   await expect(page.locator("body")).not.toContainText(forbidden);
   await expect(page.locator("body")).not.toContainText(oldBrand);
@@ -37,13 +63,27 @@ async function assertPageHealth(page) {
   expect(visibleText).not.toMatch(nonEnglish);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
-  const images = await page.locator("img:visible").evaluateAll((nodes) => nodes
-    .filter((image) => {
-      const bounds = image.getBoundingClientRect();
-      return bounds.bottom > 0 && bounds.top < window.innerHeight;
-    })
-    .map((image) => ({ complete: image.complete, width: image.naturalWidth, height: image.naturalHeight })));
-  expect(images.every((image) => image.complete && image.width > 0 && image.height > 0)).toBe(true);
+  let visibleImages = [];
+  try {
+    await expect.poll(async () => {
+      visibleImages = await page.locator("img:visible").evaluateAll((nodes) => nodes
+        .filter((image) => {
+          const bounds = image.getBoundingClientRect();
+          return bounds.bottom > 0 && bounds.top < window.innerHeight;
+        })
+        .map((image) => ({
+          src: image.currentSrc || image.src,
+          alt: image.alt,
+          complete: image.complete,
+          width: image.naturalWidth,
+          height: image.naturalHeight,
+        })));
+      return visibleImages.every((image) => image.complete && image.width > 0 && image.height > 0);
+    }, { message: `visible images should load on ${page.url()}`, timeout: 5_000 }).toBe(true);
+  } catch (error) {
+    const failedImages = visibleImages.filter((image) => !image.complete || image.width <= 0 || image.height <= 0);
+    throw new Error(`Visible images failed to load on ${page.url()}: ${JSON.stringify(failedImages)}\n${error.message}`);
+  }
 }
 
 async function assertBrandAndFooter(page) {
@@ -52,8 +92,7 @@ async function assertBrandAndFooter(page) {
   await expect(footer).toContainText("LEANGEL VONIX");
   await expect(page.locator("header")).not.toContainText(oldBrand);
   await expect(footer).not.toContainText(oldBrand);
-  const footerLines = (await footer.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  expect(footerLines.some((line) => /^(?:support )?(?:email|hours):?$/i.test(line))).toBe(false);
+  await assertNoBlankSupportFields(footer);
 }
 
 async function expectHorizontalBounds(page, locator) {
@@ -120,15 +159,15 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
     await assertPageHealth(page);
   }
 
-  for (const [route, heading, screenshot] of reviewRoutes) {
+  for (const { route, heading, screenshot, factSelectors } of reviewRoutes) {
     const response = await page.goto(`${baseURL}${route}`, { waitUntil: "networkidle" });
     expect(response?.status()).toBeLessThan(400);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
     const routeContent = page.locator("#main > :first-child");
-    for (const fact of merchantFacts) await expect(routeContent).toContainText(fact);
+    await assertExactMerchantFacts(page, routeContent, factSelectors);
     await assertBrandAndFooter(page);
     await assertPageHealth(page);
-    if (screenshot) await page.screenshot({ path: `qa/screenshots/${screenshot}` });
+    if (screenshot) await page.screenshot({ path: `qa/screenshots/${screenshot}`, fullPage: true });
   }
 
   await page.goto(`${baseURL}/shop?category=bookbinding`, { waitUntil: "networkidle" });
@@ -148,16 +187,18 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await expect(unavailableCard).toContainText("Unavailable");
   await expect(unavailableCard.getByRole("button", { name: /quick add/i })).toHaveCount(0);
   await assertPageHealth(page);
-  await expect.poll(() => page.locator(".product-card img").evaluateAll((images) =>
-    images.slice(0, 4).every((image) => image.complete && image.naturalWidth > 0),
-  )).toBe(true);
+  const productImages = page.locator(".product-card img");
+  await expect.poll(() => productImages.count()).toBeGreaterThanOrEqual(4);
+  await expect.poll(() => productImages.evaluateAll((images) => images.slice(0, 4)
+    .map((image) => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0)))
+    .toEqual([true, true, true, true]);
   await page.waitForTimeout(250);
   await page.screenshot({ path: "qa/screenshots/production-shop-1440x1000.png" });
 
   const productHref = await page.locator(".product-card a").first().getAttribute("href");
   await page.goto(`${baseURL}${productHref}`, { waitUntil: "networkidle" });
   await assertPageHealth(page);
-  await page.screenshot({ path: "qa/screenshots/production-product-1440x1000.png" });
+  await page.screenshot({ path: "qa/screenshots/production-product-1440x1000.png", fullPage: true });
 
   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /quick add/i }).first().click();
@@ -171,7 +212,15 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await assertPageHealth(page);
   await placeOrder.scrollIntoViewIfNeeded();
   await expectWithinViewport(page, placeOrder);
-  await page.screenshot({ path: "qa/screenshots/production-checkout-1440x1000.png" });
+  await page.locator(".brand").focus();
+  await expect(page.locator(".skip-link")).not.toBeFocused();
+  await expect.poll(() => page.locator(".skip-link").evaluate((link) => getComputedStyle(link).top)).toBe("-50px");
+  await page.screenshot({
+    path: "qa/screenshots/production-checkout-1440x1000.png",
+    fullPage: true,
+    // Chromium can composite a negatively positioned fixed link into full-page captures.
+    style: ".skip-link:not(:focus) { visibility: hidden !important; }",
+  });
 
   await placeOrder.click();
   await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();

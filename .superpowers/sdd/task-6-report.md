@@ -73,3 +73,45 @@ All accepted files were opened and inspected at original resolution. They contai
 - Legal counsel and operational owners must review and approve merchant identity, service area, support operations, shipping estimate language, return rules, privacy disclosures, Terms of Use, and Accessibility Statement before launch.
 - Checkout and confirmation remain browser-local; no external payment, order, email, inventory, shipment, or fulfillment side effect was tested or claimed.
 - Catalog image/source permissions remain governed by the existing license audit and are outside this browser-QA task.
+
+## Follow-up: complete framing and deterministic assertions
+
+- Recaptured all cited customer-care/legal, product, verified-variant, and checkout evidence with complete document framing. Legacy `1440x1000` names remain stable, while accepted image heights range from 1293 to 2235 pixels: Contact 1293, Shipping 1982, Returns 2002, Privacy 2235, Terms 1945, Accessibility 1608, Product 1847, verified variant 1847, and Checkout 1563.
+- Applied line-aware blank `Email:` / `Support hours:` rejection to the route main content and full body on Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility, as well as the shared footer.
+- Strengthened merchant verification with exact route-specific field selectors, exact single occurrences of legal name/address/phone, a single normalized telephone link, and duplicate/conflict rejection. Added `data-merchant-address` to the Contact address field to make the semantic scope explicit.
+- Shop now proves at least four product images exist, then waits for and verifies exactly the first four as complete with positive natural dimensions. Generic in-viewport image health uses a bounded five-second readiness poll; failure output includes route, source URL, alt text, completion state, and natural dimensions.
+- Checkout verifies the skip link is unfocused and positioned at `top: -50px`; a screenshot-only rule hides that unfocused off-canvas link to avoid Chromium full-page compositing it into evidence. The resulting 1440x1563 capture contains the entire checkout and footer.
+
+### Exact local Playwright invocation used
+
+The following command is reproducible on this workstation while the shown npm-cache runner remains present; the cache hash and Node installation path are machine-specific.
+
+```powershell
+$env:QA_BASE_URL='http://localhost:4173'
+$env:NODE_PATH='C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules'
+& 'D:\Program Files\nodejs\node.exe' 'C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules\@playwright\test\cli.js' test qa/production-storefront.spec.js --workers=1
+```
+
+Portable bootstrap for another workstation (downloads the runner into local `node_modules` without changing the lockfile):
+
+```powershell
+npm install --no-save --package-lock=false @playwright/test
+npx playwright install chromium
+$env:QA_BASE_URL='http://localhost:4173'
+npx playwright test qa/production-storefront.spec.js --workers=1
+```
+
+### RED/GREEN evidence
+
+- RED: Contact expected `.merchant-details [data-merchant-address]` exactly once and found zero before the semantic address hook was added.
+- RED: a later desktop run reached the generic image-health check before one visible lazy image had positive natural dimensions, demonstrating the immediate assertion race.
+- GREEN: after the semantic hook and bounded image readiness poll, the focused desktop journey passed and produced the accepted complete captures. The exact one-worker invocation passed 3/3 (desktop, mobile, and reduced-motion scenarios).
+
+### Follow-up final gate
+
+- `npm test`: 14 files, 131/131 tests passed.
+- `npm run typecheck`: exit 0.
+- `npm run build`: exit 0; 126/126 static pages generated and exported.
+- `git diff --check`: exit 0.
+- Original-resolution visual inspection accepted every changed capture. A multi-image preview briefly rendered black regions in the synthetic variant display, but an isolated original-resolution decode plus direct PNG pixel sampling confirmed the stored file was intact.
+- A first 3/3 attempt encountered a transient Windows PNG overwrite error on the Privacy screenshot; the unchanged exact command then passed all three scenarios. The earlier immediate image assertion race is fixed by bounded readiness polling, not by accepting a retry-only pass.
