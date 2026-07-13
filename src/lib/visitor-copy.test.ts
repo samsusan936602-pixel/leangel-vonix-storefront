@@ -188,4 +188,32 @@ describe("visitor copy", () => {
     expect(container.textContent).not.toMatch(/processing time|return(?:ed)? within 30 days|insert the|before launch|when connected|live (?:site|service|policy|checkout|order)/i);
     expect(container.textContent).not.toMatch(/Quiet Nature/i);
   });
+
+  it.each([
+    ["privacy", "Privacy Policy"],
+    ["terms", "Terms of Use"],
+    ["shipping", "Shipping Policy"],
+    ["refund", "Returns and Refunds"],
+  ])("renders the complete %s policy", async (policy, heading) => {
+    const page = await PolicyPage({ params: Promise.resolve({ policy }) });
+    const { container } = render(page);
+
+    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+    expect(container).toHaveTextContent("Effective July 13, 2026");
+    expect(container).toHaveTextContent("LEANGEL VONIX INC");
+    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
+    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    assertEnglishVisitorCopy(container.textContent ?? "");
+  });
+
+  it.each([
+    ["FAQ", React.createElement(FAQPage), "Frequently asked questions"],
+    ["accessibility", React.createElement(AccessibilityPage), "Accessibility statement"],
+  ])("renders complete %s customer information", (_name, page, heading) => {
+    const { container } = render(page);
+    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
+    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    assertEnglishVisitorCopy(container.textContent ?? "");
+  });
 });
