@@ -49,6 +49,10 @@ export function CheckoutForm() {
     else if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
   }, [lines.length]);
 
+  useEffect(() => {
+    if (submitError) submitErrorRef.current?.focus();
+  }, [submitError]);
+
   const updateField = (field: keyof CheckoutFields, value: string) => {
     setFields((current) => ({ ...current, [field]: value }));
   };
@@ -74,7 +78,6 @@ export function CheckoutForm() {
       setConfirmation(result);
     } catch {
       setSubmitError("We couldn't confirm your order. Please review your details and try again.");
-      requestAnimationFrame(() => submitErrorRef.current?.focus());
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);

@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
+import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout, type CheckoutFields } from "@/lib/checkout";
+import type { CartLine } from "@/lib/types";
 import { faqContent, policyContent } from "./policies";
 
 const rendered = JSON.stringify({ policyContent, faqContent });
+const checkoutLine = (price: number): CartLine => ({
+  variantId: "policy-contract",
+  productHandle: "policy-contract",
+  title: "Policy contract",
+  variantTitle: "Default",
+  price,
+  currencyCode: "USD",
+  image: "/policy-contract.jpg",
+  quantity: 1,
+});
 
 describe("public policy content", () => {
   it("uses consistent verified merchant facts", () => {
@@ -32,6 +44,35 @@ describe("public policy content", () => {
     expect(privacy).toMatch(/does not.*payment/i);
     expect(privacy).toMatch(/does not.*email.*fulfillment/i);
     expect(privacy).not.toMatch(/does not provide.*checkout.*form/i);
+  });
+
+  it("keeps privacy and shipping claims linked to actual checkout behavior", () => {
+    const emptyFields: CheckoutFields = { email: "", firstName: "", lastName: "", address: "", city: "", region: "", postalCode: "" };
+    const requiredCheckoutFields = Object.keys(validateCheckout(emptyFields));
+    const confirmation = parseCheckoutConfirmation(JSON.stringify({
+      id: "QNS-ABCD1234",
+      createdAt: "2026-07-13T00:00:00.000Z",
+      currencyCode: "USD",
+      total: 20,
+      itemCount: 1,
+    }));
+    const paidEstimate = createCheckoutQuote([checkoutLine(1)]).shipping;
+    const freeAt = Array.from({ length: 200 }, (_, index) => index + 1)
+      .find((subtotal) => createCheckoutQuote([checkoutLine(subtotal)]).shipping === 0);
+    const privacy = JSON.stringify(policyContent.privacy);
+    const shipping = JSON.stringify(policyContent.shipping);
+
+    expect(requiredCheckoutFields).toEqual(expect.arrayContaining(["email", "address", "city", "region", "postalCode"]));
+    expect(privacy).toMatch(/email address.*delivery address/i);
+    expect(confirmation).not.toBeNull();
+    expect(Object.keys(confirmation ?? {})).not.toEqual(expect.arrayContaining(["email", "address"]));
+    expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
+    expect(shipping).toContain(`$${paidEstimate.toFixed(2)}`);
+    expect(freeAt).toBeDefined();
+    expect(shipping).toContain(`$${freeAt}`);
+    expect(shipping).toMatch(/browser-local.*Ground shipping estimate/i);
+    expect(shipping).toMatch(/Free at or above/i);
+    expect(shipping).toMatch(/not.*carrier quote.*shipment booking.*fulfillment commitment.*external.*order/i);
   });
 
   it("describes only the current local browser experience", () => {
