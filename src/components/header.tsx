@@ -5,6 +5,7 @@ import { List, MagnifyingGlass, ShoppingBag, X } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useCartStore } from "@/store/cart-store";
 import { CartDrawer } from "./cart-drawer";
+import { merchant } from "@/config/merchant";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -15,8 +16,8 @@ export function Header() {
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
     <header className="site-header">
-      <Link href="/" className="brand" aria-label="Quiet Nature Studio home">
-        <span>Quiet Nature</span><small>STUDIO</small>
+      <Link href="/" className="brand" aria-label={`${merchant.brandName} home`}>
+        <span>{merchant.brandName}</span>
       </Link>
       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
         <button className="mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={24}/></button>

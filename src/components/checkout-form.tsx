@@ -7,6 +7,7 @@ import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout } from
 import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib/checkout";
 import { commerce } from "@/lib/commerce";
 import { useCartStore } from "@/store/cart-store";
+import { merchant } from "@/config/merchant";
 
 const initialFields: CheckoutFields = {
   email: "",
@@ -96,7 +97,7 @@ export function CheckoutForm() {
       <CheckCircle weight="thin" />
       <p className="eyebrow">ORDER {confirmation.id}</p>
       <h1>Order confirmed</h1>
-      <p>Your order summary is ready.</p>
+      <p>Your {merchant.brandName} order summary is ready.</p>
       <p>{confirmation.itemCount} items · {formatMoney(confirmation.total, confirmation.currencyCode)}</p>
       <Link href="/" className="button">Return home</Link>
     </section>;
@@ -104,7 +105,7 @@ export function CheckoutForm() {
 
   return <div className="checkout-shell">
     <section className="checkout-form">
-      <Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link>
+      <Link href="/" className="checkout-brand">{merchant.brandName}</Link>
       <form noValidate onSubmit={handleSubmit}>
         {submitError && <div ref={submitErrorRef} className="checkout-submit-error" role="alert" tabIndex={-1}>{submitError}</div>}
         <fieldset>

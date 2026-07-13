@@ -36,6 +36,13 @@ const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|
 const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
 
 describe("visitor copy", () => {
+  it("uses LEANGEL VONIX branding and omits the old public brand", () => {
+    const { container } = render(React.createElement(React.Fragment, null, React.createElement(Header), React.createElement(Footer)));
+    expect(container).toHaveTextContent("LEANGEL VONIX");
+    expect(container.textContent).not.toMatch(/Quiet Nature/i);
+    expect(document.title).not.toMatch(/Quiet Nature/i);
+  });
+
   it("does not render internal or unsupported language on primary visitor surfaces", () => {
     const { container, rerender } = render(React.createElement(Home));
     expect(container.textContent).not.toMatch(forbidden);
@@ -47,7 +54,7 @@ describe("visitor copy", () => {
     rerender(React.createElement(Footer));
     expect(container.textContent).not.toMatch(forbidden);
     expect(container.textContent).not.toMatch(unsupportedClaims);
-    expect(container).toHaveTextContent("© 2026 Quiet Nature Studio");
+    expect(container).toHaveTextContent("© 2026 LEANGEL VONIX");
   });
 
   it("does not expose unfinished global entry points", () => {
