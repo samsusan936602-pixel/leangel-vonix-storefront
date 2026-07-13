@@ -121,6 +121,35 @@ describe("visitor copy", () => {
     expect(screen.queryByRole("textbox", { name: /email address/i })).not.toBeInTheDocument();
   });
 
+  it("provides complete footer navigation and only configured contact details", () => {
+    render(React.createElement(Footer));
+
+    expect(screen.getByRole("heading", { name: "Shop" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Customer Care" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Company" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Contact" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Crochet" })).toHaveAttribute("href", "/shop/crochet");
+    expect(screen.getByRole("link", { name: "Shipping Policy" })).toHaveAttribute("href", "/policies/shipping");
+    expect(screen.getByRole("link", { name: "Returns and Refunds" })).toHaveAttribute("href", "/policies/refund");
+    expect(screen.getByRole("link", { name: "About LEANGEL VONIX" })).toHaveAttribute("href", "/about");
+    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    expect(screen.queryByText(/email|support hours/i)).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["contact", React.createElement(ContactPage)],
+    ["about", React.createElement(AboutPage)],
+  ])("shows verified merchant facts without unset fields on the %s page", (_name, page) => {
+    const { container } = render(page);
+
+    expect(container).toHaveTextContent("LEANGEL VONIX INC");
+    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
+    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    expect(container).toHaveTextContent("United States");
+    expect(container.querySelector("form")).not.toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/email|support hours/i);
+  });
+
   it.each([
     ["account", React.createElement(AccountPage)],
     ["password reset", React.createElement(ForgotPasswordPage)],
