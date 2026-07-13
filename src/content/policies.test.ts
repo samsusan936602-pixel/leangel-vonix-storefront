@@ -56,7 +56,8 @@ describe("public policy content", () => {
       total: 20,
       itemCount: 1,
     }));
-    const paidEstimate = createCheckoutQuote([checkoutLine(1)]).shipping;
+    const audLine = { ...checkoutLine(1), currencyCode: "AUD" };
+    const paidEstimate = createCheckoutQuote([audLine]);
     const freeAt = Array.from({ length: 200 }, (_, index) => index + 1)
       .find((subtotal) => createCheckoutQuote([checkoutLine(subtotal)]).shipping === 0);
     const privacy = JSON.stringify(policyContent.privacy);
@@ -67,11 +68,13 @@ describe("public policy content", () => {
     expect(confirmation).not.toBeNull();
     expect(Object.keys(confirmation ?? {})).not.toEqual(expect.arrayContaining(["email", "address"]));
     expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
-    expect(shipping).toContain(`$${paidEstimate.toFixed(2)}`);
+    expect(paidEstimate).toMatchObject({ currencyCode: "AUD", shipping: 7.95 });
+    expect(shipping).toContain(`${paidEstimate.shipping.toFixed(2)} in the selected cart currency`);
     expect(freeAt).toBeDefined();
-    expect(shipping).toContain(`$${freeAt}`);
+    expect(shipping).toContain(`${freeAt} threshold in that same currency`);
     expect(shipping).toMatch(/browser-local.*Ground shipping estimate/i);
     expect(shipping).toMatch(/Free at or above/i);
+    expect(shipping).not.toMatch(/\$|USD|U\.S\. dollars/i);
     expect(shipping).toMatch(/not.*carrier quote.*shipment booking.*fulfillment commitment.*external.*order/i);
   });
 

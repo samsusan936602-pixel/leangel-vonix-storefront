@@ -58,7 +58,7 @@ export const policyContent: Record<PolicyKey, PolicyPageContent> = {
     sections: [
       { heading: "Service area", paragraphs: [`Shipping under this policy is limited to addresses in the ${country}. No international shipping is offered.`] },
       { heading: "Shipping information", paragraphs: [
-        "The on-page checkout calculates and displays a browser-local Ground shipping estimate: $7.95 when the cart subtotal is below $75, and Free at or above $75.",
+        "The on-page checkout calculates and displays a browser-local Ground shipping estimate: 7.95 in the selected cart currency when the cart subtotal is below a 75 threshold in that same currency, and Free at or above that threshold.",
         "This estimate is not a carrier quote, shipment booking, fulfillment commitment, or externally created order. It does not provide a fulfillment schedule or delivery date, and adding a project to the cart does not begin fulfillment or shipping.",
       ] },
       { heading: "Delays and cancellation", paragraphs: ["If an accepted order cannot be shipped within the promised time, we will seek consent to the delay or offer cancellation and a prompt refund where required by applicable law. We do not guarantee carrier or delivery timing."] },
