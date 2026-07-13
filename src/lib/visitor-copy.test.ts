@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
@@ -122,16 +122,23 @@ describe("visitor copy", () => {
   });
 
   it("provides complete footer navigation and only configured contact details", () => {
-    render(React.createElement(Footer));
+    const { container } = render(React.createElement(Footer));
 
-    expect(screen.getByRole("heading", { name: "Shop" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Customer Care" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Company" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Contact" })).toBeInTheDocument();
+    expect(Array.from(container.querySelectorAll("nav h3"), (heading) => heading.textContent)).toEqual([
+      "Shop",
+      "Customer Care",
+      "Legal",
+      "Company",
+    ]);
     expect(screen.getByRole("link", { name: "Crochet" })).toHaveAttribute("href", "/shop/crochet");
     expect(screen.getByRole("link", { name: "Shipping Policy" })).toHaveAttribute("href", "/policies/shipping");
     expect(screen.getByRole("link", { name: "Returns and Refunds" })).toHaveAttribute("href", "/policies/refund");
     expect(screen.getByRole("link", { name: "About LEANGEL VONIX" })).toHaveAttribute("href", "/about");
+    const legal = screen.getByRole("navigation", { name: "Legal" });
+    expect(within(legal).getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/policies/privacy");
+    expect(within(legal).getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/policies/terms");
+    const company = screen.getByRole("navigation", { name: "Company" });
+    expect(within(company).queryByRole("link", { name: /privacy policy|terms of use/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
     expect(screen.queryByText(/email|support hours/i)).not.toBeInTheDocument();
   });

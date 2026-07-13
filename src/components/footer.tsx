@@ -17,11 +17,14 @@ const careLinks = [
   ["Accessibility", "/accessibility"],
 ] as const;
 
+const legalLinks = [
+  ["Privacy Policy", "/policies/privacy"],
+  ["Terms of Use", "/policies/terms"],
+] as const;
+
 const companyLinks = [
   [`About ${merchant.brandName}`, "/about"],
   ["Contact Us", "/contact"],
-  ["Privacy Policy", "/policies/privacy"],
-  ["Terms of Use", "/policies/terms"],
 ] as const;
 
 function FooterLinks({ links }: { links: ReadonlyArray<readonly [string, string]> }) {
@@ -38,13 +41,14 @@ export function Footer() {
       </div>
       <nav className="footer-group" aria-labelledby="footer-shop"><h3 id="footer-shop">Shop</h3><FooterLinks links={shopLinks} /></nav>
       <nav className="footer-group" aria-labelledby="footer-care"><h3 id="footer-care">Customer Care</h3><FooterLinks links={careLinks} /></nav>
+      <nav className="footer-group" aria-labelledby="footer-legal"><h3 id="footer-legal">Legal</h3><FooterLinks links={legalLinks} /></nav>
       <nav className="footer-group" aria-labelledby="footer-company"><h3 id="footer-company">Company</h3><FooterLinks links={companyLinks} /></nav>
-      <div className="footer-group footer-contact">
-        <h3>Contact</h3>
+      <address className="footer-group footer-contact" aria-label="Contact information">
+        <span className="footer-group-label">Contact information</span>
         <span>{merchant.legalName}</span>
         <span>{formatMerchantAddress()}</span>
         <a className="footer-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
-      </div>
+      </address>
     </div>
     <div className="footer-bottom"><span>{"\u00A9"} 2026 {merchant.brandName}</span><span>Creative projects for adults</span></div>
   </footer>;
