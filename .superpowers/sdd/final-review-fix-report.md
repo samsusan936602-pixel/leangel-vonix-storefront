@@ -65,3 +65,17 @@ Scope: Important and Minor findings from the final LEANGEL VONIX whole-range rev
 - Territories were intentionally omitted because neither the approved design nor merchant configuration authorizes them.
 - Confirmation remains deliberately aggregate and browser-local; no item SKU is exposed in confirmation metadata because there is no external order/payment context, while checkout receives and reconciles SKU-bearing cart lines.
 - Legal and operational counsel review remains an internal prerequisite before treating policy text as final legal advice.
+
+## Storage-denial follow-up (2026-07-13)
+
+- Legacy `localStorage` cleanup is now best-effort: both a denied `localStorage` getter and a throwing `removeItem` are contained, so importing the cart store remains safe.
+- Checkout session reads, writes, and cleanup are now best-effort. A denied `sessionStorage` implementation no longer prevents the form from rendering or a successful in-memory confirmation from appearing.
+- TDD RED: `npm test -- src/store/cart-store.test.ts src/components/checkout-form.test.tsx` failed in the two new denial scenarios (2 failed, 13 passed) before the implementation change.
+- TDD GREEN: the same focused command passed after the implementation change (15/15), then passed 16/16 after adding explicit getter-denial coverage requested by focused review.
+- Full unit suite (run once as requested): `npm test` passed 14 files and 149 tests before the additional getter-only regression was added; that additional test passed in the final focused 16/16 run.
+- `npm run typecheck` passed.
+- `npm run build` passed and generated 126/126 static pages.
+- `git diff --check` passed; Git emitted only Windows line-ending notices.
+- Playwright was intentionally skipped because the production change only catches denied storage APIs and does not alter rendered output; the component regression exercises render, valid form submission, and confirmation under denied session persistence.
+- Focused review found no runtime logic issues. Its Important test-typing finding was corrected, and its Minor getter-coverage note was addressed with a dedicated import regression.
+- Untracked `.playwright-cli/` and `test-results/` remain preserved and unstaged.

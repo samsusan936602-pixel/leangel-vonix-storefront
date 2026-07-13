@@ -23,7 +23,11 @@ const CART_STORAGE_KEY = "leangel-vonix-cart";
 const LEGACY_CART_STORAGE_KEY = "qns-cart";
 
 export function clearLegacyCartStorage(): void {
-  if (typeof localStorage !== "undefined") localStorage.removeItem(LEGACY_CART_STORAGE_KEY);
+  try {
+    if (typeof globalThis !== "undefined") globalThis.localStorage?.removeItem(LEGACY_CART_STORAGE_KEY);
+  } catch {
+    // Storage may be unavailable in privacy-restricted browser contexts.
+  }
 }
 
 clearLegacyCartStorage();

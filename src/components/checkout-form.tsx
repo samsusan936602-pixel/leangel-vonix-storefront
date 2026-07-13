@@ -13,6 +13,30 @@ import { US_STATES_AND_DC } from "@/config/us-states";
 const CONFIRMATION_STORAGE_KEY = "leangel-vonix-checkout-confirmation";
 const LEGACY_CONFIRMATION_STORAGE_KEY = "qns-checkout-confirmation";
 
+function readSessionValue(key: string): string | null {
+  try {
+    return typeof globalThis === "undefined" ? null : globalThis.sessionStorage?.getItem(key) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionValue(key: string, value: string): void {
+  try {
+    if (typeof globalThis !== "undefined") globalThis.sessionStorage?.setItem(key, value);
+  } catch {
+    // Confirmation remains available in component state when persistence is denied.
+  }
+}
+
+function removeSessionValue(key: string): void {
+  try {
+    if (typeof globalThis !== "undefined") globalThis.sessionStorage?.removeItem(key);
+  } catch {
+    // Cleanup is best-effort in privacy-restricted browser contexts.
+  }
+}
+
 const initialFields: CheckoutFields = {
   email: "",
   firstName: "",
@@ -43,15 +67,15 @@ export function CheckoutForm() {
   const quote = lines.length ? createCheckoutQuote(lines) : null;
 
   useEffect(() => {
-    sessionStorage.removeItem(LEGACY_CONFIRMATION_STORAGE_KEY);
-    const stored = sessionStorage.getItem(CONFIRMATION_STORAGE_KEY);
+    removeSessionValue(LEGACY_CONFIRMATION_STORAGE_KEY);
+    const stored = readSessionValue(CONFIRMATION_STORAGE_KEY);
     if (lines.length) {
-      if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
+      if (stored) removeSessionValue(CONFIRMATION_STORAGE_KEY);
       return;
     }
     const parsed = parseCheckoutConfirmation(stored);
     if (parsed) setConfirmation(parsed);
-    else if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
+    else if (stored) removeSessionValue(CONFIRMATION_STORAGE_KEY);
   }, [lines.length]);
 
   useEffect(() => {
@@ -78,7 +102,7 @@ export function CheckoutForm() {
     setSubmitError("");
     try {
       const result = await commerce.submitCheckout({ fields, lines, quote });
-      sessionStorage.setItem(CONFIRMATION_STORAGE_KEY, JSON.stringify(result));
+      writeSessionValue(CONFIRMATION_STORAGE_KEY, JSON.stringify(result));
       clear();
       setConfirmation(result);
     } catch {

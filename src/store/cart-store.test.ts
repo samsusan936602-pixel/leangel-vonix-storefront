@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cartSubtotal } from "@/lib/cart";
 import { clearLegacyCartStorage, mergeCartPersistedState, migrateCartPersistedState, useCartStore } from "./cart-store";
 import { catalog } from "@/lib/catalog";
@@ -23,6 +23,26 @@ const line = {
 };
 
 describe("cart persistence", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("keeps cart-store import safe when legacy localStorage cleanup is denied", async () => {
+    vi.resetModules();
+    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(function denyLegacyCart(this: Storage, key: string) {
+      if (this === localStorage && key === "qns-cart") throw new DOMException("denied", "SecurityError");
+    });
+
+    await expect(import("./cart-store")).resolves.toHaveProperty("useCartStore");
+  });
+
+  it("keeps cart-store import safe when localStorage access is denied", async () => {
+    vi.resetModules();
+    vi.spyOn(globalThis, "localStorage", "get").mockImplementation(() => {
+      throw new DOMException("denied", "SecurityError");
+    });
+
+    await expect(import("./cart-store")).resolves.toHaveProperty("useCartStore");
+  });
+
   it("removes the stale legacy cart namespace", () => {
     localStorage.setItem("qns-cart", JSON.stringify({ state: { lines: [line] } }));
     clearLegacyCartStorage();

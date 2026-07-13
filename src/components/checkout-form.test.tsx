@@ -40,7 +40,10 @@ describe("CheckoutForm", () => {
     sessionStorage.clear();
     seedUsdCart();
   });
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
 
   it("focuses the first invalid field and renders associated errors", async () => {
     render(<CheckoutForm />);
@@ -116,5 +119,23 @@ describe("CheckoutForm", () => {
     render(<CheckoutForm />);
     expect(sessionStorage.getItem("qns-checkout-confirmation")).toBeNull();
     expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+  });
+
+  it("renders and confirms when session storage access is denied", async () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(function denySessionRead(this: Storage, _key: string) {
+      if (this === sessionStorage) throw new DOMException("denied", "SecurityError");
+      return null;
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function denySessionWrite(this: Storage, _key: string, _value: string) {
+      if (this === sessionStorage) throw new DOMException("denied", "SecurityError");
+    });
+    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(function denySessionRemoval(this: Storage, _key: string) {
+      if (this === sessionStorage) throw new DOMException("denied", "SecurityError");
+    });
+
+    expect(() => render(<CheckoutForm />)).not.toThrow();
+    fillValidCheckoutFields();
+    fireEvent.click(screen.getByRole("button", { name: /place order/i }));
+    expect(await screen.findByRole("heading", { name: "Order confirmed" })).toBeInTheDocument();
   });
 });
