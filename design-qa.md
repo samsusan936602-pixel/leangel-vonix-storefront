@@ -151,3 +151,30 @@ Checkout confirmation and persisted state remain browser-local by approved desig
 - Fresh static-export QA passed 3/3 tests; the recaptured collection evidence was inspected and remains unclipped and currency-consistent.
 
 Production storefront frontend result: passed local frontend browser QA.
+
+## LEANGEL VONIX brand, variants, and customer policies — 2026-07-13
+
+- Production target: a fresh `npm run build` static export served from `out` with `npx --yes serve out -l 4173` at `http://localhost:4173`. The production export generated 126/126 pages before capture.
+- Brand and language boundary: header, footer, home, shop, product, Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility rendered `LEANGEL VONIX` with no visible `Quiet Nature`, Han characters, replacement characters, or known mojibake tokens. No blank support-email or support-hours labels were rendered.
+- Central merchant facts: all reviewed customer-care/legal surfaces matched `src/config/merchant.ts`: `LEANGEL VONIX INC`, `909 Nocturne Dr, Salt Lake City, UT 84116, United States`, and `654-654-9889`. The current configuration intentionally provides no support email or published support hours.
+- Footer routes: every visible footer link was checked for its intended `href`, an HTTP response below 400, and absence of 404/directory output: `/shop`, all five `/shop/[category]` pages, `/faq`, `/contact`, `/accessibility`, `/about`, and all four policy routes.
+- Policy sources: the reviewed route content comes from `src/content/policies.ts`, centralized merchant facts come from `src/config/merchant.ts`, and checkout/shipping behavior is implemented in `src/lib/checkout.ts` and `src/components/checkout-form.tsx`. Accepted policy routes are `/policies/shipping`, `/policies/refund`, `/policies/privacy`, and `/policies/terms`.
+- Variant evidence limit: the imported public catalog contains no meaningful verified option groups, so production catalog data was not altered to manufacture controls. `src/components/product-presentation.test.tsx` covers synthetic verified selection, price/SKU changes, unavailable combinations, and cart state. `qa/screenshots/production-variant-component-1440x1000.png` is a test-only render of the real `ProductDetail` component with synthetic verified Size/Color variants; the selected `Large / Sage` state shows `$48.00` and `LARGE-SAGE-SKU`, while `Small / Clay` is disabled. The temporary evidence route was removed before the final build.
+
+### Accepted screenshot evidence
+
+- Home and catalog: `qa/screenshots/production-home-1440x1000.png`, `qa/screenshots/production-shop-1440x1000.png`, and `qa/screenshots/production-shop-390x844.png`.
+- Product and verified-variant limit: `qa/screenshots/production-product-1440x1000.png` and `qa/screenshots/production-variant-component-1440x1000.png`.
+- Footer bounds: `qa/screenshots/production-footer-1440x1000.png` and `qa/screenshots/production-footer-390x844.png`.
+- Customer care and policies: `qa/screenshots/production-contact-1440x1000.png`, `qa/screenshots/production-shipping-1440x1000.png`, `qa/screenshots/production-returns-1440x1000.png`, `qa/screenshots/production-privacy-1440x1000.png`, `qa/screenshots/production-terms-1440x1000.png`, and `qa/screenshots/production-accessibility-1440x1000.png`.
+- Existing journey states were also recaptured and accepted: desktop/mobile cart, checkout, and confirmation screenshots under `qa/screenshots/production-*.png`.
+- Every changed capture was opened at its original 1440 × 1000 or 390 × 844 resolution. One desktop catalog capture with an unpainted lazy image was rejected; a first-row image settling assertion was added and the accepted capture was recaptured with all four images painted.
+
+### Interaction, accessibility, and runtime result
+
+- Playwright production QA passed all three scenarios. Desktop covered cart, validation focus, checkout, confirmation refresh, repeat checkout, URL/filter history restoration, unavailable products, and all footer/customer-care/legal routes. Mobile covered filter/cart focus traps, Escape dismissal, focus restoration, wheel-scroll locking, sticky actions, and footer bounds. Reduced-motion transition durations resolved to zero.
+- The desktop and mobile documents had zero horizontal overflow; footer bounding boxes stayed within their viewports. All viewport-visible images had positive natural dimensions after settling. Collected console errors and page errors were both zero.
+- Browser-local checkout remains intentionally non-transactional: no payment, external order, email, inventory, shipping, or fulfillment side effect was claimed or tested.
+- Internal gate: legal counsel and operational owners must still review and approve merchant facts, service area, shipping estimate language, return rules, privacy disclosures, terms, accessibility statement, and support operations before launch.
+
+LEANGEL VONIX brand/variants/policies result: passed local browser and evidence review, subject to legal and operational approval.

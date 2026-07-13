@@ -2,6 +2,25 @@ const { test, expect } = require("@playwright/test");
 
 const baseURL = process.env.QA_BASE_URL || "http://localhost:3001";
 const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved|before launch|backend|taxes calculated/i;
+const oldBrand = /Quiet Nature/i;
+const nonEnglish = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]|(?:\u00E2\u20AC|\u00C3.|\u00EF\u00BF\u00BD|\uFFFD)/;
+const merchantFacts = ["LEANGEL VONIX INC", "909 Nocturne Dr, Salt Lake City, UT 84116, United States", "654-654-9889"];
+const footerRoutes = [
+  ["All Kits", "/shop"], ["Crochet", "/shop/crochet"], ["Embroidery", "/shop/embroidery"],
+  ["Painting", "/shop/painting"], ["Clay Craft", "/shop/clay"], ["Bookbinding", "/shop/bookbinding"],
+  ["FAQ", "/faq"], ["Shipping Policy", "/policies/shipping"], ["Returns and Refunds", "/policies/refund"],
+  ["Accessibility", "/accessibility"], ["Privacy Policy", "/policies/privacy"], ["Terms of Use", "/policies/terms"],
+  ["About LEANGEL VONIX", "/about"], ["Contact Us", "/contact"],
+];
+const reviewRoutes = [
+  ["/contact", "How can we help?", "production-contact-1440x1000.png"],
+  ["/faq", "Frequently asked questions"], ["/policies/shipping", "Shipping Policy", "production-shipping-1440x1000.png"],
+  ["/policies/refund", "Returns and Refunds", "production-returns-1440x1000.png"],
+  ["/policies/privacy", "Privacy Policy", "production-privacy-1440x1000.png"],
+  ["/policies/terms", "Terms of Use", "production-terms-1440x1000.png"],
+  ["/accessibility", "Accessibility statement", "production-accessibility-1440x1000.png"],
+  ["/about", "Make room for making."],
+];
 test.setTimeout(120_000);
 
 function runtimeErrors(page) {
@@ -13,6 +32,9 @@ function runtimeErrors(page) {
 
 async function assertPageHealth(page) {
   await expect(page.locator("body")).not.toContainText(forbidden);
+  await expect(page.locator("body")).not.toContainText(oldBrand);
+  const visibleText = await page.locator("body").innerText();
+  expect(visibleText).not.toMatch(nonEnglish);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const images = await page.locator("img:visible").evaluateAll((nodes) => nodes
@@ -22,6 +44,24 @@ async function assertPageHealth(page) {
     })
     .map((image) => ({ complete: image.complete, width: image.naturalWidth, height: image.naturalHeight })));
   expect(images.every((image) => image.complete && image.width > 0 && image.height > 0)).toBe(true);
+}
+
+async function assertBrandAndFooter(page) {
+  const footer = page.locator("footer");
+  await expect(page.locator("header")).toContainText("LEANGEL VONIX");
+  await expect(footer).toContainText("LEANGEL VONIX");
+  await expect(page.locator("header")).not.toContainText(oldBrand);
+  await expect(footer).not.toContainText(oldBrand);
+  const footerLines = (await footer.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  expect(footerLines.some((line) => /^(?:support )?(?:email|hours):?$/i.test(line))).toBe(false);
+}
+
+async function expectHorizontalBounds(page, locator) {
+  const bounds = await locator.boundingBox();
+  const viewport = page.viewportSize();
+  expect(bounds).not.toBeNull();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
 }
 
 async function expectWithinViewport(page, locator) {
@@ -61,8 +101,35 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
 
   await page.goto(baseURL, { waitUntil: "networkidle" });
   await expect(page.getByText("FEATURED PROJECTS")).toBeVisible();
+  await assertBrandAndFooter(page);
   await assertPageHealth(page);
   await page.screenshot({ path: "qa/screenshots/production-home-1440x1000.png" });
+
+  const footer = page.locator("footer");
+  await footer.scrollIntoViewIfNeeded();
+  await expectHorizontalBounds(page, footer);
+  await page.screenshot({ path: "qa/screenshots/production-footer-1440x1000.png" });
+
+  for (const [label, href] of footerRoutes) {
+    await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+    const link = page.locator("footer").getByRole("link", { name: label, exact: true });
+    await expect(link).toHaveAttribute("href", href);
+    const response = await page.goto(`${baseURL}${href}`, { waitUntil: "networkidle" });
+    expect(response?.status()).toBeLessThan(400);
+    await expect(page.locator("body")).not.toContainText(/404|directory listing|index of \/|this page could not be found/i);
+    await assertPageHealth(page);
+  }
+
+  for (const [route, heading, screenshot] of reviewRoutes) {
+    const response = await page.goto(`${baseURL}${route}`, { waitUntil: "networkidle" });
+    expect(response?.status()).toBeLessThan(400);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    const routeContent = page.locator("#main > :first-child");
+    for (const fact of merchantFacts) await expect(routeContent).toContainText(fact);
+    await assertBrandAndFooter(page);
+    await assertPageHealth(page);
+    if (screenshot) await page.screenshot({ path: `qa/screenshots/${screenshot}` });
+  }
 
   await page.goto(`${baseURL}/shop?category=bookbinding`, { waitUntil: "networkidle" });
   await expect(page.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
@@ -81,6 +148,10 @@ test("desktop storefront journey and production evidence", async ({ page }) => {
   await expect(unavailableCard).toContainText("Unavailable");
   await expect(unavailableCard.getByRole("button", { name: /quick add/i })).toHaveCount(0);
   await assertPageHealth(page);
+  await expect.poll(() => page.locator(".product-card img").evaluateAll((images) =>
+    images.slice(0, 4).every((image) => image.complete && image.naturalWidth > 0),
+  )).toBe(true);
+  await page.waitForTimeout(250);
   await page.screenshot({ path: "qa/screenshots/production-shop-1440x1000.png" });
 
   const productHref = await page.locator(".product-card a").first().getAttribute("href");
@@ -149,6 +220,12 @@ test("mobile filter and cart keyboard flow and production evidence", async ({ pa
   await page.evaluate(() => window.scrollTo(0, 0));
   await assertPageHealth(page);
   await page.screenshot({ path: "qa/screenshots/production-shop-390x844.png" });
+
+  const footer = page.locator("footer");
+  await footer.scrollIntoViewIfNeeded();
+  await expectHorizontalBounds(page, footer);
+  await assertBrandAndFooter(page);
+  await page.screenshot({ path: "qa/screenshots/production-footer-390x844.png" });
 
   await page.evaluate(() => window.scrollTo(0, 600));
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
