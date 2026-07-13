@@ -14,7 +14,7 @@ export default function ContactPage() {
     </section>
     <section className="merchant-details" aria-labelledby="contact-company-heading">
       <h2 id="contact-company-heading">Company details</h2>
-      <p><strong>{merchant.legalName}</strong><br /><span data-merchant-address>{formatMerchantAddress()}</span></p>
+      <p><strong>{merchant.legalName}</strong><br />{formatMerchantAddress()}</p>
       <p>Serving customers in {merchant.serviceCountries.join(" and ")}.</p>
     </section>
   </main>;

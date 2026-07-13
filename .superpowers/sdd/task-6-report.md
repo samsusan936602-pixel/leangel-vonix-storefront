@@ -78,7 +78,7 @@ All accepted files were opened and inspected at original resolution. They contai
 
 - Recaptured all cited customer-care/legal, product, verified-variant, and checkout evidence with complete document framing. Legacy `1440x1000` names remain stable, while accepted image heights range from 1293 to 2235 pixels: Contact 1293, Shipping 1982, Returns 2002, Privacy 2235, Terms 1945, Accessibility 1608, Product 1847, verified variant 1847, and Checkout 1563.
 - Applied line-aware blank `Email:` / `Support hours:` rejection to the route main content and full body on Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility, as well as the shared footer.
-- Strengthened merchant verification with exact route-specific field selectors, exact single occurrences of legal name/address/phone, a single normalized telephone link, and duplicate/conflict rejection. Added `data-merchant-address` to the Contact address field to make the semantic scope explicit.
+- Strengthened merchant verification with exact route-specific field selectors, exact single occurrences of legal name/address/phone, a single normalized telephone link, and duplicate/conflict rejection. Contact uses the existing first company-details paragraph: its normalized lines must be exactly the legal name followed by the address, with no production-only hook.
 - Shop now proves at least four product images exist, then waits for and verifies exactly the first four as complete with positive natural dimensions. Generic in-viewport image health uses a bounded five-second readiness poll; failure output includes route, source URL, alt text, completion state, and natural dimensions.
 - Checkout verifies the skip link is unfocused and positioned at `top: -50px`; a screenshot-only rule hides that unfocused off-canvas link to avoid Chromium full-page compositing it into evidence. The resulting 1440x1563 capture contains the entire checkout and footer.
 
@@ -103,7 +103,7 @@ npx playwright test qa/production-storefront.spec.js --workers=1
 
 ### RED/GREEN evidence
 
-- RED: Contact expected `.merchant-details [data-merchant-address]` exactly once and found zero before the semantic address hook was added.
+- RED: after removing the Task 6-only Contact attribute, the prior `.merchant-details [data-merchant-address]` selector found zero elements. This proved the QA test still depended on a production hook before it was retargeted to the existing company-details paragraph.
 - RED: a later desktop run reached the generic image-health check before one visible lazy image had positive natural dimensions, demonstrating the immediate assertion race.
 - GREEN: after the semantic hook and bounded image readiness poll, the focused desktop journey passed and produced the accepted complete captures. The exact one-worker invocation passed 3/3 (desktop, mobile, and reduced-motion scenarios).
 
@@ -115,3 +115,12 @@ npx playwright test qa/production-storefront.spec.js --workers=1
 - `git diff --check`: exit 0.
 - Original-resolution visual inspection accepted every changed capture. A multi-image preview briefly rendered black regions in the synthetic variant display, but an isolated original-resolution decode plus direct PNG pixel sampling confirmed the stored file was intact.
 - A first 3/3 attempt encountered a transient Windows PNG overwrite error on the Privacy screenshot; the unchanged exact command then passed all three scenarios. The earlier immediate image assertion race is fixed by bounded readiness polling, not by accepting a retry-only pass.
+
+## Production-hook scope correction
+
+- Restored `src/app/contact/page.tsx` to its pre-Task-6 markup; the cumulative Task 6 diff now contains no production-file modification and no QA-only DOM attribute.
+- Contact address verification uses the existing `.merchant-details > p:first-of-type` structure. Its normalized nonblank lines must equal exactly `[LEANGEL VONIX INC, 909 Nocturne Dr, Salt Lake City, UT 84116, United States]`; route-wide normalized lines must contain each merchant fact exactly once, and the telephone link remains exact and singular.
+- RED command: the focused desktop Playwright invocation with the prior selector failed as expected because `.merchant-details [data-merchant-address]` resolved to zero elements.
+- GREEN command: the same focused desktop invocation with `--workers=1 --grep 'desktop storefront'` passed 1/1 in 26.5 seconds after retargeting the assertion.
+- `npm run build` generated 126/126 pages before RED/GREEN so the static export reflected removal of the hook. The already-green full unit/typecheck/build gates were not repeated after the test/docs-only retargeting.
+- No screenshot evidence is included in this correction; the dynamically regenerated confirmation capture was restored. Self-review found the intentional scope limited to the Contact markup restoration, browser assertion, and QA documentation. `git diff --check` passed before commit.

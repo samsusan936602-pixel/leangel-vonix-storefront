@@ -18,7 +18,7 @@ const footerRoutes = [
   ["About LEANGEL VONIX", "/about"], ["Contact Us", "/contact"],
 ];
 const reviewRoutes = [
-  { route: "/contact", heading: "How can we help?", screenshot: "production-contact-1440x1000.png", factSelectors: [".merchant-details strong", ".merchant-details [data-merchant-address]", 'a[href^="tel:"]'] },
+  { route: "/contact", heading: "How can we help?", screenshot: "production-contact-1440x1000.png", factSelectors: [".merchant-details strong", { selector: ".merchant-details > p:first-of-type", expectedLines: [merchant.legalName, merchant.address] }, 'a[href^="tel:"]'] },
   { route: "/faq", heading: "Frequently asked questions", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
   { route: "/policies/shipping", heading: "Shipping Policy", screenshot: "production-shipping-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
   { route: "/policies/refund", heading: "Returns and Refunds", screenshot: "production-returns-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
@@ -44,14 +44,21 @@ async function assertNoBlankSupportFields(locator) {
 async function assertExactMerchantFacts(page, routeContent, selectors) {
   const expected = [merchant.legalName, merchant.address, merchant.phone];
   for (let index = 0; index < selectors.length; index += 1) {
-    const field = routeContent.locator(selectors[index]);
+    const fieldSpec = typeof selectors[index] === "string" ? { selector: selectors[index] } : selectors[index];
+    const field = routeContent.locator(fieldSpec.selector);
     await expect(field).toHaveCount(1);
-    await expect(field).toHaveText(expected[index]);
+    if (fieldSpec.expectedLines) {
+      const lines = (await field.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      expect(lines).toEqual(fieldSpec.expectedLines);
+    } else {
+      await expect(field).toHaveText(expected[index]);
+    }
   }
   const phoneLinks = routeContent.locator('a[href^="tel:"]');
   await expect(phoneLinks).toHaveCount(1);
   await expect(phoneLinks).toHaveAttribute("href", merchant.phoneHref);
-  for (const fact of expected) await expect(routeContent.getByText(fact, { exact: true })).toHaveCount(1);
+  const routeLines = (await routeContent.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  for (const fact of expected) expect(routeLines.filter((line) => line === fact)).toHaveLength(1);
   await assertNoBlankSupportFields(routeContent);
   await assertNoBlankSupportFields(page.locator("body"));
 }
