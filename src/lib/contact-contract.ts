@@ -71,7 +71,7 @@ export function validateContactRequest(input: unknown, now = Date.now()): Valida
     fieldErrors.topic = "Select a valid contact topic.";
   }
 
-  if (typeof values.orderNumber !== "string") {
+  if (values.orderNumber !== undefined && typeof values.orderNumber !== "string") {
     fieldErrors.orderNumber = "Enter a valid order number.";
   } else if (orderTopics.includes(topic as ContactTopic) && orderNumber.length === 0) {
     fieldErrors.orderNumber = "Order number is required for this topic.";

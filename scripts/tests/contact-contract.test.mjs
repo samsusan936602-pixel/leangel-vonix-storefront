@@ -73,6 +73,17 @@ test("non-order topics allow an empty order number", () => {
   }
 });
 
+test("non-order topics allow an omitted order number", () => {
+  for (const topic of ["privacy", "other"]) {
+    const input = validInput({ topic });
+    delete input.orderNumber;
+
+    const result = validateContactRequest(input, now);
+    assert.equal(result.ok, true, topic);
+    assert.equal(result.data.orderNumber, "", topic);
+  }
+});
+
 test("normalizes single-line values and preserves message line breaks", () => {
   const result = validateContactRequest(validInput({
     name: " \u0000Jenny Smith\u007f ",
