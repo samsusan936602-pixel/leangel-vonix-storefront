@@ -163,7 +163,6 @@ function comparePurchasablePrices(a: Product, b: Product, currency: string, dire
 export function getAvailableFilterOptions(products: Product[], currency: string) {
   const categories = new Set(products.map((product) => product.category));
   const levels = new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []));
-  const hasTime = products.some((product) => lowerProjectHours(product.projectHours) !== null);
   return {
     categories: categoryOptions.filter((option) => categories.has(option.value)),
     prices: priceOptions.filter((option) => products.some((product) => {
@@ -171,7 +170,10 @@ export function getAvailableFilterOptions(products: Product[], currency: string)
       return variant !== undefined && matchesPrice(variant.price.amount, option.value);
     })),
     levels: levelOptions.filter((option) => levels.has(option.value)),
-    times: hasTime ? timeOptions : [],
+    times: timeOptions.filter((option) => products.some((product) => {
+      const hours = lowerProjectHours(product.projectHours);
+      return hours !== null && matchesTime(hours, option.value);
+    })),
     materials: deriveMaterialOptions(products),
   };
 }

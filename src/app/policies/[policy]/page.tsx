@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
+import { formatMerchantAddress, merchant, merchantEmailHref, merchantPhoneHref } from "@/config/merchant";
 import { policyContent, type PolicyKey } from "@/content/policies";
 
 export function generateStaticParams() {
@@ -20,6 +20,6 @@ export default async function PolicyPage({ params }: { params: Promise<{ policy:
       <h2>{heading}</h2>
       {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
     </section>)}
-    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a></address>
+    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a>{merchant.supportEmail && <a href={merchantEmailHref()}>{merchant.supportEmail}</a>}</address>
   </article>;
 }

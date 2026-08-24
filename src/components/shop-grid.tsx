@@ -83,7 +83,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
   useEffect(() => {
     const syncFromLocation = () => {
       const next = parseCatalogFilterState(new URLSearchParams(window.location.search), products);
-      if (!next.currency && currencies.length > 1) next.currency = currencies[0];
+      if (!next.currency && currencies.length) next.currency = currencies[0];
       setFilters(next);
       if (countActiveFilters(next)) setFiltersOpen(true);
     };
@@ -147,7 +147,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
 
   const clearAll = () => updateFilters({
     ...emptyCatalogFilterState,
-    currency: filters.currency || (currencies.length > 1 ? currencies[0] : ""),
+    currency: filters.currency || currencies[0] || "",
   });
   const filtered = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
   const visible = filtered.slice(0, visibleLimit);
@@ -162,7 +162,7 @@ export function ShopGrid({ products, title = "All creative kits" }: { products: 
       <div className="shop-heading">
         <p className="eyebrow">THE COMPLETE COLLECTION</p>
         <h1>{title}</h1>
-        <p>Explore creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p>
+        <p>Shop creative kits across crochet, embroidery, painting, clay craft, and bookbinding.</p>
       </div>
       <div className="shop-toolbar">
         <label className="shop-search">

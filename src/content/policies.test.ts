@@ -19,8 +19,9 @@ const checkoutLine = (price: number): CartLine => ({
 describe("public policy content", () => {
   it("uses consistent verified merchant facts", () => {
     expect(rendered).toContain("LEANGEL VONIX INC");
+    expect(rendered).toContain("Entity ID 2607071085598B");
     expect(rendered).toContain("909 Nocturne Dr");
-    expect(rendered).toContain("654-654-9889");
+    expect(rendered).toContain("(818) 649-9363");
     expect(rendered).toContain("United States");
     expect(rendered).toMatch(/7 calendar days/i);
   });
@@ -33,18 +34,14 @@ describe("public policy content", () => {
     expect(rendered).not.toMatch(/reasonable return shipping/i);
   });
 
-  it("accurately describes checkout field handling and local confirmation storage", () => {
+  it("describes customer information in formal order and service terms", () => {
     const privacy = JSON.stringify(policyContent.privacy);
 
-    expect(privacy).toMatch(/checkout form.*email.*delivery address/i);
-    expect(privacy).toMatch(/component state.*page session/i);
-    expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
-    expect(privacy).toMatch(/local.*browser-session confirmation/i);
-    expect(privacy).toMatch(/not.*transmit.*server/i);
-    expect(privacy).toMatch(/does not.*external order/i);
-    expect(privacy).toMatch(/does not.*payment/i);
-    expect(privacy).toMatch(/does not.*email.*fulfillment/i);
-    expect(privacy).not.toMatch(/does not provide.*checkout.*form/i);
+    expect(privacy).toMatch(/contact information.*delivery information.*order/i);
+    expect(privacy).toMatch(/order request|customer care/i);
+    expect(privacy).toMatch(/customer service|customer support/i);
+    expect(privacy).toMatch(/fraud|security/i);
+    expect(privacy).not.toMatch(/browser-local|browser-session|component state|sessionStorage|localStorage|payment service provider|service providers that support payment|may use cookies|order processing and fulfillment|does not.*(?:order|payment)/i);
   });
 
   it("keeps privacy and shipping claims linked to actual checkout behavior", () => {
@@ -57,31 +54,36 @@ describe("public policy content", () => {
       total: 20,
       itemCount: 1,
     }));
-    const audLine = { ...checkoutLine(1), currencyCode: "AUD" };
-    const paidEstimate = createCheckoutQuote([audLine]);
+    const paidEstimate = createCheckoutQuote([checkoutLine(1)]);
     const freeAt = Array.from({ length: 200 }, (_, index) => index + 1)
       .find((subtotal) => createCheckoutQuote([checkoutLine(subtotal)]).shipping === 0);
     const privacy = JSON.stringify(policyContent.privacy);
     const shipping = JSON.stringify(policyContent.shipping);
 
     expect(requiredCheckoutFields).toEqual(expect.arrayContaining(["email", "address", "city", "region", "postalCode"]));
-    expect(privacy).toMatch(/email address.*delivery address/i);
+    expect(privacy).toMatch(/contact information.*delivery information/i);
     expect(confirmation).not.toBeNull();
     expect(Object.keys(confirmation ?? {})).not.toEqual(expect.arrayContaining(["email", "address"]));
-    expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
-    expect(paidEstimate).toMatchObject({ currencyCode: "AUD", shipping: 7.95 });
-    expect(shipping).toContain(`${paidEstimate.shipping.toFixed(2)} in the selected cart currency`);
+    expect(paidEstimate).toMatchObject({ currencyCode: "USD", shipping: 7.95 });
+    expect(shipping).toContain(`$${paidEstimate.shipping.toFixed(2)}`);
     expect(freeAt).toBeDefined();
-    expect(shipping).toContain(`${freeAt} threshold in that same currency`);
-    expect(shipping).toMatch(/browser-local.*Ground shipping estimate/i);
+    expect(shipping).toContain(`$${freeAt}.00`);
+    expect(shipping).toMatch(/Ground shipping/i);
     expect(shipping).toMatch(/Free at or above/i);
-    expect(shipping).not.toMatch(/\$|USD|U\.S\. dollars/i);
-    expect(shipping).toMatch(/not.*carrier quote.*shipment booking.*fulfillment commitment.*external.*order/i);
+    expect(shipping).not.toMatch(/currency shown at checkout|in that currency/i);
+    expect(shipping).not.toMatch(/browser-local|carrier quote|shipment booking|external.*order|future accepted order/i);
   });
 
-  it("describes only the current local browser experience", () => {
-    expect(rendered).toMatch(/browser.*device/i);
-    expect(rendered).not.toMatch(/cookie banner|analytics provider|payment processor|sell your personal data/i);
+  it("uses finished-store language without implementation disclosures", () => {
+    expect(rendered).not.toMatch(/browser-local|browser-session|component state|sessionStorage|localStorage|stored in your browser|browser storage|does not (?:accept|process) (?:orders|payments)|no external checkout|future order|provided for browsing|use of this frontend|local checkout|real payment|(?:counsel|legal|operational) review/i);
+    expect(rendered).not.toMatch(/cookie banner|analytics provider|sell your personal data/i);
+  });
+
+  it("keeps FAQ price and availability confirmation with Customer Care", () => {
+    const cartAnswer = faqContent.find((entry) => entry.question === "Will my cart be saved?")?.answer ?? "";
+
+    expect(cartAnswer).toMatch(/Customer Care confirms price and availability/i);
+    expect(cartAnswer).not.toMatch(/confirmed during checkout/i);
   });
 
   it("omits unset and unsupported claims", () => {
@@ -103,7 +105,7 @@ describe("public policy content", () => {
     for (const requirement of [
       /without authorization/i, /after the window/i, /opened/i, /used/i, /altered/i,
       /damaged after delivery/i, /missing original contents/i, /order and shipment information/i,
-      /photograph/i, /original shipping charge/i, /original payment method.*real payment/i,
+      /photograph/i, /original shipping charge/i, /original payment method/i,
       /call/i, /7 calendar days/i,
     ]) expect(returns).toMatch(requirement);
     expect(returns).not.toMatch(/write to|written authorization/i);
@@ -112,21 +114,23 @@ describe("public policy content", () => {
   it("covers every Privacy requirement on that page", () => {
     const privacy = JSON.stringify(policyContent.privacy);
     for (const requirement of [
-      /security.*cannot be guaranteed|security limitations/i, /safely/i,
-      /confirmation.*sessionStorage.*browser tab/i, /delete|deletion/i,
-      /does not use cookies/i, /children|under 13/i, /adults/i,
+      /security safeguards|protect/i, /retention|retain/i,
+      /cookies|similar technologies/i, /children|under 13/i, /adults/i,
       /updated.*effective date/i,
-      /no targeted advertising/i, /does not sell personal data/i,
+      /privacy rights/i, /do(?:es)? not sell personal data/i,
     ]) expect(privacy).toMatch(requirement);
   });
 
   it("covers every Terms requirement on that page", () => {
     const terms = JSON.stringify(policyContent.terms);
     for (const requirement of [
-      /future.*actual order.*accepted/i, /third-party content|third-party links/i,
+      /order request/i, /customer care.*accept|accepted.*customer care/i, /payment.*confirm/i,
+      /third-party content|third-party links|third-party services/i,
       /disclaimer/i, /limitation/i, /Colorado law/i, /jurisdiction/i, /changes.*effective date/i,
+      /Entity ID 2607071085598B/i,
       /owns and operates/i, /adults.*general audience/i,
     ]) expect(terms).toMatch(requirement);
     expect(terms).not.toMatch(/subscription|auto-renew|arbitration|marketing consent/i);
+    expect(terms).not.toMatch(/before the order is submitted|when the order is placed/i);
   });
 });

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
@@ -17,6 +17,9 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { CartDrawer } from "@/components/cart-drawer";
 import { CheckoutForm } from "@/components/checkout-form";
+import { AuthForm } from "@/components/auth-form";
+import { CustomerPasswordReset } from "@/components/customer-password-reset";
+import { CustomerCareForm } from "@/components/customer-care-form";
 import { ProductDetail } from "@/components/product-detail";
 import { ShopGrid } from "@/components/shop-grid";
 import { catalog } from "./catalog";
@@ -26,6 +29,10 @@ import { useCartStore } from "@/store/cart-store";
 vi.mock("next/font/google", () => ({
   Cormorant_Garamond: () => ({ variable: "--font-display" }),
   Manrope: () => ({ variable: "--font-sans" }),
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn() }),
 }));
 
 vi.mock("@/components/reveal", async () => {
@@ -44,8 +51,17 @@ class TestIntersectionObserver {
 Object.assign(globalThis, { React, IntersectionObserver: TestIntersectionObserver });
 afterEach(cleanup);
 
-const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval/i;
+const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval|(?:counsel|legal|operational) review|browser-local|browser-session|component state|sessionStorage|localStorage|stored in your browser|browser storage|does not (?:accept|process) (?:orders|payments)|does not accept orders|no external (?:checkout|payment)|current (?:site|website experience)|future (?:order|accepted order)|provided for browsing|local order review|use of this frontend|local checkout|real payment|without a real payment/i;
 const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
+const unsupportedCustomerFlowClaims = /browser-local|browser-session|sessionStorage|localStorage|email (?:has |was )?(?:been )?sent|sent (?:an |the )?email|\b(?:submitted|received|sent|ticket|queued|assigned)\b|response time|support hours|synchroni[sz]ed account|order history|Recent requests|real backend/i;
+
+function visitorFacingValues(container: HTMLElement): string[] {
+  return [
+    container.textContent ?? "",
+    ...Array.from(container.querySelectorAll("[aria-label], [alt], [title], [placeholder]"), (node) =>
+      ["aria-label", "alt", "title", "placeholder"].map((attribute) => node.getAttribute(attribute) ?? "").join(" ")),
+  ];
+}
 
 describe("visitor copy", () => {
   it("keeps representative commerce, help, and policy surfaces English-only", async () => {
@@ -80,6 +96,10 @@ describe("visitor copy", () => {
       React.createElement(ProductDetail, { product: meaningfulProduct }),
       React.createElement(CartDrawer),
       React.createElement(CheckoutForm),
+      React.createElement(AuthForm, { mode: "login" }),
+      React.createElement(AuthForm, { mode: "register" }),
+      React.createElement(CustomerPasswordReset),
+      React.createElement(CustomerCareForm),
       React.createElement(FAQPage),
       React.createElement(ContactPage),
       React.createElement(AccessibilityPage),
@@ -117,16 +137,76 @@ describe("visitor copy", () => {
     rerender(React.createElement(Footer));
     expect(container.textContent).not.toMatch(forbidden);
     expect(container.textContent).not.toMatch(unsupportedClaims);
-    expect(container).toHaveTextContent("© 2026 LEANGEL VONIX");
+    expect(container.querySelector(".footer-bottom > span:first-child")).toHaveTextContent(
+      "© 2026 LEANGEL VONIX INC. All rights reserved.",
+    );
   });
 
-  it("does not expose unfinished global entry points", () => {
+  it("provides a global account entry point without unsupported marketing links", () => {
     const { rerender } = render(React.createElement(Header));
-    expect(screen.queryByRole("link", { name: /account/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute("href", "/account");
 
     rerender(React.createElement(Footer));
-    expect(screen.queryByRole("link", { name: /privacy choices|best sellers|new arrivals/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /best sellers|new arrivals/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: /email address/i })).not.toBeInTheDocument();
+  });
+
+  it("renders the approved account, registration, and password recovery forms without unsupported service claims", async () => {
+    const { container, rerender } = render(React.createElement(AccountPage));
+    await waitFor(() => expect(container.querySelector("form")).toBeInTheDocument());
+    expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument();
+    visitorFacingValues(container).forEach((value) => expect(value).not.toMatch(unsupportedCustomerFlowClaims));
+    rerender(React.createElement(RegisterPage));
+    expect(container.querySelector("form")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Create account" })).toBeInTheDocument();
+    visitorFacingValues(container).forEach((value) => expect(value).not.toMatch(unsupportedCustomerFlowClaims));
+
+    rerender(React.createElement(ForgotPasswordPage));
+    expect(container.querySelector("form")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Prepare reset code" })).toBeInTheDocument();
+    visitorFacingValues(container).forEach((value) => expect(value).not.toMatch(unsupportedCustomerFlowClaims));
+  });
+
+  it("renders the approved Customer Care form without unsupported service claims", () => {
+    const { container } = render(React.createElement(ContactPage));
+    expect(container.querySelector("form")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Prepare request" })).toBeInTheDocument();
+    visitorFacingValues(container).forEach((value) => expect(value).not.toMatch(unsupportedCustomerFlowClaims));
+  });
+
+  it("keeps Customer Care pending and error states free of unsupported service claims", async () => {
+    const pendingAdapter = {
+      getSession: vi.fn().mockResolvedValue(null),
+      submitCareRequest: vi.fn(() => new Promise<{ reference: string }>(() => undefined)),
+    };
+    const pendingView = render(React.createElement(CustomerCareForm, { adapter: pendingAdapter }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "River Stone" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Email" }), { target: { value: "river@example.com" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Topic" }), { target: { value: "Product question" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Message" }), {
+      target: { value: "Please help me choose the appropriate kit." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Prepare request" }));
+    expect(await screen.findByRole("button", { name: "Preparing request" })).toBeDisabled();
+    visitorFacingValues(pendingView.container)
+      .forEach((value) => expect(value).not.toMatch(unsupportedCustomerFlowClaims));
+    pendingView.unmount();
+
+    const errorAdapter = {
+      getSession: vi.fn().mockResolvedValue(null),
+      submitCareRequest: vi.fn().mockRejectedValue(new Error("unavailable")),
+    };
+    const errorView = render(React.createElement(CustomerCareForm, { adapter: errorAdapter }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "River Stone" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Email" }), { target: { value: "river@example.com" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Topic" }), { target: { value: "Product question" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Message" }), {
+      target: { value: "Please help me choose the appropriate kit." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Prepare request" }));
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveFocus());
+    visitorFacingValues(errorView.container)
+      .forEach((value) => expect(value).not.toMatch(unsupportedCustomerFlowClaims));
   });
 
   it("provides complete footer navigation and only configured contact details", () => {
@@ -145,20 +225,28 @@ describe("visitor copy", () => {
     }))).toEqual([
       { heading: "Shop", links: ["All Products", "Crochet", "Embroidery", "Painting", "Clay Craft", "Bookbinding"] },
       { heading: "Customer Care", links: ["Contact", "Frequently Asked Questions", "Shipping Policy", "Returns and Refunds", "Accessibility Statement"] },
-      { heading: "Legal", links: ["Privacy Policy", "Terms of Use"] },
-      { heading: "Company", links: ["About LEANGEL VONIX", "654-654-9889"] },
+      { heading: "Legal", links: ["Privacy Policy", "Privacy Choices", "Terms of Use"] },
+      { heading: "Company", links: ["About LEANGEL VONIX", "(818) 649-9363", "support@voneliace.com"] },
     ]);
     const legal = screen.getByRole("navigation", { name: "Legal" });
     expect(within(legal).getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/policies/privacy");
+    expect(within(legal).getByRole("link", { name: "Privacy Choices" })).toHaveAttribute("href", "/privacy-choices");
     expect(within(legal).getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/policies/terms");
     const company = screen.getByRole("navigation", { name: "Company" });
-    expect(within(company).queryByRole("link", { name: /privacy policy|terms of use/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    expect(within(company).queryByRole("link", { name: /privacy policy|privacy choices|terms of use/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "(818) 649-9363" })).toHaveAttribute("href", "tel:+18186499363");
+    expect(screen.getByRole("link", { name: "support@voneliace.com" })).toHaveAttribute("href", "mailto:support@voneliace.com");
     expect(within(company).getByText("LEANGEL VONIX INC")).toBeInTheDocument();
+    expect(within(company).getByText("Entity ID 2607071085598B")).toBeInTheDocument();
     expect(within(company).getByText("909 Nocturne Dr, Salt Lake City, UT 84116, United States")).toBeInTheDocument();
     expect(within(company).getByText("Serving the United States.")).toBeInTheDocument();
     expect(container.querySelectorAll(".footer-group")).toHaveLength(4);
-    expect(screen.queryByText(/email|support hours/i)).not.toBeInTheDocument();
+    const payments = screen.getByRole("group", { name: "Accepted payments" });
+    expect(payments).toHaveTextContent("Visa, Mastercard, American Express, PayPal, and Apple Pay");
+    expect(within(payments).queryByRole("link")).not.toBeInTheDocument();
+    expect(within(payments).queryByRole("button")).not.toBeInTheDocument();
+    expect(payments.textContent).not.toMatch(/pay now|payment processed|payment authorized|online payment/i);
+    expect(screen.getByRole("link", { name: "support@voneliace.com" })).toBeInTheDocument();
   });
 
   it("lists the complete phone-only Contact topics and caller preparation", () => {
@@ -172,7 +260,7 @@ describe("visitor copy", () => {
       "Accessibility feedback",
     ]);
     expect(container).toHaveTextContent(/have relevant order or product details available/i);
-    expect(container.textContent).not.toMatch(/email|form|hours|response time|written/i);
+    expect(container.textContent).not.toMatch(/hours|response time|written/i);
   });
 
   it("describes accessibility support without overclaiming", () => {
@@ -183,26 +271,37 @@ describe("visitor copy", () => {
     expect(container.textContent).not.toMatch(/certified|guaranteed response|within \d+ (?:hours|days)/i);
   });
 
-  it.each([
-    ["contact", React.createElement(ContactPage)],
-    ["about", React.createElement(AboutPage)],
-  ])("shows verified merchant facts without unset fields on the %s page", (_name, page) => {
-    const { container } = render(page);
+  it("shows verified merchant facts on the contact page", () => {
+    const { container } = render(React.createElement(ContactPage));
 
     expect(container).toHaveTextContent("LEANGEL VONIX INC");
+    expect(container).toHaveTextContent("Entity type: Corporation");
+    expect(container).toHaveTextContent("Jurisdiction: Colorado");
+    expect(container).toHaveTextContent("Entity ID: 2607071085598B");
     expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
-    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    expect(screen.getByRole("link", { name: "(818) 649-9363" })).toHaveAttribute("href", "tel:+18186499363");
+    expect(screen.getByRole("link", { name: "support@voneliace.com" })).toHaveAttribute("href", "mailto:support@voneliace.com");
+    expect(container).toHaveTextContent("United States");
+    expect(container).toHaveTextContent("support@voneliace.com");
+  });
+
+  it("shows verified merchant facts without an interactive form on the about page", () => {
+    const { container } = render(React.createElement(AboutPage));
+
+    expect(container).toHaveTextContent("LEANGEL VONIX INC");
+    expect(container).toHaveTextContent("Entity type: Corporation");
+    expect(container).toHaveTextContent("Jurisdiction: Colorado");
+    expect(container).toHaveTextContent("Entity ID: 2607071085598B");
+    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
+    expect(screen.getByRole("link", { name: "(818) 649-9363" })).toHaveAttribute("href", "tel:+18186499363");
+    expect(screen.getByRole("link", { name: "support@voneliace.com" })).toHaveAttribute("href", "mailto:support@voneliace.com");
     expect(container).toHaveTextContent("United States");
     expect(container.querySelector("form")).not.toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/email|support hours/i);
+    expect(container).toHaveTextContent("support@voneliace.com");
   });
 
   it.each([
-    ["account", React.createElement(AccountPage)],
-    ["password reset", React.createElement(ForgotPasswordPage)],
     ["privacy controls", React.createElement(PrivacyChoicesPage)],
-    ["contact", React.createElement(ContactPage)],
-    ["registration", React.createElement(RegisterPage)],
     ["FAQ", React.createElement(FAQPage)],
     ["accessibility", React.createElement(AccessibilityPage)],
     ["cart", React.createElement(CartPage)],
@@ -217,7 +316,7 @@ describe("visitor copy", () => {
 
   it("describes only filters supported by the current collection", () => {
     const { container } = render(React.createElement(FAQPage));
-    expect(container).toHaveTextContent(/category, skill level, price, currency, and search filters/i);
+    expect(container).toHaveTextContent(/category, skill level, price, and search filters/i);
     expect(container.textContent).not.toMatch(/project time|material filters/i);
   });
 
@@ -242,7 +341,7 @@ describe("visitor copy", () => {
     expect(container).toHaveTextContent("Effective July 13, 2026");
     expect(container).toHaveTextContent("LEANGEL VONIX INC");
     expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
-    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    expect(screen.getByRole("link", { name: "(818) 649-9363" })).toHaveAttribute("href", "tel:+18186499363");
     assertEnglishVisitorCopy(container.textContent ?? "");
   });
 
@@ -253,7 +352,7 @@ describe("visitor copy", () => {
     const { container } = render(page);
     expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
     expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
-    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
+    expect(screen.getByRole("link", { name: "(818) 649-9363" })).toHaveAttribute("href", "tel:+18186499363");
     assertEnglishVisitorCopy(container.textContent ?? "");
   });
 });

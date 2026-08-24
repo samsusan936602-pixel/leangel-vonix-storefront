@@ -3,6 +3,7 @@ import { rawCatalogFixtures as catalogDataForTesting } from "@/test/catalog-fixt
 import {
   canAddToCart,
   deriveCatalogFacets,
+  formatVariantPrice,
   getCatalogCurrencies,
   toPublicProduct,
   getActivePurchasableVariant,
@@ -37,7 +38,7 @@ describe("public catalog projection", () => {
 
   it("derives only facts that exist in the catalog", () => {
     const products = catalogDataForTesting.map(toPublicProduct);
-    expect(getCatalogCurrencies(products)).toEqual(["USD", "AUD"]);
+    expect(getCatalogCurrencies(products)).toEqual(["USD"]);
     expect(deriveCatalogFacets(products).materials).toEqual([]);
     expect(deriveCatalogFacets(products).times).toEqual([]);
   });
@@ -81,5 +82,28 @@ describe("public catalog projection", () => {
       { name: "Size", values: ["Small", "Large"] },
       { name: "Color", values: ["Sage", "Clay"] },
     ]);
+  });
+
+  it("formats canonical positive and zero amounts without inventing a price", () => {
+    const product = toPublicProduct(catalogDataForTesting[0]);
+    const base = product.variants[0];
+
+    expect(formatVariantPrice({ ...base, price: { amount: 21.99, currencyCode: "USD" } })).toBe("$21.99");
+    expect(formatVariantPrice({ ...base, price: { amount: 0, currencyCode: "USD" } })).toBe("Free");
+    expect(formatVariantPrice({
+      ...base,
+      availableForSale: false,
+      price: { amount: 48, currencyCode: "USD" },
+    })).toBe("$48.00");
+  });
+
+  it("omits malformed price data", () => {
+    const product = toPublicProduct(catalogDataForTesting[0]);
+    const base = product.variants[0];
+
+    expect(formatVariantPrice(undefined)).toBeNull();
+    expect(formatVariantPrice({ ...base, price: { amount: Number.NaN, currencyCode: "USD" } })).toBeNull();
+    expect(formatVariantPrice({ ...base, price: { amount: -1, currencyCode: "USD" } })).toBeNull();
+    expect(formatVariantPrice({ ...base, price: { amount: 10, currencyCode: "INVALID" } })).toBeNull();
   });
 });

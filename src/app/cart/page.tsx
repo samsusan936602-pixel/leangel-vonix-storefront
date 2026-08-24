@@ -14,7 +14,7 @@ export default function CartPage() {
 
   return <div className="standard-page cart-page">
     <p className="eyebrow">YOUR CREATIVE PLANS</p><h1>Your cart</h1>
-    {!lines.length ? <div className="no-results"><h2>Make room for something new</h2><p>Your cart is empty.</p><Link href="/shop" className="button">Explore kits</Link></div> :
+    {!lines.length ? <div className="no-results"><h2>Make room for something new</h2><p>Your cart is empty.</p><Link href="/shop" className="button">Shop kits</Link></div> :
       <div className="cart-layout"><div>{lines.map((line) => <div className="cart-page-line" key={line.variantId}>
         <Image src={line.image} alt="" width={160} height={160}/><div><h2>{line.title}</h2><p>{line.variantTitle}</p>
           <div className="line-controls"><button aria-label={`Decrease quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity - 1)}><Minus/></button><span>{line.quantity}</span><button aria-label={`Increase quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity + 1)}><Plus/></button></div>

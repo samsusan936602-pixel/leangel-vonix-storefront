@@ -1,5 +1,5 @@
 import React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { catalog } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
@@ -9,6 +9,56 @@ import { useCartStore } from "@/store/cart-store";
 afterEach(cleanup);
 
 describe("visitor-safe product presentation", () => {
+  it("renders the editorial heading before a canonical workshop purchase ledger", () => {
+    const product = {
+      ...catalog[0],
+      tagline: "A verified source-backed description.",
+      materials: undefined,
+      includes: undefined,
+    };
+
+    const { container } = render(<ProductDetail product={product} />);
+    const headingBand = container.querySelector<HTMLElement>(".product-heading-band");
+    const workshop = container.querySelector<HTMLElement>(".product-workshop");
+    const ledger = container.querySelector<HTMLElement>(".product-ledger");
+
+    expect(headingBand).toBeInTheDocument();
+    expect(workshop).toBeInTheDocument();
+    expect(ledger).toBeInTheDocument();
+    expect(headingBand?.compareDocumentPosition(workshop!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(within(headingBand!).getByRole("heading", { level: 1, name: product.title })).toBeInTheDocument();
+    expect(within(ledger!).getByText("Product reference")).toBeInTheDocument();
+    expect(within(ledger!).getByText("A verified source-backed description.")).toBeInTheDocument();
+
+    const service = screen.getByRole("group", { name: "Shipping and returns" });
+    expect(within(service).getByText("United States service")).toBeInTheDocument();
+    expect(within(service).getByText("Return requests within 7 calendar days after delivery")).toBeInTheDocument();
+    expect(within(service).getByRole("link", { name: "Shipping Policy" })).toHaveAttribute("href", "/policies/shipping");
+    expect(within(service).getByRole("link", { name: "Returns and Refunds" })).toHaveAttribute("href", "/policies/refund");
+    expect(screen.queryByText(/need help/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/product details/i)).not.toBeInTheDocument();
+  });
+
+  it("renders only verified populated facts and disclosures", () => {
+    const product = {
+      ...catalog[0],
+      skillLevel: "beginner" as const,
+      projectHours: "2 hours",
+      includes: ["Verified pattern"],
+      materials: ["Verified thread"],
+    };
+
+    render(<ProductDetail product={product} />);
+
+    expect(screen.getByText("Skill level")).toBeInTheDocument();
+    expect(screen.getByText("2 hours")).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Included" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Materials" })).toBeInTheDocument();
+    expect(screen.getByText("Verified pattern")).toBeInTheDocument();
+    expect(screen.getByText("Verified thread")).toBeInTheDocument();
+    expect(screen.queryByText(/review|rating|stock count|guarantee/i)).not.toBeInTheDocument();
+  });
+
   it("does not expose internal catalog provenance", () => {
     render(<ProductDetail product={catalog[0]} />);
     expect(screen.queryByText(/license|permission|original product|captured|listing/i)).not.toBeInTheDocument();
@@ -24,17 +74,19 @@ describe("visitor-safe product presentation", () => {
     const { rerender } = render(<ProductCard product={unavailable} />);
     expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
     rerender(<ProductDetail product={unavailable} />);
-    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+    expect(screen.getAllByText("Currently unavailable").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: /add to cart|unavailable/i })).not.toBeInTheDocument();
   });
 
   it("renders products with no variants as unavailable without throwing", () => {
     const product = { ...catalog[0], variants: [] };
     const { rerender } = render(<ProductCard product={product} />);
-    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    expect(screen.getByText("Currently unavailable")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
 
     rerender(<ProductDetail product={product} />);
-    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+    expect(screen.getAllByText("Currently unavailable").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: /add to cart|unavailable/i })).not.toBeInTheDocument();
   });
 
   it("renders invalid currency and price variants as unavailable without throwing", () => {
@@ -47,10 +99,11 @@ describe("visitor-safe product presentation", () => {
       variants: [{ ...catalog[0].variants[0], price: { amount: Number.NaN, currencyCode: "USD" } }],
     };
     const { rerender } = render(<ProductCard product={invalidCurrency} />);
-    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    expect(screen.getByText("Currently unavailable")).toBeInTheDocument();
 
     rerender(<ProductDetail product={invalidPrice} />);
-    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+    expect(screen.getAllByText("Currently unavailable").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: /add to cart|unavailable/i })).not.toBeInTheDocument();
   });
 
   it("omits empty facts and non-functional wishlist controls", () => {
@@ -89,11 +142,85 @@ describe("visitor-safe product presentation", () => {
     expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: "usd-card", currencyCode: "USD", price: 25 });
   });
 
-  it("card keeps a valid unavailable currency variant visible without price or Quick add", () => {
-    const unavailable = { ...catalog[0].variants[0], availableForSale: false };
-    render(<ProductCard product={{ ...catalog[0], variants: [unavailable] }} variant={unavailable} />);
-    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+  it("card shows a canonical unavailable price without exposing Quick add", () => {
+    const unavailable = {
+      ...catalog[0].variants[0],
+      availableForSale: false,
+      price: { amount: 42, currencyCode: "USD" },
+    };
+    render(<ProductCard
+      product={{ ...catalog[0], availability: "unavailable", variants: [unavailable] }}
+      variant={unavailable}
+    />);
+    expect(screen.getByText("$42.00")).toBeInTheDocument();
+    expect(screen.getByText("Currently unavailable")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
+  });
+
+  it("card presents a canonical zero amount as Free", () => {
+    const free = {
+      ...catalog[0].variants[0],
+      id: "free-card",
+      sku: "FREE-CARD-SKU",
+      price: { amount: 0, currencyCode: "USD" },
+      availableForSale: true,
+    };
+    const product = { ...catalog[0], availability: "available" as const, variants: [free] };
+    render(<ProductCard product={product} variant={free} />);
+    expect(screen.getByText("Free")).toBeInTheDocument();
+    expect(screen.queryByText("$0.00")).not.toBeInTheDocument();
+    expect(screen.getByText("Available")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /quick add/i })).toBeEnabled();
+  });
+
+  it("card rejects product-level unavailability even when the variant flag is true", () => {
+    const variant = { ...catalog[0].variants[0], availableForSale: true };
+    const product = { ...catalog[0], availability: "unavailable" as const, variants: [variant] };
+    render(<ProductCard product={product} variant={variant} />);
+    expect(screen.getByText("Currently unavailable")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
+  });
+
+  it("detail shows verified unavailable context without a disabled purchase button", () => {
+    const unavailable = {
+      ...catalog[0].variants[0],
+      id: "unavailable-detail",
+      sku: "UNAVAILABLE-DETAIL-SKU",
+      price: { amount: 42, currencyCode: "USD" },
+      availableForSale: false,
+    };
+    const product = { ...catalog[0], availability: "unavailable" as const, variants: [unavailable] };
+    render(<ProductDetail product={product} />);
+
+    expect(screen.getByText("$42.00")).toBeInTheDocument();
+    expect(screen.getAllByText("Currently unavailable").length).toBeGreaterThan(0);
+    expect(screen.getByText("Product reference")).toBeInTheDocument();
+    expect(screen.getByText("UNAVAILABLE-DETAIL-SKU")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /add to cart|unavailable/i })).not.toBeInTheDocument();
+  });
+
+  it("detail adds the exact canonical zero-amount variant", () => {
+    const free = {
+      ...catalog[0].variants[0],
+      id: "free-detail",
+      sku: "FREE-DETAIL-SKU",
+      price: { amount: 0, currencyCode: "USD" },
+      availableForSale: true,
+    };
+    const product = { ...catalog[0], availability: "available" as const, variants: [free] };
+    useCartStore.setState({ lines: [], open: false, message: null });
+    render(<ProductDetail product={product} />);
+
+    expect(screen.getByText("Free")).toBeInTheDocument();
+    expect(screen.queryByText("$0.00")).not.toBeInTheDocument();
+    expect(screen.getByText("Available")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add to cart · Free" }));
+    expect(useCartStore.getState().lines[0]).toMatchObject({
+      variantId: "free-detail",
+      sku: "FREE-DETAIL-SKU",
+      price: 0,
+      currencyCode: "USD",
+    });
   });
 
   it("selects a verified complete variant and keeps unavailable combinations visible", () => {
@@ -107,6 +234,7 @@ describe("visitor-safe product presentation", () => {
 
     render(<ProductDetail product={product} />);
     expect(screen.getByRole("group", { name: "Options" })).toBeInTheDocument();
+    expect(screen.getByText("Product reference")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /small \/ clay/i })).toBeDisabled();
     expect(screen.getByText("SMALL-SAGE-SKU")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /large \/ sage/i }));
@@ -145,9 +273,38 @@ describe("visitor-safe product presentation", () => {
     ] };
 
     render(<ProductDetail product={product} />);
+    expect(screen.getByText("Product reference")).toBeInTheDocument();
     expect(screen.getByText("SMALL-SKU")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Large" }));
     expect(screen.getByText("LARGE-SKU")).toBeInTheDocument();
     expect(screen.queryByText("SMALL-SKU")).not.toBeInTheDocument();
+  });
+
+  it("opens one canonical image viewer without changing commerce state", () => {
+    const base = catalog[0].variants[0];
+    const product = { ...catalog[0], variants: [
+      { ...base, id: "small", sku: "SMALL-SKU", title: "Small", price: { amount: 25, currencyCode: "USD" } },
+      { ...base, id: "large", sku: "LARGE-SKU", title: "Large", price: { amount: 48, currencyCode: "USD" } },
+    ] };
+    useCartStore.setState({ lines: [], open: false, message: null });
+    render(<ProductDetail product={product} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Large" }));
+    expect(screen.getAllByRole("button", { name: "View larger image" })).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "View larger image" }));
+
+    expect(screen.getByRole("dialog", { name: "Larger product image" })).toBeInTheDocument();
+    expect(screen.getByText("LARGE-SKU")).toBeInTheDocument();
+    expect(screen.getByText("$48.00")).toBeInTheDocument();
+    expect(screen.getByText("Available")).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: /add to cart.*48\.00/i }));
+    expect(useCartStore.getState().lines[0]).toMatchObject({
+      variantId: "large",
+      sku: "LARGE-SKU",
+      price: 48,
+      currencyCode: "USD",
+    });
   });
 });

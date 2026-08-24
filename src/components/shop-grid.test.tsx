@@ -23,18 +23,20 @@ describe("ShopGrid catalog filters", () => {
   it("shows only data-backed facets and loads products in batches", () => {
     render(<ShopGrid products={catalog} />);
     fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
-    expect(screen.queryByText("Project time")).not.toBeInTheDocument();
-    expect(screen.queryByText("Material")).not.toBeInTheDocument();
+    expect(screen.getByText("Project time")).toBeInTheDocument();
+    expect(screen.getByText("Material")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Up to 6 hours" }).closest("label")).toHaveTextContent("1");
+    expect(screen.getByRole("checkbox", { name: "11+ hours" }).closest("label")).toHaveTextContent("3");
+    expect(screen.queryByRole("checkbox", { name: /7.*10 hours/i })).not.toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(24);
     fireEvent.click(screen.getByRole("button", { name: /load more/i }));
     expect(screen.getAllByRole("article")).toHaveLength(48);
   });
 
-  it("selects a currency before price filtering", () => {
+  it("omits the currency selector when every product is priced in USD", () => {
     render(<ShopGrid products={catalog} />);
-    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
-    expect(window.location.search).toContain("currency=AUD");
-    expect(screen.getByText("3 thoughtfully curated kits")).toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: /currency/i })).not.toBeInTheDocument();
+    expect(screen.getByText("100 thoughtfully curated kits")).toBeInTheDocument();
   });
 
   it("passes the exact active-currency purchasable variant to cards", () => {
@@ -56,18 +58,13 @@ describe("ShopGrid catalog filters", () => {
     fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
     expect(screen.getByRole("checkbox", { name: "Under $40, 63 results" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Price (USD)" })).toBeInTheDocument();
-    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
-    expect(screen.queryByRole("checkbox", { name: /Under \$40/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("checkbox", { name: "$60+, 2 results" })).toBeInTheDocument();
-    expect(screen.getByRole("group", { name: "Price (AUD)" })).toBeInTheDocument();
   });
 
-  it("uses singular result copy for a facet count of one", () => {
+  it("shows the USD mid-range price facet count", () => {
     render(<ShopGrid products={catalog} />);
     fireEvent.click(screen.getByRole("button", { name: "Filters" }));
-    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
 
-    expect(screen.getByRole("checkbox", { name: "$40–59.99, 1 result" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "$40–59.99, 5 results" })).toBeInTheDocument();
   });
 
   it("updates results, chips, and the URL", () => {
@@ -86,7 +83,7 @@ describe("ShopGrid catalog filters", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
     expect(window.location.search).toBe("?currency=USD");
-    expect(screen.getByText("97 thoughtfully curated kits")).toBeInTheDocument();
+    expect(screen.getByText("100 thoughtfully curated kits")).toBeInTheDocument();
   });
 
   it("closes the mobile filter dialog with Escape and restores trigger focus", () => {

@@ -29,4 +29,15 @@ describe("catalog", () => {
       expect(product.imageHeight).toBeGreaterThanOrEqual(1200);
     });
   });
+
+  it("uses the merchant-approved 9.90 USD price for the 15 existing PAT variants", () => {
+    const affected = catalog.flatMap((product) => product.variants)
+      .filter((variant) => /^PAT(?:0932|0974|1188|1191|187[2-7]S|206[7-9]|208[78])$/.test(variant.sku));
+
+    expect(affected).toHaveLength(15);
+    expect(affected.every((variant) => variant.price.amount === 9.9 && variant.price.currencyCode === "USD")).toBe(true);
+    expect(new Set(affected.map((variant) => variant.sku)).size).toBe(15);
+    expect(affected.filter((variant) => variant.availableForSale)).toHaveLength(9);
+    expect(affected.filter((variant) => !variant.availableForSale)).toHaveLength(6);
+  });
 });

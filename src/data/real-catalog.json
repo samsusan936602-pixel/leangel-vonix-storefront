@@ -4100,7 +4100,7 @@
         "title": "Default",
         "price": {
           "amount": 45,
-          "currencyCode": "AUD"
+          "currencyCode": "USD"
         },
         "selectedOptions": {},
         "availableForSale": true
@@ -4142,7 +4142,7 @@
         "title": "Default",
         "price": {
           "amount": 70,
-          "currencyCode": "AUD"
+          "currencyCode": "USD"
         },
         "selectedOptions": {},
         "availableForSale": true
@@ -4184,7 +4184,7 @@
         "title": "Default",
         "price": {
           "amount": 100,
-          "currencyCode": "AUD"
+          "currencyCode": "USD"
         },
         "selectedOptions": {},
         "availableForSale": true

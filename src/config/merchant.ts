@@ -1,6 +1,7 @@
 export interface MerchantConfig {
   brandName: string;
   legalName: string;
+  entityId: string;
   entityForm: "Corporation";
   jurisdiction: "Colorado";
   address: {
@@ -23,6 +24,7 @@ export interface MerchantConfig {
 export const merchant: MerchantConfig = {
   brandName: "LEANGEL VONIX",
   legalName: "LEANGEL VONIX INC",
+  entityId: "2607071085598B",
   entityForm: "Corporation",
   jurisdiction: "Colorado",
   address: {
@@ -32,8 +34,8 @@ export const merchant: MerchantConfig = {
     postalCode: "84116",
     country: "United States",
   },
-  phone: "654-654-9889",
-  supportEmail: null,
+  phone: "(818) 649-9363",
+  supportEmail: "support@voneliace.com",
   supportHours: null,
   serviceCountries: ["United States"],
   returnWindowDays: 7,
@@ -49,4 +51,8 @@ export function formatMerchantAddress(): string {
 
 export function merchantPhoneHref(): string {
   return `tel:+1${merchant.phone.replace(/\D/g, "")}`;
+}
+
+export function merchantEmailHref(): string {
+  return merchant.supportEmail ? `mailto:${merchant.supportEmail}` : "";
 }

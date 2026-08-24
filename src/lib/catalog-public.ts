@@ -48,6 +48,15 @@ export function isPurchasableVariant(variant: ProductVariant | undefined): varia
   return Boolean(isStructurallyValidVariant(variant) && variant.availableForSale);
 }
 
+export function formatVariantPrice(variant: ProductVariant | undefined): string | null {
+  if (!isStructurallyValidVariant(variant)) return null;
+  if (variant.price.amount === 0) return "Free";
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: variant.price.currencyCode,
+  }).format(variant.price.amount);
+}
+
 export function getCurrencyVariant(product: Product, currency?: string): ProductVariant | undefined {
   return product.variants.find((variant) => isStructurallyValidVariant(variant) && (!currency || variant.price.currencyCode === currency));
 }

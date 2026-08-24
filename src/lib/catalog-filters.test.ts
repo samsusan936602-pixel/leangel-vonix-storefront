@@ -29,10 +29,10 @@ describe("catalog filter query state", () => {
     });
   });
 
-  it("round-trips a selected currency", () => {
-    const state = parseCatalogFilterState(new URLSearchParams("currency=AUD"));
-    expect(state.currency).toBe("AUD");
-    expect(serializeCatalogFilterState(state).toString()).toBe("currency=AUD");
+  it("round-trips the selected USD currency", () => {
+    const state = parseCatalogFilterState(new URLSearchParams("currency=USD"));
+    expect(state.currency).toBe("USD");
+    expect(serializeCatalogFilterState(state).toString()).toBe("currency=USD");
   });
 
   it("serializes values in stable catalog order and omits defaults", () => {
@@ -83,10 +83,14 @@ describe("catalog filtering", () => {
     expect(filterAndSortProducts([unavailable, available], { ...emptyCatalogFilterState, currency: "USD", sort: "price-high" }).map(({ id }) => id)).toEqual(["available", "unavailable"]);
   });
 
-  it("omits filter groups that have no catalog values", () => {
+  it("derives only filter options backed by catalog values", () => {
     const options = getAvailableFilterOptions(catalog, "USD");
-    expect(options.materials).toEqual([]);
-    expect(options.times).toEqual([]);
+    expect(options.materials).toContainEqual({ value: "acrylic-paint", label: "Acrylic paint" });
+    expect(options.materials).toContainEqual({ value: "dmc-pearl-cotton", label: "DMC Pearl Cotton" });
+    expect(options.times).toEqual([
+      { value: "up-to-6", label: "Up to 6 hours" },
+      { value: "11-plus", label: "11+ hours" },
+    ]);
   });
 
   it("derives a deterministic option for every legitimate catalog material", () => {
@@ -134,9 +138,7 @@ describe("catalog filtering", () => {
     expect(getAvailableFilterOptions(catalog, "USD").prices.map(({ value }) => value)).toEqual([
       "under-40", "40-60", "60-plus",
     ]);
-    expect(getAvailableFilterOptions(catalog, "AUD").prices.map(({ value }) => value)).toEqual([
-      "40-60", "60-plus",
-    ]);
+    expect(getAvailableFilterOptions(catalog, "AUD").prices.map(({ value }) => value)).toEqual([]);
   });
 
   it("counts each facet against the other active filters", () => {

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
+import { formatMerchantAddress, merchant, merchantEmailHref, merchantPhoneHref } from "@/config/merchant";
+import { PaymentMarks } from "@/components/payment-marks";
 
 const shopLinks = [
   ["All Products", "/shop"],
@@ -20,6 +21,7 @@ const careLinks = [
 
 const legalLinks = [
   ["Privacy Policy", "/policies/privacy"],
+  ["Privacy Choices", "/privacy-choices"],
   ["Terms of Use", "/policies/terms"],
 ] as const;
 
@@ -44,11 +46,17 @@ export function Footer() {
       <nav className="footer-group" aria-labelledby="footer-legal"><h3 id="footer-legal">Legal</h3><FooterLinks links={legalLinks} /></nav>
       <nav className="footer-group footer-contact" aria-labelledby="footer-company"><h3 id="footer-company">Company</h3><FooterLinks links={companyLinks} />
         <span>{merchant.legalName}</span>
+        <span>Entity ID {merchant.entityId}</span>
         <span>{formatMerchantAddress()}</span>
         <a className="footer-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
+        {merchant.supportEmail && <a className="footer-email" href={merchantEmailHref()}>{merchant.supportEmail}</a>}
         <span>Serving the United States.</span>
       </nav>
     </div>
-    <div className="footer-bottom"><span>{"\u00A9"} 2026 {merchant.brandName}</span><span>Creative projects for adults</span></div>
+    <div className="footer-bottom">
+      <span>{"\u00A9"} 2026 {merchant.legalName}. All rights reserved.</span>
+      <PaymentMarks />
+      <span className="footer-audience">Creative projects for adults</span>
+    </div>
   </footer>;
 }
