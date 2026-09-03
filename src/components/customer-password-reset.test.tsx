@@ -211,7 +211,7 @@ describe("CustomerPasswordReset", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("That verification code does not match. Try again.");
-    expect(alert).toHaveFocus();
+    await waitFor(() => expect(alert).toHaveFocus());
     expect(screen.getByTestId("reset-verification-code")).toHaveTextContent(code);
     expect(screen.getByText("Step 2 of 3")).toBeInTheDocument();
 
