@@ -6,7 +6,6 @@
     "dev": "next dev",
     "build": "npm run catalog:generate-public && next build && npm run catalog:audit:bundle",
     "start": "next start",
-    "stripe:api": "node server/stripe-api.mjs",
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",
