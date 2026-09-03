@@ -1,0 +1,965 @@
+{
+  "generatedAt": "2026-07-12T04:08:43.915Z",
+  "status": "pending-license",
+  "accepted": [
+    {
+      "category": "crochet",
+      "sku": "CR100K",
+      "title": "The Mandala Coasters Crochet Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-mandala-coasters-crochet-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/68893501f92bc92f10564503707cc5f5",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "CR101K",
+      "title": "The Peaceful Plant Pots Crochet Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-peaceful-plant-pots-crochet-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/3f6cd2f11a36e729aa2e079497f5487e",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "CR102K",
+      "title": "The Contemplative Cushion Crochet Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-contemplative-cushion-crochet-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/ca99d4f3c58a9dcb039463b109e4180e",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "CR103K",
+      "title": "The Comforting Blanket Crochet Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-comforting-blanket-crochet-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/7948efa915186450a8d6d6d1cc39c5b7",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "CR105K",
+      "title": "Inhale Mat & Coasters",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-inhale-mat-coasters-crochet-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/12f63ea2482083731b462d47464d4e5e",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT0932",
+      "title": "Amigurumi Rabbit",
+      "pageUrl": "https://www.dmc.com/US/en/products/rabbit-crochet",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/0ad693f5a7cd754cacff364528d8f5d5",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT0974",
+      "title": "Mini Crochet embellishment",
+      "pageUrl": "https://www.dmc.com/US/en/products/mini-crochet-embellishment",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/4da6e6fe3b53399653da6bc76fd19c4c",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1188",
+      "title": "Whale",
+      "pageUrl": "https://www.dmc.com/US/en/products/whale-crochet",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/22342eb429c492d5041db0d8ad22cd8b",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1191",
+      "title": "Koala",
+      "pageUrl": "https://www.dmc.com/US/en/products/koala-crochet",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/e93aca198599ff792de66bb4fc50375d",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1872S",
+      "title": "Victoria Sponge",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-victoria-sponge-us",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/b2c7c6218d37b84f9693534ad08bb3c1",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1873S",
+      "title": "Teacup",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-teacup-us",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/e6a4183d0620436cbbe52d0c6c2560b0",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1874S",
+      "title": "Strawberry",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-strawberry-us",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/b80bc87603af9d4904df8734531aea1b",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1875S",
+      "title": "Guard",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-guard-us",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/69f3672dbda47809c482a7506dbd8a63",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1876S",
+      "title": "Crown",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-crown-us",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/c22e174b69e929b220268d6605219380",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT1877S",
+      "title": "Corgi",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-corgi-us",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/b16fbd628e8f7824943c19beeefc2d01",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT2067",
+      "title": "Reusable Face Pads Easy Crochet Pattern",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-reusable-face-pads",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/99044c42878d0acf0a944c9b17286a42",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT2068",
+      "title": "Crochet Sponge Easy Crochet Pattern",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-sponge",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/fe6aa644654767908973c861dc08f479",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT2069",
+      "title": "Crochet Soap Saver Easy Crochet Pattern",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-pattern-soap-saver",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/430669cf5ab156e8a6e5027941ce6695",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT2087",
+      "title": "Lily Intermediate Crochet Pattern",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-lily-pattern",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/7d1d0eba57c86b427038a5f856947185",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "crochet",
+      "sku": "PAT2088",
+      "title": "Rose Intermediate Crochet Pattern",
+      "pageUrl": "https://www.dmc.com/US/en/products/crochet-rose-pattern",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/c3da2a0169a542446aa2e5b3b4b954f9",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "FK100",
+      "title": "Cactus Collection Magic Paper Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/cactus-collection-embroidery-magic-paper-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/1f1435e921bf065818f5acdec44fb8a5",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "FK106",
+      "title": "DMC Design Collective: Hiedra Embroidery kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/dmc-design-collective-hiedra-embroidery-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/441fd554e3d1acba4bc16711424c8945",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB147",
+      "title": "Bicycle",
+      "pageUrl": "https://www.dmc.com/US/en/products/bicycle-embroidery-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/be7e70f2379df472584ec892c5a7b05e",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB150",
+      "title": "Love Flowers Intermediate Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/love-flowers-embroidery-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/be3e273656b8ea18c1a028d0058793f0",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB161",
+      "title": "The Water Garden Embroidery Duo Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-water-garden-embroidery-duo-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/747a0ac7d7f625faf34be52540243120",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB164",
+      "title": "The Soothing Spring Embroidery Duo Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-soothing-spring-embroidery-duo-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/e29c31e8d18e648ecd877440d2ef13f3",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB165",
+      "title": "The Forest Fruits Embroidery Duo Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-forest-fruits-embroidery-duo-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/54ce85cbf8650581c6b3acd90938c0fc",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB167",
+      "title": "The Blissful Blooms Embroidery Duo Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-blissful-blooms-embroidery-duo-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/178a58a153205521f1c91d1d5049552d",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB168",
+      "title": "The Mindful Mandala Embroidery Duo Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-mindful-mandala-embroidery-duo-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/cbc3cb379d163b83bd6840883605c479",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB170",
+      "title": "The Serene Succulents Embroidery Duo Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-serene-succulents-embroidery-duo-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/dd45926bf2c269f792c5617a397f2c0c",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB175",
+      "title": "Peaceful Breeze Anemone",
+      "pageUrl": "https://www.dmc.com/US/en/products/the-peaceful-breeze-anemone-embroidery-duo-kit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/a0d22b5777c989a3e50b8b6785a2600d",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB205",
+      "title": "The Summit, Infinite Spaces Intermediate Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-summit",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/2333648a6cc83c9d0b148d1666ebea7e",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB206",
+      "title": "The Countryside, Infinite Spaces Intermediate Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-campaign",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/f0f6abb513796c826218120cf07701a9",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB207",
+      "title": "The Oasis, Infinite Spaces Intermediate Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-oasis",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/34076028b787fb2ff33835df1a9dabb9",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB208",
+      "title": "The Boat, Infinite Spaces Intermediate Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-boat",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/ed840bee0a5c5b333c0cd47fff251554",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB209",
+      "title": "Heart Hands by Jenni Davis Easy Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-heart-hands",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/c369106b229e87412944fa74e03052ac",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB210",
+      "title": "Rose in Hands by Jenni Davis Easy Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-rose-in-hands",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/3994cf96000b9c4aa35834e961de820d",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB213",
+      "title": "Starlight Stars by Jenni Davis Easy Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-starlight-stars",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/ffa5687fa58612062991314ad0126ba5",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB214",
+      "title": "Big Ben by Kseniia Guseva Easy Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-big-ben",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/ec765edacaafbeccb8752cf447cb27c2",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "embroidery",
+      "sku": "TB215",
+      "title": "Skyscraper by Kseniia Guseva Easy Embroidery Kit",
+      "pageUrl": "https://www.dmc.com/US/en/products/kits-embroidery-skycraper",
+      "image": "https://quilt-public-production.s3.eu-west-1.amazonaws.com/public_images/badb81553fcd1ca539053f317d4df5fa",
+      "width": 2000,
+      "height": 3000
+    },
+    {
+      "category": "painting",
+      "sku": "P0046012",
+      "title": "Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students",
+      "pageUrl": "https://lightwish.com/products/paul-rubens-professional-watercolor-paint-set-artist-grade-24-vivid-colors-with-portable-metal-box-for-artists-beginners-hobbyists-students",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/products/1.jpg?v=1665655162&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "P0089880",
+      "title": "Paul Rubens Artist Grade 48 Colors Solid Watercolor Paints",
+      "pageUrl": "https://lightwish.com/products/paul-rubens-artist-grade-48-colors-solid-watercolor-paints",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/products/1_56a06c6a-4090-4d6c-92fc-479a34936b3c.jpg?v=1713235104&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "P0049012",
+      "title": "MeiLiang Watercolor Pocket Set – 36 Colors",
+      "pageUrl": "https://lightwish.com/products/meilian-watercolor-paint-set-36-vivid-colors-in-pocket-box-with-metal-ring-and-watercolor-brush",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/products/P0049012_new_com2.jpg?v=1666783183&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B1000335",
+      "title": "Paul Rubens Watercolor Paint, 6 Precipitated Colors 15ml Tube Set",
+      "pageUrl": "https://lightwish.com/products/paul-rubens-watercolor-paint-6-precipitated-colors-15ml-tube-set",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/products/B1000335_new_com2.jpg?v=1667027367&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B2000055",
+      "title": "Super Vision Watercolor Paint Set, Diverse Colors Layering, Attractive Art Watercolor Set,3 Layering Colors 15ml*3 Tube (Set A)",
+      "pageUrl": "https://lightwish.com/products/watercolor-paint-set-diverse-colors-layering-attractive-art-watercolor-set-3-layering-colors-15ml-3-tube-set-a",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/Lightwish-Layering-Watercolor-B2000055_1.jpg?v=1731576258&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B1000072",
+      "title": "Paul Rubens 24 Vivid Colors Watercolor Paint Set",
+      "pageUrl": "https://lightwish.com/products/paul-rubens-24-vivid-colors-watercolor-paint-set",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/products/714ks1jJKXL._AC_SL1200.jpg?v=1668423178&width=2400",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "painting",
+      "sku": "B2000100",
+      "title": "Paul Rubens Artist Watercolor Paint Set,36*5 ml Vibrant Colors",
+      "pageUrl": "https://lightwish.com/products/paul-rubens-artist-watercolor-paint-set-36-5-ml-vibrant-colors",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/products/81B8OIcyDTL._AC_SL1500.jpg?v=1671007045&width=2400",
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "category": "painting",
+      "sku": "B3000145",
+      "title": "MeiLiang Watercolor Paint Set 36 Vibrant Colors 5ml (0.17-oz) Tube",
+      "pageUrl": "https://lightwish.com/products/meiliang-watercolor-paint-set-36-vibrant-colors-5ml-0-17-oz-tube",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/B3000145_new_com1.jpg?v=1719823880&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000194",
+      "title": "Paul Rubens Professional Watercolor Paint Set, 24 Vibrant Colors in Portable Tin Box(Black and Gold)",
+      "pageUrl": "https://lightwish.com/products/paul-rubens-professional-watercolor-paint-set-24-vibrant-colors-in-portable-tin-boxblack-and-gold",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/WatercolorPaints-B3000194_1.jpg?v=1720169727&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000219",
+      "title": "Paul Rubens Solid Watercolor Paint Set Artist Grade, 24 Vivid Floral Colors",
+      "pageUrl": "https://lightwish.com/products/paul-rubens-watercolor-paint-set-artist-grade-24-floral-colors",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/B3000219_new_com1.jpg?v=1719462256&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000218",
+      "title": "Lightwish Watercolor Paint Set 128 Colors, with Watercolor Paper, Brush, Pencils, Erasers",
+      "pageUrl": "https://lightwish.com/products/watercolor-paint-set-128-colors-portable-travel-set",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/WatercolorPaints-B3000218_1.jpg?v=1719995126&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000252",
+      "title": "Lightwish Watercolor Journal/Sketchbook Cold & Hot Press A5 Cotton Paper",
+      "pageUrl": "https://lightwish.com/products/lightwish-100-cotton-acid-free-watercolor-journal-sketchbook-300gsm-140lb-cold-press-watercolor-paper-20-sheets-9-25-6-3-inches",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/WatercolorJournal-Sketchbook-B3000215_1.jpg?v=1720603199&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000209",
+      "title": "Lightwish Artist Watercolor Set – 24 Colors",
+      "pageUrl": "https://lightwish.com/products/lightwish-watercolor-paint-set-24-colors-professional-watercolor-paint-with-watercolor-brushes-travel-portable-set",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/WatercolorPaints-B3000209_1.jpg?v=1720605190&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000176",
+      "title": "Lightwish 3 Pcs Watercolor Flat Brushes Set, Synthetic Squirrel Hair Paint Brushes kit",
+      "pageUrl": "https://lightwish.com/products/lightwish-3-pcs-watercolor-flat-brushes-set",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/LightwishPaintBrushes-B3000176_1.jpg?v=1721283993&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000198",
+      "title": "Lightwish 60 Sheets Mini Watercolor Sketchbook, Cold Press, Travel Size Portable Tearable Square Painting Notebook",
+      "pageUrl": "https://lightwish.com/products/lightwish-60-sheets-mini-watercolor-sketchbook-cold-press",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/Lightwish_Mini_Watercolor_Sketchbook-B3000198_1.jpg?v=1721377541&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000251",
+      "title": "Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Hot Press Watercolor Paper, Green",
+      "pageUrl": "https://lightwish.com/products/lightwish-watercolor-hardcover-sketchbook-100-cotton-acid-free-watercolor-journal-hot-press-watercolor-paper-green",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/Lightwish_Watercolor_Paper-B3000212_2.jpg?v=1721378511&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000250",
+      "title": "Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Cold Press Watercolor Paper, Blue",
+      "pageUrl": "https://lightwish.com/products/lightwish-watercolor-hardcover-sketchbook-100-cotton-acid-free-watercolor-journal-cold-press-watercolor-paper-blue",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/Lightwish_Watercolor_Paper-B3000213_3.jpg?v=1721378881&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000255",
+      "title": "Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Hot Press Watercolor Paper, Light Brown",
+      "pageUrl": "https://lightwish.com/products/lightwish-watercolor-retro-sketchbook-100-cotton-hot-press-watercolor-paper-light-brown",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/Lightwish_Watercolor_Paper_B3000216_3.jpg?v=1721380677&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000254",
+      "title": "Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Cold Press Watercolor Paper, Dark Brown",
+      "pageUrl": "https://lightwish.com/products/lightwish-watercolor-retro-sketchbook-100-cotton-cold-press-watercolor-paper-dark-brown",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/Lightwish_Watercolor_Paper-B3000217_1.jpg?v=1721381167&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "painting",
+      "sku": "B3000337",
+      "title": "Lightwish Watercolor Journal Refill – A5 Cotton Paper",
+      "pageUrl": "https://lightwish.com/products/lightwish-100-cotton-acid-free-watercolor-journal-filler-paper-a5-paper-refill",
+      "image": "https://cdn.shopify.com/s/files/1/0663/3222/9847/files/Lightwish-Watercolor-Paper-B3000336_1.jpg?v=1727159573&width=2400",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "category": "clay",
+      "sku": "clay-8a3ec0211a",
+      "title": "Sculpd Pottery Kit",
+      "pageUrl": "https://sculpd.com/products/sculpd",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/D2C_-_KIT-MATTE-P-PASTEL_-_Sculpd_-_Compressed_-_1.jpg?v=1769725248",
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "category": "clay",
+      "sku": "clay-429ac116bf",
+      "title": "Filament Lamp Kit",
+      "pageUrl": "https://sculpd.com/products/filament-lamp-kit",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/Lamp_Kit_Gloss_D2C_compressed.jpg?v=1731113504",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "category": "clay",
+      "sku": "clay-e6ee6d6cc9",
+      "title": "Sculpd Candle Making Kit",
+      "pageUrl": "https://sculpd.com/products/scented-candle-making-pottery-kit",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/Sculpd_Candle_Making_Kit_Nomatch-10_One_Person_with_Pastel.jpg?v=1769725332",
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "category": "clay",
+      "sku": "clay-fea882446a",
+      "title": "Group Bundles",
+      "pageUrl": "https://sculpd.com/products/group-bundles",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/Bundle_for_4_Pottery_Kit_Earth_D2C_Compressed.jpg?v=1731988253",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "category": "clay",
+      "sku": "clay-84fdbecc79",
+      "title": "Ultimate Pottery Bundle",
+      "pageUrl": "https://sculpd.com/products/ultimate-bundle",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/Ultimate_Bundle_earth_floral_metallic_new_packaging_d2c_compressed.jpg?v=1731107686",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "category": "clay",
+      "sku": "clay-57fa29aca4",
+      "title": "Clay Letter Stamp Sets",
+      "pageUrl": "https://sculpd.com/products/clay-stamps-sets",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/D2C_Compressed_Sculpd_New_Letter_Stamps_Pastel_Blue-3.jpg?v=1734368365",
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "category": "clay",
+      "sku": "clay-a087caf89f",
+      "title": "Sculpd Acrylic Paint Sets",
+      "pageUrl": "https://sculpd.com/products/sculpd-acrylic-paint-sets",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/D2C_-_P-PASTEL_-_Sculpd_-_Compressed_-_1.jpg?v=1731032085",
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005008",
+      "title": "Basic Bookbinding",
+      "pageUrl": "https://www.talasonline.com/Basic-Bookbinding",
+      "image": "https://www.talasonline.com/images/TBK005008_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005018",
+      "title": "Creative Bookbinding By Pauline Johnson",
+      "pageUrl": "https://www.talasonline.com/Creative-Bookbinding",
+      "image": "https://www.talasonline.com/images/TBK005018_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005045",
+      "title": "The Craft Of Bookbinding",
+      "pageUrl": "https://www.talasonline.com/The-Craft-Of-Bookbinding",
+      "image": "https://www.talasonline.com/images/TBK005045_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005082",
+      "title": "Book Sewings by Hand",
+      "pageUrl": "https://www.talasonline.com/Book-Sewings-by-Hand",
+      "image": "https://www.talasonline.com/images/TBK005082_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005083",
+      "title": "A Hand Bookbinders Guide-Photo Albums by Richard Horton",
+      "pageUrl": "https://www.talasonline.com/A-Hand-Bookbinders-Guide-Photo-Albums",
+      "image": "https://www.talasonline.com/images/TBK005083_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005095",
+      "title": "Bookbinding: The Classic Arts And Crafts Manual",
+      "pageUrl": "https://www.talasonline.com/Bookbinding-The-Classic-Arts-And-Crafts-Manual",
+      "image": "https://www.talasonline.com/images/TBK005095_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TTB024001",
+      "title": "Bookbinder's Shears",
+      "pageUrl": "https://www.talasonline.com/Bookbinders-Shears",
+      "image": "https://www.talasonline.com/images/TTB024001_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TTS024001",
+      "title": "Book Press",
+      "pageUrl": "https://www.talasonline.com/Book-Press",
+      "image": "https://www.talasonline.com/images/TTS024001_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TTS025001",
+      "title": "Finishing Press #2",
+      "pageUrl": "https://www.talasonline.com/Finishing-Press-2",
+      "image": "https://www.talasonline.com/images/TTS025001_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TTS028001",
+      "title": "Finishing Press #4",
+      "pageUrl": "https://www.talasonline.com/Finishing-Press-4",
+      "image": "https://www.talasonline.com/images/TTS028001_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005088",
+      "title": "Abc Of Leather Bookbinding Softcover",
+      "pageUrl": "https://www.talasonline.com/Abc-Of-Leather-Bookbinding",
+      "image": "https://www.talasonline.com/images/TBK005088_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TBK005020",
+      "title": "A Craftsman's Guide to Edge Decoration",
+      "pageUrl": "https://www.talasonline.com/Edge-Decoration-For-Bookbinding",
+      "image": "https://www.talasonline.com/images/TBK005020_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TTS031101",
+      "title": "QuikNip Book Press",
+      "pageUrl": "https://www.talasonline.com/QuikNip-Book-Press",
+      "image": "https://www.talasonline.com/images/TTS031101_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "Linen-Cord",
+      "title": "Linen Bookbinding Cord",
+      "pageUrl": "https://www.talasonline.com/Linen-Bookbinding-Cord",
+      "image": "https://www.talasonline.com/images/Linen-Cord_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "PraGnant Stamping Machines",
+      "title": "Pragnant Stamping Machines & Accessories",
+      "pageUrl": "https://www.talasonline.com/tools-and-equipment-bookbinding-pragnant-stamping-machines",
+      "image": "https://www.talasonline.com/images/pragnant-stamping-machines_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TearDropFolders",
+      "title": "Decorative Carved Tear Drop Bone Folders",
+      "pageUrl": "https://www.talasonline.com/Carved-Tear-Drop-Bone-Folders",
+      "image": "https://www.talasonline.com/images/TearDropFolders_TTS001111-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TPB123000",
+      "title": "Carta Pura Bookbinding Paper Sample Book",
+      "pageUrl": "https://www.talasonline.com/Carta-Pura-Bookbinding-Paper",
+      "image": "https://www.talasonline.com/images/TPB123000_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "TTS127001",
+      "title": "Finishing Press #1",
+      "pageUrl": "https://www.talasonline.com/Finishing-Press-1",
+      "image": "https://www.talasonline.com/images/Book-Press-1_PARENT-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "bookbinding",
+      "sku": "Bounty-Archive-Kit",
+      "title": "TALAS x Bounty Archive No Sew Bookbinding Kit",
+      "pageUrl": "https://www.talasonline.com/TALAS-x-Bounty-Archive-No-Sew-Bookbinding-Kit",
+      "image": "https://www.talasonline.com/images/Bounty-Archive-Kit_TTB117001-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "clay",
+      "sku": "clay-56db84cbe1",
+      "title": "The Air Dry Clay Kit, Solo",
+      "pageUrl": "https://nirii.co/products/nirii-air-dry-clay-kit-solo",
+      "image": "https://cdn.shopify.com/s/files/1/0973/9436/0609/files/Solo_Kit_vF_optimal.png?v=1774973405&width=2400",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "category": "clay",
+      "sku": "clay-3a034c994b",
+      "title": "The Air Dry Clay Kit, Duo",
+      "pageUrl": "https://nirii.co/products/nirii-air-dry-clay-kit-duo",
+      "image": "https://cdn.shopify.com/s/files/1/0973/9436/0609/files/Duo_Kit_vF_optimal_3.png?v=1774973559&width=2400",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "category": "clay",
+      "sku": "clay-1b8ba156cd",
+      "title": "Air Dry Clay Refill",
+      "pageUrl": "https://nirii.co/products/nirii-air-dry-clay-refill",
+      "image": "https://cdn.shopify.com/s/files/1/0973/9436/0609/files/white.png?v=1783365603&width=2400",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "category": "clay",
+      "sku": "clay-e64140e785",
+      "title": "The Party Kit (6 Duo Kit Bundle)",
+      "pageUrl": "https://nirii.co/products/the-party-kit-6-duo-kit-bundle",
+      "image": "https://cdn.shopify.com/s/files/1/0973/9436/0609/files/ThePartyKitBundlev1transparent.png?v=1771870670&width=2400",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "category": "clay",
+      "sku": "clay-718d189c86",
+      "title": "The Night In Kit (4 Solo Kit Bundle)",
+      "pageUrl": "https://nirii.co/products/the-night-in-kit-4-solo-kit-bundle",
+      "image": "https://cdn.shopify.com/s/files/1/0973/9436/0609/files/TheNightInKitv1.png?v=1771703201&width=2400",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "category": "clay",
+      "sku": "clay-3898eb1b0f",
+      "title": "Color Clay Variety Pack",
+      "pageUrl": "https://nirii.co/products/color-clay-variety-pack",
+      "image": "https://cdn.shopify.com/s/files/1/0973/9436/0609/files/nirii_color_clay_pack_v2_white.jpg?v=1782327587&width=2400",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "category": "clay",
+      "sku": "clay-2cafb5198b",
+      "title": "Air Dry Clay Refill Bag, Stone",
+      "pageUrl": "https://nirii.co/products/air-dry-clay-refill-bag-stone",
+      "image": "https://cdn.shopify.com/s/files/1/0973/9436/0609/files/stone.png?v=1783365549&width=2400",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "category": "bookbinding",
+      "sku": "Ethrington",
+      "title": "Bookbinding & Conservation - A Sixty Year Odyssey of Art and Craft",
+      "pageUrl": "https://www.talasonline.com/Bookbinding-Conservation",
+      "image": "https://www.talasonline.com/images/Ethrington_TBK005105-0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "category": "clay",
+      "sku": "clay-96e2298869",
+      "title": "2lbs Air-Dry Clay Bag",
+      "pageUrl": "https://sculpd.com/products/extra-clay-bag",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/900g2bls_clay_bag_clay_ball_new_packaging_d2c_compressed.webp?v=1764644274",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "category": "clay",
+      "sku": "clay-b30128b79d",
+      "title": "Sculpd Varnish",
+      "pageUrl": "https://sculpd.com/products/sculpd-varnish",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/SculpdGlossVarnish.webp?v=1759441237",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "category": "clay",
+      "sku": "clay-ac4e35c66f",
+      "title": "Acrylic Paint Pens - 4 Packs",
+      "pageUrl": "https://sculpd.com/products/acrylic-paint-pens-4-packs",
+      "image": "https://cdn.shopify.com/s/files/1/0421/6910/6590/files/Sculpd-terracotta-tones-paint-pens-4-pack.jpg?v=1683291145",
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "category": "clay",
+      "sku": "W-SML-1000",
+      "title": "The Mini Clay Kit",
+      "pageUrl": "https://sundayandclay.com/products/mini-diy-clay-kit",
+      "image": "https://cdn.shopify.com/s/files/1/0684/5589/1170/files/Mini_DIY_Clay_Kit_-_Best_Gift_Under_50.png?v=1730377833",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "category": "clay",
+      "sku": "W-LRG-1000",
+      "title": "The Starter Clay Kit",
+      "pageUrl": "https://sundayandclay.com/products/starter-clay-kit",
+      "image": "https://cdn.shopify.com/s/files/1/0684/5589/1170/files/White_AirDry_Clay_for_Large_Pottery_Kit.jpg?v=1739019033",
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "category": "clay",
+      "sku": "W-XLRG-1000",
+      "title": "The 2kg Clay Kit",
+      "pageUrl": "https://sundayandclay.com/products/2kg-clay-kit",
+      "image": "https://cdn.shopify.com/s/files/1/0684/5589/1170/files/4_27f5abb3-656f-4d6e-9dfd-b2ae49dd45eb.png?v=1736166130",
+      "width": 1200,
+      "height": 1200
+    }
+  ],
+  "rejected": [],
+  "sources": [
+    {
+      "category": "crochet",
+      "origin": "https://www.dmc.com",
+      "collectionUrl": "https://www.dmc.com/US/en/kits/kits-by-craft/crochet",
+      "licenseUrl": "https://www.dmc.com/GB/en-GB/dmc-affiliate",
+      "status": "pending-license"
+    },
+    {
+      "category": "embroidery",
+      "origin": "https://www.dmc.com",
+      "collectionUrl": "https://www.dmc.com/US/en/kits/kits-by-craft/embroidery",
+      "licenseUrl": "https://www.dmc.com/GB/en-GB/dmc-affiliate",
+      "status": "pending-license"
+    },
+    {
+      "category": "painting",
+      "origin": "https://lightwish.com",
+      "collectionUrl": "https://lightwish.com/collections/watercolor",
+      "licenseUrl": "https://lightwish.com/en-gb/pages/affiliate",
+      "status": "pending-license"
+    },
+    {
+      "category": "clay",
+      "origin": "https://sculpd.com",
+      "collectionUrl": "https://sculpd.com/collections/beginner-crafters",
+      "licenseUrl": "https://sculpd.com/pages/affiliate-terms-and-conditions",
+      "status": "pending-license"
+    },
+    {
+      "category": "clay",
+      "origin": "https://sundayandclay.com",
+      "collectionUrl": "https://sundayandclay.com/collections/clay-kits",
+      "licenseUrl": "https://sundayandclay.com/policies/terms-of-service",
+      "status": "pending-license"
+    },
+    {
+      "category": "clay",
+      "origin": "https://nirii.co",
+      "collectionUrl": "https://nirii.co/collections/all",
+      "licenseUrl": "https://nirii.co/policies/terms-of-service",
+      "status": "pending-license"
+    },
+    {
+      "category": "bookbinding",
+      "origin": "https://www.talasonline.com",
+      "collectionUrl": "https://www.talasonline.com/tools-and-equipment/bookbinding",
+      "licenseUrl": "https://www.talasonline.com/about-us",
+      "status": "pending-license"
+    }
+  ],
+  "counts": {
+    "crochet": 20,
+    "embroidery": 20,
+    "painting": 20,
+    "clay": 20,
+    "bookbinding": 20
+  }
+}

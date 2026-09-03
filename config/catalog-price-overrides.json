@@ -1,0 +1,17 @@
+[
+  { "variantId": "variant-PAT0932", "expectedSku": "PAT0932", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT0974", "expectedSku": "PAT0974", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1188", "expectedSku": "PAT1188", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1191", "expectedSku": "PAT1191", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1872S", "expectedSku": "PAT1872S", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1873S", "expectedSku": "PAT1873S", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1874S", "expectedSku": "PAT1874S", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1875S", "expectedSku": "PAT1875S", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1876S", "expectedSku": "PAT1876S", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT1877S", "expectedSku": "PAT1877S", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT2067", "expectedSku": "PAT2067", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT2068", "expectedSku": "PAT2068", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT2069", "expectedSku": "PAT2069", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT2087", "expectedSku": "PAT2087", "price": { "amount": 9.9, "currencyCode": "USD" } },
+  { "variantId": "variant-PAT2088", "expectedSku": "PAT2088", "price": { "amount": 9.9, "currencyCode": "USD" } }
+]

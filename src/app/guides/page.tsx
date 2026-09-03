@@ -1,0 +1,3 @@
+import Link from "next/link";
+const guides=["How to choose your first craft","A calmer way to learn crochet","Seven embroidery stitches to begin with","Setting up a screen-free evening"];
+export default function GuidesPage(){return <div className="standard-page"><p className="eyebrow">STUDIO NOTES</p><h1>Guides for a slower practice</h1><div className="guide-grid">{guides.map((guide,i)=><article key={guide}><span>0{i+1}</span><h2>{guide}</h2><p>Simple, practical guidance for beginning with confidence and making time for creativity.</p><Link href="/shop" className="text-link">Read guide</Link></article>)}</div></div>}

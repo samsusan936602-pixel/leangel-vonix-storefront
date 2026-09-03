@@ -1,5 +1,3 @@
-import { CheckoutClient } from "@/components/CheckoutClient";
-
-export default function CheckoutPage() {
-  return <CheckoutClient />;
-}
+import { CheckoutForm } from "@/components/checkout-form";
+export const metadata={title:"Checkout"};
+export default function CheckoutPage(){return <CheckoutForm/>}

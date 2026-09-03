@@ -1,0 +1,15 @@
+{
+  "userAgent": "QuietNatureCatalogResearch/1.0 (+https://example.com/catalog-policy)",
+  "outputDir": "data/imported",
+  "sources": [
+    {
+      "origin": "https://supplier.example.com",
+      "licenseName": "Replace with verified commercial-use license",
+      "licenseUrl": "https://supplier.example.com/licensing",
+      "commercialReuseConfirmed": true,
+      "attribution": "Replace with required attribution",
+      "delayMs": 1500,
+      "productUrls": ["https://supplier.example.com/products/example-kit"]
+    }
+  ]
+}

@@ -1,77 +1,67 @@
-export type ProductCategory =
-  | "Paddles"
-  | "Balls"
-  | "Bags"
-  | "Court Essentials"
-  | "Training Kits"
-  | "Apparel";
+export type CraftCategory = "crochet" | "embroidery" | "painting" | "clay" | "bookbinding";
 
-export type ProductOptionName =
-  | "Grip size"
-  | "Weight class"
-  | "Thickness"
-  | "Size"
-  | "Width (mm)"
-  | "Length (cm)"
-  | "Paddle Model"
-  | "Color"
-  | "Pack count"
-  | "Bag size"
-  | "Apparel size";
+export interface Money {
+  amount: number;
+  currencyCode: string;
+}
 
-export type SkillLevel = "New player" | "Club regular" | "Competitive";
-
-export type PlayStyle =
-  | "Control"
-  | "Power"
-  | "All-court"
-  | "Training"
-  | "Travel"
-  | "Recovery"
-  | "Lifestyle";
-
-export type ProductOption = {
-  name: ProductOptionName;
-  values: string[];
-};
-
-export type ProductVariant = {
+export interface ProductVariant {
   id: string;
-  label: string;
-  optionValues: Record<string, string>;
-  price: number;
-  inventoryStatus: "in-stock" | "low-stock" | "preorder";
-  variantImage: string;
-};
+  sku: string;
+  title: string;
+  price: Money;
+  selectedOptions: Record<string, string>;
+  availableForSale: boolean;
+}
 
-export type Product = {
+export type ProductAvailability = "available" | "unavailable";
+
+export interface Product {
   id: string;
-  slug: string;
-  brand: string;
-  name: string;
-  category: ProductCategory;
-  tagline: string;
+  handle: string;
+  title: string;
+  brand?: string;
+  tagline?: string;
   description: string;
-  price: number;
-  compareAt?: number;
+  category: CraftCategory;
+  categoryLabel: string;
+  skillLevel?: "beginner" | "confident-beginner" | "intermediate";
+  projectHours?: string;
+  materials?: string[];
+  includes?: string[];
   image: string;
-  gallery: string[];
-  color: string;
-  skillLevel: SkillLevel;
-  playStyle: PlayStyle;
-  options: ProductOption[];
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+  colors?: string[];
+  featured: boolean;
+  availability: ProductAvailability;
   variants: ProductVariant[];
-  specs: Record<string, string>;
-  usapStatus: "See event rules" | "Training use";
-  featured?: boolean;
-  bestSeller?: boolean;
-  newArrival?: boolean;
-  kit?: boolean;
-};
+}
 
-export type CartLine = {
-  lineId: string;
-  productId: string;
+export interface CatalogProduct extends Omit<Product, "availability" | "skillLevel" | "projectHours"> {
+  skillLevel: Product["skillLevel"] | "not-specified";
+  projectHours: string;
+  rating: number;
+  reviewCount: number;
+  source: {
+    type: "scraped-pending-license";
+    license: string;
+    pageUrl: string;
+    imageUrl: string;
+    licenseUrl: string;
+    fetchedAt: string;
+  };
+}
+
+export interface CartLine {
   variantId: string;
+  sku: string;
+  productHandle: string;
+  title: string;
+  variantTitle: string;
+  price: number;
+  currencyCode: string;
+  image: string;
   quantity: number;
-};
+}

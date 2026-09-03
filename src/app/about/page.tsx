@@ -1,34 +1,25 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { formatMerchantAddress, merchant, merchantEmailHref, merchantPhoneHref } from "@/config/merchant";
 
 export default function AboutPage() {
-  return (
-    <main>
-      <section className="subpage-hero">
-        <div>
-          <span className="micro">About LEANGEL VONIX</span>
-          <h1>Court energy, carbon-tech focus, clean gear systems.</h1>
-          <p>
-            LEANGEL VONIX is the customer-facing brand of LEANGEL VONIX INC, a Colorado corporation building a premium pickleball storefront around fast hands, controlled resets, and clean gear systems.
-          </p>
-        </div>
-      </section>
-      <section className="content-grid">
-        {[
-          ["Product focus", "Paddles, balls, bags, training kits, court essentials, and apparel are organized around real shopper choices."],
-          ["Preview boundary", "This static build demonstrates independent-store flows without real checkout, accounts, order lookup, or fulfillment."],
-          ["Launch safety", "Temporary display assets must be replaced with owned, authorized, or generated long-term assets before live commerce."]
-        ].map(([title, body]) => (
-          <article key={title}>
-            <h2>{title}</h2>
-            <p>{body}</p>
-          </article>
-        ))}
-      </section>
-      <section className="next-action">
-        <span>Start with the paddle wall.</span>
-        <Link href="/categories/paddles">Shop paddles <ArrowRight size={16} aria-hidden="true" /></Link>
-      </section>
-    </main>
-  );
+  return <main className="about-page">
+    <section className="about-intro">
+      <p className="eyebrow">About {merchant.brandName}</p>
+      <h1>Make room for making.</h1>
+      <p>{merchant.brandName} brings crochet, embroidery, painting, clay craft, and bookbinding projects together in one catalog for adults.</p>
+      <p>Shop by category, skill level, or price to find the project you want to make next.</p>
+    </section>
+    <div className="about-image"><Image src="/images/hero-studio.png" alt="Adult maker working in a calm home studio" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+    <section className="about-company" aria-labelledby="about-company-heading">
+      <p className="eyebrow">Company information</p>
+      <h2 id="about-company-heading">{merchant.legalName}</h2>
+      <p><strong>Entity type:</strong> {merchant.entityForm}</p>
+      <p><strong>Jurisdiction:</strong> {merchant.jurisdiction}</p>
+      <p><strong>Entity ID:</strong> {merchant.entityId}</p>
+      <p>{formatMerchantAddress()}</p>
+      <p>Serving customers in {merchant.serviceCountries.join(" and ")}.</p>
+      <a className="company-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
+      {merchant.supportEmail && <a className="company-email" href={merchantEmailHref()}>{merchant.supportEmail}</a>}
+    </section>
+  </main>;
 }
