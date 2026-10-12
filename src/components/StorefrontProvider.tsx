@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import { makeLineId, type PrivacyPreferenceInput } from "@/lib/commerce-contracts";
 import { products } from "@/lib/catalog";
 import type { CartLine } from "@/lib/types";
@@ -30,6 +31,7 @@ type StorefrontContextValue = {
 const StorefrontContext = createContext<StorefrontContextValue | null>(null);
 
 export function StorefrontProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [lines, setLines] = useState<CartLine[]>([]);
   const [isCartOpen, setCartOpen] = useState(false);
   const [lastAddedLineId, setLastAddedLineId] = useState<string | null>(null);
@@ -66,6 +68,12 @@ export function StorefrontProvider({ children }: { children: React.ReactNode }) 
     const timer = window.setTimeout(() => setLastAddedLineId(null), 1400);
     return () => window.clearTimeout(timer);
   }, [lastAddedLineId]);
+
+  useEffect(() => {
+    if (pathname === "/checkout" || pathname === "/checkout/complete") {
+      setCartOpen(false);
+    }
+  }, [pathname]);
 
   const value = useMemo<StorefrontContextValue>(() => {
     const addLine = (productId: string, variantId: string, quantity = 1) => {

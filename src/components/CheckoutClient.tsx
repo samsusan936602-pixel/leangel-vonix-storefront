@@ -30,7 +30,13 @@ export function CheckoutClient() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ lines: cartPayload })
     });
-    const data = await response.json() as { clientSecret?: string; message?: string };
+    const rawResponse = await response.text();
+    let data: { clientSecret?: string; message?: string } = {};
+    try {
+      data = JSON.parse(rawResponse) as { clientSecret?: string; message?: string };
+    } catch {
+      // Cloudflare can return an HTML error page for an origin 502.
+    }
     if (!response.ok || !data.clientSecret) {
       const message = data.message ?? "Checkout is temporarily unavailable. Please try again or contact support@langorace.com.";
       setCheckoutError(message);

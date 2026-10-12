@@ -31,6 +31,7 @@ const categorySource = read("src/components/CategoryClient.tsx");
 const pdpSource = read("src/components/ProductDetailClient.tsx");
 const productCardSource = read("src/components/ProductCard.tsx");
 const checkoutSource = read("src/components/CheckoutClient.tsx");
+const providerSource = read("src/components/StorefrontProvider.tsx");
 const accountSource = read("src/components/AccountClient.tsx");
 const policiesSource = read("src/lib/policies.ts");
 const policyPageSource = read("src/app/policies/[slug]/page.tsx");
@@ -232,6 +233,12 @@ test("cart drawer stays above the cookie banner so guests can checkout", () => {
   assert.ok(cartScrimZ > cookieBannerZ, `cart scrim z-index ${cartScrimZ} must exceed cookie banner ${cookieBannerZ}`);
 });
 
+test("checkout routes close the cart drawer after soft navigation", () => {
+  assert.match(providerSource, /usePathname/);
+  assert.match(providerSource, /pathname === ["']\/checkout["']/);
+  assert.match(providerSource, /setCartOpen\(false\)/);
+});
+
 test("category and search experiences include required filters and empty states", () => {
   for (const phrase of ["Price range", "Skill level", "Play style", "Recommended reset"]) {
     assert.match(categorySource, new RegExp(phrase));
@@ -268,6 +275,12 @@ test("checkout uses Stripe embedded checkout and keeps an empty cart state", () 
   ]) {
     assert.match(checkoutSource, new RegExp(phrase));
   }
+});
+
+test("checkout handles non-JSON API failures without a client parse error", () => {
+  assert.match(checkoutSource, /await response\.text\(\)/);
+  assert.match(checkoutSource, /JSON\.parse/);
+  assert.match(checkoutSource, /Checkout is temporarily unavailable/);
 });
 
 test("account preview includes login and registration flows without real authentication", () => {

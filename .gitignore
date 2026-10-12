@@ -11,3 +11,5 @@ tmp/
 .playwright-cli/
 output/
 *.tar.gz
+
+.local-access/
