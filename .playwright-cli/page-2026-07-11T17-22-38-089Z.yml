@@ -1,0 +1,1856 @@
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "Quiet Nature Studio home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: Quiet Nature
+      - generic [ref=e6]: STUDIO
+    - navigation "Main navigation" [ref=e7]:
+      - link "KITS" [ref=e8] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=e9] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=e10] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=e11] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=e12] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=e13]:
+      - link "Search" [ref=e14] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [ref=e17] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 0 items" [ref=e20] [cursor=pointer]
+  - main [ref=e23]:
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: THE COMPLETE COLLECTION
+        - heading "All creative kits" [level=1] [ref=e27]
+        - paragraph [ref=e28]: Everything you need to begin—considered materials, clear guidance, and a project worth slowing down for.
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e33]: Search this collection
+          - textbox "Search this collection" [ref=e34]:
+            - /placeholder: Search kits
+        - button "Filters" [expanded] [active] [ref=e35] [cursor=pointer]
+        - generic [ref=e38]:
+          - text: Sort by
+          - combobox "Sort by" [ref=e39]:
+            - option "Featured" [selected]
+            - 'option "Price: low to high"'
+            - 'option "Price: high to low"'
+      - generic [ref=e1985]:
+        - group "Category" [ref=e1986]:
+          - generic [ref=e1988] [cursor=pointer]:
+            - checkbox "Crochet" [ref=e1989]
+            - generic [ref=e1990]: Crochet
+          - generic [ref=e1991] [cursor=pointer]:
+            - checkbox "Embroidery" [ref=e1992]
+            - generic [ref=e1993]: Embroidery
+          - generic [ref=e1994] [cursor=pointer]:
+            - checkbox "Painting" [ref=e1995]
+            - generic [ref=e1996]: Painting
+          - generic [ref=e1997] [cursor=pointer]:
+            - checkbox "Clay Craft" [ref=e1998]
+            - generic [ref=e1999]: Clay Craft
+          - generic [ref=e2000] [cursor=pointer]:
+            - checkbox "Bookbinding" [ref=e2001]
+            - generic [ref=e2002]: Bookbinding
+        - group "Price" [ref=e2003]:
+          - generic [ref=e2005] [cursor=pointer]:
+            - checkbox "Under $40" [ref=e2006]
+            - generic [ref=e2007]: Under $40
+          - generic [ref=e2008] [cursor=pointer]:
+            - checkbox "$40–59.99" [ref=e2009]
+            - generic [ref=e2010]: $40–59.99
+          - generic [ref=e2011] [cursor=pointer]:
+            - checkbox "$60+" [ref=e2012]
+            - generic [ref=e2013]: $60+
+        - group "Skill level" [ref=e2014]:
+          - generic [ref=e2016] [cursor=pointer]:
+            - checkbox "Beginner" [ref=e2017]
+            - generic [ref=e2018]: Beginner
+          - generic [ref=e2019] [cursor=pointer]:
+            - checkbox "Confident beginner" [ref=e2020]
+            - generic [ref=e2021]: Confident beginner
+          - generic [ref=e2022] [cursor=pointer]:
+            - checkbox "Intermediate" [ref=e2023]
+            - generic [ref=e2024]: Intermediate
+        - group "Project time" [ref=e2025]:
+          - generic [ref=e2027] [cursor=pointer]:
+            - checkbox "Up to 6 hours" [ref=e2028]
+            - generic [ref=e2029]: Up to 6 hours
+          - generic [ref=e2030] [cursor=pointer]:
+            - checkbox "7–10 hours" [ref=e2031]
+            - generic [ref=e2032]: 7–10 hours
+          - generic [ref=e2033] [cursor=pointer]:
+            - checkbox "11+ hours" [ref=e2034]
+            - generic [ref=e2035]: 11+ hours
+        - group "Material" [ref=e2036]:
+          - generic [ref=e2038] [cursor=pointer]:
+            - checkbox "Natural cotton yarn" [ref=e2039]
+            - generic [ref=e2040]: Natural cotton yarn
+          - generic [ref=e2041] [cursor=pointer]:
+            - checkbox "Linen fabric" [ref=e2042]
+            - generic [ref=e2043]: Linen fabric
+          - generic [ref=e2044] [cursor=pointer]:
+            - checkbox "Artist watercolor" [ref=e2045]
+            - generic [ref=e2046]: Artist watercolor
+          - generic [ref=e2047] [cursor=pointer]:
+            - checkbox "Air-dry clay" [ref=e2048]
+            - generic [ref=e2049]: Air-dry clay
+          - generic [ref=e2050] [cursor=pointer]:
+            - checkbox "Archival paper" [ref=e2051]
+            - generic [ref=e2052]: Archival paper
+      - paragraph [ref=e40]: 100 thoughtfully curated kits
+      - generic [ref=e41]:
+        - article [ref=e42]:
+          - generic [ref=e43]:
+            - link [ref=e44] [cursor=pointer]:
+              - /url: /products/crochet-soft-sage-coasters-1
+              - img "Soft Sage Coasters crochet materials arranged on a warm studio table" [ref=e45]
+            - button "Save Soft Sage Coasters Kit" [ref=e46] [cursor=pointer]
+            - button "Quick add" [ref=e49] [cursor=pointer]
+          - generic [ref=e50]:
+            - generic [ref=e51]: Crochet
+            - generic [ref=e52]: 4–8 hrs
+          - link [ref=e53] [cursor=pointer]:
+            - /url: /products/crochet-soft-sage-coasters-1
+            - heading "Soft Sage Coasters Kit" [level=3] [ref=e54]
+          - generic [ref=e55]:
+            - generic [ref=e58]: "4.6"
+            - generic [ref=e59]: (84)
+          - strong [ref=e60]: $39.99
+        - article [ref=e61]:
+          - generic [ref=e62]:
+            - link [ref=e63] [cursor=pointer]:
+              - /url: /products/crochet-cloudline-scarf-2
+              - img "Cloudline Scarf crochet materials arranged on a warm studio table" [ref=e64]
+            - button "Save Cloudline Scarf Kit" [ref=e65] [cursor=pointer]
+            - button "Quick add" [ref=e68] [cursor=pointer]
+          - generic [ref=e69]:
+            - generic [ref=e70]: Crochet
+            - generic [ref=e71]: 6–11 hrs
+          - link [ref=e72] [cursor=pointer]:
+            - /url: /products/crochet-cloudline-scarf-2
+            - heading "Cloudline Scarf Kit" [level=3] [ref=e73]
+          - generic [ref=e74]:
+            - generic [ref=e77]: "4.7"
+            - generic [ref=e78]: (101)
+          - strong [ref=e79]: $44.99
+        - article [ref=e80]:
+          - generic [ref=e81]:
+            - link [ref=e82] [cursor=pointer]:
+              - /url: /products/crochet-sunday-market-tote-3
+              - img "Sunday Market Tote crochet materials arranged on a warm studio table" [ref=e83]
+            - button "Save Sunday Market Tote Kit" [ref=e84] [cursor=pointer]
+            - button "Quick add" [ref=e87] [cursor=pointer]
+          - generic [ref=e88]:
+            - generic [ref=e89]: Crochet
+            - generic [ref=e90]: 8–14 hrs
+          - link [ref=e91] [cursor=pointer]:
+            - /url: /products/crochet-sunday-market-tote-3
+            - heading "Sunday Market Tote Kit" [level=3] [ref=e92]
+          - generic [ref=e93]:
+            - generic [ref=e96]: "4.8"
+            - generic [ref=e97]: (118)
+          - strong [ref=e98]: $49.99
+        - article [ref=e99]:
+          - generic [ref=e100]:
+            - link [ref=e101] [cursor=pointer]:
+              - /url: /products/crochet-textured-planter-cozy-4
+              - img "Textured Planter Cozy crochet materials arranged on a warm studio table" [ref=e102]
+            - button "Save Textured Planter Cozy Kit" [ref=e103] [cursor=pointer]
+            - button "Quick add" [ref=e106] [cursor=pointer]
+          - generic [ref=e107]:
+            - generic [ref=e108]: Crochet
+            - generic [ref=e109]: 10–17 hrs
+          - link [ref=e110] [cursor=pointer]:
+            - /url: /products/crochet-textured-planter-cozy-4
+            - heading "Textured Planter Cozy Kit" [level=3] [ref=e111]
+          - generic [ref=e112]:
+            - generic [ref=e115]: "4.9"
+            - generic [ref=e116]: (135)
+          - strong [ref=e117]: $54.99
+        - article [ref=e118]:
+          - generic [ref=e119]:
+            - link [ref=e120] [cursor=pointer]:
+              - /url: /products/crochet-soft-sage-coasters-5
+              - img "Soft Sage Coasters crochet materials arranged on a warm studio table" [ref=e121]
+            - button "Save Soft Sage Coasters Kit" [ref=e122] [cursor=pointer]
+            - button "Quick add" [ref=e125] [cursor=pointer]
+          - generic [ref=e126]:
+            - generic [ref=e127]: Crochet
+            - generic [ref=e128]: 4–8 hrs
+          - link [ref=e129] [cursor=pointer]:
+            - /url: /products/crochet-soft-sage-coasters-5
+            - heading "Soft Sage Coasters Kit" [level=3] [ref=e130]
+          - generic [ref=e131]:
+            - generic [ref=e134]: "4.6"
+            - generic [ref=e135]: (152)
+          - strong [ref=e136]: $59.99
+        - article [ref=e137]:
+          - generic [ref=e138]:
+            - link [ref=e139] [cursor=pointer]:
+              - /url: /products/crochet-cloudline-scarf-6
+              - img "Cloudline Scarf crochet materials arranged on a warm studio table" [ref=e140]
+            - button "Save Cloudline Scarf Kit" [ref=e141] [cursor=pointer]
+            - button "Quick add" [ref=e144] [cursor=pointer]
+          - generic [ref=e145]:
+            - generic [ref=e146]: Crochet
+            - generic [ref=e147]: 6–11 hrs
+          - link [ref=e148] [cursor=pointer]:
+            - /url: /products/crochet-cloudline-scarf-6
+            - heading "Cloudline Scarf Kit" [level=3] [ref=e149]
+          - generic [ref=e150]:
+            - generic [ref=e153]: "4.7"
+            - generic [ref=e154]: (169)
+          - strong [ref=e155]: $39.99
+        - article [ref=e156]:
+          - generic [ref=e157]:
+            - link [ref=e158] [cursor=pointer]:
+              - /url: /products/crochet-sunday-market-tote-7
+              - img "Sunday Market Tote crochet materials arranged on a warm studio table" [ref=e159]
+            - button "Save Sunday Market Tote Kit" [ref=e160] [cursor=pointer]
+            - button "Quick add" [ref=e163] [cursor=pointer]
+          - generic [ref=e164]:
+            - generic [ref=e165]: Crochet
+            - generic [ref=e166]: 8–14 hrs
+          - link [ref=e167] [cursor=pointer]:
+            - /url: /products/crochet-sunday-market-tote-7
+            - heading "Sunday Market Tote Kit" [level=3] [ref=e168]
+          - generic [ref=e169]:
+            - generic [ref=e172]: "4.8"
+            - generic [ref=e173]: (186)
+          - strong [ref=e174]: $44.99
+        - article [ref=e175]:
+          - generic [ref=e176]:
+            - link [ref=e177] [cursor=pointer]:
+              - /url: /products/crochet-textured-planter-cozy-8
+              - img "Textured Planter Cozy crochet materials arranged on a warm studio table" [ref=e178]
+            - button "Save Textured Planter Cozy Kit" [ref=e179] [cursor=pointer]
+            - button "Quick add" [ref=e182] [cursor=pointer]
+          - generic [ref=e183]:
+            - generic [ref=e184]: Crochet
+            - generic [ref=e185]: 10–17 hrs
+          - link [ref=e186] [cursor=pointer]:
+            - /url: /products/crochet-textured-planter-cozy-8
+            - heading "Textured Planter Cozy Kit" [level=3] [ref=e187]
+          - generic [ref=e188]:
+            - generic [ref=e191]: "4.9"
+            - generic [ref=e192]: (203)
+          - strong [ref=e193]: $49.99
+        - article [ref=e194]:
+          - generic [ref=e195]:
+            - link [ref=e196] [cursor=pointer]:
+              - /url: /products/crochet-soft-sage-coasters-9
+              - img "Soft Sage Coasters crochet materials arranged on a warm studio table" [ref=e197]
+            - button "Save Soft Sage Coasters Kit" [ref=e198] [cursor=pointer]
+            - button "Quick add" [ref=e201] [cursor=pointer]
+          - generic [ref=e202]:
+            - generic [ref=e203]: Crochet
+            - generic [ref=e204]: 4–8 hrs
+          - link [ref=e205] [cursor=pointer]:
+            - /url: /products/crochet-soft-sage-coasters-9
+            - heading "Soft Sage Coasters Kit" [level=3] [ref=e206]
+          - generic [ref=e207]:
+            - generic [ref=e210]: "4.6"
+            - generic [ref=e211]: (220)
+          - strong [ref=e212]: $54.99
+        - article [ref=e213]:
+          - generic [ref=e214]:
+            - link [ref=e215] [cursor=pointer]:
+              - /url: /products/crochet-cloudline-scarf-10
+              - img "Cloudline Scarf crochet materials arranged on a warm studio table" [ref=e216]
+            - button "Save Cloudline Scarf Kit" [ref=e217] [cursor=pointer]
+            - button "Quick add" [ref=e220] [cursor=pointer]
+          - generic [ref=e221]:
+            - generic [ref=e222]: Crochet
+            - generic [ref=e223]: 6–11 hrs
+          - link [ref=e224] [cursor=pointer]:
+            - /url: /products/crochet-cloudline-scarf-10
+            - heading "Cloudline Scarf Kit" [level=3] [ref=e225]
+          - generic [ref=e226]:
+            - generic [ref=e229]: "4.7"
+            - generic [ref=e230]: (237)
+          - strong [ref=e231]: $59.99
+        - article [ref=e232]:
+          - generic [ref=e233]:
+            - link [ref=e234] [cursor=pointer]:
+              - /url: /products/crochet-sunday-market-tote-11
+              - img "Sunday Market Tote crochet materials arranged on a warm studio table" [ref=e235]
+            - button "Save Sunday Market Tote Kit" [ref=e236] [cursor=pointer]
+            - button "Quick add" [ref=e239] [cursor=pointer]
+          - generic [ref=e240]:
+            - generic [ref=e241]: Crochet
+            - generic [ref=e242]: 8–14 hrs
+          - link [ref=e243] [cursor=pointer]:
+            - /url: /products/crochet-sunday-market-tote-11
+            - heading "Sunday Market Tote Kit" [level=3] [ref=e244]
+          - generic [ref=e245]:
+            - generic [ref=e248]: "4.8"
+            - generic [ref=e249]: (254)
+          - strong [ref=e250]: $39.99
+        - article [ref=e251]:
+          - generic [ref=e252]:
+            - link [ref=e253] [cursor=pointer]:
+              - /url: /products/crochet-textured-planter-cozy-12
+              - img "Textured Planter Cozy crochet materials arranged on a warm studio table" [ref=e254]
+            - button "Save Textured Planter Cozy Kit" [ref=e255] [cursor=pointer]
+            - button "Quick add" [ref=e258] [cursor=pointer]
+          - generic [ref=e259]:
+            - generic [ref=e260]: Crochet
+            - generic [ref=e261]: 10–17 hrs
+          - link [ref=e262] [cursor=pointer]:
+            - /url: /products/crochet-textured-planter-cozy-12
+            - heading "Textured Planter Cozy Kit" [level=3] [ref=e263]
+          - generic [ref=e264]:
+            - generic [ref=e267]: "4.9"
+            - generic [ref=e268]: (271)
+          - strong [ref=e269]: $44.99
+        - article [ref=e270]:
+          - generic [ref=e271]:
+            - link [ref=e272] [cursor=pointer]:
+              - /url: /products/crochet-soft-sage-coasters-13
+              - img "Soft Sage Coasters crochet materials arranged on a warm studio table" [ref=e273]
+            - button "Save Soft Sage Coasters Kit" [ref=e274] [cursor=pointer]
+            - button "Quick add" [ref=e277] [cursor=pointer]
+          - generic [ref=e278]:
+            - generic [ref=e279]: Crochet
+            - generic [ref=e280]: 4–8 hrs
+          - link [ref=e281] [cursor=pointer]:
+            - /url: /products/crochet-soft-sage-coasters-13
+            - heading "Soft Sage Coasters Kit" [level=3] [ref=e282]
+          - generic [ref=e283]:
+            - generic [ref=e286]: "4.6"
+            - generic [ref=e287]: (288)
+          - strong [ref=e288]: $49.99
+        - article [ref=e289]:
+          - generic [ref=e290]:
+            - link [ref=e291] [cursor=pointer]:
+              - /url: /products/crochet-cloudline-scarf-14
+              - img "Cloudline Scarf crochet materials arranged on a warm studio table" [ref=e292]
+            - button "Save Cloudline Scarf Kit" [ref=e293] [cursor=pointer]
+            - button "Quick add" [ref=e296] [cursor=pointer]
+          - generic [ref=e297]:
+            - generic [ref=e298]: Crochet
+            - generic [ref=e299]: 6–11 hrs
+          - link [ref=e300] [cursor=pointer]:
+            - /url: /products/crochet-cloudline-scarf-14
+            - heading "Cloudline Scarf Kit" [level=3] [ref=e301]
+          - generic [ref=e302]:
+            - generic [ref=e305]: "4.7"
+            - generic [ref=e306]: (305)
+          - strong [ref=e307]: $54.99
+        - article [ref=e308]:
+          - generic [ref=e309]:
+            - link [ref=e310] [cursor=pointer]:
+              - /url: /products/crochet-sunday-market-tote-15
+              - img "Sunday Market Tote crochet materials arranged on a warm studio table" [ref=e311]
+            - button "Save Sunday Market Tote Kit" [ref=e312] [cursor=pointer]
+            - button "Quick add" [ref=e315] [cursor=pointer]
+          - generic [ref=e316]:
+            - generic [ref=e317]: Crochet
+            - generic [ref=e318]: 8–14 hrs
+          - link [ref=e319] [cursor=pointer]:
+            - /url: /products/crochet-sunday-market-tote-15
+            - heading "Sunday Market Tote Kit" [level=3] [ref=e320]
+          - generic [ref=e321]:
+            - generic [ref=e324]: "4.8"
+            - generic [ref=e325]: (322)
+          - strong [ref=e326]: $59.99
+        - article [ref=e327]:
+          - generic [ref=e328]:
+            - link [ref=e329] [cursor=pointer]:
+              - /url: /products/crochet-textured-planter-cozy-16
+              - img "Textured Planter Cozy crochet materials arranged on a warm studio table" [ref=e330]
+            - button "Save Textured Planter Cozy Kit" [ref=e331] [cursor=pointer]
+            - button "Quick add" [ref=e334] [cursor=pointer]
+          - generic [ref=e335]:
+            - generic [ref=e336]: Crochet
+            - generic [ref=e337]: 10–17 hrs
+          - link [ref=e338] [cursor=pointer]:
+            - /url: /products/crochet-textured-planter-cozy-16
+            - heading "Textured Planter Cozy Kit" [level=3] [ref=e339]
+          - generic [ref=e340]:
+            - generic [ref=e343]: "4.9"
+            - generic [ref=e344]: (339)
+          - strong [ref=e345]: $39.99
+        - article [ref=e346]:
+          - generic [ref=e347]:
+            - link [ref=e348] [cursor=pointer]:
+              - /url: /products/crochet-soft-sage-coasters-17
+              - img "Soft Sage Coasters crochet materials arranged on a warm studio table" [ref=e349]
+            - button "Save Soft Sage Coasters Kit" [ref=e350] [cursor=pointer]
+            - button "Quick add" [ref=e353] [cursor=pointer]
+          - generic [ref=e354]:
+            - generic [ref=e355]: Crochet
+            - generic [ref=e356]: 4–8 hrs
+          - link [ref=e357] [cursor=pointer]:
+            - /url: /products/crochet-soft-sage-coasters-17
+            - heading "Soft Sage Coasters Kit" [level=3] [ref=e358]
+          - generic [ref=e359]:
+            - generic [ref=e362]: "4.6"
+            - generic [ref=e363]: (356)
+          - strong [ref=e364]: $44.99
+        - article [ref=e365]:
+          - generic [ref=e366]:
+            - link [ref=e367] [cursor=pointer]:
+              - /url: /products/crochet-cloudline-scarf-18
+              - img "Cloudline Scarf crochet materials arranged on a warm studio table" [ref=e368]
+            - button "Save Cloudline Scarf Kit" [ref=e369] [cursor=pointer]
+            - button "Quick add" [ref=e372] [cursor=pointer]
+          - generic [ref=e373]:
+            - generic [ref=e374]: Crochet
+            - generic [ref=e375]: 6–11 hrs
+          - link [ref=e376] [cursor=pointer]:
+            - /url: /products/crochet-cloudline-scarf-18
+            - heading "Cloudline Scarf Kit" [level=3] [ref=e377]
+          - generic [ref=e378]:
+            - generic [ref=e381]: "4.7"
+            - generic [ref=e382]: (373)
+          - strong [ref=e383]: $49.99
+        - article [ref=e384]:
+          - generic [ref=e385]:
+            - link [ref=e386] [cursor=pointer]:
+              - /url: /products/crochet-sunday-market-tote-19
+              - img "Sunday Market Tote crochet materials arranged on a warm studio table" [ref=e387]
+            - button "Save Sunday Market Tote Kit" [ref=e388] [cursor=pointer]
+            - button "Quick add" [ref=e391] [cursor=pointer]
+          - generic [ref=e392]:
+            - generic [ref=e393]: Crochet
+            - generic [ref=e394]: 8–14 hrs
+          - link [ref=e395] [cursor=pointer]:
+            - /url: /products/crochet-sunday-market-tote-19
+            - heading "Sunday Market Tote Kit" [level=3] [ref=e396]
+          - generic [ref=e397]:
+            - generic [ref=e400]: "4.8"
+            - generic [ref=e401]: (390)
+          - strong [ref=e402]: $54.99
+        - article [ref=e403]:
+          - generic [ref=e404]:
+            - link [ref=e405] [cursor=pointer]:
+              - /url: /products/crochet-textured-planter-cozy-20
+              - img "Textured Planter Cozy crochet materials arranged on a warm studio table" [ref=e406]
+            - button "Save Textured Planter Cozy Kit" [ref=e407] [cursor=pointer]
+            - button "Quick add" [ref=e410] [cursor=pointer]
+          - generic [ref=e411]:
+            - generic [ref=e412]: Crochet
+            - generic [ref=e413]: 10–17 hrs
+          - link [ref=e414] [cursor=pointer]:
+            - /url: /products/crochet-textured-planter-cozy-20
+            - heading "Textured Planter Cozy Kit" [level=3] [ref=e415]
+          - generic [ref=e416]:
+            - generic [ref=e419]: "4.9"
+            - generic [ref=e420]: (407)
+          - strong [ref=e421]: $59.99
+        - article [ref=e422]:
+          - generic [ref=e423]:
+            - link [ref=e424] [cursor=pointer]:
+              - /url: /products/embroidery-wildflower-meadow-1
+              - img "Wildflower Meadow embroidery materials arranged on a warm studio table" [ref=e425]
+            - button "Save Wildflower Meadow Kit" [ref=e426] [cursor=pointer]
+            - button "Quick add" [ref=e429] [cursor=pointer]
+          - generic [ref=e430]:
+            - generic [ref=e431]: Embroidery
+            - generic [ref=e432]: 4–8 hrs
+          - link [ref=e433] [cursor=pointer]:
+            - /url: /products/embroidery-wildflower-meadow-1
+            - heading "Wildflower Meadow Kit" [level=3] [ref=e434]
+          - generic [ref=e435]:
+            - generic [ref=e438]: "4.6"
+            - generic [ref=e439]: (84)
+          - strong [ref=e440]: $34.99
+        - article [ref=e441]:
+          - generic [ref=e442]:
+            - link [ref=e443] [cursor=pointer]:
+              - /url: /products/embroidery-moonlit-botanicals-2
+              - img "Moonlit Botanicals embroidery materials arranged on a warm studio table" [ref=e444]
+            - button "Save Moonlit Botanicals Kit" [ref=e445] [cursor=pointer]
+            - button "Quick add" [ref=e448] [cursor=pointer]
+          - generic [ref=e449]:
+            - generic [ref=e450]: Embroidery
+            - generic [ref=e451]: 6–11 hrs
+          - link [ref=e452] [cursor=pointer]:
+            - /url: /products/embroidery-moonlit-botanicals-2
+            - heading "Moonlit Botanicals Kit" [level=3] [ref=e453]
+          - generic [ref=e454]:
+            - generic [ref=e457]: "4.7"
+            - generic [ref=e458]: (101)
+          - strong [ref=e459]: $39.99
+        - article [ref=e460]:
+          - generic [ref=e461]:
+            - link [ref=e462] [cursor=pointer]:
+              - /url: /products/embroidery-alpine-herbarium-3
+              - img "Alpine Herbarium embroidery materials arranged on a warm studio table" [ref=e463]
+            - button "Save Alpine Herbarium Kit" [ref=e464] [cursor=pointer]
+            - button "Quick add" [ref=e467] [cursor=pointer]
+          - generic [ref=e468]:
+            - generic [ref=e469]: Embroidery
+            - generic [ref=e470]: 8–14 hrs
+          - link [ref=e471] [cursor=pointer]:
+            - /url: /products/embroidery-alpine-herbarium-3
+            - heading "Alpine Herbarium Kit" [level=3] [ref=e472]
+          - generic [ref=e473]:
+            - generic [ref=e476]: "4.8"
+            - generic [ref=e477]: (118)
+          - strong [ref=e478]: $44.99
+        - article [ref=e479]:
+          - generic [ref=e480]:
+            - link [ref=e481] [cursor=pointer]:
+              - /url: /products/embroidery-quiet-garden-4
+              - img "Quiet Garden embroidery materials arranged on a warm studio table" [ref=e482]
+            - button "Save Quiet Garden Kit" [ref=e483] [cursor=pointer]
+            - button "Quick add" [ref=e486] [cursor=pointer]
+          - generic [ref=e487]:
+            - generic [ref=e488]: Embroidery
+            - generic [ref=e489]: 10–17 hrs
+          - link [ref=e490] [cursor=pointer]:
+            - /url: /products/embroidery-quiet-garden-4
+            - heading "Quiet Garden Kit" [level=3] [ref=e491]
+          - generic [ref=e492]:
+            - generic [ref=e495]: "4.9"
+            - generic [ref=e496]: (135)
+          - strong [ref=e497]: $49.99
+        - article [ref=e498]:
+          - generic [ref=e499]:
+            - link [ref=e500] [cursor=pointer]:
+              - /url: /products/embroidery-wildflower-meadow-5
+              - img "Wildflower Meadow embroidery materials arranged on a warm studio table" [ref=e501]
+            - button "Save Wildflower Meadow Kit" [ref=e502] [cursor=pointer]
+            - button "Quick add" [ref=e505] [cursor=pointer]
+          - generic [ref=e506]:
+            - generic [ref=e507]: Embroidery
+            - generic [ref=e508]: 4–8 hrs
+          - link [ref=e509] [cursor=pointer]:
+            - /url: /products/embroidery-wildflower-meadow-5
+            - heading "Wildflower Meadow Kit" [level=3] [ref=e510]
+          - generic [ref=e511]:
+            - generic [ref=e514]: "4.6"
+            - generic [ref=e515]: (152)
+          - strong [ref=e516]: $54.99
+        - article [ref=e517]:
+          - generic [ref=e518]:
+            - link [ref=e519] [cursor=pointer]:
+              - /url: /products/embroidery-moonlit-botanicals-6
+              - img "Moonlit Botanicals embroidery materials arranged on a warm studio table" [ref=e520]
+            - button "Save Moonlit Botanicals Kit" [ref=e521] [cursor=pointer]
+            - button "Quick add" [ref=e524] [cursor=pointer]
+          - generic [ref=e525]:
+            - generic [ref=e526]: Embroidery
+            - generic [ref=e527]: 6–11 hrs
+          - link [ref=e528] [cursor=pointer]:
+            - /url: /products/embroidery-moonlit-botanicals-6
+            - heading "Moonlit Botanicals Kit" [level=3] [ref=e529]
+          - generic [ref=e530]:
+            - generic [ref=e533]: "4.7"
+            - generic [ref=e534]: (169)
+          - strong [ref=e535]: $34.99
+        - article [ref=e536]:
+          - generic [ref=e537]:
+            - link [ref=e538] [cursor=pointer]:
+              - /url: /products/embroidery-alpine-herbarium-7
+              - img "Alpine Herbarium embroidery materials arranged on a warm studio table" [ref=e539]
+            - button "Save Alpine Herbarium Kit" [ref=e540] [cursor=pointer]
+            - button "Quick add" [ref=e543] [cursor=pointer]
+          - generic [ref=e544]:
+            - generic [ref=e545]: Embroidery
+            - generic [ref=e546]: 8–14 hrs
+          - link [ref=e547] [cursor=pointer]:
+            - /url: /products/embroidery-alpine-herbarium-7
+            - heading "Alpine Herbarium Kit" [level=3] [ref=e548]
+          - generic [ref=e549]:
+            - generic [ref=e552]: "4.8"
+            - generic [ref=e553]: (186)
+          - strong [ref=e554]: $39.99
+        - article [ref=e555]:
+          - generic [ref=e556]:
+            - link [ref=e557] [cursor=pointer]:
+              - /url: /products/embroidery-quiet-garden-8
+              - img "Quiet Garden embroidery materials arranged on a warm studio table" [ref=e558]
+            - button "Save Quiet Garden Kit" [ref=e559] [cursor=pointer]
+            - button "Quick add" [ref=e562] [cursor=pointer]
+          - generic [ref=e563]:
+            - generic [ref=e564]: Embroidery
+            - generic [ref=e565]: 10–17 hrs
+          - link [ref=e566] [cursor=pointer]:
+            - /url: /products/embroidery-quiet-garden-8
+            - heading "Quiet Garden Kit" [level=3] [ref=e567]
+          - generic [ref=e568]:
+            - generic [ref=e571]: "4.9"
+            - generic [ref=e572]: (203)
+          - strong [ref=e573]: $44.99
+        - article [ref=e574]:
+          - generic [ref=e575]:
+            - link [ref=e576] [cursor=pointer]:
+              - /url: /products/embroidery-wildflower-meadow-9
+              - img "Wildflower Meadow embroidery materials arranged on a warm studio table" [ref=e577]
+            - button "Save Wildflower Meadow Kit" [ref=e578] [cursor=pointer]
+            - button "Quick add" [ref=e581] [cursor=pointer]
+          - generic [ref=e582]:
+            - generic [ref=e583]: Embroidery
+            - generic [ref=e584]: 4–8 hrs
+          - link [ref=e585] [cursor=pointer]:
+            - /url: /products/embroidery-wildflower-meadow-9
+            - heading "Wildflower Meadow Kit" [level=3] [ref=e586]
+          - generic [ref=e587]:
+            - generic [ref=e590]: "4.6"
+            - generic [ref=e591]: (220)
+          - strong [ref=e592]: $49.99
+        - article [ref=e593]:
+          - generic [ref=e594]:
+            - link [ref=e595] [cursor=pointer]:
+              - /url: /products/embroidery-moonlit-botanicals-10
+              - img "Moonlit Botanicals embroidery materials arranged on a warm studio table" [ref=e596]
+            - button "Save Moonlit Botanicals Kit" [ref=e597] [cursor=pointer]
+            - button "Quick add" [ref=e600] [cursor=pointer]
+          - generic [ref=e601]:
+            - generic [ref=e602]: Embroidery
+            - generic [ref=e603]: 6–11 hrs
+          - link [ref=e604] [cursor=pointer]:
+            - /url: /products/embroidery-moonlit-botanicals-10
+            - heading "Moonlit Botanicals Kit" [level=3] [ref=e605]
+          - generic [ref=e606]:
+            - generic [ref=e609]: "4.7"
+            - generic [ref=e610]: (237)
+          - strong [ref=e611]: $54.99
+        - article [ref=e612]:
+          - generic [ref=e613]:
+            - link [ref=e614] [cursor=pointer]:
+              - /url: /products/embroidery-alpine-herbarium-11
+              - img "Alpine Herbarium embroidery materials arranged on a warm studio table" [ref=e615]
+            - button "Save Alpine Herbarium Kit" [ref=e616] [cursor=pointer]
+            - button "Quick add" [ref=e619] [cursor=pointer]
+          - generic [ref=e620]:
+            - generic [ref=e621]: Embroidery
+            - generic [ref=e622]: 8–14 hrs
+          - link [ref=e623] [cursor=pointer]:
+            - /url: /products/embroidery-alpine-herbarium-11
+            - heading "Alpine Herbarium Kit" [level=3] [ref=e624]
+          - generic [ref=e625]:
+            - generic [ref=e628]: "4.8"
+            - generic [ref=e629]: (254)
+          - strong [ref=e630]: $34.99
+        - article [ref=e631]:
+          - generic [ref=e632]:
+            - link [ref=e633] [cursor=pointer]:
+              - /url: /products/embroidery-quiet-garden-12
+              - img "Quiet Garden embroidery materials arranged on a warm studio table" [ref=e634]
+            - button "Save Quiet Garden Kit" [ref=e635] [cursor=pointer]
+            - button "Quick add" [ref=e638] [cursor=pointer]
+          - generic [ref=e639]:
+            - generic [ref=e640]: Embroidery
+            - generic [ref=e641]: 10–17 hrs
+          - link [ref=e642] [cursor=pointer]:
+            - /url: /products/embroidery-quiet-garden-12
+            - heading "Quiet Garden Kit" [level=3] [ref=e643]
+          - generic [ref=e644]:
+            - generic [ref=e647]: "4.9"
+            - generic [ref=e648]: (271)
+          - strong [ref=e649]: $39.99
+        - article [ref=e650]:
+          - generic [ref=e651]:
+            - link [ref=e652] [cursor=pointer]:
+              - /url: /products/embroidery-wildflower-meadow-13
+              - img "Wildflower Meadow embroidery materials arranged on a warm studio table" [ref=e653]
+            - button "Save Wildflower Meadow Kit" [ref=e654] [cursor=pointer]
+            - button "Quick add" [ref=e657] [cursor=pointer]
+          - generic [ref=e658]:
+            - generic [ref=e659]: Embroidery
+            - generic [ref=e660]: 4–8 hrs
+          - link [ref=e661] [cursor=pointer]:
+            - /url: /products/embroidery-wildflower-meadow-13
+            - heading "Wildflower Meadow Kit" [level=3] [ref=e662]
+          - generic [ref=e663]:
+            - generic [ref=e666]: "4.6"
+            - generic [ref=e667]: (288)
+          - strong [ref=e668]: $44.99
+        - article [ref=e669]:
+          - generic [ref=e670]:
+            - link [ref=e671] [cursor=pointer]:
+              - /url: /products/embroidery-moonlit-botanicals-14
+              - img "Moonlit Botanicals embroidery materials arranged on a warm studio table" [ref=e672]
+            - button "Save Moonlit Botanicals Kit" [ref=e673] [cursor=pointer]
+            - button "Quick add" [ref=e676] [cursor=pointer]
+          - generic [ref=e677]:
+            - generic [ref=e678]: Embroidery
+            - generic [ref=e679]: 6–11 hrs
+          - link [ref=e680] [cursor=pointer]:
+            - /url: /products/embroidery-moonlit-botanicals-14
+            - heading "Moonlit Botanicals Kit" [level=3] [ref=e681]
+          - generic [ref=e682]:
+            - generic [ref=e685]: "4.7"
+            - generic [ref=e686]: (305)
+          - strong [ref=e687]: $49.99
+        - article [ref=e688]:
+          - generic [ref=e689]:
+            - link [ref=e690] [cursor=pointer]:
+              - /url: /products/embroidery-alpine-herbarium-15
+              - img "Alpine Herbarium embroidery materials arranged on a warm studio table" [ref=e691]
+            - button "Save Alpine Herbarium Kit" [ref=e692] [cursor=pointer]
+            - button "Quick add" [ref=e695] [cursor=pointer]
+          - generic [ref=e696]:
+            - generic [ref=e697]: Embroidery
+            - generic [ref=e698]: 8–14 hrs
+          - link [ref=e699] [cursor=pointer]:
+            - /url: /products/embroidery-alpine-herbarium-15
+            - heading "Alpine Herbarium Kit" [level=3] [ref=e700]
+          - generic [ref=e701]:
+            - generic [ref=e704]: "4.8"
+            - generic [ref=e705]: (322)
+          - strong [ref=e706]: $54.99
+        - article [ref=e707]:
+          - generic [ref=e708]:
+            - link [ref=e709] [cursor=pointer]:
+              - /url: /products/embroidery-quiet-garden-16
+              - img "Quiet Garden embroidery materials arranged on a warm studio table" [ref=e710]
+            - button "Save Quiet Garden Kit" [ref=e711] [cursor=pointer]
+            - button "Quick add" [ref=e714] [cursor=pointer]
+          - generic [ref=e715]:
+            - generic [ref=e716]: Embroidery
+            - generic [ref=e717]: 10–17 hrs
+          - link [ref=e718] [cursor=pointer]:
+            - /url: /products/embroidery-quiet-garden-16
+            - heading "Quiet Garden Kit" [level=3] [ref=e719]
+          - generic [ref=e720]:
+            - generic [ref=e723]: "4.9"
+            - generic [ref=e724]: (339)
+          - strong [ref=e725]: $34.99
+        - article [ref=e726]:
+          - generic [ref=e727]:
+            - link [ref=e728] [cursor=pointer]:
+              - /url: /products/embroidery-wildflower-meadow-17
+              - img "Wildflower Meadow embroidery materials arranged on a warm studio table" [ref=e729]
+            - button "Save Wildflower Meadow Kit" [ref=e730] [cursor=pointer]
+            - button "Quick add" [ref=e733] [cursor=pointer]
+          - generic [ref=e734]:
+            - generic [ref=e735]: Embroidery
+            - generic [ref=e736]: 4–8 hrs
+          - link [ref=e737] [cursor=pointer]:
+            - /url: /products/embroidery-wildflower-meadow-17
+            - heading "Wildflower Meadow Kit" [level=3] [ref=e738]
+          - generic [ref=e739]:
+            - generic [ref=e742]: "4.6"
+            - generic [ref=e743]: (356)
+          - strong [ref=e744]: $39.99
+        - article [ref=e745]:
+          - generic [ref=e746]:
+            - link [ref=e747] [cursor=pointer]:
+              - /url: /products/embroidery-moonlit-botanicals-18
+              - img "Moonlit Botanicals embroidery materials arranged on a warm studio table" [ref=e748]
+            - button "Save Moonlit Botanicals Kit" [ref=e749] [cursor=pointer]
+            - button "Quick add" [ref=e752] [cursor=pointer]
+          - generic [ref=e753]:
+            - generic [ref=e754]: Embroidery
+            - generic [ref=e755]: 6–11 hrs
+          - link [ref=e756] [cursor=pointer]:
+            - /url: /products/embroidery-moonlit-botanicals-18
+            - heading "Moonlit Botanicals Kit" [level=3] [ref=e757]
+          - generic [ref=e758]:
+            - generic [ref=e761]: "4.7"
+            - generic [ref=e762]: (373)
+          - strong [ref=e763]: $44.99
+        - article [ref=e764]:
+          - generic [ref=e765]:
+            - link [ref=e766] [cursor=pointer]:
+              - /url: /products/embroidery-alpine-herbarium-19
+              - img "Alpine Herbarium embroidery materials arranged on a warm studio table" [ref=e767]
+            - button "Save Alpine Herbarium Kit" [ref=e768] [cursor=pointer]
+            - button "Quick add" [ref=e771] [cursor=pointer]
+          - generic [ref=e772]:
+            - generic [ref=e773]: Embroidery
+            - generic [ref=e774]: 8–14 hrs
+          - link [ref=e775] [cursor=pointer]:
+            - /url: /products/embroidery-alpine-herbarium-19
+            - heading "Alpine Herbarium Kit" [level=3] [ref=e776]
+          - generic [ref=e777]:
+            - generic [ref=e780]: "4.8"
+            - generic [ref=e781]: (390)
+          - strong [ref=e782]: $49.99
+        - article [ref=e783]:
+          - generic [ref=e784]:
+            - link [ref=e785] [cursor=pointer]:
+              - /url: /products/embroidery-quiet-garden-20
+              - img "Quiet Garden embroidery materials arranged on a warm studio table" [ref=e786]
+            - button "Save Quiet Garden Kit" [ref=e787] [cursor=pointer]
+            - button "Quick add" [ref=e790] [cursor=pointer]
+          - generic [ref=e791]:
+            - generic [ref=e792]: Embroidery
+            - generic [ref=e793]: 10–17 hrs
+          - link [ref=e794] [cursor=pointer]:
+            - /url: /products/embroidery-quiet-garden-20
+            - heading "Quiet Garden Kit" [level=3] [ref=e795]
+          - generic [ref=e796]:
+            - generic [ref=e799]: "4.9"
+            - generic [ref=e800]: (407)
+          - strong [ref=e801]: $54.99
+        - article [ref=e802]:
+          - generic [ref=e803]:
+            - link [ref=e804] [cursor=pointer]:
+              - /url: /products/painting-botanical-study-1
+              - img "Botanical Study painting materials arranged on a warm studio table" [ref=e805]
+            - button "Save Botanical Study Kit" [ref=e806] [cursor=pointer]
+            - button "Quick add" [ref=e809] [cursor=pointer]
+          - generic [ref=e810]:
+            - generic [ref=e811]: Painting
+            - generic [ref=e812]: 4–8 hrs
+          - link [ref=e813] [cursor=pointer]:
+            - /url: /products/painting-botanical-study-1
+            - heading "Botanical Study Kit" [level=3] [ref=e814]
+          - generic [ref=e815]:
+            - generic [ref=e818]: "4.6"
+            - generic [ref=e819]: (84)
+          - strong [ref=e820]: $49.99
+        - article [ref=e821]:
+          - generic [ref=e822]:
+            - link [ref=e823] [cursor=pointer]:
+              - /url: /products/painting-golden-hour-landscape-2
+              - img "Golden Hour Landscape painting materials arranged on a warm studio table" [ref=e824]
+            - button "Save Golden Hour Landscape Kit" [ref=e825] [cursor=pointer]
+            - button "Quick add" [ref=e828] [cursor=pointer]
+          - generic [ref=e829]:
+            - generic [ref=e830]: Painting
+            - generic [ref=e831]: 6–11 hrs
+          - link [ref=e832] [cursor=pointer]:
+            - /url: /products/painting-golden-hour-landscape-2
+            - heading "Golden Hour Landscape Kit" [level=3] [ref=e833]
+          - generic [ref=e834]:
+            - generic [ref=e837]: "4.7"
+            - generic [ref=e838]: (101)
+          - strong [ref=e839]: $54.99
+        - article [ref=e840]:
+          - generic [ref=e841]:
+            - link [ref=e842] [cursor=pointer]:
+              - /url: /products/painting-coastal-washes-3
+              - img "Coastal Washes painting materials arranged on a warm studio table" [ref=e843]
+            - button "Save Coastal Washes Kit" [ref=e844] [cursor=pointer]
+            - button "Quick add" [ref=e847] [cursor=pointer]
+          - generic [ref=e848]:
+            - generic [ref=e849]: Painting
+            - generic [ref=e850]: 8–14 hrs
+          - link [ref=e851] [cursor=pointer]:
+            - /url: /products/painting-coastal-washes-3
+            - heading "Coastal Washes Kit" [level=3] [ref=e852]
+          - generic [ref=e853]:
+            - generic [ref=e856]: "4.8"
+            - generic [ref=e857]: (118)
+          - strong [ref=e858]: $59.99
+        - article [ref=e859]:
+          - generic [ref=e860]:
+            - link [ref=e861] [cursor=pointer]:
+              - /url: /products/painting-forest-color-notes-4
+              - img "Forest Color Notes painting materials arranged on a warm studio table" [ref=e862]
+            - button "Save Forest Color Notes Kit" [ref=e863] [cursor=pointer]
+            - button "Quick add" [ref=e866] [cursor=pointer]
+          - generic [ref=e867]:
+            - generic [ref=e868]: Painting
+            - generic [ref=e869]: 10–17 hrs
+          - link [ref=e870] [cursor=pointer]:
+            - /url: /products/painting-forest-color-notes-4
+            - heading "Forest Color Notes Kit" [level=3] [ref=e871]
+          - generic [ref=e872]:
+            - generic [ref=e875]: "4.9"
+            - generic [ref=e876]: (135)
+          - strong [ref=e877]: $64.99
+        - article [ref=e878]:
+          - generic [ref=e879]:
+            - link [ref=e880] [cursor=pointer]:
+              - /url: /products/painting-botanical-study-5
+              - img "Botanical Study painting materials arranged on a warm studio table" [ref=e881]
+            - button "Save Botanical Study Kit" [ref=e882] [cursor=pointer]
+            - button "Quick add" [ref=e885] [cursor=pointer]
+          - generic [ref=e886]:
+            - generic [ref=e887]: Painting
+            - generic [ref=e888]: 4–8 hrs
+          - link [ref=e889] [cursor=pointer]:
+            - /url: /products/painting-botanical-study-5
+            - heading "Botanical Study Kit" [level=3] [ref=e890]
+          - generic [ref=e891]:
+            - generic [ref=e894]: "4.6"
+            - generic [ref=e895]: (152)
+          - strong [ref=e896]: $69.99
+        - article [ref=e897]:
+          - generic [ref=e898]:
+            - link [ref=e899] [cursor=pointer]:
+              - /url: /products/painting-golden-hour-landscape-6
+              - img "Golden Hour Landscape painting materials arranged on a warm studio table" [ref=e900]
+            - button "Save Golden Hour Landscape Kit" [ref=e901] [cursor=pointer]
+            - button "Quick add" [ref=e904] [cursor=pointer]
+          - generic [ref=e905]:
+            - generic [ref=e906]: Painting
+            - generic [ref=e907]: 6–11 hrs
+          - link [ref=e908] [cursor=pointer]:
+            - /url: /products/painting-golden-hour-landscape-6
+            - heading "Golden Hour Landscape Kit" [level=3] [ref=e909]
+          - generic [ref=e910]:
+            - generic [ref=e913]: "4.7"
+            - generic [ref=e914]: (169)
+          - strong [ref=e915]: $49.99
+        - article [ref=e916]:
+          - generic [ref=e917]:
+            - link [ref=e918] [cursor=pointer]:
+              - /url: /products/painting-coastal-washes-7
+              - img "Coastal Washes painting materials arranged on a warm studio table" [ref=e919]
+            - button "Save Coastal Washes Kit" [ref=e920] [cursor=pointer]
+            - button "Quick add" [ref=e923] [cursor=pointer]
+          - generic [ref=e924]:
+            - generic [ref=e925]: Painting
+            - generic [ref=e926]: 8–14 hrs
+          - link [ref=e927] [cursor=pointer]:
+            - /url: /products/painting-coastal-washes-7
+            - heading "Coastal Washes Kit" [level=3] [ref=e928]
+          - generic [ref=e929]:
+            - generic [ref=e932]: "4.8"
+            - generic [ref=e933]: (186)
+          - strong [ref=e934]: $54.99
+        - article [ref=e935]:
+          - generic [ref=e936]:
+            - link [ref=e937] [cursor=pointer]:
+              - /url: /products/painting-forest-color-notes-8
+              - img "Forest Color Notes painting materials arranged on a warm studio table" [ref=e938]
+            - button "Save Forest Color Notes Kit" [ref=e939] [cursor=pointer]
+            - button "Quick add" [ref=e942] [cursor=pointer]
+          - generic [ref=e943]:
+            - generic [ref=e944]: Painting
+            - generic [ref=e945]: 10–17 hrs
+          - link [ref=e946] [cursor=pointer]:
+            - /url: /products/painting-forest-color-notes-8
+            - heading "Forest Color Notes Kit" [level=3] [ref=e947]
+          - generic [ref=e948]:
+            - generic [ref=e951]: "4.9"
+            - generic [ref=e952]: (203)
+          - strong [ref=e953]: $59.99
+        - article [ref=e954]:
+          - generic [ref=e955]:
+            - link [ref=e956] [cursor=pointer]:
+              - /url: /products/painting-botanical-study-9
+              - img "Botanical Study painting materials arranged on a warm studio table" [ref=e957]
+            - button "Save Botanical Study Kit" [ref=e958] [cursor=pointer]
+            - button "Quick add" [ref=e961] [cursor=pointer]
+          - generic [ref=e962]:
+            - generic [ref=e963]: Painting
+            - generic [ref=e964]: 4–8 hrs
+          - link [ref=e965] [cursor=pointer]:
+            - /url: /products/painting-botanical-study-9
+            - heading "Botanical Study Kit" [level=3] [ref=e966]
+          - generic [ref=e967]:
+            - generic [ref=e970]: "4.6"
+            - generic [ref=e971]: (220)
+          - strong [ref=e972]: $64.99
+        - article [ref=e973]:
+          - generic [ref=e974]:
+            - link [ref=e975] [cursor=pointer]:
+              - /url: /products/painting-golden-hour-landscape-10
+              - img "Golden Hour Landscape painting materials arranged on a warm studio table" [ref=e976]
+            - button "Save Golden Hour Landscape Kit" [ref=e977] [cursor=pointer]
+            - button "Quick add" [ref=e980] [cursor=pointer]
+          - generic [ref=e981]:
+            - generic [ref=e982]: Painting
+            - generic [ref=e983]: 6–11 hrs
+          - link [ref=e984] [cursor=pointer]:
+            - /url: /products/painting-golden-hour-landscape-10
+            - heading "Golden Hour Landscape Kit" [level=3] [ref=e985]
+          - generic [ref=e986]:
+            - generic [ref=e989]: "4.7"
+            - generic [ref=e990]: (237)
+          - strong [ref=e991]: $69.99
+        - article [ref=e992]:
+          - generic [ref=e993]:
+            - link [ref=e994] [cursor=pointer]:
+              - /url: /products/painting-coastal-washes-11
+              - img "Coastal Washes painting materials arranged on a warm studio table" [ref=e995]
+            - button "Save Coastal Washes Kit" [ref=e996] [cursor=pointer]
+            - button "Quick add" [ref=e999] [cursor=pointer]
+          - generic [ref=e1000]:
+            - generic [ref=e1001]: Painting
+            - generic [ref=e1002]: 8–14 hrs
+          - link [ref=e1003] [cursor=pointer]:
+            - /url: /products/painting-coastal-washes-11
+            - heading "Coastal Washes Kit" [level=3] [ref=e1004]
+          - generic [ref=e1005]:
+            - generic [ref=e1008]: "4.8"
+            - generic [ref=e1009]: (254)
+          - strong [ref=e1010]: $49.99
+        - article [ref=e1011]:
+          - generic [ref=e1012]:
+            - link [ref=e1013] [cursor=pointer]:
+              - /url: /products/painting-forest-color-notes-12
+              - img "Forest Color Notes painting materials arranged on a warm studio table" [ref=e1014]
+            - button "Save Forest Color Notes Kit" [ref=e1015] [cursor=pointer]
+            - button "Quick add" [ref=e1018] [cursor=pointer]
+          - generic [ref=e1019]:
+            - generic [ref=e1020]: Painting
+            - generic [ref=e1021]: 10–17 hrs
+          - link [ref=e1022] [cursor=pointer]:
+            - /url: /products/painting-forest-color-notes-12
+            - heading "Forest Color Notes Kit" [level=3] [ref=e1023]
+          - generic [ref=e1024]:
+            - generic [ref=e1027]: "4.9"
+            - generic [ref=e1028]: (271)
+          - strong [ref=e1029]: $54.99
+        - article [ref=e1030]:
+          - generic [ref=e1031]:
+            - link [ref=e1032] [cursor=pointer]:
+              - /url: /products/painting-botanical-study-13
+              - img "Botanical Study painting materials arranged on a warm studio table" [ref=e1033]
+            - button "Save Botanical Study Kit" [ref=e1034] [cursor=pointer]
+            - button "Quick add" [ref=e1037] [cursor=pointer]
+          - generic [ref=e1038]:
+            - generic [ref=e1039]: Painting
+            - generic [ref=e1040]: 4–8 hrs
+          - link [ref=e1041] [cursor=pointer]:
+            - /url: /products/painting-botanical-study-13
+            - heading "Botanical Study Kit" [level=3] [ref=e1042]
+          - generic [ref=e1043]:
+            - generic [ref=e1046]: "4.6"
+            - generic [ref=e1047]: (288)
+          - strong [ref=e1048]: $59.99
+        - article [ref=e1049]:
+          - generic [ref=e1050]:
+            - link [ref=e1051] [cursor=pointer]:
+              - /url: /products/painting-golden-hour-landscape-14
+              - img "Golden Hour Landscape painting materials arranged on a warm studio table" [ref=e1052]
+            - button "Save Golden Hour Landscape Kit" [ref=e1053] [cursor=pointer]
+            - button "Quick add" [ref=e1056] [cursor=pointer]
+          - generic [ref=e1057]:
+            - generic [ref=e1058]: Painting
+            - generic [ref=e1059]: 6–11 hrs
+          - link [ref=e1060] [cursor=pointer]:
+            - /url: /products/painting-golden-hour-landscape-14
+            - heading "Golden Hour Landscape Kit" [level=3] [ref=e1061]
+          - generic [ref=e1062]:
+            - generic [ref=e1065]: "4.7"
+            - generic [ref=e1066]: (305)
+          - strong [ref=e1067]: $64.99
+        - article [ref=e1068]:
+          - generic [ref=e1069]:
+            - link [ref=e1070] [cursor=pointer]:
+              - /url: /products/painting-coastal-washes-15
+              - img "Coastal Washes painting materials arranged on a warm studio table" [ref=e1071]
+            - button "Save Coastal Washes Kit" [ref=e1072] [cursor=pointer]
+            - button "Quick add" [ref=e1075] [cursor=pointer]
+          - generic [ref=e1076]:
+            - generic [ref=e1077]: Painting
+            - generic [ref=e1078]: 8–14 hrs
+          - link [ref=e1079] [cursor=pointer]:
+            - /url: /products/painting-coastal-washes-15
+            - heading "Coastal Washes Kit" [level=3] [ref=e1080]
+          - generic [ref=e1081]:
+            - generic [ref=e1084]: "4.8"
+            - generic [ref=e1085]: (322)
+          - strong [ref=e1086]: $69.99
+        - article [ref=e1087]:
+          - generic [ref=e1088]:
+            - link [ref=e1089] [cursor=pointer]:
+              - /url: /products/painting-forest-color-notes-16
+              - img "Forest Color Notes painting materials arranged on a warm studio table" [ref=e1090]
+            - button "Save Forest Color Notes Kit" [ref=e1091] [cursor=pointer]
+            - button "Quick add" [ref=e1094] [cursor=pointer]
+          - generic [ref=e1095]:
+            - generic [ref=e1096]: Painting
+            - generic [ref=e1097]: 10–17 hrs
+          - link [ref=e1098] [cursor=pointer]:
+            - /url: /products/painting-forest-color-notes-16
+            - heading "Forest Color Notes Kit" [level=3] [ref=e1099]
+          - generic [ref=e1100]:
+            - generic [ref=e1103]: "4.9"
+            - generic [ref=e1104]: (339)
+          - strong [ref=e1105]: $49.99
+        - article [ref=e1106]:
+          - generic [ref=e1107]:
+            - link [ref=e1108] [cursor=pointer]:
+              - /url: /products/painting-botanical-study-17
+              - img "Botanical Study painting materials arranged on a warm studio table" [ref=e1109]
+            - button "Save Botanical Study Kit" [ref=e1110] [cursor=pointer]
+            - button "Quick add" [ref=e1113] [cursor=pointer]
+          - generic [ref=e1114]:
+            - generic [ref=e1115]: Painting
+            - generic [ref=e1116]: 4–8 hrs
+          - link [ref=e1117] [cursor=pointer]:
+            - /url: /products/painting-botanical-study-17
+            - heading "Botanical Study Kit" [level=3] [ref=e1118]
+          - generic [ref=e1119]:
+            - generic [ref=e1122]: "4.6"
+            - generic [ref=e1123]: (356)
+          - strong [ref=e1124]: $54.99
+        - article [ref=e1125]:
+          - generic [ref=e1126]:
+            - link [ref=e1127] [cursor=pointer]:
+              - /url: /products/painting-golden-hour-landscape-18
+              - img "Golden Hour Landscape painting materials arranged on a warm studio table" [ref=e1128]
+            - button "Save Golden Hour Landscape Kit" [ref=e1129] [cursor=pointer]
+            - button "Quick add" [ref=e1132] [cursor=pointer]
+          - generic [ref=e1133]:
+            - generic [ref=e1134]: Painting
+            - generic [ref=e1135]: 6–11 hrs
+          - link [ref=e1136] [cursor=pointer]:
+            - /url: /products/painting-golden-hour-landscape-18
+            - heading "Golden Hour Landscape Kit" [level=3] [ref=e1137]
+          - generic [ref=e1138]:
+            - generic [ref=e1141]: "4.7"
+            - generic [ref=e1142]: (373)
+          - strong [ref=e1143]: $59.99
+        - article [ref=e1144]:
+          - generic [ref=e1145]:
+            - link [ref=e1146] [cursor=pointer]:
+              - /url: /products/painting-coastal-washes-19
+              - img "Coastal Washes painting materials arranged on a warm studio table" [ref=e1147]
+            - button "Save Coastal Washes Kit" [ref=e1148] [cursor=pointer]
+            - button "Quick add" [ref=e1151] [cursor=pointer]
+          - generic [ref=e1152]:
+            - generic [ref=e1153]: Painting
+            - generic [ref=e1154]: 8–14 hrs
+          - link [ref=e1155] [cursor=pointer]:
+            - /url: /products/painting-coastal-washes-19
+            - heading "Coastal Washes Kit" [level=3] [ref=e1156]
+          - generic [ref=e1157]:
+            - generic [ref=e1160]: "4.8"
+            - generic [ref=e1161]: (390)
+          - strong [ref=e1162]: $64.99
+        - article [ref=e1163]:
+          - generic [ref=e1164]:
+            - link [ref=e1165] [cursor=pointer]:
+              - /url: /products/painting-forest-color-notes-20
+              - img "Forest Color Notes painting materials arranged on a warm studio table" [ref=e1166]
+            - button "Save Forest Color Notes Kit" [ref=e1167] [cursor=pointer]
+            - button "Quick add" [ref=e1170] [cursor=pointer]
+          - generic [ref=e1171]:
+            - generic [ref=e1172]: Painting
+            - generic [ref=e1173]: 10–17 hrs
+          - link [ref=e1174] [cursor=pointer]:
+            - /url: /products/painting-forest-color-notes-20
+            - heading "Forest Color Notes Kit" [level=3] [ref=e1175]
+          - generic [ref=e1176]:
+            - generic [ref=e1179]: "4.9"
+            - generic [ref=e1180]: (407)
+          - strong [ref=e1181]: $69.99
+        - article [ref=e1182]:
+          - generic [ref=e1183]:
+            - link [ref=e1184] [cursor=pointer]:
+              - /url: /products/clay-handbuilt-tea-bowl-1
+              - img "Handbuilt Tea Bowl clay craft materials arranged on a warm studio table" [ref=e1185]
+            - button "Save Handbuilt Tea Bowl Kit" [ref=e1186] [cursor=pointer]
+            - button "Quick add" [ref=e1189] [cursor=pointer]
+          - generic [ref=e1190]:
+            - generic [ref=e1191]: Clay Craft
+            - generic [ref=e1192]: 4–8 hrs
+          - link [ref=e1193] [cursor=pointer]:
+            - /url: /products/clay-handbuilt-tea-bowl-1
+            - heading "Handbuilt Tea Bowl Kit" [level=3] [ref=e1194]
+          - generic [ref=e1195]:
+            - generic [ref=e1198]: "4.6"
+            - generic [ref=e1199]: (84)
+          - strong [ref=e1200]: $59.99
+        - article [ref=e1201]:
+          - generic [ref=e1202]:
+            - link [ref=e1203] [cursor=pointer]:
+              - /url: /products/clay-organic-trinket-dishes-2
+              - img "Organic Trinket Dishes clay craft materials arranged on a warm studio table" [ref=e1204]
+            - button "Save Organic Trinket Dishes Kit" [ref=e1205] [cursor=pointer]
+            - button "Quick add" [ref=e1208] [cursor=pointer]
+          - generic [ref=e1209]:
+            - generic [ref=e1210]: Clay Craft
+            - generic [ref=e1211]: 6–11 hrs
+          - link [ref=e1212] [cursor=pointer]:
+            - /url: /products/clay-organic-trinket-dishes-2
+            - heading "Organic Trinket Dishes Kit" [level=3] [ref=e1213]
+          - generic [ref=e1214]:
+            - generic [ref=e1217]: "4.7"
+            - generic [ref=e1218]: (101)
+          - strong [ref=e1219]: $64.99
+        - article [ref=e1220]:
+          - generic [ref=e1221]:
+            - link [ref=e1222] [cursor=pointer]:
+              - /url: /products/clay-pinch-pot-pair-3
+              - img "Pinch Pot Pair clay craft materials arranged on a warm studio table" [ref=e1223]
+            - button "Save Pinch Pot Pair Kit" [ref=e1224] [cursor=pointer]
+            - button "Quick add" [ref=e1227] [cursor=pointer]
+          - generic [ref=e1228]:
+            - generic [ref=e1229]: Clay Craft
+            - generic [ref=e1230]: 8–14 hrs
+          - link [ref=e1231] [cursor=pointer]:
+            - /url: /products/clay-pinch-pot-pair-3
+            - heading "Pinch Pot Pair Kit" [level=3] [ref=e1232]
+          - generic [ref=e1233]:
+            - generic [ref=e1236]: "4.8"
+            - generic [ref=e1237]: (118)
+          - strong [ref=e1238]: $69.99
+        - article [ref=e1239]:
+          - generic [ref=e1240]:
+            - link [ref=e1241] [cursor=pointer]:
+              - /url: /products/clay-incense-holder-4
+              - img "Incense Holder clay craft materials arranged on a warm studio table" [ref=e1242]
+            - button "Save Incense Holder Kit" [ref=e1243] [cursor=pointer]
+            - button "Quick add" [ref=e1246] [cursor=pointer]
+          - generic [ref=e1247]:
+            - generic [ref=e1248]: Clay Craft
+            - generic [ref=e1249]: 10–17 hrs
+          - link [ref=e1250] [cursor=pointer]:
+            - /url: /products/clay-incense-holder-4
+            - heading "Incense Holder Kit" [level=3] [ref=e1251]
+          - generic [ref=e1252]:
+            - generic [ref=e1255]: "4.9"
+            - generic [ref=e1256]: (135)
+          - strong [ref=e1257]: $74.99
+        - article [ref=e1258]:
+          - generic [ref=e1259]:
+            - link [ref=e1260] [cursor=pointer]:
+              - /url: /products/clay-handbuilt-tea-bowl-5
+              - img "Handbuilt Tea Bowl clay craft materials arranged on a warm studio table" [ref=e1261]
+            - button "Save Handbuilt Tea Bowl Kit" [ref=e1262] [cursor=pointer]
+            - button "Quick add" [ref=e1265] [cursor=pointer]
+          - generic [ref=e1266]:
+            - generic [ref=e1267]: Clay Craft
+            - generic [ref=e1268]: 4–8 hrs
+          - link [ref=e1269] [cursor=pointer]:
+            - /url: /products/clay-handbuilt-tea-bowl-5
+            - heading "Handbuilt Tea Bowl Kit" [level=3] [ref=e1270]
+          - generic [ref=e1271]:
+            - generic [ref=e1274]: "4.6"
+            - generic [ref=e1275]: (152)
+          - strong [ref=e1276]: $79.99
+        - article [ref=e1277]:
+          - generic [ref=e1278]:
+            - link [ref=e1279] [cursor=pointer]:
+              - /url: /products/clay-organic-trinket-dishes-6
+              - img "Organic Trinket Dishes clay craft materials arranged on a warm studio table" [ref=e1280]
+            - button "Save Organic Trinket Dishes Kit" [ref=e1281] [cursor=pointer]
+            - button "Quick add" [ref=e1284] [cursor=pointer]
+          - generic [ref=e1285]:
+            - generic [ref=e1286]: Clay Craft
+            - generic [ref=e1287]: 6–11 hrs
+          - link [ref=e1288] [cursor=pointer]:
+            - /url: /products/clay-organic-trinket-dishes-6
+            - heading "Organic Trinket Dishes Kit" [level=3] [ref=e1289]
+          - generic [ref=e1290]:
+            - generic [ref=e1293]: "4.7"
+            - generic [ref=e1294]: (169)
+          - strong [ref=e1295]: $59.99
+        - article [ref=e1296]:
+          - generic [ref=e1297]:
+            - link [ref=e1298] [cursor=pointer]:
+              - /url: /products/clay-pinch-pot-pair-7
+              - img "Pinch Pot Pair clay craft materials arranged on a warm studio table" [ref=e1299]
+            - button "Save Pinch Pot Pair Kit" [ref=e1300] [cursor=pointer]
+            - button "Quick add" [ref=e1303] [cursor=pointer]
+          - generic [ref=e1304]:
+            - generic [ref=e1305]: Clay Craft
+            - generic [ref=e1306]: 8–14 hrs
+          - link [ref=e1307] [cursor=pointer]:
+            - /url: /products/clay-pinch-pot-pair-7
+            - heading "Pinch Pot Pair Kit" [level=3] [ref=e1308]
+          - generic [ref=e1309]:
+            - generic [ref=e1312]: "4.8"
+            - generic [ref=e1313]: (186)
+          - strong [ref=e1314]: $64.99
+        - article [ref=e1315]:
+          - generic [ref=e1316]:
+            - link [ref=e1317] [cursor=pointer]:
+              - /url: /products/clay-incense-holder-8
+              - img "Incense Holder clay craft materials arranged on a warm studio table" [ref=e1318]
+            - button "Save Incense Holder Kit" [ref=e1319] [cursor=pointer]
+            - button "Quick add" [ref=e1322] [cursor=pointer]
+          - generic [ref=e1323]:
+            - generic [ref=e1324]: Clay Craft
+            - generic [ref=e1325]: 10–17 hrs
+          - link [ref=e1326] [cursor=pointer]:
+            - /url: /products/clay-incense-holder-8
+            - heading "Incense Holder Kit" [level=3] [ref=e1327]
+          - generic [ref=e1328]:
+            - generic [ref=e1331]: "4.9"
+            - generic [ref=e1332]: (203)
+          - strong [ref=e1333]: $69.99
+        - article [ref=e1334]:
+          - generic [ref=e1335]:
+            - link [ref=e1336] [cursor=pointer]:
+              - /url: /products/clay-handbuilt-tea-bowl-9
+              - img "Handbuilt Tea Bowl clay craft materials arranged on a warm studio table" [ref=e1337]
+            - button "Save Handbuilt Tea Bowl Kit" [ref=e1338] [cursor=pointer]
+            - button "Quick add" [ref=e1341] [cursor=pointer]
+          - generic [ref=e1342]:
+            - generic [ref=e1343]: Clay Craft
+            - generic [ref=e1344]: 4–8 hrs
+          - link [ref=e1345] [cursor=pointer]:
+            - /url: /products/clay-handbuilt-tea-bowl-9
+            - heading "Handbuilt Tea Bowl Kit" [level=3] [ref=e1346]
+          - generic [ref=e1347]:
+            - generic [ref=e1350]: "4.6"
+            - generic [ref=e1351]: (220)
+          - strong [ref=e1352]: $74.99
+        - article [ref=e1353]:
+          - generic [ref=e1354]:
+            - link [ref=e1355] [cursor=pointer]:
+              - /url: /products/clay-organic-trinket-dishes-10
+              - img "Organic Trinket Dishes clay craft materials arranged on a warm studio table" [ref=e1356]
+            - button "Save Organic Trinket Dishes Kit" [ref=e1357] [cursor=pointer]
+            - button "Quick add" [ref=e1360] [cursor=pointer]
+          - generic [ref=e1361]:
+            - generic [ref=e1362]: Clay Craft
+            - generic [ref=e1363]: 6–11 hrs
+          - link [ref=e1364] [cursor=pointer]:
+            - /url: /products/clay-organic-trinket-dishes-10
+            - heading "Organic Trinket Dishes Kit" [level=3] [ref=e1365]
+          - generic [ref=e1366]:
+            - generic [ref=e1369]: "4.7"
+            - generic [ref=e1370]: (237)
+          - strong [ref=e1371]: $79.99
+        - article [ref=e1372]:
+          - generic [ref=e1373]:
+            - link [ref=e1374] [cursor=pointer]:
+              - /url: /products/clay-pinch-pot-pair-11
+              - img "Pinch Pot Pair clay craft materials arranged on a warm studio table" [ref=e1375]
+            - button "Save Pinch Pot Pair Kit" [ref=e1376] [cursor=pointer]
+            - button "Quick add" [ref=e1379] [cursor=pointer]
+          - generic [ref=e1380]:
+            - generic [ref=e1381]: Clay Craft
+            - generic [ref=e1382]: 8–14 hrs
+          - link [ref=e1383] [cursor=pointer]:
+            - /url: /products/clay-pinch-pot-pair-11
+            - heading "Pinch Pot Pair Kit" [level=3] [ref=e1384]
+          - generic [ref=e1385]:
+            - generic [ref=e1388]: "4.8"
+            - generic [ref=e1389]: (254)
+          - strong [ref=e1390]: $59.99
+        - article [ref=e1391]:
+          - generic [ref=e1392]:
+            - link [ref=e1393] [cursor=pointer]:
+              - /url: /products/clay-incense-holder-12
+              - img "Incense Holder clay craft materials arranged on a warm studio table" [ref=e1394]
+            - button "Save Incense Holder Kit" [ref=e1395] [cursor=pointer]
+            - button "Quick add" [ref=e1398] [cursor=pointer]
+          - generic [ref=e1399]:
+            - generic [ref=e1400]: Clay Craft
+            - generic [ref=e1401]: 10–17 hrs
+          - link [ref=e1402] [cursor=pointer]:
+            - /url: /products/clay-incense-holder-12
+            - heading "Incense Holder Kit" [level=3] [ref=e1403]
+          - generic [ref=e1404]:
+            - generic [ref=e1407]: "4.9"
+            - generic [ref=e1408]: (271)
+          - strong [ref=e1409]: $64.99
+        - article [ref=e1410]:
+          - generic [ref=e1411]:
+            - link [ref=e1412] [cursor=pointer]:
+              - /url: /products/clay-handbuilt-tea-bowl-13
+              - img "Handbuilt Tea Bowl clay craft materials arranged on a warm studio table" [ref=e1413]
+            - button "Save Handbuilt Tea Bowl Kit" [ref=e1414] [cursor=pointer]
+            - button "Quick add" [ref=e1417] [cursor=pointer]
+          - generic [ref=e1418]:
+            - generic [ref=e1419]: Clay Craft
+            - generic [ref=e1420]: 4–8 hrs
+          - link [ref=e1421] [cursor=pointer]:
+            - /url: /products/clay-handbuilt-tea-bowl-13
+            - heading "Handbuilt Tea Bowl Kit" [level=3] [ref=e1422]
+          - generic [ref=e1423]:
+            - generic [ref=e1426]: "4.6"
+            - generic [ref=e1427]: (288)
+          - strong [ref=e1428]: $69.99
+        - article [ref=e1429]:
+          - generic [ref=e1430]:
+            - link [ref=e1431] [cursor=pointer]:
+              - /url: /products/clay-organic-trinket-dishes-14
+              - img "Organic Trinket Dishes clay craft materials arranged on a warm studio table" [ref=e1432]
+            - button "Save Organic Trinket Dishes Kit" [ref=e1433] [cursor=pointer]
+            - button "Quick add" [ref=e1436] [cursor=pointer]
+          - generic [ref=e1437]:
+            - generic [ref=e1438]: Clay Craft
+            - generic [ref=e1439]: 6–11 hrs
+          - link [ref=e1440] [cursor=pointer]:
+            - /url: /products/clay-organic-trinket-dishes-14
+            - heading "Organic Trinket Dishes Kit" [level=3] [ref=e1441]
+          - generic [ref=e1442]:
+            - generic [ref=e1445]: "4.7"
+            - generic [ref=e1446]: (305)
+          - strong [ref=e1447]: $74.99
+        - article [ref=e1448]:
+          - generic [ref=e1449]:
+            - link [ref=e1450] [cursor=pointer]:
+              - /url: /products/clay-pinch-pot-pair-15
+              - img "Pinch Pot Pair clay craft materials arranged on a warm studio table" [ref=e1451]
+            - button "Save Pinch Pot Pair Kit" [ref=e1452] [cursor=pointer]
+            - button "Quick add" [ref=e1455] [cursor=pointer]
+          - generic [ref=e1456]:
+            - generic [ref=e1457]: Clay Craft
+            - generic [ref=e1458]: 8–14 hrs
+          - link [ref=e1459] [cursor=pointer]:
+            - /url: /products/clay-pinch-pot-pair-15
+            - heading "Pinch Pot Pair Kit" [level=3] [ref=e1460]
+          - generic [ref=e1461]:
+            - generic [ref=e1464]: "4.8"
+            - generic [ref=e1465]: (322)
+          - strong [ref=e1466]: $79.99
+        - article [ref=e1467]:
+          - generic [ref=e1468]:
+            - link [ref=e1469] [cursor=pointer]:
+              - /url: /products/clay-incense-holder-16
+              - img "Incense Holder clay craft materials arranged on a warm studio table" [ref=e1470]
+            - button "Save Incense Holder Kit" [ref=e1471] [cursor=pointer]
+            - button "Quick add" [ref=e1474] [cursor=pointer]
+          - generic [ref=e1475]:
+            - generic [ref=e1476]: Clay Craft
+            - generic [ref=e1477]: 10–17 hrs
+          - link [ref=e1478] [cursor=pointer]:
+            - /url: /products/clay-incense-holder-16
+            - heading "Incense Holder Kit" [level=3] [ref=e1479]
+          - generic [ref=e1480]:
+            - generic [ref=e1483]: "4.9"
+            - generic [ref=e1484]: (339)
+          - strong [ref=e1485]: $59.99
+        - article [ref=e1486]:
+          - generic [ref=e1487]:
+            - link [ref=e1488] [cursor=pointer]:
+              - /url: /products/clay-handbuilt-tea-bowl-17
+              - img "Handbuilt Tea Bowl clay craft materials arranged on a warm studio table" [ref=e1489]
+            - button "Save Handbuilt Tea Bowl Kit" [ref=e1490] [cursor=pointer]
+            - button "Quick add" [ref=e1493] [cursor=pointer]
+          - generic [ref=e1494]:
+            - generic [ref=e1495]: Clay Craft
+            - generic [ref=e1496]: 4–8 hrs
+          - link [ref=e1497] [cursor=pointer]:
+            - /url: /products/clay-handbuilt-tea-bowl-17
+            - heading "Handbuilt Tea Bowl Kit" [level=3] [ref=e1498]
+          - generic [ref=e1499]:
+            - generic [ref=e1502]: "4.6"
+            - generic [ref=e1503]: (356)
+          - strong [ref=e1504]: $64.99
+        - article [ref=e1505]:
+          - generic [ref=e1506]:
+            - link [ref=e1507] [cursor=pointer]:
+              - /url: /products/clay-organic-trinket-dishes-18
+              - img "Organic Trinket Dishes clay craft materials arranged on a warm studio table" [ref=e1508]
+            - button "Save Organic Trinket Dishes Kit" [ref=e1509] [cursor=pointer]
+            - button "Quick add" [ref=e1512] [cursor=pointer]
+          - generic [ref=e1513]:
+            - generic [ref=e1514]: Clay Craft
+            - generic [ref=e1515]: 6–11 hrs
+          - link [ref=e1516] [cursor=pointer]:
+            - /url: /products/clay-organic-trinket-dishes-18
+            - heading "Organic Trinket Dishes Kit" [level=3] [ref=e1517]
+          - generic [ref=e1518]:
+            - generic [ref=e1521]: "4.7"
+            - generic [ref=e1522]: (373)
+          - strong [ref=e1523]: $69.99
+        - article [ref=e1524]:
+          - generic [ref=e1525]:
+            - link [ref=e1526] [cursor=pointer]:
+              - /url: /products/clay-pinch-pot-pair-19
+              - img "Pinch Pot Pair clay craft materials arranged on a warm studio table" [ref=e1527]
+            - button "Save Pinch Pot Pair Kit" [ref=e1528] [cursor=pointer]
+            - button "Quick add" [ref=e1531] [cursor=pointer]
+          - generic [ref=e1532]:
+            - generic [ref=e1533]: Clay Craft
+            - generic [ref=e1534]: 8–14 hrs
+          - link [ref=e1535] [cursor=pointer]:
+            - /url: /products/clay-pinch-pot-pair-19
+            - heading "Pinch Pot Pair Kit" [level=3] [ref=e1536]
+          - generic [ref=e1537]:
+            - generic [ref=e1540]: "4.8"
+            - generic [ref=e1541]: (390)
+          - strong [ref=e1542]: $74.99
+        - article [ref=e1543]:
+          - generic [ref=e1544]:
+            - link [ref=e1545] [cursor=pointer]:
+              - /url: /products/clay-incense-holder-20
+              - img "Incense Holder clay craft materials arranged on a warm studio table" [ref=e1546]
+            - button "Save Incense Holder Kit" [ref=e1547] [cursor=pointer]
+            - button "Quick add" [ref=e1550] [cursor=pointer]
+          - generic [ref=e1551]:
+            - generic [ref=e1552]: Clay Craft
+            - generic [ref=e1553]: 10–17 hrs
+          - link [ref=e1554] [cursor=pointer]:
+            - /url: /products/clay-incense-holder-20
+            - heading "Incense Holder Kit" [level=3] [ref=e1555]
+          - generic [ref=e1556]:
+            - generic [ref=e1559]: "4.9"
+            - generic [ref=e1560]: (407)
+          - strong [ref=e1561]: $79.99
+        - article [ref=e1562]:
+          - generic [ref=e1563]:
+            - link [ref=e1564] [cursor=pointer]:
+              - /url: /products/bookbinding-field-notes-journal-1
+              - img "Field Notes Journal bookbinding materials arranged on a warm studio table" [ref=e1565]
+            - button "Save Field Notes Journal Kit" [ref=e1566] [cursor=pointer]
+            - button "Quick add" [ref=e1569] [cursor=pointer]
+          - generic [ref=e1570]:
+            - generic [ref=e1571]: Bookbinding
+            - generic [ref=e1572]: 4–8 hrs
+          - link [ref=e1573] [cursor=pointer]:
+            - /url: /products/bookbinding-field-notes-journal-1
+            - heading "Field Notes Journal Kit" [level=3] [ref=e1574]
+          - generic [ref=e1575]:
+            - generic [ref=e1578]: "4.6"
+            - generic [ref=e1579]: (84)
+          - strong [ref=e1580]: $44.99
+        - article [ref=e1581]:
+          - generic [ref=e1582]:
+            - link [ref=e1583] [cursor=pointer]:
+              - /url: /products/bookbinding-forest-cloth-sketchbook-2
+              - img "Forest Cloth Sketchbook bookbinding materials arranged on a warm studio table" [ref=e1584]
+            - button "Save Forest Cloth Sketchbook Kit" [ref=e1585] [cursor=pointer]
+            - button "Quick add" [ref=e1588] [cursor=pointer]
+          - generic [ref=e1589]:
+            - generic [ref=e1590]: Bookbinding
+            - generic [ref=e1591]: 6–11 hrs
+          - link [ref=e1592] [cursor=pointer]:
+            - /url: /products/bookbinding-forest-cloth-sketchbook-2
+            - heading "Forest Cloth Sketchbook Kit" [level=3] [ref=e1593]
+          - generic [ref=e1594]:
+            - generic [ref=e1597]: "4.7"
+            - generic [ref=e1598]: (101)
+          - strong [ref=e1599]: $49.99
+        - article [ref=e1600]:
+          - generic [ref=e1601]:
+            - link [ref=e1602] [cursor=pointer]:
+              - /url: /products/bookbinding-coptic-bound-notebook-3
+              - img "Coptic Bound Notebook bookbinding materials arranged on a warm studio table" [ref=e1603]
+            - button "Save Coptic Bound Notebook Kit" [ref=e1604] [cursor=pointer]
+            - button "Quick add" [ref=e1607] [cursor=pointer]
+          - generic [ref=e1608]:
+            - generic [ref=e1609]: Bookbinding
+            - generic [ref=e1610]: 8–14 hrs
+          - link [ref=e1611] [cursor=pointer]:
+            - /url: /products/bookbinding-coptic-bound-notebook-3
+            - heading "Coptic Bound Notebook Kit" [level=3] [ref=e1612]
+          - generic [ref=e1613]:
+            - generic [ref=e1616]: "4.8"
+            - generic [ref=e1617]: (118)
+          - strong [ref=e1618]: $54.99
+        - article [ref=e1619]:
+          - generic [ref=e1620]:
+            - link [ref=e1621] [cursor=pointer]:
+              - /url: /products/bookbinding-pocket-herbarium-4
+              - img "Pocket Herbarium bookbinding materials arranged on a warm studio table" [ref=e1622]
+            - button "Save Pocket Herbarium Kit" [ref=e1623] [cursor=pointer]
+            - button "Quick add" [ref=e1626] [cursor=pointer]
+          - generic [ref=e1627]:
+            - generic [ref=e1628]: Bookbinding
+            - generic [ref=e1629]: 10–17 hrs
+          - link [ref=e1630] [cursor=pointer]:
+            - /url: /products/bookbinding-pocket-herbarium-4
+            - heading "Pocket Herbarium Kit" [level=3] [ref=e1631]
+          - generic [ref=e1632]:
+            - generic [ref=e1635]: "4.9"
+            - generic [ref=e1636]: (135)
+          - strong [ref=e1637]: $59.99
+        - article [ref=e1638]:
+          - generic [ref=e1639]:
+            - link [ref=e1640] [cursor=pointer]:
+              - /url: /products/bookbinding-field-notes-journal-5
+              - img "Field Notes Journal bookbinding materials arranged on a warm studio table" [ref=e1641]
+            - button "Save Field Notes Journal Kit" [ref=e1642] [cursor=pointer]
+            - button "Quick add" [ref=e1645] [cursor=pointer]
+          - generic [ref=e1646]:
+            - generic [ref=e1647]: Bookbinding
+            - generic [ref=e1648]: 4–8 hrs
+          - link [ref=e1649] [cursor=pointer]:
+            - /url: /products/bookbinding-field-notes-journal-5
+            - heading "Field Notes Journal Kit" [level=3] [ref=e1650]
+          - generic [ref=e1651]:
+            - generic [ref=e1654]: "4.6"
+            - generic [ref=e1655]: (152)
+          - strong [ref=e1656]: $64.99
+        - article [ref=e1657]:
+          - generic [ref=e1658]:
+            - link [ref=e1659] [cursor=pointer]:
+              - /url: /products/bookbinding-forest-cloth-sketchbook-6
+              - img "Forest Cloth Sketchbook bookbinding materials arranged on a warm studio table" [ref=e1660]
+            - button "Save Forest Cloth Sketchbook Kit" [ref=e1661] [cursor=pointer]
+            - button "Quick add" [ref=e1664] [cursor=pointer]
+          - generic [ref=e1665]:
+            - generic [ref=e1666]: Bookbinding
+            - generic [ref=e1667]: 6–11 hrs
+          - link [ref=e1668] [cursor=pointer]:
+            - /url: /products/bookbinding-forest-cloth-sketchbook-6
+            - heading "Forest Cloth Sketchbook Kit" [level=3] [ref=e1669]
+          - generic [ref=e1670]:
+            - generic [ref=e1673]: "4.7"
+            - generic [ref=e1674]: (169)
+          - strong [ref=e1675]: $44.99
+        - article [ref=e1676]:
+          - generic [ref=e1677]:
+            - link [ref=e1678] [cursor=pointer]:
+              - /url: /products/bookbinding-coptic-bound-notebook-7
+              - img "Coptic Bound Notebook bookbinding materials arranged on a warm studio table" [ref=e1679]
+            - button "Save Coptic Bound Notebook Kit" [ref=e1680] [cursor=pointer]
+            - button "Quick add" [ref=e1683] [cursor=pointer]
+          - generic [ref=e1684]:
+            - generic [ref=e1685]: Bookbinding
+            - generic [ref=e1686]: 8–14 hrs
+          - link [ref=e1687] [cursor=pointer]:
+            - /url: /products/bookbinding-coptic-bound-notebook-7
+            - heading "Coptic Bound Notebook Kit" [level=3] [ref=e1688]
+          - generic [ref=e1689]:
+            - generic [ref=e1692]: "4.8"
+            - generic [ref=e1693]: (186)
+          - strong [ref=e1694]: $49.99
+        - article [ref=e1695]:
+          - generic [ref=e1696]:
+            - link [ref=e1697] [cursor=pointer]:
+              - /url: /products/bookbinding-pocket-herbarium-8
+              - img "Pocket Herbarium bookbinding materials arranged on a warm studio table" [ref=e1698]
+            - button "Save Pocket Herbarium Kit" [ref=e1699] [cursor=pointer]
+            - button "Quick add" [ref=e1702] [cursor=pointer]
+          - generic [ref=e1703]:
+            - generic [ref=e1704]: Bookbinding
+            - generic [ref=e1705]: 10–17 hrs
+          - link [ref=e1706] [cursor=pointer]:
+            - /url: /products/bookbinding-pocket-herbarium-8
+            - heading "Pocket Herbarium Kit" [level=3] [ref=e1707]
+          - generic [ref=e1708]:
+            - generic [ref=e1711]: "4.9"
+            - generic [ref=e1712]: (203)
+          - strong [ref=e1713]: $54.99
+        - article [ref=e1714]:
+          - generic [ref=e1715]:
+            - link [ref=e1716] [cursor=pointer]:
+              - /url: /products/bookbinding-field-notes-journal-9
+              - img "Field Notes Journal bookbinding materials arranged on a warm studio table" [ref=e1717]
+            - button "Save Field Notes Journal Kit" [ref=e1718] [cursor=pointer]
+            - button "Quick add" [ref=e1721] [cursor=pointer]
+          - generic [ref=e1722]:
+            - generic [ref=e1723]: Bookbinding
+            - generic [ref=e1724]: 4–8 hrs
+          - link [ref=e1725] [cursor=pointer]:
+            - /url: /products/bookbinding-field-notes-journal-9
+            - heading "Field Notes Journal Kit" [level=3] [ref=e1726]
+          - generic [ref=e1727]:
+            - generic [ref=e1730]: "4.6"
+            - generic [ref=e1731]: (220)
+          - strong [ref=e1732]: $59.99
+        - article [ref=e1733]:
+          - generic [ref=e1734]:
+            - link [ref=e1735] [cursor=pointer]:
+              - /url: /products/bookbinding-forest-cloth-sketchbook-10
+              - img "Forest Cloth Sketchbook bookbinding materials arranged on a warm studio table" [ref=e1736]
+            - button "Save Forest Cloth Sketchbook Kit" [ref=e1737] [cursor=pointer]
+            - button "Quick add" [ref=e1740] [cursor=pointer]
+          - generic [ref=e1741]:
+            - generic [ref=e1742]: Bookbinding
+            - generic [ref=e1743]: 6–11 hrs
+          - link [ref=e1744] [cursor=pointer]:
+            - /url: /products/bookbinding-forest-cloth-sketchbook-10
+            - heading "Forest Cloth Sketchbook Kit" [level=3] [ref=e1745]
+          - generic [ref=e1746]:
+            - generic [ref=e1749]: "4.7"
+            - generic [ref=e1750]: (237)
+          - strong [ref=e1751]: $64.99
+        - article [ref=e1752]:
+          - generic [ref=e1753]:
+            - link [ref=e1754] [cursor=pointer]:
+              - /url: /products/bookbinding-coptic-bound-notebook-11
+              - img "Coptic Bound Notebook bookbinding materials arranged on a warm studio table" [ref=e1755]
+            - button "Save Coptic Bound Notebook Kit" [ref=e1756] [cursor=pointer]
+            - button "Quick add" [ref=e1759] [cursor=pointer]
+          - generic [ref=e1760]:
+            - generic [ref=e1761]: Bookbinding
+            - generic [ref=e1762]: 8–14 hrs
+          - link [ref=e1763] [cursor=pointer]:
+            - /url: /products/bookbinding-coptic-bound-notebook-11
+            - heading "Coptic Bound Notebook Kit" [level=3] [ref=e1764]
+          - generic [ref=e1765]:
+            - generic [ref=e1768]: "4.8"
+            - generic [ref=e1769]: (254)
+          - strong [ref=e1770]: $44.99
+        - article [ref=e1771]:
+          - generic [ref=e1772]:
+            - link [ref=e1773] [cursor=pointer]:
+              - /url: /products/bookbinding-pocket-herbarium-12
+              - img "Pocket Herbarium bookbinding materials arranged on a warm studio table" [ref=e1774]
+            - button "Save Pocket Herbarium Kit" [ref=e1775] [cursor=pointer]
+            - button "Quick add" [ref=e1778] [cursor=pointer]
+          - generic [ref=e1779]:
+            - generic [ref=e1780]: Bookbinding
+            - generic [ref=e1781]: 10–17 hrs
+          - link [ref=e1782] [cursor=pointer]:
+            - /url: /products/bookbinding-pocket-herbarium-12
+            - heading "Pocket Herbarium Kit" [level=3] [ref=e1783]
+          - generic [ref=e1784]:
+            - generic [ref=e1787]: "4.9"
+            - generic [ref=e1788]: (271)
+          - strong [ref=e1789]: $49.99
+        - article [ref=e1790]:
+          - generic [ref=e1791]:
+            - link [ref=e1792] [cursor=pointer]:
+              - /url: /products/bookbinding-field-notes-journal-13
+              - img "Field Notes Journal bookbinding materials arranged on a warm studio table" [ref=e1793]
+            - button "Save Field Notes Journal Kit" [ref=e1794] [cursor=pointer]
+            - button "Quick add" [ref=e1797] [cursor=pointer]
+          - generic [ref=e1798]:
+            - generic [ref=e1799]: Bookbinding
+            - generic [ref=e1800]: 4–8 hrs
+          - link [ref=e1801] [cursor=pointer]:
+            - /url: /products/bookbinding-field-notes-journal-13
+            - heading "Field Notes Journal Kit" [level=3] [ref=e1802]
+          - generic [ref=e1803]:
+            - generic [ref=e1806]: "4.6"
+            - generic [ref=e1807]: (288)
+          - strong [ref=e1808]: $54.99
+        - article [ref=e1809]:
+          - generic [ref=e1810]:
+            - link [ref=e1811] [cursor=pointer]:
+              - /url: /products/bookbinding-forest-cloth-sketchbook-14
+              - img "Forest Cloth Sketchbook bookbinding materials arranged on a warm studio table" [ref=e1812]
+            - button "Save Forest Cloth Sketchbook Kit" [ref=e1813] [cursor=pointer]
+            - button "Quick add" [ref=e1816] [cursor=pointer]
+          - generic [ref=e1817]:
+            - generic [ref=e1818]: Bookbinding
+            - generic [ref=e1819]: 6–11 hrs
+          - link [ref=e1820] [cursor=pointer]:
+            - /url: /products/bookbinding-forest-cloth-sketchbook-14
+            - heading "Forest Cloth Sketchbook Kit" [level=3] [ref=e1821]
+          - generic [ref=e1822]:
+            - generic [ref=e1825]: "4.7"
+            - generic [ref=e1826]: (305)
+          - strong [ref=e1827]: $59.99
+        - article [ref=e1828]:
+          - generic [ref=e1829]:
+            - link [ref=e1830] [cursor=pointer]:
+              - /url: /products/bookbinding-coptic-bound-notebook-15
+              - img "Coptic Bound Notebook bookbinding materials arranged on a warm studio table" [ref=e1831]
+            - button "Save Coptic Bound Notebook Kit" [ref=e1832] [cursor=pointer]
+            - button "Quick add" [ref=e1835] [cursor=pointer]
+          - generic [ref=e1836]:
+            - generic [ref=e1837]: Bookbinding
+            - generic [ref=e1838]: 8–14 hrs
+          - link [ref=e1839] [cursor=pointer]:
+            - /url: /products/bookbinding-coptic-bound-notebook-15
+            - heading "Coptic Bound Notebook Kit" [level=3] [ref=e1840]
+          - generic [ref=e1841]:
+            - generic [ref=e1844]: "4.8"
+            - generic [ref=e1845]: (322)
+          - strong [ref=e1846]: $64.99
+        - article [ref=e1847]:
+          - generic [ref=e1848]:
+            - link [ref=e1849] [cursor=pointer]:
+              - /url: /products/bookbinding-pocket-herbarium-16
+              - img "Pocket Herbarium bookbinding materials arranged on a warm studio table" [ref=e1850]
+            - button "Save Pocket Herbarium Kit" [ref=e1851] [cursor=pointer]
+            - button "Quick add" [ref=e1854] [cursor=pointer]
+          - generic [ref=e1855]:
+            - generic [ref=e1856]: Bookbinding
+            - generic [ref=e1857]: 10–17 hrs
+          - link [ref=e1858] [cursor=pointer]:
+            - /url: /products/bookbinding-pocket-herbarium-16
+            - heading "Pocket Herbarium Kit" [level=3] [ref=e1859]
+          - generic [ref=e1860]:
+            - generic [ref=e1863]: "4.9"
+            - generic [ref=e1864]: (339)
+          - strong [ref=e1865]: $44.99
+        - article [ref=e1866]:
+          - generic [ref=e1867]:
+            - link [ref=e1868] [cursor=pointer]:
+              - /url: /products/bookbinding-field-notes-journal-17
+              - img "Field Notes Journal bookbinding materials arranged on a warm studio table" [ref=e1869]
+            - button "Save Field Notes Journal Kit" [ref=e1870] [cursor=pointer]
+            - button "Quick add" [ref=e1873] [cursor=pointer]
+          - generic [ref=e1874]:
+            - generic [ref=e1875]: Bookbinding
+            - generic [ref=e1876]: 4–8 hrs
+          - link [ref=e1877] [cursor=pointer]:
+            - /url: /products/bookbinding-field-notes-journal-17
+            - heading "Field Notes Journal Kit" [level=3] [ref=e1878]
+          - generic [ref=e1879]:
+            - generic [ref=e1882]: "4.6"
+            - generic [ref=e1883]: (356)
+          - strong [ref=e1884]: $49.99
+        - article [ref=e1885]:
+          - generic [ref=e1886]:
+            - link [ref=e1887] [cursor=pointer]:
+              - /url: /products/bookbinding-forest-cloth-sketchbook-18
+              - img "Forest Cloth Sketchbook bookbinding materials arranged on a warm studio table" [ref=e1888]
+            - button "Save Forest Cloth Sketchbook Kit" [ref=e1889] [cursor=pointer]
+            - button "Quick add" [ref=e1892] [cursor=pointer]
+          - generic [ref=e1893]:
+            - generic [ref=e1894]: Bookbinding
+            - generic [ref=e1895]: 6–11 hrs
+          - link [ref=e1896] [cursor=pointer]:
+            - /url: /products/bookbinding-forest-cloth-sketchbook-18
+            - heading "Forest Cloth Sketchbook Kit" [level=3] [ref=e1897]
+          - generic [ref=e1898]:
+            - generic [ref=e1901]: "4.7"
+            - generic [ref=e1902]: (373)
+          - strong [ref=e1903]: $54.99
+        - article [ref=e1904]:
+          - generic [ref=e1905]:
+            - link [ref=e1906] [cursor=pointer]:
+              - /url: /products/bookbinding-coptic-bound-notebook-19
+              - img "Coptic Bound Notebook bookbinding materials arranged on a warm studio table" [ref=e1907]
+            - button "Save Coptic Bound Notebook Kit" [ref=e1908] [cursor=pointer]
+            - button "Quick add" [ref=e1911] [cursor=pointer]
+          - generic [ref=e1912]:
+            - generic [ref=e1913]: Bookbinding
+            - generic [ref=e1914]: 8–14 hrs
+          - link [ref=e1915] [cursor=pointer]:
+            - /url: /products/bookbinding-coptic-bound-notebook-19
+            - heading "Coptic Bound Notebook Kit" [level=3] [ref=e1916]
+          - generic [ref=e1917]:
+            - generic [ref=e1920]: "4.8"
+            - generic [ref=e1921]: (390)
+          - strong [ref=e1922]: $59.99
+        - article [ref=e1923]:
+          - generic [ref=e1924]:
+            - link [ref=e1925] [cursor=pointer]:
+              - /url: /products/bookbinding-pocket-herbarium-20
+              - img "Pocket Herbarium bookbinding materials arranged on a warm studio table" [ref=e1926]
+            - button "Save Pocket Herbarium Kit" [ref=e1927] [cursor=pointer]
+            - button "Quick add" [ref=e1930] [cursor=pointer]
+          - generic [ref=e1931]:
+            - generic [ref=e1932]: Bookbinding
+            - generic [ref=e1933]: 10–17 hrs
+          - link [ref=e1934] [cursor=pointer]:
+            - /url: /products/bookbinding-pocket-herbarium-20
+            - heading "Pocket Herbarium Kit" [level=3] [ref=e1935]
+          - generic [ref=e1936]:
+            - generic [ref=e1939]: "4.9"
+            - generic [ref=e1940]: (407)
+          - strong [ref=e1941]: $64.99
+  - contentinfo [ref=e1942]:
+    - generic [ref=e1943]:
+      - generic [ref=e1944]:
+        - heading "Quiet Nature" [level=2] [ref=e1945]
+        - text: STUDIO
+        - paragraph [ref=e1946]: Creative kits for screen-free hobbies and a more intentional way of life.
+      - generic [ref=e1947]:
+        - heading "SHOP" [level=3] [ref=e1948]
+        - link "All Kits" [ref=e1949] [cursor=pointer]:
+          - /url: /shop
+        - link "New Arrivals" [ref=e1950] [cursor=pointer]:
+          - /url: /shop
+        - link "Best Sellers" [ref=e1951] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e1952]:
+        - heading "HELP" [level=3] [ref=e1953]
+        - link "FAQ" [ref=e1954] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping & Returns" [ref=e1955] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Contact Us" [ref=e1956] [cursor=pointer]:
+          - /url: /contact
+        - link "Accessibility" [ref=e1957] [cursor=pointer]:
+          - /url: /accessibility
+      - generic [ref=e1958]:
+        - heading "LEGAL" [level=3] [ref=e1959]
+        - link "Privacy Policy" [ref=e1960] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Terms of Use" [ref=e1961] [cursor=pointer]:
+          - /url: /policies/terms
+        - link "Your Privacy Choices" [ref=e1962] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Refund Policy" [ref=e1963] [cursor=pointer]:
+          - /url: /policies/refund
+      - generic [ref=e1964]:
+        - heading "STAY IN THE KNOW" [level=3] [ref=e1965]
+        - paragraph [ref=e1966]: New kits, gentle inspiration, and studio notes.
+        - generic [ref=e1967]:
+          - generic [ref=e1968]: Email address
+          - textbox "Email address" [ref=e1969]:
+            - /placeholder: Enter your email
+          - button "Join" [ref=e1970] [cursor=pointer]
+        - text: Demo only. No email is submitted.
+    - generic [ref=e1971]:
+      - generic [ref=e1972]: © 2026 Quiet Nature Studio — project name
+      - generic [ref=e1973]: Designed for adults · Demo storefront
+  - button "Open Next.js Dev Tools" [ref=e1979] [cursor=pointer]
+  - alert [ref=e1983]

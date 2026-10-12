@@ -1,0 +1,1292 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "Quiet Nature Studio home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: Quiet Nature
+      - generic [ref=e6]: STUDIO
+    - navigation "Main navigation" [ref=e7]:
+      - link "KITS" [ref=e8] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=e9] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=e10] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=e11] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=e12] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=e13]:
+      - link "Search" [ref=e14] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [ref=e17] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 0 items" [ref=e20] [cursor=pointer]
+  - main [ref=e23]:
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: THE COMPLETE COLLECTION
+        - heading "All creative kits" [level=1] [ref=e27]
+        - paragraph [ref=e28]: Real products gathered from public maker listings, with source details preserved for review before launch.
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e33]: Search this collection
+          - textbox "Search this collection" [ref=e34]:
+            - /placeholder: Search kits
+        - button "Filters" [ref=e35] [cursor=pointer]
+        - generic [ref=e38]:
+          - text: Sort by
+          - combobox "Sort by" [ref=e39]:
+            - option "Featured" [selected]
+            - 'option "Price: low to high"'
+            - 'option "Price: high to low"'
+      - paragraph [ref=e40]: 100 thoughtfully curated kits
+      - generic [ref=e41]:
+        - article [ref=e42]:
+          - generic [ref=e43]:
+            - link [ref=e44] [cursor=pointer]:
+              - /url: /products/crochet-the-mandala-coasters-crochet-kit
+              - img "The Mandala Coasters Crochet Kit" [ref=e45]
+            - button "Save The Mandala Coasters Crochet Kit" [ref=e46] [cursor=pointer]
+            - button "Quick add" [ref=e49] [cursor=pointer]
+          - generic [ref=e50]: Crochet
+          - link [ref=e52] [cursor=pointer]:
+            - /url: /products/crochet-the-mandala-coasters-crochet-kit
+            - heading "The Mandala Coasters Crochet Kit" [level=3] [ref=e53]
+          - strong [ref=e54]: $16.49
+        - article [ref=e55]:
+          - generic [ref=e56]:
+            - link [ref=e57] [cursor=pointer]:
+              - /url: /products/crochet-the-peaceful-plant-pots-crochet-kit
+              - img "The Peaceful Plant Pots Crochet Kit" [ref=e58]
+            - button "Save The Peaceful Plant Pots Crochet Kit" [ref=e59] [cursor=pointer]
+            - button "Quick add" [ref=e62] [cursor=pointer]
+          - generic [ref=e63]: Crochet
+          - link [ref=e65] [cursor=pointer]:
+            - /url: /products/crochet-the-peaceful-plant-pots-crochet-kit
+            - heading "The Peaceful Plant Pots Crochet Kit" [level=3] [ref=e66]
+          - strong [ref=e67]: $16.49
+        - article [ref=e68]:
+          - generic [ref=e69]:
+            - link [ref=e70] [cursor=pointer]:
+              - /url: /products/crochet-the-contemplative-cushion-crochet-kit
+              - img "The Contemplative Cushion Crochet Kit" [ref=e71]
+            - button "Save The Contemplative Cushion Crochet Kit" [ref=e72] [cursor=pointer]
+            - button "Quick add" [ref=e75] [cursor=pointer]
+          - generic [ref=e76]: Crochet
+          - link [ref=e78] [cursor=pointer]:
+            - /url: /products/crochet-the-contemplative-cushion-crochet-kit
+            - heading "The Contemplative Cushion Crochet Kit" [level=3] [ref=e79]
+          - strong [ref=e80]: $21.99
+        - article [ref=e81]:
+          - generic [ref=e82]:
+            - link [ref=e83] [cursor=pointer]:
+              - /url: /products/crochet-the-comforting-blanket-crochet-kit
+              - img "The Comforting Blanket Crochet Kit" [ref=e84]
+            - button "Save The Comforting Blanket Crochet Kit" [ref=e85] [cursor=pointer]
+            - button "Quick add" [ref=e88] [cursor=pointer]
+          - generic [ref=e89]: Crochet
+          - link [ref=e91] [cursor=pointer]:
+            - /url: /products/crochet-the-comforting-blanket-crochet-kit
+            - heading "The Comforting Blanket Crochet Kit" [level=3] [ref=e92]
+          - strong [ref=e93]: $38.50
+        - article [ref=e94]:
+          - generic [ref=e95]:
+            - link [ref=e96] [cursor=pointer]:
+              - /url: /products/crochet-inhale-mat-coasters
+              - img "Inhale Mat & Coasters" [ref=e97]
+            - button "Save Inhale Mat & Coasters" [ref=e98] [cursor=pointer]
+            - button "Quick add" [ref=e101] [cursor=pointer]
+          - generic [ref=e102]: Crochet
+          - link [ref=e104] [cursor=pointer]:
+            - /url: /products/crochet-inhale-mat-coasters
+            - heading "Inhale Mat & Coasters" [level=3] [ref=e105]
+          - strong [ref=e106]: $21.99
+        - article [ref=e107]:
+          - generic [ref=e108]:
+            - link [ref=e109] [cursor=pointer]:
+              - /url: /products/crochet-amigurumi-rabbit
+              - img "Amigurumi Rabbit" [ref=e110]
+            - button "Save Amigurumi Rabbit" [ref=e111] [cursor=pointer]
+            - button "Quick add" [ref=e114] [cursor=pointer]
+          - generic [ref=e115]: Crochet
+          - link [ref=e117] [cursor=pointer]:
+            - /url: /products/crochet-amigurumi-rabbit
+            - heading "Amigurumi Rabbit" [level=3] [ref=e118]
+          - strong [ref=e119]: $0.00
+        - article [ref=e120]:
+          - generic [ref=e121]:
+            - link [ref=e122] [cursor=pointer]:
+              - /url: /products/crochet-mini-crochet-embellishment
+              - img "Mini Crochet embellishment" [ref=e123]
+            - button "Save Mini Crochet embellishment" [ref=e124] [cursor=pointer]
+            - button "Quick add" [ref=e127] [cursor=pointer]
+          - generic [ref=e128]: Crochet
+          - link [ref=e130] [cursor=pointer]:
+            - /url: /products/crochet-mini-crochet-embellishment
+            - heading "Mini Crochet embellishment" [level=3] [ref=e131]
+          - strong [ref=e132]: $0.00
+        - article [ref=e133]:
+          - generic [ref=e134]:
+            - link [ref=e135] [cursor=pointer]:
+              - /url: /products/crochet-whale
+              - img "Whale" [ref=e136]
+            - button "Save Whale" [ref=e137] [cursor=pointer]
+            - button "Quick add" [ref=e140] [cursor=pointer]
+          - generic [ref=e141]: Crochet
+          - link [ref=e143] [cursor=pointer]:
+            - /url: /products/crochet-whale
+            - heading "Whale" [level=3] [ref=e144]
+          - strong [ref=e145]: $0.00
+        - article [ref=e146]:
+          - generic [ref=e147]:
+            - link [ref=e148] [cursor=pointer]:
+              - /url: /products/crochet-koala
+              - img "Koala" [ref=e149]
+            - button "Save Koala" [ref=e150] [cursor=pointer]
+            - button "Quick add" [ref=e153] [cursor=pointer]
+          - generic [ref=e154]: Crochet
+          - link [ref=e156] [cursor=pointer]:
+            - /url: /products/crochet-koala
+            - heading "Koala" [level=3] [ref=e157]
+          - strong [ref=e158]: $0.00
+        - article [ref=e159]:
+          - generic [ref=e160]:
+            - link [ref=e161] [cursor=pointer]:
+              - /url: /products/crochet-victoria-sponge
+              - img "Victoria Sponge" [ref=e162]
+            - button "Save Victoria Sponge" [ref=e163] [cursor=pointer]
+            - button "Quick add" [ref=e166] [cursor=pointer]
+          - generic [ref=e167]: Crochet
+          - link [ref=e169] [cursor=pointer]:
+            - /url: /products/crochet-victoria-sponge
+            - heading "Victoria Sponge" [level=3] [ref=e170]
+          - strong [ref=e171]: $0.00
+        - article [ref=e172]:
+          - generic [ref=e173]:
+            - link [ref=e174] [cursor=pointer]:
+              - /url: /products/crochet-teacup
+              - img "Teacup" [ref=e175]
+            - button "Save Teacup" [ref=e176] [cursor=pointer]
+            - button "Quick add" [ref=e179] [cursor=pointer]
+          - generic [ref=e180]: Crochet
+          - link [ref=e182] [cursor=pointer]:
+            - /url: /products/crochet-teacup
+            - heading "Teacup" [level=3] [ref=e183]
+          - strong [ref=e184]: $0.00
+        - article [ref=e185]:
+          - generic [ref=e186]:
+            - link [ref=e187] [cursor=pointer]:
+              - /url: /products/crochet-strawberry
+              - img "Strawberry" [ref=e188]
+            - button "Save Strawberry" [ref=e189] [cursor=pointer]
+            - button "Quick add" [ref=e192] [cursor=pointer]
+          - generic [ref=e193]: Crochet
+          - link [ref=e195] [cursor=pointer]:
+            - /url: /products/crochet-strawberry
+            - heading "Strawberry" [level=3] [ref=e196]
+          - strong [ref=e197]: $0.00
+        - article [ref=e198]:
+          - generic [ref=e199]:
+            - link [ref=e200] [cursor=pointer]:
+              - /url: /products/crochet-guard
+              - img "Guard" [ref=e201]
+            - button "Save Guard" [ref=e202] [cursor=pointer]
+            - button "Quick add" [ref=e205] [cursor=pointer]
+          - generic [ref=e206]: Crochet
+          - link [ref=e208] [cursor=pointer]:
+            - /url: /products/crochet-guard
+            - heading "Guard" [level=3] [ref=e209]
+          - strong [ref=e210]: $0.00
+        - article [ref=e211]:
+          - generic [ref=e212]:
+            - link [ref=e213] [cursor=pointer]:
+              - /url: /products/crochet-crown
+              - img "Crown" [ref=e214]
+            - button "Save Crown" [ref=e215] [cursor=pointer]
+            - button "Quick add" [ref=e218] [cursor=pointer]
+          - generic [ref=e219]: Crochet
+          - link [ref=e221] [cursor=pointer]:
+            - /url: /products/crochet-crown
+            - heading "Crown" [level=3] [ref=e222]
+          - strong [ref=e223]: $0.00
+        - article [ref=e224]:
+          - generic [ref=e225]:
+            - link [ref=e226] [cursor=pointer]:
+              - /url: /products/crochet-corgi
+              - img "Corgi" [ref=e227]
+            - button "Save Corgi" [ref=e228] [cursor=pointer]
+            - button "Quick add" [ref=e231] [cursor=pointer]
+          - generic [ref=e232]: Crochet
+          - link [ref=e234] [cursor=pointer]:
+            - /url: /products/crochet-corgi
+            - heading "Corgi" [level=3] [ref=e235]
+          - strong [ref=e236]: $0.00
+        - article [ref=e237]:
+          - generic [ref=e238]:
+            - link [ref=e239] [cursor=pointer]:
+              - /url: /products/crochet-reusable-face-pads-easy-crochet-pattern
+              - img "Reusable Face Pads Easy Crochet Pattern" [ref=e240]
+            - button "Save Reusable Face Pads Easy Crochet Pattern" [ref=e241] [cursor=pointer]
+            - button "Quick add" [ref=e244] [cursor=pointer]
+          - generic [ref=e245]: Crochet
+          - link [ref=e247] [cursor=pointer]:
+            - /url: /products/crochet-reusable-face-pads-easy-crochet-pattern
+            - heading "Reusable Face Pads Easy Crochet Pattern" [level=3] [ref=e248]
+          - strong [ref=e249]: $0.00
+        - article [ref=e250]:
+          - generic [ref=e251]:
+            - link [ref=e252] [cursor=pointer]:
+              - /url: /products/crochet-crochet-sponge-easy-crochet-pattern
+              - img "Crochet Sponge Easy Crochet Pattern" [ref=e253]
+            - button "Save Crochet Sponge Easy Crochet Pattern" [ref=e254] [cursor=pointer]
+            - button "Quick add" [ref=e257] [cursor=pointer]
+          - generic [ref=e258]: Crochet
+          - link [ref=e260] [cursor=pointer]:
+            - /url: /products/crochet-crochet-sponge-easy-crochet-pattern
+            - heading "Crochet Sponge Easy Crochet Pattern" [level=3] [ref=e261]
+          - strong [ref=e262]: $0.00
+        - article [ref=e263]:
+          - generic [ref=e264]:
+            - link [ref=e265] [cursor=pointer]:
+              - /url: /products/crochet-crochet-soap-saver-easy-crochet-pattern
+              - img "Crochet Soap Saver Easy Crochet Pattern" [ref=e266]
+            - button "Save Crochet Soap Saver Easy Crochet Pattern" [ref=e267] [cursor=pointer]
+            - button "Quick add" [ref=e270] [cursor=pointer]
+          - generic [ref=e271]: Crochet
+          - link [ref=e273] [cursor=pointer]:
+            - /url: /products/crochet-crochet-soap-saver-easy-crochet-pattern
+            - heading "Crochet Soap Saver Easy Crochet Pattern" [level=3] [ref=e274]
+          - strong [ref=e275]: $0.00
+        - article [ref=e276]:
+          - generic [ref=e277]:
+            - link [ref=e278] [cursor=pointer]:
+              - /url: /products/crochet-lily-intermediate-crochet-pattern
+              - img "Lily Intermediate Crochet Pattern" [ref=e279]
+            - button "Save Lily Intermediate Crochet Pattern" [ref=e280] [cursor=pointer]
+            - button "Quick add" [ref=e283] [cursor=pointer]
+          - generic [ref=e284]: Crochet
+          - link [ref=e286] [cursor=pointer]:
+            - /url: /products/crochet-lily-intermediate-crochet-pattern
+            - heading "Lily Intermediate Crochet Pattern" [level=3] [ref=e287]
+          - strong [ref=e288]: $0.00
+        - article [ref=e289]:
+          - generic [ref=e290]:
+            - link [ref=e291] [cursor=pointer]:
+              - /url: /products/crochet-rose-intermediate-crochet-pattern
+              - img "Rose Intermediate Crochet Pattern" [ref=e292]
+            - button "Save Rose Intermediate Crochet Pattern" [ref=e293] [cursor=pointer]
+            - button "Quick add" [ref=e296] [cursor=pointer]
+          - generic [ref=e297]: Crochet
+          - link [ref=e299] [cursor=pointer]:
+            - /url: /products/crochet-rose-intermediate-crochet-pattern
+            - heading "Rose Intermediate Crochet Pattern" [level=3] [ref=e300]
+          - strong [ref=e301]: $0.00
+        - article [ref=e302]:
+          - generic [ref=e303]:
+            - link [ref=e304] [cursor=pointer]:
+              - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+              - img "Cactus Collection Magic Paper Embroidery Kit" [ref=e305]
+            - button "Save Cactus Collection Magic Paper Embroidery Kit" [ref=e306] [cursor=pointer]
+            - button "Quick add" [ref=e309] [cursor=pointer]
+          - generic [ref=e310]: Embroidery
+          - link [ref=e312] [cursor=pointer]:
+            - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+            - heading "Cactus Collection Magic Paper Embroidery Kit" [level=3] [ref=e313]
+          - strong [ref=e314]: $3.50
+        - article [ref=e315]:
+          - generic [ref=e316]:
+            - link [ref=e317] [cursor=pointer]:
+              - /url: /products/embroidery-dmc-design-collective-hiedra-embroidery-kit
+              - 'img "DMC Design Collective: Hiedra Embroidery kit" [ref=e318]'
+            - 'button "Save DMC Design Collective: Hiedra Embroidery kit" [ref=e319] [cursor=pointer]'
+            - button "Quick add" [ref=e322] [cursor=pointer]
+          - generic [ref=e323]: Embroidery
+          - link [ref=e325] [cursor=pointer]:
+            - /url: /products/embroidery-dmc-design-collective-hiedra-embroidery-kit
+            - 'heading "DMC Design Collective: Hiedra Embroidery kit" [level=3] [ref=e326]'
+          - strong [ref=e327]: $16.00
+        - article [ref=e328]:
+          - generic [ref=e329]:
+            - link [ref=e330] [cursor=pointer]:
+              - /url: /products/embroidery-bicycle
+              - img "Bicycle" [ref=e331]
+            - button "Save Bicycle" [ref=e332] [cursor=pointer]
+            - button "Quick add" [ref=e335] [cursor=pointer]
+          - generic [ref=e336]: Embroidery
+          - link [ref=e338] [cursor=pointer]:
+            - /url: /products/embroidery-bicycle
+            - heading "Bicycle" [level=3] [ref=e339]
+          - strong [ref=e340]: $16.49
+        - article [ref=e341]:
+          - generic [ref=e342]:
+            - link [ref=e343] [cursor=pointer]:
+              - /url: /products/embroidery-love-flowers-intermediate-embroidery-kit
+              - img "Love Flowers Intermediate Embroidery Kit" [ref=e344]
+            - button "Save Love Flowers Intermediate Embroidery Kit" [ref=e345] [cursor=pointer]
+            - button "Quick add" [ref=e348] [cursor=pointer]
+          - generic [ref=e349]: Embroidery
+          - link [ref=e351] [cursor=pointer]:
+            - /url: /products/embroidery-love-flowers-intermediate-embroidery-kit
+            - heading "Love Flowers Intermediate Embroidery Kit" [level=3] [ref=e352]
+          - strong [ref=e353]: $21.99
+        - article [ref=e354]:
+          - generic [ref=e355]:
+            - link [ref=e356] [cursor=pointer]:
+              - /url: /products/embroidery-the-water-garden-embroidery-duo-kit
+              - img "The Water Garden Embroidery Duo Kit" [ref=e357]
+            - button "Save The Water Garden Embroidery Duo Kit" [ref=e358] [cursor=pointer]
+            - button "Quick add" [ref=e361] [cursor=pointer]
+          - generic [ref=e362]: Embroidery
+          - link [ref=e364] [cursor=pointer]:
+            - /url: /products/embroidery-the-water-garden-embroidery-duo-kit
+            - heading "The Water Garden Embroidery Duo Kit" [level=3] [ref=e365]
+          - strong [ref=e366]: $19.79
+        - article [ref=e367]:
+          - generic [ref=e368]:
+            - link [ref=e369] [cursor=pointer]:
+              - /url: /products/embroidery-the-soothing-spring-embroidery-duo-kit
+              - img "The Soothing Spring Embroidery Duo Kit" [ref=e370]
+            - button "Save The Soothing Spring Embroidery Duo Kit" [ref=e371] [cursor=pointer]
+            - button "Quick add" [ref=e374] [cursor=pointer]
+          - generic [ref=e375]: Embroidery
+          - link [ref=e377] [cursor=pointer]:
+            - /url: /products/embroidery-the-soothing-spring-embroidery-duo-kit
+            - heading "The Soothing Spring Embroidery Duo Kit" [level=3] [ref=e378]
+          - strong [ref=e379]: $16.49
+        - article [ref=e380]:
+          - generic [ref=e381]:
+            - link [ref=e382] [cursor=pointer]:
+              - /url: /products/embroidery-the-forest-fruits-embroidery-duo-kit
+              - img "The Forest Fruits Embroidery Duo Kit" [ref=e383]
+            - button "Save The Forest Fruits Embroidery Duo Kit" [ref=e384] [cursor=pointer]
+            - button "Quick add" [ref=e387] [cursor=pointer]
+          - generic [ref=e388]: Embroidery
+          - link [ref=e390] [cursor=pointer]:
+            - /url: /products/embroidery-the-forest-fruits-embroidery-duo-kit
+            - heading "The Forest Fruits Embroidery Duo Kit" [level=3] [ref=e391]
+          - strong [ref=e392]: $16.49
+        - article [ref=e393]:
+          - generic [ref=e394]:
+            - link [ref=e395] [cursor=pointer]:
+              - /url: /products/embroidery-the-blissful-blooms-embroidery-duo-kit
+              - img "The Blissful Blooms Embroidery Duo Kit" [ref=e396]
+            - button "Save The Blissful Blooms Embroidery Duo Kit" [ref=e397] [cursor=pointer]
+            - button "Quick add" [ref=e400] [cursor=pointer]
+          - generic [ref=e401]: Embroidery
+          - link [ref=e403] [cursor=pointer]:
+            - /url: /products/embroidery-the-blissful-blooms-embroidery-duo-kit
+            - heading "The Blissful Blooms Embroidery Duo Kit" [level=3] [ref=e404]
+          - strong [ref=e405]: $19.79
+        - article [ref=e406]:
+          - generic [ref=e407]:
+            - link [ref=e408] [cursor=pointer]:
+              - /url: /products/embroidery-the-mindful-mandala-embroidery-duo-kit
+              - img "The Mindful Mandala Embroidery Duo Kit" [ref=e409]
+            - button "Save The Mindful Mandala Embroidery Duo Kit" [ref=e410] [cursor=pointer]
+            - button "Quick add" [ref=e413] [cursor=pointer]
+          - generic [ref=e414]: Embroidery
+          - link [ref=e416] [cursor=pointer]:
+            - /url: /products/embroidery-the-mindful-mandala-embroidery-duo-kit
+            - heading "The Mindful Mandala Embroidery Duo Kit" [level=3] [ref=e417]
+          - strong [ref=e418]: $16.49
+        - article [ref=e419]:
+          - generic [ref=e420]:
+            - link [ref=e421] [cursor=pointer]:
+              - /url: /products/embroidery-the-serene-succulents-embroidery-duo-kit
+              - img "The Serene Succulents Embroidery Duo Kit" [ref=e422]
+            - button "Save The Serene Succulents Embroidery Duo Kit" [ref=e423] [cursor=pointer]
+            - button "Quick add" [ref=e426] [cursor=pointer]
+          - generic [ref=e427]: Embroidery
+          - link [ref=e429] [cursor=pointer]:
+            - /url: /products/embroidery-the-serene-succulents-embroidery-duo-kit
+            - heading "The Serene Succulents Embroidery Duo Kit" [level=3] [ref=e430]
+          - strong [ref=e431]: $16.49
+        - article [ref=e432]:
+          - generic [ref=e433]:
+            - link [ref=e434] [cursor=pointer]:
+              - /url: /products/embroidery-peaceful-breeze-anemone
+              - img "Peaceful Breeze Anemone" [ref=e435]
+            - button "Save Peaceful Breeze Anemone" [ref=e436] [cursor=pointer]
+            - button "Quick add" [ref=e439] [cursor=pointer]
+          - generic [ref=e440]: Embroidery
+          - link [ref=e442] [cursor=pointer]:
+            - /url: /products/embroidery-peaceful-breeze-anemone
+            - heading "Peaceful Breeze Anemone" [level=3] [ref=e443]
+          - strong [ref=e444]: $19.79
+        - article [ref=e445]:
+          - generic [ref=e446]:
+            - link [ref=e447] [cursor=pointer]:
+              - /url: /products/embroidery-the-summit-infinite-spaces-intermediate-embroidery-kit
+              - img "The Summit, Infinite Spaces Intermediate Embroidery Kit" [ref=e448]
+            - button "Save The Summit, Infinite Spaces Intermediate Embroidery Kit" [ref=e449] [cursor=pointer]
+            - button "Quick add" [ref=e452] [cursor=pointer]
+          - generic [ref=e453]: Embroidery
+          - link [ref=e455] [cursor=pointer]:
+            - /url: /products/embroidery-the-summit-infinite-spaces-intermediate-embroidery-kit
+            - heading "The Summit, Infinite Spaces Intermediate Embroidery Kit" [level=3] [ref=e456]
+          - strong [ref=e457]: $9.09
+        - article [ref=e458]:
+          - generic [ref=e459]:
+            - link [ref=e460] [cursor=pointer]:
+              - /url: /products/embroidery-the-countryside-infinite-spaces-intermediate-embroidery-kit
+              - img "The Countryside, Infinite Spaces Intermediate Embroidery Kit" [ref=e461]
+            - button "Save The Countryside, Infinite Spaces Intermediate Embroidery Kit" [ref=e462] [cursor=pointer]
+            - button "Quick add" [ref=e465] [cursor=pointer]
+          - generic [ref=e466]: Embroidery
+          - link [ref=e468] [cursor=pointer]:
+            - /url: /products/embroidery-the-countryside-infinite-spaces-intermediate-embroidery-kit
+            - heading "The Countryside, Infinite Spaces Intermediate Embroidery Kit" [level=3] [ref=e469]
+          - strong [ref=e470]: $9.09
+        - article [ref=e471]:
+          - generic [ref=e472]:
+            - link [ref=e473] [cursor=pointer]:
+              - /url: /products/embroidery-the-oasis-infinite-spaces-intermediate-embroidery-kit
+              - img "The Oasis, Infinite Spaces Intermediate Embroidery Kit" [ref=e474]
+            - button "Save The Oasis, Infinite Spaces Intermediate Embroidery Kit" [ref=e475] [cursor=pointer]
+            - button "Quick add" [ref=e478] [cursor=pointer]
+          - generic [ref=e479]: Embroidery
+          - link [ref=e481] [cursor=pointer]:
+            - /url: /products/embroidery-the-oasis-infinite-spaces-intermediate-embroidery-kit
+            - heading "The Oasis, Infinite Spaces Intermediate Embroidery Kit" [level=3] [ref=e482]
+          - strong [ref=e483]: $9.09
+        - article [ref=e484]:
+          - generic [ref=e485]:
+            - link [ref=e486] [cursor=pointer]:
+              - /url: /products/embroidery-the-boat-infinite-spaces-intermediate-embroidery-kit
+              - img "The Boat, Infinite Spaces Intermediate Embroidery Kit" [ref=e487]
+            - button "Save The Boat, Infinite Spaces Intermediate Embroidery Kit" [ref=e488] [cursor=pointer]
+            - button "Quick add" [ref=e491] [cursor=pointer]
+          - generic [ref=e492]: Embroidery
+          - link [ref=e494] [cursor=pointer]:
+            - /url: /products/embroidery-the-boat-infinite-spaces-intermediate-embroidery-kit
+            - heading "The Boat, Infinite Spaces Intermediate Embroidery Kit" [level=3] [ref=e495]
+          - strong [ref=e496]: $9.09
+        - article [ref=e497]:
+          - generic [ref=e498]:
+            - link [ref=e499] [cursor=pointer]:
+              - /url: /products/embroidery-heart-hands-by-jenni-davis-easy-embroidery-kit
+              - img "Heart Hands by Jenni Davis Easy Embroidery Kit" [ref=e500]
+            - button "Save Heart Hands by Jenni Davis Easy Embroidery Kit" [ref=e501] [cursor=pointer]
+            - button "Quick add" [ref=e504] [cursor=pointer]
+          - generic [ref=e505]: Embroidery
+          - link [ref=e507] [cursor=pointer]:
+            - /url: /products/embroidery-heart-hands-by-jenni-davis-easy-embroidery-kit
+            - heading "Heart Hands by Jenni Davis Easy Embroidery Kit" [level=3] [ref=e508]
+          - strong [ref=e509]: $21.99
+        - article [ref=e510]:
+          - generic [ref=e511]:
+            - link [ref=e512] [cursor=pointer]:
+              - /url: /products/embroidery-rose-in-hands-by-jenni-davis-easy-embroidery-kit
+              - img "Rose in Hands by Jenni Davis Easy Embroidery Kit" [ref=e513]
+            - button "Save Rose in Hands by Jenni Davis Easy Embroidery Kit" [ref=e514] [cursor=pointer]
+            - button "Quick add" [ref=e517] [cursor=pointer]
+          - generic [ref=e518]: Embroidery
+          - link [ref=e520] [cursor=pointer]:
+            - /url: /products/embroidery-rose-in-hands-by-jenni-davis-easy-embroidery-kit
+            - heading "Rose in Hands by Jenni Davis Easy Embroidery Kit" [level=3] [ref=e521]
+          - strong [ref=e522]: $24.19
+        - article [ref=e523]:
+          - generic [ref=e524]:
+            - link [ref=e525] [cursor=pointer]:
+              - /url: /products/embroidery-starlight-stars-by-jenni-davis-easy-embroidery-kit
+              - img "Starlight Stars by Jenni Davis Easy Embroidery Kit" [ref=e526]
+            - button "Save Starlight Stars by Jenni Davis Easy Embroidery Kit" [ref=e527] [cursor=pointer]
+            - button "Quick add" [ref=e530] [cursor=pointer]
+          - generic [ref=e531]: Embroidery
+          - link [ref=e533] [cursor=pointer]:
+            - /url: /products/embroidery-starlight-stars-by-jenni-davis-easy-embroidery-kit
+            - heading "Starlight Stars by Jenni Davis Easy Embroidery Kit" [level=3] [ref=e534]
+          - strong [ref=e535]: $24.19
+        - article [ref=e536]:
+          - generic [ref=e537]:
+            - link [ref=e538] [cursor=pointer]:
+              - /url: /products/embroidery-big-ben-by-kseniia-guseva-easy-embroidery-kit
+              - img "Big Ben by Kseniia Guseva Easy Embroidery Kit" [ref=e539]
+            - button "Save Big Ben by Kseniia Guseva Easy Embroidery Kit" [ref=e540] [cursor=pointer]
+            - button "Quick add" [ref=e543] [cursor=pointer]
+          - generic [ref=e544]: Embroidery
+          - link [ref=e546] [cursor=pointer]:
+            - /url: /products/embroidery-big-ben-by-kseniia-guseva-easy-embroidery-kit
+            - heading "Big Ben by Kseniia Guseva Easy Embroidery Kit" [level=3] [ref=e547]
+          - strong [ref=e548]: $21.99
+        - article [ref=e549]:
+          - generic [ref=e550]:
+            - link [ref=e551] [cursor=pointer]:
+              - /url: /products/embroidery-skyscraper-by-kseniia-guseva-easy-embroidery-kit
+              - img "Skyscraper by Kseniia Guseva Easy Embroidery Kit" [ref=e552]
+            - button "Save Skyscraper by Kseniia Guseva Easy Embroidery Kit" [ref=e553] [cursor=pointer]
+            - button "Quick add" [ref=e556] [cursor=pointer]
+          - generic [ref=e557]: Embroidery
+          - link [ref=e559] [cursor=pointer]:
+            - /url: /products/embroidery-skyscraper-by-kseniia-guseva-easy-embroidery-kit
+            - heading "Skyscraper by Kseniia Guseva Easy Embroidery Kit" [level=3] [ref=e560]
+          - strong [ref=e561]: $21.99
+        - article [ref=e562]:
+          - generic [ref=e563]:
+            - link [ref=e564] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-artist-grade-24-vivid-colors-with-p
+              - img "Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [ref=e565]
+            - button "Save Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [ref=e566] [cursor=pointer]
+            - button "Quick add" [ref=e569] [cursor=pointer]
+          - generic [ref=e570]: Painting
+          - link [ref=e572] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-artist-grade-24-vivid-colors-with-p
+            - heading "Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [level=3] [ref=e573]
+          - strong [ref=e574]: $39.99
+        - article [ref=e575]:
+          - generic [ref=e576]:
+            - link [ref=e577] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-artist-grade-48-colors-solid-watercolor-paints
+              - img "Paul Rubens Artist Grade 48 Colors Solid Watercolor Paints" [ref=e578]
+            - button "Save Paul Rubens Artist Grade 48 Colors Solid Watercolor Paints" [ref=e579] [cursor=pointer]
+            - button "Quick add" [ref=e582] [cursor=pointer]
+          - generic [ref=e583]: Painting
+          - link [ref=e585] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-artist-grade-48-colors-solid-watercolor-paints
+            - heading "Paul Rubens Artist Grade 48 Colors Solid Watercolor Paints" [level=3] [ref=e586]
+          - strong [ref=e587]: $72.99
+        - article [ref=e588]:
+          - generic [ref=e589]:
+            - link [ref=e590] [cursor=pointer]:
+              - /url: /products/painting-meiliang-watercolor-pocket-set-36-colors
+              - img "MeiLiang Watercolor Pocket Set – 36 Colors" [ref=e591]
+            - button "Save MeiLiang Watercolor Pocket Set – 36 Colors" [ref=e592] [cursor=pointer]
+            - button "Quick add" [ref=e595] [cursor=pointer]
+          - generic [ref=e596]: Painting
+          - link [ref=e598] [cursor=pointer]:
+            - /url: /products/painting-meiliang-watercolor-pocket-set-36-colors
+            - heading "MeiLiang Watercolor Pocket Set – 36 Colors" [level=3] [ref=e599]
+          - strong [ref=e600]: $20.99
+        - article [ref=e601]:
+          - generic [ref=e602]:
+            - link [ref=e603] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-watercolor-paint-6-precipitated-colors-15ml-tube-set
+              - img "Paul Rubens Watercolor Paint, 6 Precipitated Colors 15ml Tube Set" [ref=e604]
+            - button "Save Paul Rubens Watercolor Paint, 6 Precipitated Colors 15ml Tube Set" [ref=e605] [cursor=pointer]
+            - button "Quick add" [ref=e608] [cursor=pointer]
+          - generic [ref=e609]: Painting
+          - link [ref=e611] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-watercolor-paint-6-precipitated-colors-15ml-tube-set
+            - heading "Paul Rubens Watercolor Paint, 6 Precipitated Colors 15ml Tube Set" [level=3] [ref=e612]
+          - strong [ref=e613]: $46.99
+        - article [ref=e614]:
+          - generic [ref=e615]:
+            - link [ref=e616] [cursor=pointer]:
+              - /url: /products/painting-super-vision-watercolor-paint-set-diverse-colors-layering-attractive-art-watercol
+              - img "Super Vision Watercolor Paint Set, Diverse Colors Layering, Attractive Art Watercolor Set,3 Layering Colors 15ml*3 Tube (Set A)" [ref=e617]
+            - button "Save Super Vision Watercolor Paint Set, Diverse Colors Layering, Attractive Art Watercolor Set,3 Layering Colors 15ml*3 Tube (Set A)" [ref=e618] [cursor=pointer]
+            - button "Quick add" [ref=e621] [cursor=pointer]
+          - generic [ref=e622]: Painting
+          - link [ref=e624] [cursor=pointer]:
+            - /url: /products/painting-super-vision-watercolor-paint-set-diverse-colors-layering-attractive-art-watercol
+            - heading "Super Vision Watercolor Paint Set, Diverse Colors Layering, Attractive Art Watercolor Set,3 Layering Colors 15ml*3 Tube (Set A)" [level=3] [ref=e625]
+          - strong [ref=e626]: $23.99
+        - article [ref=e627]:
+          - generic [ref=e628]:
+            - link [ref=e629] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-24-vivid-colors-watercolor-paint-set
+              - img "Paul Rubens 24 Vivid Colors Watercolor Paint Set" [ref=e630]
+            - button "Save Paul Rubens 24 Vivid Colors Watercolor Paint Set" [ref=e631] [cursor=pointer]
+            - button "Quick add" [ref=e634] [cursor=pointer]
+          - generic [ref=e635]: Painting
+          - link [ref=e637] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-24-vivid-colors-watercolor-paint-set
+            - heading "Paul Rubens 24 Vivid Colors Watercolor Paint Set" [level=3] [ref=e638]
+          - strong [ref=e639]: $26.99
+        - article [ref=e640]:
+          - generic [ref=e641]:
+            - link [ref=e642] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-artist-watercolor-paint-set-36-5-ml-vibrant-colors
+              - img "Paul Rubens Artist Watercolor Paint Set,36*5 ml Vibrant Colors" [ref=e643]
+            - button "Save Paul Rubens Artist Watercolor Paint Set,36*5 ml Vibrant Colors" [ref=e644] [cursor=pointer]
+            - button "Quick add" [ref=e647] [cursor=pointer]
+          - generic [ref=e648]: Painting
+          - link [ref=e650] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-artist-watercolor-paint-set-36-5-ml-vibrant-colors
+            - heading "Paul Rubens Artist Watercolor Paint Set,36*5 ml Vibrant Colors" [level=3] [ref=e651]
+          - strong [ref=e652]: $79.99
+        - article [ref=e653]:
+          - generic [ref=e654]:
+            - link [ref=e655] [cursor=pointer]:
+              - /url: /products/painting-meiliang-watercolor-paint-set-36-vibrant-colors-5ml-0-17-oz-tube
+              - img "MeiLiang Watercolor Paint Set 36 Vibrant Colors 5ml (0.17-oz) Tube" [ref=e656]
+            - button "Save MeiLiang Watercolor Paint Set 36 Vibrant Colors 5ml (0.17-oz) Tube" [ref=e657] [cursor=pointer]
+            - button "Quick add" [ref=e660] [cursor=pointer]
+          - generic [ref=e661]: Painting
+          - link [ref=e663] [cursor=pointer]:
+            - /url: /products/painting-meiliang-watercolor-paint-set-36-vibrant-colors-5ml-0-17-oz-tube
+            - heading "MeiLiang Watercolor Paint Set 36 Vibrant Colors 5ml (0.17-oz) Tube" [level=3] [ref=e664]
+          - strong [ref=e665]: $36.99
+        - article [ref=e666]:
+          - generic [ref=e667]:
+            - link [ref=e668] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-24-vibrant-colors-in-portable-tin-b
+              - img "Paul Rubens Professional Watercolor Paint Set, 24 Vibrant Colors in Portable Tin Box(Black and Gold)" [ref=e669]
+            - button "Save Paul Rubens Professional Watercolor Paint Set, 24 Vibrant Colors in Portable Tin Box(Black and Gold)" [ref=e670] [cursor=pointer]
+            - button "Quick add" [ref=e673] [cursor=pointer]
+          - generic [ref=e674]: Painting
+          - link [ref=e676] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-24-vibrant-colors-in-portable-tin-b
+            - heading "Paul Rubens Professional Watercolor Paint Set, 24 Vibrant Colors in Portable Tin Box(Black and Gold)" [level=3] [ref=e677]
+          - strong [ref=e678]: $45.99
+        - article [ref=e679]:
+          - generic [ref=e680]:
+            - link [ref=e681] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-solid-watercolor-paint-set-artist-grade-24-vivid-floral-colors
+              - img "Paul Rubens Solid Watercolor Paint Set Artist Grade, 24 Vivid Floral Colors" [ref=e682]
+            - button "Save Paul Rubens Solid Watercolor Paint Set Artist Grade, 24 Vivid Floral Colors" [ref=e683] [cursor=pointer]
+            - button "Quick add" [ref=e686] [cursor=pointer]
+          - generic [ref=e687]: Painting
+          - link [ref=e689] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-solid-watercolor-paint-set-artist-grade-24-vivid-floral-colors
+            - heading "Paul Rubens Solid Watercolor Paint Set Artist Grade, 24 Vivid Floral Colors" [level=3] [ref=e690]
+          - strong [ref=e691]: $41.99
+        - article [ref=e692]:
+          - generic [ref=e693]:
+            - link [ref=e694] [cursor=pointer]:
+              - /url: /products/painting-lightwish-watercolor-paint-set-128-colors-with-watercolor-paper-brush-pencils-era
+              - img "Lightwish Watercolor Paint Set 128 Colors, with Watercolor Paper, Brush, Pencils, Erasers" [ref=e695]
+            - button "Save Lightwish Watercolor Paint Set 128 Colors, with Watercolor Paper, Brush, Pencils, Erasers" [ref=e696] [cursor=pointer]
+            - button "Quick add" [ref=e699] [cursor=pointer]
+          - generic [ref=e700]: Painting
+          - link [ref=e702] [cursor=pointer]:
+            - /url: /products/painting-lightwish-watercolor-paint-set-128-colors-with-watercolor-paper-brush-pencils-era
+            - heading "Lightwish Watercolor Paint Set 128 Colors, with Watercolor Paper, Brush, Pencils, Erasers" [level=3] [ref=e703]
+          - strong [ref=e704]: $36.99
+        - article [ref=e705]:
+          - generic [ref=e706]:
+            - link [ref=e707] [cursor=pointer]:
+              - /url: /products/painting-lightwish-watercolor-journal-sketchbook-cold-hot-press-a5-cotton-paper
+              - img "Lightwish Watercolor Journal/Sketchbook Cold & Hot Press A5 Cotton Paper" [ref=e708]
+            - button "Save Lightwish Watercolor Journal/Sketchbook Cold & Hot Press A5 Cotton Paper" [ref=e709] [cursor=pointer]
+            - button "Quick add" [ref=e712] [cursor=pointer]
+          - generic [ref=e713]: Painting
+          - link [ref=e715] [cursor=pointer]:
+            - /url: /products/painting-lightwish-watercolor-journal-sketchbook-cold-hot-press-a5-cotton-paper
+            - heading "Lightwish Watercolor Journal/Sketchbook Cold & Hot Press A5 Cotton Paper" [level=3] [ref=e716]
+          - strong [ref=e717]: $21.99
+        - article [ref=e718]:
+          - generic [ref=e719]:
+            - link [ref=e720] [cursor=pointer]:
+              - /url: /products/painting-lightwish-artist-watercolor-set-24-colors
+              - img "Lightwish Artist Watercolor Set – 24 Colors" [ref=e721]
+            - button "Save Lightwish Artist Watercolor Set – 24 Colors" [ref=e722] [cursor=pointer]
+            - button "Quick add" [ref=e725] [cursor=pointer]
+          - generic [ref=e726]: Painting
+          - link [ref=e728] [cursor=pointer]:
+            - /url: /products/painting-lightwish-artist-watercolor-set-24-colors
+            - heading "Lightwish Artist Watercolor Set – 24 Colors" [level=3] [ref=e729]
+          - strong [ref=e730]: $32.99
+        - article [ref=e731]:
+          - generic [ref=e732]:
+            - link [ref=e733] [cursor=pointer]:
+              - /url: /products/painting-lightwish-3-pcs-watercolor-flat-brushes-set-synthetic-squirrel-hair-paint-brushes
+              - img "Lightwish 3 Pcs Watercolor Flat Brushes Set, Synthetic Squirrel Hair Paint Brushes kit" [ref=e734]
+            - button "Save Lightwish 3 Pcs Watercolor Flat Brushes Set, Synthetic Squirrel Hair Paint Brushes kit" [ref=e735] [cursor=pointer]
+            - button "Quick add" [ref=e738] [cursor=pointer]
+          - generic [ref=e739]: Painting
+          - link [ref=e741] [cursor=pointer]:
+            - /url: /products/painting-lightwish-3-pcs-watercolor-flat-brushes-set-synthetic-squirrel-hair-paint-brushes
+            - heading "Lightwish 3 Pcs Watercolor Flat Brushes Set, Synthetic Squirrel Hair Paint Brushes kit" [level=3] [ref=e742]
+          - strong [ref=e743]: $25.99
+        - article [ref=e744]:
+          - generic [ref=e745]:
+            - link [ref=e746] [cursor=pointer]:
+              - /url: /products/painting-lightwish-60-sheets-mini-watercolor-sketchbook-cold-press-travel-size-portable-te
+              - img "Lightwish 60 Sheets Mini Watercolor Sketchbook, Cold Press, Travel Size Portable Tearable Square Painting Notebook" [ref=e747]
+            - button "Save Lightwish 60 Sheets Mini Watercolor Sketchbook, Cold Press, Travel Size Portable Tearable Square Painting Notebook" [ref=e748] [cursor=pointer]
+            - button "Quick add" [ref=e751] [cursor=pointer]
+          - generic [ref=e752]: Painting
+          - link [ref=e754] [cursor=pointer]:
+            - /url: /products/painting-lightwish-60-sheets-mini-watercolor-sketchbook-cold-press-travel-size-portable-te
+            - heading "Lightwish 60 Sheets Mini Watercolor Sketchbook, Cold Press, Travel Size Portable Tearable Square Painting Notebook" [level=3] [ref=e755]
+          - strong [ref=e756]: $11.99
+        - article [ref=e757]:
+          - generic [ref=e758]:
+            - link [ref=e759] [cursor=pointer]:
+              - /url: /products/painting-lightwish-watercolor-hardcover-sketchbook-100-cotton-acid-free-journal-hot-press-
+              - img "Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Hot Press Watercolor Paper, Green" [ref=e760]
+            - button "Save Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Hot Press Watercolor Paper, Green" [ref=e761] [cursor=pointer]
+            - button "Quick add" [ref=e764] [cursor=pointer]
+          - generic [ref=e765]: Painting
+          - link [ref=e767] [cursor=pointer]:
+            - /url: /products/painting-lightwish-watercolor-hardcover-sketchbook-100-cotton-acid-free-journal-hot-press-
+            - heading "Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Hot Press Watercolor Paper, Green" [level=3] [ref=e768]
+          - strong [ref=e769]: $27.99
+        - article [ref=e770]:
+          - generic [ref=e771]:
+            - link [ref=e772] [cursor=pointer]:
+              - /url: /products/painting-lightwish-watercolor-hardcover-sketchbook-100-cotton-acid-free-journal-cold-press
+              - img "Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Cold Press Watercolor Paper, Blue" [ref=e773]
+            - button "Save Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Cold Press Watercolor Paper, Blue" [ref=e774] [cursor=pointer]
+            - button "Quick add" [ref=e777] [cursor=pointer]
+          - generic [ref=e778]: Painting
+          - link [ref=e780] [cursor=pointer]:
+            - /url: /products/painting-lightwish-watercolor-hardcover-sketchbook-100-cotton-acid-free-journal-cold-press
+            - heading "Lightwish Watercolor Hardcover Sketchbook, 100% Cotton Acid Free Journal, Cold Press Watercolor Paper, Blue" [level=3] [ref=e781]
+          - strong [ref=e782]: $27.99
+        - article [ref=e783]:
+          - generic [ref=e784]:
+            - link [ref=e785] [cursor=pointer]:
+              - /url: /products/painting-lightwish-watercolor-retro-sketchbook-100-cotton-acid-free-journal-hot-press-wate
+              - img "Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Hot Press Watercolor Paper, Light Brown" [ref=e786]
+            - button "Save Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Hot Press Watercolor Paper, Light Brown" [ref=e787] [cursor=pointer]
+            - button "Quick add" [ref=e790] [cursor=pointer]
+          - generic [ref=e791]: Painting
+          - link [ref=e793] [cursor=pointer]:
+            - /url: /products/painting-lightwish-watercolor-retro-sketchbook-100-cotton-acid-free-journal-hot-press-wate
+            - heading "Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Hot Press Watercolor Paper, Light Brown" [level=3] [ref=e794]
+          - strong [ref=e795]: $19.99
+        - article [ref=e796]:
+          - generic [ref=e797]:
+            - link [ref=e798] [cursor=pointer]:
+              - /url: /products/painting-lightwish-watercolor-retro-sketchbook-100-cotton-acid-free-journal-cold-press-wat
+              - img "Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Cold Press Watercolor Paper, Dark Brown" [ref=e799]
+            - button "Save Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Cold Press Watercolor Paper, Dark Brown" [ref=e800] [cursor=pointer]
+            - button "Quick add" [ref=e803] [cursor=pointer]
+          - generic [ref=e804]: Painting
+          - link [ref=e806] [cursor=pointer]:
+            - /url: /products/painting-lightwish-watercolor-retro-sketchbook-100-cotton-acid-free-journal-cold-press-wat
+            - heading "Lightwish Watercolor Retro Sketchbook, 100% Cotton Acid-free Journal, Cold Press Watercolor Paper, Dark Brown" [level=3] [ref=e807]
+          - strong [ref=e808]: $19.99
+        - article [ref=e809]:
+          - generic [ref=e810]:
+            - link [ref=e811] [cursor=pointer]:
+              - /url: /products/painting-lightwish-watercolor-journal-refill-a5-cotton-paper
+              - img "Lightwish Watercolor Journal Refill – A5 Cotton Paper" [ref=e812]
+            - button "Save Lightwish Watercolor Journal Refill – A5 Cotton Paper" [ref=e813] [cursor=pointer]
+            - button "Quick add" [ref=e816] [cursor=pointer]
+          - generic [ref=e817]: Painting
+          - link [ref=e819] [cursor=pointer]:
+            - /url: /products/painting-lightwish-watercolor-journal-refill-a5-cotton-paper
+            - heading "Lightwish Watercolor Journal Refill – A5 Cotton Paper" [level=3] [ref=e820]
+          - strong [ref=e821]: $19.99
+        - article [ref=e822]:
+          - generic [ref=e823]:
+            - link [ref=e824] [cursor=pointer]:
+              - /url: /products/clay-sculpd-pottery-kit
+              - img "Sculpd Pottery Kit" [ref=e825]
+            - button "Save Sculpd Pottery Kit" [ref=e826] [cursor=pointer]
+            - button "Quick add" [ref=e829] [cursor=pointer]
+          - generic [ref=e830]: Clay Craft
+          - link [ref=e832] [cursor=pointer]:
+            - /url: /products/clay-sculpd-pottery-kit
+            - heading "Sculpd Pottery Kit" [level=3] [ref=e833]
+          - strong [ref=e834]: $75.00
+        - article [ref=e835]:
+          - generic [ref=e836]:
+            - link [ref=e837] [cursor=pointer]:
+              - /url: /products/clay-filament-lamp-kit
+              - img "Filament Lamp Kit" [ref=e838]
+            - button "Save Filament Lamp Kit" [ref=e839] [cursor=pointer]
+            - button "Quick add" [ref=e842] [cursor=pointer]
+          - generic [ref=e843]: Clay Craft
+          - link [ref=e845] [cursor=pointer]:
+            - /url: /products/clay-filament-lamp-kit
+            - heading "Filament Lamp Kit" [level=3] [ref=e846]
+          - strong [ref=e847]: $85.00
+        - article [ref=e848]:
+          - generic [ref=e849]:
+            - link [ref=e850] [cursor=pointer]:
+              - /url: /products/clay-sculpd-candle-making-kit
+              - img "Sculpd Candle Making Kit" [ref=e851]
+            - button "Save Sculpd Candle Making Kit" [ref=e852] [cursor=pointer]
+            - button "Quick add" [ref=e855] [cursor=pointer]
+          - generic [ref=e856]: Clay Craft
+          - link [ref=e858] [cursor=pointer]:
+            - /url: /products/clay-sculpd-candle-making-kit
+            - heading "Sculpd Candle Making Kit" [level=3] [ref=e859]
+          - strong [ref=e860]: $75.00
+        - article [ref=e861]:
+          - generic [ref=e862]:
+            - link [ref=e863] [cursor=pointer]:
+              - /url: /products/clay-group-bundles
+              - img "Group Bundles" [ref=e864]
+            - button "Save Group Bundles" [ref=e865] [cursor=pointer]
+            - button "Quick add" [ref=e868] [cursor=pointer]
+          - generic [ref=e869]: Clay Craft
+          - link [ref=e871] [cursor=pointer]:
+            - /url: /products/clay-group-bundles
+            - heading "Group Bundles" [level=3] [ref=e872]
+          - strong [ref=e873]: $139.00
+        - article [ref=e874]:
+          - generic [ref=e875]:
+            - link [ref=e876] [cursor=pointer]:
+              - /url: /products/clay-ultimate-pottery-bundle
+              - img "Ultimate Pottery Bundle" [ref=e877]
+            - button "Save Ultimate Pottery Bundle" [ref=e878] [cursor=pointer]
+            - button "Quick add" [ref=e881] [cursor=pointer]
+          - generic [ref=e882]: Clay Craft
+          - link [ref=e884] [cursor=pointer]:
+            - /url: /products/clay-ultimate-pottery-bundle
+            - heading "Ultimate Pottery Bundle" [level=3] [ref=e885]
+          - strong [ref=e886]: $119.00
+        - article [ref=e887]:
+          - generic [ref=e888]:
+            - link [ref=e889] [cursor=pointer]:
+              - /url: /products/clay-clay-letter-stamp-sets
+              - img "Clay Letter Stamp Sets" [ref=e890]
+            - button "Save Clay Letter Stamp Sets" [ref=e891] [cursor=pointer]
+            - button "Quick add" [ref=e894] [cursor=pointer]
+          - generic [ref=e895]: Clay Craft
+          - link [ref=e897] [cursor=pointer]:
+            - /url: /products/clay-clay-letter-stamp-sets
+            - heading "Clay Letter Stamp Sets" [level=3] [ref=e898]
+          - strong [ref=e899]: $25.00
+        - article [ref=e900]:
+          - generic [ref=e901]:
+            - link [ref=e902] [cursor=pointer]:
+              - /url: /products/clay-sculpd-acrylic-paint-sets
+              - img "Sculpd Acrylic Paint Sets" [ref=e903]
+            - button "Save Sculpd Acrylic Paint Sets" [ref=e904] [cursor=pointer]
+            - button "Quick add" [ref=e907] [cursor=pointer]
+          - generic [ref=e908]: Clay Craft
+          - link [ref=e910] [cursor=pointer]:
+            - /url: /products/clay-sculpd-acrylic-paint-sets
+            - heading "Sculpd Acrylic Paint Sets" [level=3] [ref=e911]
+          - strong [ref=e912]: $25.00
+        - article [ref=e913]:
+          - generic [ref=e914]:
+            - link [ref=e915] [cursor=pointer]:
+              - /url: /products/bookbinding-basic-bookbinding
+              - img "Basic Bookbinding" [ref=e916]
+            - button "Save Basic Bookbinding" [ref=e917] [cursor=pointer]
+            - button "Quick add" [ref=e920] [cursor=pointer]
+          - generic [ref=e921]: Bookbinding
+          - link [ref=e923] [cursor=pointer]:
+            - /url: /products/bookbinding-basic-bookbinding
+            - heading "Basic Bookbinding" [level=3] [ref=e924]
+          - strong [ref=e925]: $8.95
+        - article [ref=e926]:
+          - generic [ref=e927]:
+            - link [ref=e928] [cursor=pointer]:
+              - /url: /products/bookbinding-creative-bookbinding-by-pauline-johnson
+              - img "Creative Bookbinding By Pauline Johnson" [ref=e929]
+            - button "Save Creative Bookbinding By Pauline Johnson" [ref=e930] [cursor=pointer]
+            - button "Quick add" [ref=e933] [cursor=pointer]
+          - generic [ref=e934]: Bookbinding
+          - link [ref=e936] [cursor=pointer]:
+            - /url: /products/bookbinding-creative-bookbinding-by-pauline-johnson
+            - heading "Creative Bookbinding By Pauline Johnson" [level=3] [ref=e937]
+          - strong [ref=e938]: $16.95
+        - article [ref=e939]:
+          - generic [ref=e940]:
+            - link [ref=e941] [cursor=pointer]:
+              - /url: /products/bookbinding-the-craft-of-bookbinding
+              - img "The Craft Of Bookbinding" [ref=e942]
+            - button "Save The Craft Of Bookbinding" [ref=e943] [cursor=pointer]
+            - button "Quick add" [ref=e946] [cursor=pointer]
+          - generic [ref=e947]: Bookbinding
+          - link [ref=e949] [cursor=pointer]:
+            - /url: /products/bookbinding-the-craft-of-bookbinding
+            - heading "The Craft Of Bookbinding" [level=3] [ref=e950]
+          - strong [ref=e951]: $11.95
+        - article [ref=e952]:
+          - generic [ref=e953]:
+            - link [ref=e954] [cursor=pointer]:
+              - /url: /products/bookbinding-book-sewings-by-hand
+              - img "Book Sewings by Hand" [ref=e955]
+            - button "Save Book Sewings by Hand" [ref=e956] [cursor=pointer]
+            - button "Quick add" [ref=e959] [cursor=pointer]
+          - generic [ref=e960]: Bookbinding
+          - link [ref=e962] [cursor=pointer]:
+            - /url: /products/bookbinding-book-sewings-by-hand
+            - heading "Book Sewings by Hand" [level=3] [ref=e963]
+          - strong [ref=e964]: $20.00
+        - article [ref=e965]:
+          - generic [ref=e966]:
+            - link [ref=e967] [cursor=pointer]:
+              - /url: /products/bookbinding-a-hand-bookbinders-guide-photo-albums-by-richard-horton
+              - img "A Hand Bookbinders Guide-Photo Albums by Richard Horton" [ref=e968]
+            - button "Save A Hand Bookbinders Guide-Photo Albums by Richard Horton" [ref=e969] [cursor=pointer]
+            - button "Quick add" [ref=e972] [cursor=pointer]
+          - generic [ref=e973]: Bookbinding
+          - link [ref=e975] [cursor=pointer]:
+            - /url: /products/bookbinding-a-hand-bookbinders-guide-photo-albums-by-richard-horton
+            - heading "A Hand Bookbinders Guide-Photo Albums by Richard Horton" [level=3] [ref=e976]
+          - strong [ref=e977]: $30.00
+        - article [ref=e978]:
+          - generic [ref=e979]:
+            - link [ref=e980] [cursor=pointer]:
+              - /url: /products/bookbinding-bookbinding-the-classic-arts-and-crafts-manual
+              - 'img "Bookbinding: The Classic Arts And Crafts Manual" [ref=e981]'
+            - 'button "Save Bookbinding: The Classic Arts And Crafts Manual" [ref=e982] [cursor=pointer]'
+            - button "Quick add" [ref=e985] [cursor=pointer]
+          - generic [ref=e986]: Bookbinding
+          - link [ref=e988] [cursor=pointer]:
+            - /url: /products/bookbinding-bookbinding-the-classic-arts-and-crafts-manual
+            - 'heading "Bookbinding: The Classic Arts And Crafts Manual" [level=3] [ref=e989]'
+          - strong [ref=e990]: $14.95
+        - article [ref=e991]:
+          - generic [ref=e992]:
+            - link [ref=e993] [cursor=pointer]:
+              - /url: /products/bookbinding-bookbinder-s-shears
+              - img "Bookbinder's Shears" [ref=e994]
+            - button "Save Bookbinder's Shears" [ref=e995] [cursor=pointer]
+            - button "Quick add" [ref=e998] [cursor=pointer]
+          - generic [ref=e999]: Bookbinding
+          - link [ref=e1001] [cursor=pointer]:
+            - /url: /products/bookbinding-bookbinder-s-shears
+            - heading "Bookbinder's Shears" [level=3] [ref=e1002]
+          - strong [ref=e1003]: $34.84
+        - article [ref=e1004]:
+          - generic [ref=e1005]:
+            - link [ref=e1006] [cursor=pointer]:
+              - /url: /products/bookbinding-book-press
+              - img "Book Press" [ref=e1007]
+            - button "Save Book Press" [ref=e1008] [cursor=pointer]
+            - button "Quick add" [ref=e1011] [cursor=pointer]
+          - generic [ref=e1012]: Bookbinding
+          - link [ref=e1014] [cursor=pointer]:
+            - /url: /products/bookbinding-book-press
+            - heading "Book Press" [level=3] [ref=e1015]
+          - strong [ref=e1016]: $125.75
+        - article [ref=e1017]:
+          - generic [ref=e1018]:
+            - link [ref=e1019] [cursor=pointer]:
+              - /url: /products/bookbinding-finishing-press-2
+              - 'img "Finishing Press #2" [ref=e1020]'
+            - 'button "Save Finishing Press #2" [ref=e1021] [cursor=pointer]'
+            - button "Quick add" [ref=e1024] [cursor=pointer]
+          - generic [ref=e1025]: Bookbinding
+          - link [ref=e1027] [cursor=pointer]:
+            - /url: /products/bookbinding-finishing-press-2
+            - 'heading "Finishing Press #2" [level=3] [ref=e1028]'
+          - strong [ref=e1029]: $235.75
+        - article [ref=e1030]:
+          - generic [ref=e1031]:
+            - link [ref=e1032] [cursor=pointer]:
+              - /url: /products/bookbinding-finishing-press-4
+              - 'img "Finishing Press #4" [ref=e1033]'
+            - 'button "Save Finishing Press #4" [ref=e1034] [cursor=pointer]'
+            - button "Quick add" [ref=e1037] [cursor=pointer]
+          - generic [ref=e1038]: Bookbinding
+          - link [ref=e1040] [cursor=pointer]:
+            - /url: /products/bookbinding-finishing-press-4
+            - 'heading "Finishing Press #4" [level=3] [ref=e1041]'
+          - strong [ref=e1042]: $190.00
+        - article [ref=e1043]:
+          - generic [ref=e1044]:
+            - link [ref=e1045] [cursor=pointer]:
+              - /url: /products/bookbinding-abc-of-leather-bookbinding-softcover
+              - img "Abc Of Leather Bookbinding Softcover" [ref=e1046]
+            - button "Save Abc Of Leather Bookbinding Softcover" [ref=e1047] [cursor=pointer]
+            - button "Quick add" [ref=e1050] [cursor=pointer]
+          - generic [ref=e1051]: Bookbinding
+          - link [ref=e1053] [cursor=pointer]:
+            - /url: /products/bookbinding-abc-of-leather-bookbinding-softcover
+            - heading "Abc Of Leather Bookbinding Softcover" [level=3] [ref=e1054]
+          - strong [ref=e1055]: $19.95
+        - article [ref=e1056]:
+          - generic [ref=e1057]:
+            - link [ref=e1058] [cursor=pointer]:
+              - /url: /products/bookbinding-a-craftsman-s-guide-to-edge-decoration
+              - img "A Craftsman's Guide to Edge Decoration" [ref=e1059]
+            - button "Save A Craftsman's Guide to Edge Decoration" [ref=e1060] [cursor=pointer]
+            - button "Quick add" [ref=e1063] [cursor=pointer]
+          - generic [ref=e1064]: Bookbinding
+          - link [ref=e1066] [cursor=pointer]:
+            - /url: /products/bookbinding-a-craftsman-s-guide-to-edge-decoration
+            - heading "A Craftsman's Guide to Edge Decoration" [level=3] [ref=e1067]
+          - strong [ref=e1068]: $89.50
+        - article [ref=e1069]:
+          - generic [ref=e1070]:
+            - link [ref=e1071] [cursor=pointer]:
+              - /url: /products/bookbinding-quiknip-book-press
+              - img "QuikNip Book Press" [ref=e1072]
+            - button "Save QuikNip Book Press" [ref=e1073] [cursor=pointer]
+            - button "Quick add" [ref=e1076] [cursor=pointer]
+          - generic [ref=e1077]: Bookbinding
+          - link [ref=e1079] [cursor=pointer]:
+            - /url: /products/bookbinding-quiknip-book-press
+            - heading "QuikNip Book Press" [level=3] [ref=e1080]
+          - strong [ref=e1081]: $579.00
+        - article [ref=e1082]:
+          - generic [ref=e1083]:
+            - link [ref=e1084] [cursor=pointer]:
+              - /url: /products/bookbinding-linen-bookbinding-cord
+              - img "Linen Bookbinding Cord" [ref=e1085]
+            - button "Save Linen Bookbinding Cord" [ref=e1086] [cursor=pointer]
+            - button "Quick add" [ref=e1089] [cursor=pointer]
+          - generic [ref=e1090]: Bookbinding
+          - link [ref=e1092] [cursor=pointer]:
+            - /url: /products/bookbinding-linen-bookbinding-cord
+            - heading "Linen Bookbinding Cord" [level=3] [ref=e1093]
+          - strong [ref=e1094]: $19.50
+        - article [ref=e1095]:
+          - generic [ref=e1096]:
+            - link [ref=e1097] [cursor=pointer]:
+              - /url: /products/bookbinding-pragnant-stamping-machines-accessories
+              - img "Pragnant Stamping Machines & Accessories" [ref=e1098]
+            - button "Save Pragnant Stamping Machines & Accessories" [ref=e1099] [cursor=pointer]
+            - button "Quick add" [ref=e1102] [cursor=pointer]
+          - generic [ref=e1103]: Bookbinding
+          - link [ref=e1105] [cursor=pointer]:
+            - /url: /products/bookbinding-pragnant-stamping-machines-accessories
+            - heading "Pragnant Stamping Machines & Accessories" [level=3] [ref=e1106]
+          - strong [ref=e1107]: $10,000.00
+        - article [ref=e1108]:
+          - generic [ref=e1109]:
+            - link [ref=e1110] [cursor=pointer]:
+              - /url: /products/bookbinding-decorative-carved-tear-drop-bone-folders
+              - img "Decorative Carved Tear Drop Bone Folders" [ref=e1111]
+            - button "Save Decorative Carved Tear Drop Bone Folders" [ref=e1112] [cursor=pointer]
+            - button "Quick add" [ref=e1115] [cursor=pointer]
+          - generic [ref=e1116]: Bookbinding
+          - link [ref=e1118] [cursor=pointer]:
+            - /url: /products/bookbinding-decorative-carved-tear-drop-bone-folders
+            - heading "Decorative Carved Tear Drop Bone Folders" [level=3] [ref=e1119]
+          - strong [ref=e1120]: $13.95
+        - article [ref=e1121]:
+          - generic [ref=e1122]:
+            - link [ref=e1123] [cursor=pointer]:
+              - /url: /products/bookbinding-carta-pura-bookbinding-paper-sample-book
+              - img "Carta Pura Bookbinding Paper Sample Book" [ref=e1124]
+            - button "Save Carta Pura Bookbinding Paper Sample Book" [ref=e1125] [cursor=pointer]
+            - button "Quick add" [ref=e1128] [cursor=pointer]
+          - generic [ref=e1129]: Bookbinding
+          - link [ref=e1131] [cursor=pointer]:
+            - /url: /products/bookbinding-carta-pura-bookbinding-paper-sample-book
+            - heading "Carta Pura Bookbinding Paper Sample Book" [level=3] [ref=e1132]
+          - strong [ref=e1133]: $7.00
+        - article [ref=e1134]:
+          - generic [ref=e1135]:
+            - link [ref=e1136] [cursor=pointer]:
+              - /url: /products/bookbinding-finishing-press-1
+              - 'img "Finishing Press #1" [ref=e1137]'
+            - 'button "Save Finishing Press #1" [ref=e1138] [cursor=pointer]'
+            - button "Quick add" [ref=e1141] [cursor=pointer]
+          - generic [ref=e1142]: Bookbinding
+          - link [ref=e1144] [cursor=pointer]:
+            - /url: /products/bookbinding-finishing-press-1
+            - 'heading "Finishing Press #1" [level=3] [ref=e1145]'
+          - strong [ref=e1146]: $495.00
+        - article [ref=e1147]:
+          - generic [ref=e1148]:
+            - link [ref=e1149] [cursor=pointer]:
+              - /url: /products/bookbinding-talas-x-bounty-archive-no-sew-bookbinding-kit
+              - img "TALAS x Bounty Archive No Sew Bookbinding Kit" [ref=e1150]
+            - button "Save TALAS x Bounty Archive No Sew Bookbinding Kit" [ref=e1151] [cursor=pointer]
+            - button "Quick add" [ref=e1154] [cursor=pointer]
+          - generic [ref=e1155]: Bookbinding
+          - link [ref=e1157] [cursor=pointer]:
+            - /url: /products/bookbinding-talas-x-bounty-archive-no-sew-bookbinding-kit
+            - heading "TALAS x Bounty Archive No Sew Bookbinding Kit" [level=3] [ref=e1158]
+          - strong [ref=e1159]: $39.95
+        - article [ref=e1160]:
+          - generic [ref=e1161]:
+            - link [ref=e1162] [cursor=pointer]:
+              - /url: /products/clay-the-air-dry-clay-kit-solo
+              - img "The Air Dry Clay Kit, Solo" [ref=e1163]
+            - button "Save The Air Dry Clay Kit, Solo" [ref=e1164] [cursor=pointer]
+            - button "Quick add" [ref=e1167] [cursor=pointer]
+          - generic [ref=e1168]: Clay Craft
+          - link [ref=e1170] [cursor=pointer]:
+            - /url: /products/clay-the-air-dry-clay-kit-solo
+            - heading "The Air Dry Clay Kit, Solo" [level=3] [ref=e1171]
+          - strong [ref=e1172]: $45.00
+        - article [ref=e1173]:
+          - generic [ref=e1174]:
+            - link [ref=e1175] [cursor=pointer]:
+              - /url: /products/clay-the-air-dry-clay-kit-duo
+              - img "The Air Dry Clay Kit, Duo" [ref=e1176]
+            - button "Save The Air Dry Clay Kit, Duo" [ref=e1177] [cursor=pointer]
+            - button "Quick add" [ref=e1180] [cursor=pointer]
+          - generic [ref=e1181]: Clay Craft
+          - link [ref=e1183] [cursor=pointer]:
+            - /url: /products/clay-the-air-dry-clay-kit-duo
+            - heading "The Air Dry Clay Kit, Duo" [level=3] [ref=e1184]
+          - strong [ref=e1185]: $70.00
+        - article [ref=e1186]:
+          - generic [ref=e1187]:
+            - link [ref=e1188] [cursor=pointer]:
+              - /url: /products/clay-air-dry-clay-refill
+              - img "Air Dry Clay Refill" [ref=e1189]
+            - button "Save Air Dry Clay Refill" [ref=e1190] [cursor=pointer]
+            - button "Quick add" [ref=e1193] [cursor=pointer]
+          - generic [ref=e1194]: Clay Craft
+          - link [ref=e1196] [cursor=pointer]:
+            - /url: /products/clay-air-dry-clay-refill
+            - heading "Air Dry Clay Refill" [level=3] [ref=e1197]
+          - strong [ref=e1198]: $25.00
+        - article [ref=e1199]:
+          - generic [ref=e1200]:
+            - link [ref=e1201] [cursor=pointer]:
+              - /url: /products/clay-the-party-kit-6-duo-kit-bundle
+              - img "The Party Kit (6 Duo Kit Bundle)" [ref=e1202]
+            - button "Save The Party Kit (6 Duo Kit Bundle)" [ref=e1203] [cursor=pointer]
+            - button "Quick add" [ref=e1206] [cursor=pointer]
+          - generic [ref=e1207]: Clay Craft
+          - link [ref=e1209] [cursor=pointer]:
+            - /url: /products/clay-the-party-kit-6-duo-kit-bundle
+            - heading "The Party Kit (6 Duo Kit Bundle)" [level=3] [ref=e1210]
+          - strong [ref=e1211]: $360.00
+        - article [ref=e1212]:
+          - generic [ref=e1213]:
+            - link [ref=e1214] [cursor=pointer]:
+              - /url: /products/clay-the-night-in-kit-4-solo-kit-bundle
+              - img "The Night In Kit (4 Solo Kit Bundle)" [ref=e1215]
+            - button "Save The Night In Kit (4 Solo Kit Bundle)" [ref=e1216] [cursor=pointer]
+            - button "Quick add" [ref=e1219] [cursor=pointer]
+          - generic [ref=e1220]: Clay Craft
+          - link [ref=e1222] [cursor=pointer]:
+            - /url: /products/clay-the-night-in-kit-4-solo-kit-bundle
+            - heading "The Night In Kit (4 Solo Kit Bundle)" [level=3] [ref=e1223]
+          - strong [ref=e1224]: $155.00
+        - article [ref=e1225]:
+          - generic [ref=e1226]:
+            - link [ref=e1227] [cursor=pointer]:
+              - /url: /products/clay-color-clay-variety-pack
+              - img "Color Clay Variety Pack" [ref=e1228]
+            - button "Save Color Clay Variety Pack" [ref=e1229] [cursor=pointer]
+            - button "Quick add" [ref=e1232] [cursor=pointer]
+          - generic [ref=e1233]: Clay Craft
+          - link [ref=e1235] [cursor=pointer]:
+            - /url: /products/clay-color-clay-variety-pack
+            - heading "Color Clay Variety Pack" [level=3] [ref=e1236]
+          - strong [ref=e1237]: $55.00
+        - article [ref=e1238]:
+          - generic [ref=e1239]:
+            - link [ref=e1240] [cursor=pointer]:
+              - /url: /products/clay-air-dry-clay-refill-bag-stone
+              - img "Air Dry Clay Refill Bag, Stone" [ref=e1241]
+            - button "Save Air Dry Clay Refill Bag, Stone" [ref=e1242] [cursor=pointer]
+            - button "Quick add" [ref=e1245] [cursor=pointer]
+          - generic [ref=e1246]: Clay Craft
+          - link [ref=e1248] [cursor=pointer]:
+            - /url: /products/clay-air-dry-clay-refill-bag-stone
+            - heading "Air Dry Clay Refill Bag, Stone" [level=3] [ref=e1249]
+          - strong [ref=e1250]: $32.00
+        - article [ref=e1251]:
+          - generic [ref=e1252]:
+            - link [ref=e1253] [cursor=pointer]:
+              - /url: /products/bookbinding-bookbinding-conservation-a-sixty-year-odyssey-of-art-and-craft
+              - img "Bookbinding & Conservation - A Sixty Year Odyssey of Art and Craft" [ref=e1254]
+            - button "Save Bookbinding & Conservation - A Sixty Year Odyssey of Art and Craft" [ref=e1255] [cursor=pointer]
+            - button "Quick add" [ref=e1258] [cursor=pointer]
+          - generic [ref=e1259]: Bookbinding
+          - link [ref=e1261] [cursor=pointer]:
+            - /url: /products/bookbinding-bookbinding-conservation-a-sixty-year-odyssey-of-art-and-craft
+            - heading "Bookbinding & Conservation - A Sixty Year Odyssey of Art and Craft" [level=3] [ref=e1262]
+          - strong [ref=e1263]: $24.95
+        - article [ref=e1264]:
+          - generic [ref=e1265]:
+            - link [ref=e1266] [cursor=pointer]:
+              - /url: /products/clay-2lbs-air-dry-clay-bag
+              - img "2lbs Air-Dry Clay Bag" [ref=e1267]
+            - button "Save 2lbs Air-Dry Clay Bag" [ref=e1268] [cursor=pointer]
+            - button "Quick add" [ref=e1271] [cursor=pointer]
+          - generic [ref=e1272]: Clay Craft
+          - link [ref=e1274] [cursor=pointer]:
+            - /url: /products/clay-2lbs-air-dry-clay-bag
+            - heading "2lbs Air-Dry Clay Bag" [level=3] [ref=e1275]
+          - strong [ref=e1276]: $18.00
+        - article [ref=e1277]:
+          - generic [ref=e1278]:
+            - link [ref=e1279] [cursor=pointer]:
+              - /url: /products/clay-sculpd-varnish
+              - img "Sculpd Varnish" [ref=e1280]
+            - button "Save Sculpd Varnish" [ref=e1281] [cursor=pointer]
+            - button "Quick add" [ref=e1284] [cursor=pointer]
+          - generic [ref=e1285]: Clay Craft
+          - link [ref=e1287] [cursor=pointer]:
+            - /url: /products/clay-sculpd-varnish
+            - heading "Sculpd Varnish" [level=3] [ref=e1288]
+          - strong [ref=e1289]: $11.99
+        - article [ref=e1290]:
+          - generic [ref=e1291]:
+            - link [ref=e1292] [cursor=pointer]:
+              - /url: /products/clay-acrylic-paint-pens-4-packs
+              - img "Acrylic Paint Pens - 4 Packs" [ref=e1293]
+            - button "Save Acrylic Paint Pens - 4 Packs" [ref=e1294] [cursor=pointer]
+            - button "Quick add" [ref=e1297] [cursor=pointer]
+          - generic [ref=e1298]: Clay Craft
+          - link [ref=e1300] [cursor=pointer]:
+            - /url: /products/clay-acrylic-paint-pens-4-packs
+            - heading "Acrylic Paint Pens - 4 Packs" [level=3] [ref=e1301]
+          - strong [ref=e1302]: $15.00
+        - article [ref=e1303]:
+          - generic [ref=e1304]:
+            - link [ref=e1305] [cursor=pointer]:
+              - /url: /products/clay-the-mini-clay-kit
+              - img "The Mini Clay Kit" [ref=e1306]
+            - button "Save The Mini Clay Kit" [ref=e1307] [cursor=pointer]
+            - button "Quick add" [ref=e1310] [cursor=pointer]
+          - generic [ref=e1311]: Clay Craft
+          - link [ref=e1313] [cursor=pointer]:
+            - /url: /products/clay-the-mini-clay-kit
+            - heading "The Mini Clay Kit" [level=3] [ref=e1314]
+          - strong [ref=e1315]: A$45.00
+        - article [ref=e1316]:
+          - generic [ref=e1317]:
+            - link [ref=e1318] [cursor=pointer]:
+              - /url: /products/clay-the-starter-clay-kit
+              - img "The Starter Clay Kit" [ref=e1319]
+            - button "Save The Starter Clay Kit" [ref=e1320] [cursor=pointer]
+            - button "Quick add" [ref=e1323] [cursor=pointer]
+          - generic [ref=e1324]: Clay Craft
+          - link [ref=e1326] [cursor=pointer]:
+            - /url: /products/clay-the-starter-clay-kit
+            - heading "The Starter Clay Kit" [level=3] [ref=e1327]
+          - strong [ref=e1328]: A$70.00
+        - article [ref=e1329]:
+          - generic [ref=e1330]:
+            - link [ref=e1331] [cursor=pointer]:
+              - /url: /products/clay-the-2kg-clay-kit
+              - img "The 2kg Clay Kit" [ref=e1332]
+            - button "Save The 2kg Clay Kit" [ref=e1333] [cursor=pointer]
+            - button "Quick add" [ref=e1336] [cursor=pointer]
+          - generic [ref=e1337]: Clay Craft
+          - link [ref=e1339] [cursor=pointer]:
+            - /url: /products/clay-the-2kg-clay-kit
+            - heading "The 2kg Clay Kit" [level=3] [ref=e1340]
+          - strong [ref=e1341]: A$100.00
+  - contentinfo [ref=e1342]:
+    - generic [ref=e1343]:
+      - generic [ref=e1344]:
+        - heading "Quiet Nature" [level=2] [ref=e1345]
+        - text: STUDIO
+        - paragraph [ref=e1346]: Creative kits for screen-free hobbies and a more intentional way of life.
+      - generic [ref=e1347]:
+        - heading "SHOP" [level=3] [ref=e1348]
+        - link "All Kits" [ref=e1349] [cursor=pointer]:
+          - /url: /shop
+        - link "New Arrivals" [ref=e1350] [cursor=pointer]:
+          - /url: /shop
+        - link "Best Sellers" [ref=e1351] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e1352]:
+        - heading "HELP" [level=3] [ref=e1353]
+        - link "FAQ" [ref=e1354] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping & Returns" [ref=e1355] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Contact Us" [ref=e1356] [cursor=pointer]:
+          - /url: /contact
+        - link "Accessibility" [ref=e1357] [cursor=pointer]:
+          - /url: /accessibility
+      - generic [ref=e1358]:
+        - heading "LEGAL" [level=3] [ref=e1359]
+        - link "Privacy Policy" [ref=e1360] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Terms of Use" [ref=e1361] [cursor=pointer]:
+          - /url: /policies/terms
+        - link "Your Privacy Choices" [ref=e1362] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Refund Policy" [ref=e1363] [cursor=pointer]:
+          - /url: /policies/refund
+      - generic [ref=e1364]:
+        - heading "STAY IN THE KNOW" [level=3] [ref=e1365]
+        - paragraph [ref=e1366]: New kits, gentle inspiration, and studio notes.
+        - generic [ref=e1367]:
+          - generic [ref=e1368]: Email address
+          - textbox "Email address" [ref=e1369]:
+            - /placeholder: Enter your email
+          - button "Join" [ref=e1370] [cursor=pointer]
+        - text: Demo only. No email is submitted.
+    - generic [ref=e1371]:
+      - generic [ref=e1372]: © 2026 Quiet Nature Studio — project name
+      - generic [ref=e1373]: Designed for adults · Demo storefront
+  - alert [ref=e1374]

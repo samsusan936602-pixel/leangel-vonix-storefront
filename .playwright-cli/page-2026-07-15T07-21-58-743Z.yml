@@ -1,0 +1,131 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - link "LEANGEL VONIX home" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=f1e6]:
+      - link "KITS" [ref=f1e7] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f1e8] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f1e9] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f1e10] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f1e11] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f1e12]:
+      - link "Search" [ref=f1e13] [cursor=pointer]:
+        - /url: /search
+      - button "Cart with 0 items" [ref=f1e16] [cursor=pointer]
+  - main [ref=f1e19]:
+    - main [ref=f1e20]:
+      - paragraph [ref=f1e21]: Contact LEANGEL VONIX
+      - heading "How can we help?" [level=1] [ref=f1e22]
+      - paragraph [ref=f1e23]: Call us for customer care. Please have relevant order or product details available when calling.
+      - link "654-654-9889" [ref=f1e24] [cursor=pointer]:
+        - /url: tel:+16546549889
+      - generic [ref=f1e25]:
+        - generic [ref=f1e26]:
+          - generic [ref=f1e27]: Name
+          - textbox "Name" [ref=f1e28]
+        - generic [ref=f1e29]:
+          - generic [ref=f1e30]: Email
+          - textbox "Email" [ref=f1e31]
+        - generic [ref=f1e32]:
+          - generic [ref=f1e33]: Topic
+          - combobox "Topic" [ref=f1e34]:
+            - option "Choose a topic" [disabled] [selected]
+            - option "Product question"
+            - option "Order question"
+            - option "Return request"
+            - option "Damaged, defective, or incorrect item"
+            - option "Privacy request"
+            - option "Accessibility feedback"
+        - generic [ref=f1e35]:
+          - generic [ref=f1e36]: Message
+          - textbox "Message" [ref=f1e37]
+          - paragraph [ref=f1e38]: 20 to 1000 characters.
+        - button "Prepare request" [ref=f1e39] [cursor=pointer]
+      - region [ref=f1e40]:
+        - heading "Topics for your call" [level=2] [ref=f1e41]
+        - list [ref=f1e42]:
+          - listitem [ref=f1e43]: Product questions
+          - listitem [ref=f1e44]: Order questions
+          - listitem [ref=f1e45]: Return requests
+          - listitem [ref=f1e46]: Damaged, defective, or incorrect items
+          - listitem [ref=f1e47]: Privacy requests
+          - listitem [ref=f1e48]: Accessibility feedback
+      - region [ref=f1e49]:
+        - heading "Company details" [level=2] [ref=f1e50]
+        - paragraph [ref=f1e51]:
+          - strong [ref=f1e52]: LEANGEL VONIX INC
+          - text: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - paragraph [ref=f1e53]:
+          - strong [ref=f1e54]: "Entity type:"
+          - text: Corporation
+        - paragraph [ref=f1e55]:
+          - strong [ref=f1e56]: "Jurisdiction:"
+          - text: Colorado
+        - paragraph [ref=f1e57]:
+          - strong [ref=f1e58]: "Entity ID:"
+          - text: 2607071085598B
+        - paragraph [ref=f1e59]: Serving customers in United States.
+  - contentinfo [ref=f1e60]:
+    - generic [ref=f1e61]:
+      - generic [ref=f1e62]:
+        - heading "LEANGEL VONIX" [level=2] [ref=f1e63]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=f1e64]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=f1e65]:
+        - heading "Shop" [level=3] [ref=f1e66]
+        - link "All Products" [ref=f1e67] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=f1e68] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=f1e69] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=f1e70] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=f1e71] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=f1e72] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=f1e73]:
+        - heading "Customer Care" [level=3] [ref=f1e74]
+        - link "Contact" [ref=f1e75] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=f1e76] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=f1e77] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=f1e78] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=f1e79] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=f1e80]:
+        - heading "Legal" [level=3] [ref=f1e81]
+        - link "Privacy Policy" [ref=f1e82] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=f1e83] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=f1e84] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=f1e85]:
+        - heading "Company" [level=3] [ref=f1e86]
+        - link "About LEANGEL VONIX" [ref=f1e87] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=f1e88]: LEANGEL VONIX INC
+        - generic [ref=f1e89]: Entity ID 2607071085598B
+        - generic [ref=f1e90]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f1e91] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=f1e92]: Serving the United States.
+    - generic [ref=f1e93]:
+      - generic [ref=f1e94]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=f1e95]:
+        - generic [ref=f1e97]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=f1e109]: Creative projects for adults
+  - alert [ref=f1e110]

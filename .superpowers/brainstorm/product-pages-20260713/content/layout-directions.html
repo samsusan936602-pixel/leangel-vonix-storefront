@@ -1,0 +1,88 @@
+<style>
+  .direction-grid{display:grid;gap:24px;margin-top:28px}
+  .direction{border:1px solid #d7d0c5;background:#faf8f3;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
+  .direction:hover{border-color:#24483a;transform:translateY(-2px)}
+  .direction.selected{outline:3px solid #24483a;outline-offset:3px}
+  .direction-head{display:flex;justify-content:space-between;align-items:baseline;padding:18px 22px;border-bottom:1px solid #ded7cb;background:#f3eee4}
+  .direction-head h3{margin:0;color:#24483a;font-family:Georgia,serif;font-size:25px;font-weight:400}
+  .direction-head span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#716a60}
+  .store{padding:0 22px 24px;color:#242624;background:#faf8f3}
+  .store-nav{height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd5c8;color:#24483a;font-family:Georgia,serif;font-size:19px;letter-spacing:.08em}
+  .store-nav small{font-family:Arial,sans-serif;font-size:8px;letter-spacing:.13em;color:#242624}
+  .store-title{display:flex;justify-content:space-between;align-items:end;padding:24px 0 16px}
+  .store-title h4{font-family:Georgia,serif;font-size:30px;font-weight:400;margin:0}
+  .store-title p{font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0;color:#6d675f}
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .product{min-width:0;display:grid;position:relative}
+  .product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f0efed}
+  .meta{font:8px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#867d70;margin-top:10px}
+  .name{font-family:Georgia,serif;font-size:16px;line-height:1.18;margin:7px 0;color:#242624}
+  .price{font:700 11px Arial,sans-serif;margin-top:auto;color:#242624}
+  .status{font:700 9px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#24483a}
+  .soft-status{font:9px Arial,sans-serif;color:#716a60;margin-top:3px}
+  .badge{position:absolute;top:8px;left:8px;padding:5px 7px;background:#f3eee4;color:#24483a;font:700 7px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+  .a .product{grid-template-rows:auto auto minmax(38px,auto) auto;border-bottom:1px solid #d9d1c4;padding-bottom:12px}
+  .b .products{grid-template-columns:1.25fr repeat(3,1fr);align-items:stretch}
+  .b .product{background:#f3eee4;padding-bottom:12px}
+  .b .product:first-child{grid-row:span 1}
+  .b .product .meta,.b .product .name,.b .product .price,.b .product .soft-status{margin-left:11px;margin-right:11px}
+  .b .name{min-height:38px}
+  .b .price{padding-top:8px;border-top:1px solid #d1c7b7}
+  .c .products{gap:0;border-top:1px solid #cfc7bb;border-left:1px solid #cfc7bb}
+  .c .product{grid-template-rows:auto auto minmax(38px,auto) auto;padding:10px;border-right:1px solid #cfc7bb;border-bottom:1px solid #cfc7bb;background:#faf8f3}
+  .c .product img{aspect-ratio:4/3;object-fit:contain;background:#f1f1ef}
+  .c .meta{display:flex;justify-content:space-between}
+  .c .price{display:flex;justify-content:space-between;align-items:center}
+  .choice-note{padding:12px 22px 20px;font-size:12px;line-height:1.5;color:#5f5a53;background:#faf8f3}
+  @media(max-width:760px){.products{grid-template-columns:repeat(2,1fr)}.b .products{grid-template-columns:repeat(2,1fr)}.store-title{align-items:start;gap:8px;flex-direction:column}}
+</style>
+
+<h2>Choose the product-page direction</h2>
+<p class="subtitle">All three keep verified catalog facts only. Compare alignment, hierarchy, and how free or unavailable products feel.</p>
+
+<div class="direction-grid">
+  <section class="direction a" data-choice="editorial-grid" onclick="toggleSelect(this)">
+    <div class="direction-head"><h3>Editorial Grid</h3><span>Recommended</span></div>
+    <div class="store">
+      <div class="store-nav">LEANGEL VONIX <small>KITS &nbsp;&nbsp; CRAFTS &nbsp;&nbsp; GUIDES &nbsp;&nbsp; ABOUT</small></div>
+      <div class="store-title"><h4>Crochet projects</h4><p>20 projects · USD</p></div>
+      <div class="products">
+        <article class="product"><img src="crochet-inhale-mat-coasters.jpg" alt=""><div class="meta">Crochet</div><div class="name">Inhale Mat &amp; Coasters</div><div class="price">$21.99</div></article>
+        <article class="product"><img src="crochet-amigurumi-rabbit.jpg" alt=""><div class="meta">Crochet pattern</div><div class="name">Amigurumi Rabbit</div><div><div class="status">Free pattern</div><div class="soft-status">Available to add</div></div></article>
+        <article class="product"><img src="crochet-mini-crochet-embellishment.jpg" alt=""><div class="meta">Crochet pattern</div><div class="name">Mini Crochet embellishment</div><div><div class="status">Free pattern</div><div class="soft-status">Available to add</div></div></article>
+        <article class="product"><span class="badge">Currently unavailable</span><img src="crochet-victoria-sponge.jpg" alt=""><div class="meta">Crochet pattern</div><div class="name">Victoria Sponge</div><div class="soft-status">View project details</div></article>
+      </div>
+    </div>
+    <div class="choice-note">Strongest row alignment. Titles get a consistent two-line zone; price and state share one baseline without turning unavailable items into errors.</div>
+  </section>
+
+  <section class="direction b" data-choice="curated-shelf" onclick="toggleSelect(this)">
+    <div class="direction-head"><h3>Curated Shelf</h3><span>More expressive</span></div>
+    <div class="store">
+      <div class="store-nav">LEANGEL VONIX <small>KITS &nbsp;&nbsp; CRAFTS &nbsp;&nbsp; GUIDES &nbsp;&nbsp; ABOUT</small></div>
+      <div class="store-title"><h4>Make something tactile</h4><p>Selected crochet projects</p></div>
+      <div class="products">
+        <article class="product"><img src="crochet-inhale-mat-coasters.jpg" alt=""><div class="meta">Crochet kit</div><div class="name">Inhale Mat &amp; Coasters</div><div class="price">$21.99</div></article>
+        <article class="product"><span class="badge">Free pattern</span><img src="crochet-amigurumi-rabbit.jpg" alt=""><div class="meta">Crochet</div><div class="name">Amigurumi Rabbit</div><div class="price">Free</div></article>
+        <article class="product"><span class="badge">Free pattern</span><img src="crochet-mini-crochet-embellishment.jpg" alt=""><div class="meta">Crochet</div><div class="name">Mini Crochet embellishment</div><div class="price">Free</div></article>
+        <article class="product"><img src="crochet-victoria-sponge.jpg" alt=""><div class="meta">Crochet pattern</div><div class="name">Victoria Sponge</div><div class="price"><span>Unavailable</span></div></article>
+      </div>
+    </div>
+    <div class="choice-note">Warmer and more editorial, with tinted card surfaces and stronger free-pattern labels. It feels richer but is visually heavier across a 100-item catalog.</div>
+  </section>
+
+  <section class="direction c" data-choice="catalog-ledger" onclick="toggleSelect(this)">
+    <div class="direction-head"><h3>Catalog Ledger</h3><span>Most compact</span></div>
+    <div class="store">
+      <div class="store-nav">LEANGEL VONIX <small>KITS &nbsp;&nbsp; CRAFTS &nbsp;&nbsp; GUIDES &nbsp;&nbsp; ABOUT</small></div>
+      <div class="store-title"><h4>Crochet</h4><p>Browse verified catalog</p></div>
+      <div class="products">
+        <article class="product"><img src="crochet-inhale-mat-coasters.jpg" alt=""><div class="meta"><span>Kit</span><span>CR105K</span></div><div class="name">Inhale Mat &amp; Coasters</div><div class="price"><span>$21.99</span><span class="status">Available</span></div></article>
+        <article class="product"><img src="crochet-amigurumi-rabbit.jpg" alt=""><div class="meta"><span>Pattern</span><span>PAT0932</span></div><div class="name">Amigurumi Rabbit</div><div class="price"><span>Free</span><span class="status">Available</span></div></article>
+        <article class="product"><img src="crochet-mini-crochet-embellishment.jpg" alt=""><div class="meta"><span>Pattern</span><span>PAT0974</span></div><div class="name">Mini Crochet embellishment</div><div class="price"><span>Free</span><span class="status">Available</span></div></article>
+        <article class="product"><img src="crochet-victoria-sponge.jpg" alt=""><div class="meta"><span>Pattern</span><span>PAT1872S</span></div><div class="name">Victoria Sponge</div><div class="price"><span>Free</span><span class="soft-status">Unavailable</span></div></article>
+      </div>
+    </div>
+    <div class="choice-note">Maximum information density and perfect alignment, including verified SKUs. Useful for reference shopping, but more technical and less calm than the current brand voice.</div>
+  </section>
+</div>

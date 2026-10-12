@@ -1,0 +1,100 @@
+- generic [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - link "LEANGEL VONIX home" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=f1e6]:
+      - button "Close menu" [ref=f1e7] [cursor=pointer]
+      - link "KITS" [ref=f1e10] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f1e11] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f1e12] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f1e13] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f1e14] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f1e15]:
+      - link "Search" [ref=f1e16] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [active] [ref=f1e19] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 0 items" [ref=f1e22] [cursor=pointer]
+      - button "Open menu" [ref=f1e25] [cursor=pointer]
+  - main [ref=f1e28]:
+    - generic [ref=f1e262]:
+      - paragraph [ref=f1e263]: LEANGEL VONIX
+      - heading "Welcome back" [level=1] [ref=f1e264]
+      - generic [ref=f1e265]:
+        - generic [ref=f1e266]:
+          - generic [ref=f1e267]: Email
+          - textbox "Email" [ref=f1e268]
+        - generic [ref=f1e269]:
+          - generic [ref=f1e270]: Password
+          - textbox "Password" [ref=f1e271]
+        - button "Sign in" [ref=f1e272] [cursor=pointer]
+      - generic [ref=f1e273]:
+        - link "Forgot password?" [ref=f1e274] [cursor=pointer]:
+          - /url: /forgot-password
+        - link "Create an account" [ref=f1e275] [cursor=pointer]:
+          - /url: /register
+  - contentinfo [ref=f1e201]:
+    - generic [ref=f1e202]:
+      - generic [ref=f1e203]:
+        - heading "LEANGEL VONIX" [level=2] [ref=f1e204]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=f1e205]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=f1e206]:
+        - heading "Shop" [level=3] [ref=f1e207]
+        - link "All Products" [ref=f1e208] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=f1e209] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=f1e210] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=f1e211] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=f1e212] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=f1e213] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=f1e214]:
+        - heading "Customer Care" [level=3] [ref=f1e215]
+        - link "Contact" [ref=f1e216] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=f1e217] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=f1e218] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=f1e219] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=f1e220] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=f1e221]:
+        - heading "Legal" [level=3] [ref=f1e222]
+        - link "Privacy Policy" [ref=f1e223] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=f1e224] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=f1e225] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=f1e226]:
+        - heading "Company" [level=3] [ref=f1e227]
+        - link "About LEANGEL VONIX" [ref=f1e228] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=f1e229]: LEANGEL VONIX INC
+        - generic [ref=f1e230]: Entity ID 2607071085598B
+        - generic [ref=f1e231]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f1e232] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=f1e233]: Serving the United States.
+    - generic [ref=f1e234]:
+      - generic [ref=f1e235]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=f1e236]:
+        - generic [ref=f1e238]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=f1e250]: Creative projects for adults
+  - button "Open Next.js Dev Tools" [ref=f1e257] [cursor=pointer]
+  - alert [ref=f1e251]

@@ -1,0 +1,91 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e3]:
+    - link "LEANGEL VONIX home" [ref=f2e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f2e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=f2e6]:
+      - button "Close menu" [ref=f2e7] [cursor=pointer]
+      - link "KITS" [ref=f2e10] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f2e11] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f2e12] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f2e13] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f2e14] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f2e15]:
+      - link "Search" [ref=f2e16] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [ref=f2e19] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 0 items" [ref=f2e22] [cursor=pointer]
+      - button "Open menu" [ref=f2e25] [cursor=pointer]
+  - main [ref=f2e28]:
+    - generic [ref=f2e30]:
+      - paragraph [ref=f2e31]: LEANGEL VONIX
+      - heading "Welcome back" [level=1] [ref=f2e32]
+      - status [ref=f2e33]: Loading account details.
+      - generic [ref=f2e34]:
+        - link "Forgot password?" [ref=f2e35] [cursor=pointer]:
+          - /url: /forgot-password
+        - link "Create an account" [ref=f2e36] [cursor=pointer]:
+          - /url: /register
+  - contentinfo [ref=f2e37]:
+    - generic [ref=f2e38]:
+      - generic [ref=f2e39]:
+        - heading "LEANGEL VONIX" [level=2] [ref=f2e40]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=f2e41]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=f2e42]:
+        - heading "Shop" [level=3] [ref=f2e43]
+        - link "All Products" [ref=f2e44] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=f2e45] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=f2e46] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=f2e47] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=f2e48] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=f2e49] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=f2e50]:
+        - heading "Customer Care" [level=3] [ref=f2e51]
+        - link "Contact" [ref=f2e52] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=f2e53] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=f2e54] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=f2e55] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=f2e56] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=f2e57]:
+        - heading "Legal" [level=3] [ref=f2e58]
+        - link "Privacy Policy" [ref=f2e59] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=f2e60] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=f2e61] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=f2e62]:
+        - heading "Company" [level=3] [ref=f2e63]
+        - link "About LEANGEL VONIX" [ref=f2e64] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=f2e65]: LEANGEL VONIX INC
+        - generic [ref=f2e66]: Entity ID 2607071085598B
+        - generic [ref=f2e67]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f2e68] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=f2e69]: Serving the United States.
+    - generic [ref=f2e70]:
+      - generic [ref=f2e71]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=f2e72]:
+        - generic [ref=f2e74]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=f2e86]: Creative projects for adults

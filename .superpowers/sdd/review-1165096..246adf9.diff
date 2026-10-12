@@ -1,0 +1,522 @@
+COMMITS
+246adf9 feat: enforce visitor-safe catalog boundary
+STAT
+ src/app/search/page.tsx                      | 26 ++++++++++++++-
+ src/components/product-card.tsx              | 10 +++---
+ src/components/product-detail.tsx            | 26 ++++++++-------
+ src/components/product-presentation.test.tsx | 31 ++++++++++++------
+ src/lib/catalog-filters.test.ts              | 17 ++++++++++
+ src/lib/catalog-filters.ts                   |  9 +++---
+ src/lib/catalog-public.test.ts               | 33 +++++++++++++++++++
+ src/lib/catalog-public.ts                    | 47 ++++++++++++++++++++++++++++
+ src/lib/catalog.test.ts                      |  4 +--
+ src/lib/catalog.ts                           |  7 +++--
+ src/lib/types.ts                             | 27 ++++++++++------
+ 11 files changed, 192 insertions(+), 45 deletions(-)
+DIFF
+diff --git a/src/app/search/page.tsx b/src/app/search/page.tsx
+index d0683bc..4952d00 100644
+--- a/src/app/search/page.tsx
++++ b/src/app/search/page.tsx
+@@ -1,5 +1,29 @@
+ "use client";
++
+ import { useState } from "react";
+ import { ProductCard } from "@/components/product-card";
+ import { catalog } from "@/lib/catalog";
+-export default function SearchPage(){const [q,setQ]=useState("");const results=q?catalog.filter(p=>(p.title+p.categoryLabel+p.materials.join(" ")).toLowerCase().includes(q.toLowerCase())).slice(0,20):[];return <div className="standard-page"><p className="eyebrow">SEARCH THE STUDIO</p><h1>What would you like to make?</h1><label className="big-search"><span className="sr-only">Search products</span><input autoFocus value={q} onChange={e=>setQ(e.target.value)} placeholder="Try ¡°embroidery¡± or ¡°beginner¡±"/></label>{q&&<p className="result-count">{results.length} results</p>}<div className="product-grid shop-products">{results.map(p=><ProductCard key={p.id} product={p}/>)}</div></div>}
++
++export default function SearchPage() {
++  const [q, setQ] = useState("");
++  const results = q
++    ? catalog
++      .filter((product) => (
++        product.title + product.categoryLabel + (product.materials ?? []).join(" ")
++      ).toLowerCase().includes(q.toLowerCase()))
++      .slice(0, 20)
++    : [];
++
++  return <div className="standard-page">
++    <p className="eyebrow">SEARCH THE STUDIO</p>
++    <h1>What would you like to make?</h1>
++    <label className="big-search">
++      <span className="sr-only">Search products</span>
++      <input autoFocus value={q} onChange={(event) => setQ(event.target.value)} placeholder="Try embroidery or beginner" />
++    </label>
++    {q && <p className="result-count">{results.length} results</p>}
++    <div className="product-grid shop-products">
++      {results.map((product) => <ProductCard key={product.id} product={product} />)}
++    </div>
++  </div>;
++}
+diff --git a/src/components/product-card.tsx b/src/components/product-card.tsx
+index 014fbc5..e79277e 100644
+--- a/src/components/product-card.tsx
++++ b/src/components/product-card.tsx
+@@ -1,24 +1,24 @@
+ "use client";
+ 
+ import React from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+-import { Heart, Star } from "@phosphor-icons/react";
++import { canAddToCart } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ export function ProductCard({ product }: { product: Product }) {
+   const addProduct = useCartStore((state) => state.addProduct);
+   const price = new Intl.NumberFormat("en-US", { style: "currency", currency: product.variants[0].price.currencyCode }).format(product.variants[0].price.amount);
+   return <article className="product-card">
+     <div className="product-image-wrap">
+       <Link href={`/products/${product.handle}`}><Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight}/></Link>
+-      <button className="wish-button" aria-label={`Save ${product.title}`}><Heart size={19}/></button>
+-      <button className="quick-add" onClick={() => addProduct(product)}>Quick add</button>
++      {canAddToCart(product) && (
++        <button className="quick-add" onClick={() => addProduct(product)}>Quick add</button>
++      )}
+     </div>
+-    <div className="product-meta"><span>{product.categoryLabel}</span>{product.projectHours !== "Not specified" && <span>{product.projectHours}</span>}</div>
++    <div className="product-meta"><span>{product.categoryLabel}</span>{product.projectHours && <span>{product.projectHours}</span>}</div>
+     <Link href={`/products/${product.handle}`}><h3>{product.title}</h3></Link>
+-    {product.rating > 0 && product.reviewCount > 0 && <div className="rating"><Star weight="fill"/><span>{product.rating}</span><small>({product.reviewCount})</small></div>}
+     <strong>{price}</strong>
+   </article>;
+ }
+diff --git a/src/components/product-detail.tsx b/src/components/product-detail.tsx
+index 49bfff7..e5f16b9 100644
+--- a/src/components/product-detail.tsx
++++ b/src/components/product-detail.tsx
+@@ -1,44 +1,46 @@
+ "use client";
+ 
+ import React from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+-import { Check, Heart, Star } from "@phosphor-icons/react";
++import { Check } from "@phosphor-icons/react";
++import { canAddToCart } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ export function ProductDetail({ product }: { product: Product }) {
+   const add = useCartStore((state) => state.addProduct);
+   const variant = product.variants[0];
+   const price = new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount);
+-  const hasRating = product.rating > 0 && product.reviewCount > 0;
+-  const hasSkill = product.skillLevel !== "not-specified";
+-  const hasTime = product.projectHours !== "Not specified";
++  const purchasable = canAddToCart(product);
++  const hasSkill = Boolean(product.skillLevel);
++  const hasTime = Boolean(product.projectHours);
+   const hasVariantChoice = variant.title !== "Default" && Object.keys(variant.selectedOptions).length > 0;
+ 
+   return <div className="product-page">
+     <div className="breadcrumbs"><Link href="/shop">Shop</Link><span>/</span><Link href={`/shop/${product.category}`}>{product.categoryLabel}</Link><span>/</span><span>{product.title}</span></div>
+     <div className="product-layout">
+       <div className="product-gallery">
+         <Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight} priority />
+-        <div className="gallery-note">Product image from the original public listing ¡¤ Usage permission pending before launch</div>
+       </div>
+       <section className="product-info">
+-        <p className="eyebrow">{product.categoryLabel}{hasSkill && ` ¡¤ ${product.skillLevel.replace("-", " ")}`}</p>
++        <p className="eyebrow">{product.categoryLabel}{hasSkill && ` ¡¤ ${product.skillLevel?.replace("-", " ")}`}</p>
+         <h1>{product.title}</h1>
+-        {hasRating && <div className="detail-rating"><span>{Array.from({ length: 5 }).map((_, index) => <Star key={index} weight="fill" />)}</span><span>{product.rating} ({product.reviewCount} reviews)</span></div>}
+         <p className="detail-price">{price}</p>
+         {product.tagline && <p className="tagline">{product.tagline}</p>}
+         {(hasSkill || hasTime) && <div className="detail-facts">
+-          {hasSkill && <span><strong>Skill level</strong>{product.skillLevel.replace("-", " ")}</span>}
++          {hasSkill && <span><strong>Skill level</strong>{product.skillLevel?.replace("-", " ")}</span>}
+           {hasTime && <span><strong>Project time</strong>{product.projectHours}</span>}
+         </div>}
+         {hasVariantChoice && <fieldset><legend>Option</legend><button className="variant-choice" aria-pressed="true"><Check /> {variant.title}</button></fieldset>}
+-        <div className="buy-row"><button className="button" onClick={() => add(product)} disabled={!variant.availableForSale}>{variant.availableForSale ? `Add to cart ¡¤ ${price}` : "Unavailable"}</button><button className="save-detail" aria-label="Save to wishlist"><Heart /></button></div>
+-        <p className="source-note">Catalog details were captured from the seller¡¯s public listing on {new Date(product.source.fetchedAt).toLocaleDateString("en-US")}. <a href={product.source.pageUrl} target="_blank" rel="noreferrer">View original product page</a>.</p>
+-        {product.includes.length > 0 && <details open><summary>Included</summary><ul>{product.includes.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+-        {product.materials.length > 0 && <details><summary>Materials</summary><p>{product.materials.join(", ")}</p></details>}
++        <div className="buy-row">
++          <button className="button" onClick={() => add(product)} disabled={!purchasable}>
++            {purchasable ? `Add to cart ¡¤ ${price}` : "Unavailable"}
++          </button>
++        </div>
++        {Boolean(product.includes?.length) && <details open><summary>Included</summary><ul>{product.includes?.map((item) => <li key={item}>{item}</li>)}</ul></details>}
++        {Boolean(product.materials?.length) && <details><summary>Materials</summary><p>{product.materials?.join(", ")}</p></details>}
+       </section>
+     </div>
+   </div>;
+ }
+diff --git a/src/components/product-presentation.test.tsx b/src/components/product-presentation.test.tsx
+index 2efa727..c820bbf 100644
+--- a/src/components/product-presentation.test.tsx
++++ b/src/components/product-presentation.test.tsx
+@@ -1,24 +1,35 @@
+ import React from "react";
+ import { cleanup, render, screen } from "@testing-library/react";
+ import { afterEach, describe, expect, it } from "vitest";
+ import { catalog } from "@/lib/catalog";
+ import { ProductCard } from "./product-card";
+ import { ProductDetail } from "./product-detail";
+ 
+ afterEach(cleanup);
+ 
+-describe("sourced product presentation", () => {
+-  const unreviewed = { ...catalog[0], rating: 0, reviewCount: 0 };
++describe("visitor-safe product presentation", () => {
++  it("does not expose internal catalog provenance", () => {
++    render(<ProductDetail product={catalog[0]} />);
++    expect(screen.queryByText(/license|permission|original product|captured|listing/i)).not.toBeInTheDocument();
++    expect(screen.queryByRole("link", { name: /original product/i })).not.toBeInTheDocument();
++  });
+ 
+-  it("does not present unverified ratings as customer reviews", () => {
+-    render(<ProductCard product={unreviewed} />);
+-    expect(screen.queryByText("(0)")).not.toBeInTheDocument();
++  it("does not allow unavailable products through card or detail controls", () => {
++    const unavailable = {
++      ...catalog[0],
++      availability: "unavailable" as const,
++      variants: [{ ...catalog[0].variants[0], availableForSale: false }],
++    };
++    const { rerender } = render(<ProductCard product={unavailable} />);
++    expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
++    rerender(<ProductDetail product={unavailable} />);
++    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+   });
+ 
+-  it("does not show demo photography or invented fulfillment copy", () => {
+-    render(<ProductDetail product={unreviewed} />);
+-    expect(screen.queryByText(/generated demo photography/i)).not.toBeInTheDocument();
+-    expect(screen.queryByText(/demo reviews/i)).not.toBeInTheDocument();
+-    expect(screen.queryByText(/free u\.s\. shipping/i)).not.toBeInTheDocument();
++  it("omits empty facts and non-functional wishlist controls", () => {
++    render(<ProductDetail product={{ ...catalog[0], materials: undefined, includes: undefined }} />);
++    expect(screen.queryByText("Materials")).not.toBeInTheDocument();
++    expect(screen.queryByText("Included")).not.toBeInTheDocument();
++    expect(screen.queryByRole("button", { name: /wishlist|save/i })).not.toBeInTheDocument();
+   });
+ });
+diff --git a/src/lib/catalog-filters.test.ts b/src/lib/catalog-filters.test.ts
+index 54b3901..e334213 100644
+--- a/src/lib/catalog-filters.test.ts
++++ b/src/lib/catalog-filters.test.ts
+@@ -34,20 +34,37 @@ describe("catalog filter query state", () => {
+       levels: ["confident-beginner", "beginner"],
+     });
+ 
+     expect(query.toString()).toBe(
+       "category=crochet%2Cbookbinding&price=under-40%2C60-plus&level=beginner%2Cconfident-beginner",
+     );
+   });
+ });
+ 
+ describe("catalog filtering", () => {
++  it("handles products with omitted optional visitor facts", () => {
++    const product = {
++      ...catalog[0],
++      skillLevel: undefined,
++      projectHours: undefined,
++      materials: undefined,
++    };
++
++    expect(filterAndSortProducts([product], emptyCatalogFilterState)).toEqual([product]);
++    expect(filterAndSortProducts([product], {
++      ...emptyCatalogFilterState,
++      levels: ["beginner"],
++      times: ["up-to-6"],
++      materials: ["archival-paper"],
++    })).toEqual([]);
++  });
++
+   it("uses OR within a family and AND between families", () => {
+     const result = filterAndSortProducts(catalog, {
+       ...emptyCatalogFilterState,
+       categories: ["crochet", "bookbinding"],
+       prices: ["under-40", "40-60"],
+       levels: ["beginner"],
+     });
+ 
+     expect(result.length).toBeGreaterThan(0);
+     expect(result.every((product) => ["crochet", "bookbinding"].includes(product.category))).toBe(true);
+diff --git a/src/lib/catalog-filters.ts b/src/lib/catalog-filters.ts
+index ad99e5b..6200480 100644
+--- a/src/lib/catalog-filters.ts
++++ b/src/lib/catalog-filters.ts
+@@ -1,15 +1,15 @@
+ import type { CraftCategory, Product } from "./types";
+ 
+ export type PriceFilter = "under-40" | "40-60" | "60-plus";
+ export type TimeFilter = "up-to-6" | "7-to-10" | "11-plus";
+-export type SkillFilter = Product["skillLevel"];
++export type SkillFilter = NonNullable<Product["skillLevel"]>;
+ export type CatalogSort = "featured" | "price-low" | "price-high";
+ export type FilterGroupKey = "categories" | "prices" | "levels" | "times" | "materials";
+ 
+ export interface CatalogFilterState {
+   query: string;
+   categories: CraftCategory[];
+   prices: PriceFilter[];
+   levels: SkillFilter[];
+   times: TimeFilter[];
+   materials: string[];
+@@ -110,27 +110,28 @@ const lowerProjectHours = (value: string) => Number.parseInt(value.match(/\d+/)?
+ 
+ const matchesPrice = (price: number, filter: PriceFilter) =>
+   filter === "under-40" ? price < 40 : filter === "40-60" ? price >= 40 && price < 60 : price >= 60;
+ const matchesTime = (hours: number, filter: TimeFilter) =>
+   filter === "up-to-6" ? hours <= 6 : filter === "7-to-10" ? hours >= 7 && hours <= 10 : hours >= 11;
+ 
+ export function filterAndSortProducts(products: Product[], state: CatalogFilterState): Product[] {
+   const query = state.query.toLowerCase();
+   const result = products.filter((product) => {
+     const price = product.variants[0]?.price.amount;
+-    const materialSlugs = product.materials.map(slugify);
++    const materialSlugs = (product.materials ?? []).map(slugify);
++    const projectHours = product.projectHours;
+     return (
+       (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
+       (!state.categories.length || state.categories.includes(product.category)) &&
+       (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
+-      (!state.levels.length || state.levels.includes(product.skillLevel)) &&
+-      (!state.times.length || state.times.some((filter) => matchesTime(lowerProjectHours(product.projectHours), filter))) &&
++      (!state.levels.length || (product.skillLevel !== undefined && state.levels.includes(product.skillLevel))) &&
++      (!state.times.length || (projectHours !== undefined && state.times.some((filter) => matchesTime(lowerProjectHours(projectHours), filter)))) &&
+       (!state.materials.length || state.materials.some((material) => materialSlugs.includes(material)))
+     );
+   });
+   if (state.sort === "price-low") {
+     return [...result].sort((a, b) => a.variants[0].price.amount - b.variants[0].price.amount);
+   }
+   if (state.sort === "price-high") {
+     return [...result].sort((a, b) => b.variants[0].price.amount - a.variants[0].price.amount);
+   }
+   return result;
+diff --git a/src/lib/catalog-public.test.ts b/src/lib/catalog-public.test.ts
+new file mode 100644
+index 0000000..f6432df
+--- /dev/null
++++ b/src/lib/catalog-public.test.ts
+@@ -0,0 +1,33 @@
++import { describe, expect, it } from "vitest";
++import { catalogDataForTesting } from "./catalog";
++import {
++  canAddToCart,
++  deriveCatalogFacets,
++  getCatalogCurrencies,
++  toPublicProduct,
++} from "./catalog-public";
++
++describe("public catalog projection", () => {
++  it("removes all internal provenance from visitor products", () => {
++    const product = toPublicProduct(catalogDataForTesting[0]);
++    expect(product).not.toHaveProperty("source");
++    expect(JSON.stringify(product)).not.toMatch(/license|fetchedAt|pageUrl|imageUrl/i);
++  });
++
++  it("requires a complete available variant before allowing add to cart", () => {
++    const product = toPublicProduct(catalogDataForTesting[0]);
++    expect(canAddToCart(product)).toBe(product.variants[0].availableForSale);
++    expect(canAddToCart({ ...product, variants: [] })).toBe(false);
++    expect(canAddToCart({
++      ...product,
++      variants: [{ ...product.variants[0], price: { amount: Number.NaN, currencyCode: "USD" } }],
++    })).toBe(false);
++  });
++
++  it("derives only facts that exist in the catalog", () => {
++    const products = catalogDataForTesting.map(toPublicProduct);
++    expect(getCatalogCurrencies(products)).toEqual(["USD", "AUD"]);
++    expect(deriveCatalogFacets(products).materials).toEqual([]);
++    expect(deriveCatalogFacets(products).times).toEqual([]);
++  });
++});
+diff --git a/src/lib/catalog-public.ts b/src/lib/catalog-public.ts
+new file mode 100644
+index 0000000..9c42b5a
+--- /dev/null
++++ b/src/lib/catalog-public.ts
+@@ -0,0 +1,47 @@
++import type { CatalogProduct, Product } from "./types";
++
++export interface CatalogFacets {
++  levels: NonNullable<Product["skillLevel"]>[];
++  times: string[];
++  materials: string[];
++}
++
++export function toPublicProduct(raw: CatalogProduct): Product {
++  const { source: _source, rating: _rating, reviewCount: _reviewCount, ...safe } = raw;
++  return {
++    ...safe,
++    tagline: safe.tagline || undefined,
++    skillLevel: safe.skillLevel === "not-specified" ? undefined : safe.skillLevel,
++    projectHours: safe.projectHours === "Not specified" ? undefined : safe.projectHours,
++    materials: safe.materials?.length ? safe.materials : undefined,
++    includes: safe.includes?.length ? safe.includes : undefined,
++    colors: safe.colors?.length ? safe.colors : undefined,
++    availability: safe.variants.some((variant) => variant.availableForSale)
++      ? "available"
++      : "unavailable",
++  };
++}
++
++export function canAddToCart(product: Product): boolean {
++  const variant = product.variants[0];
++  return Boolean(
++    product.availability === "available" &&
++    variant && variant.id && variant.sku && variant.availableForSale &&
++    Number.isFinite(variant.price.amount) && variant.price.amount >= 0 &&
++    /^[A-Z]{3}$/.test(variant.price.currencyCode),
++  );
++}
++
++export function getCatalogCurrencies(products: Product[]): string[] {
++  return [...new Set(products.flatMap((product) =>
++    product.variants.map((variant) => variant.price.currencyCode),
++  ))];
++}
++
++export function deriveCatalogFacets(products: Product[]): CatalogFacets {
++  return {
++    levels: [...new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []))],
++    times: [...new Set(products.flatMap((product) => product.projectHours ? [product.projectHours] : []))],
++    materials: [...new Set(products.flatMap((product) => product.materials ?? []))],
++  };
++}
+diff --git a/src/lib/catalog.test.ts b/src/lib/catalog.test.ts
+index af07073..abec863 100644
+--- a/src/lib/catalog.test.ts
++++ b/src/lib/catalog.test.ts
+@@ -1,31 +1,31 @@
+ import { describe, expect, it } from "vitest";
+-import { catalog, getFeaturedProducts, getProductsByCategory } from "./catalog";
++import { catalog, catalogDataForTesting, getFeaturedProducts, getProductsByCategory } from "./catalog";
+ 
+ describe("catalog", () => {
+   it("contains at least twenty unique SKUs in each craft category", () => {
+     const categories = ["crochet", "embroidery", "painting", "clay", "bookbinding"] as const;
+ 
+     expect(new Set(catalog.flatMap((product) => product.variants.map((variant) => variant.sku))).size)
+       .toBe(catalog.reduce((count, product) => count + product.variants.length, 0));
+     categories.forEach((category) => {
+       expect(getProductsByCategory(category).length).toBeGreaterThanOrEqual(20);
+     });
+   });
+ 
+   it("returns a balanced featured selection", () => {
+     const featured = getFeaturedProducts(5);
+     expect(featured).toHaveLength(5);
+     expect(new Set(featured.map((product) => product.category)).size).toBe(5);
+   });
+ 
+   it("uses traceable scraped products and local high-resolution images", () => {
+-    catalog.forEach((product) => {
++    catalogDataForTesting.forEach((product) => {
+       expect(product.source.type).toBe("scraped-pending-license");
+       expect(product.source.pageUrl).toMatch(/^https:\/\//);
+       expect(product.source.fetchedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+       expect(product.image).toMatch(/^\/images\/products\//);
+       expect(product.imageWidth).toBeGreaterThanOrEqual(1200);
+       expect(product.imageHeight).toBeGreaterThanOrEqual(1200);
+     });
+   });
+ });
+diff --git a/src/lib/catalog.ts b/src/lib/catalog.ts
+index b1ccd20..7f5e1e9 100644
+--- a/src/lib/catalog.ts
++++ b/src/lib/catalog.ts
+@@ -1,22 +1,25 @@
+ import catalogData from "@/data/real-catalog.json";
+-import type { CraftCategory, Product } from "./types";
++import { toPublicProduct } from "./catalog-public";
++import type { CatalogProduct, CraftCategory, Product } from "./types";
+ 
+ const categoryLabels: Record<CraftCategory, string> = {
+   crochet: "Crochet",
+   embroidery: "Embroidery",
+   painting: "Painting",
+   clay: "Clay Craft",
+   bookbinding: "Bookbinding",
+ };
+ 
+-export const catalog = catalogData as Product[];
++const rawCatalog = catalogData as CatalogProduct[];
++export const catalogDataForTesting = rawCatalog;
++export const catalog: Product[] = rawCatalog.map(toPublicProduct);
+ 
+ export function getProductsByCategory(category: CraftCategory): Product[] {
+   return catalog.filter((product) => product.category === category);
+ }
+ 
+ export function getFeaturedProducts(limit = 5): Product[] {
+   return (Object.keys(categoryLabels) as CraftCategory[])
+     .map((category) => catalog.find((product) => product.category === category && product.featured)!)
+     .slice(0, limit);
+ }
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 6ffc177..999e680 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -7,44 +7,53 @@ export interface Money {
+ 
+ export interface ProductVariant {
+   id: string;
+   sku: string;
+   title: string;
+   price: Money;
+   selectedOptions: Record<string, string>;
+   availableForSale: boolean;
+ }
+ 
++export type ProductAvailability = "available" | "unavailable";
++
+ export interface Product {
+   id: string;
+   handle: string;
+   title: string;
+-  tagline: string;
++  brand?: string;
++  tagline?: string;
+   description: string;
+   category: CraftCategory;
+   categoryLabel: string;
+-  skillLevel: "beginner" | "confident-beginner" | "intermediate" | "not-specified";
+-  projectHours: string;
+-  materials: string[];
+-  includes: string[];
++  skillLevel?: "beginner" | "confident-beginner" | "intermediate";
++  projectHours?: string;
++  materials?: string[];
++  includes?: string[];
+   image: string;
+   imageWidth: number;
+   imageHeight: number;
+   imageAlt: string;
+-  colors: string[];
+-  rating: number;
+-  reviewCount: number;
++  colors?: string[];
+   featured: boolean;
++  availability: ProductAvailability;
+   variants: ProductVariant[];
++}
++
++export interface CatalogProduct extends Omit<Product, "availability" | "skillLevel" | "projectHours"> {
++  skillLevel: Product["skillLevel"] | "not-specified";
++  projectHours: string;
++  rating: number;
++  reviewCount: number;
+   source: {
+     type: "scraped-pending-license";
+-    license: "Pending commercial-use approval before launch";
++    license: string;
+     pageUrl: string;
+     imageUrl: string;
+     licenseUrl: string;
+     fetchedAt: string;
+   };
+ }
+ 
+ export interface CartLine {
+   variantId: string;
+   productHandle: string;

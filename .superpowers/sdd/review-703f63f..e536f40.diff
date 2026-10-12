@@ -1,0 +1,2934 @@
+# Review package: 703f63fd2eab626acdadfe08590aeb8db6a4baf4..HEAD
+
+## Commits
+e536f40 fix: complete LEANGEL VONIX review surfaces
+8d7f6b6 test: remove storefront QA production hook
+d5c57e4 test: strengthen storefront QA evidence
+229cf3c test: verify LEANGEL VONIX storefront review surfaces
+d115030 fix: make shipping estimates currency neutral
+9cab25b fix: align shipping policy with checkout estimates
+13926a5 fix: align policies with local checkout behavior
+1bf6f6f feat: add review-ready customer policies
+75bd712 fix: restore footer legal navigation group
+58ac8f6 feat: complete footer and customer contact surfaces
+e3fae82 fix: identify canonical product variants
+b2c0cc3 feat: add verified product variant selection
+bf8911c fix: enforce English-only visitor copy
+2ed463d fix: complete LEANGEL VONIX brand migration
+7289411 feat: centralize LEANGEL VONIX merchant identity
+
+## Files changed
+ .superpowers/sdd/final-review-fix-report.md        |  67 ++++++++
+ .superpowers/sdd/task-2-report.md                  |  73 +++++++++
+ .superpowers/sdd/task-6-report.md                  | 126 +++++++++++++++
+ design-qa.md                                       |  59 ++++++-
+ package.json                                       |   2 +-
+ qa/production-storefront.spec.js                   | 173 +++++++++++++++++++--
+ .../production-accessibility-1440x1000.png         | Bin 0 -> 148697 bytes
+ qa/screenshots/production-cart-1440x1000.png       | Bin 409048 -> 498863 bytes
+ qa/screenshots/production-cart-390x844.png         | Bin 63395 -> 63394 bytes
+ qa/screenshots/production-checkout-1440x1000.png   | Bin 39406 -> 110916 bytes
+ .../production-confirmation-1440x1000.png          | Bin 48241 -> 70051 bytes
+ qa/screenshots/production-contact-1440x1000.png    | Bin 0 -> 108374 bytes
+ qa/screenshots/production-footer-1440x1000.png     | Bin 0 -> 173996 bytes
+ qa/screenshots/production-footer-390x844.png       | Bin 0 -> 43722 bytes
+ qa/screenshots/production-home-1440x1000.png       | Bin 1116274 -> 1116417 bytes
+ qa/screenshots/production-privacy-1440x1000.png    | Bin 0 -> 328724 bytes
+ qa/screenshots/production-product-1440x1000.png    | Bin 895689 -> 1270837 bytes
+ qa/screenshots/production-returns-1440x1000.png    | Bin 0 -> 233118 bytes
+ qa/screenshots/production-shipping-1440x1000.png   | Bin 0 -> 241555 bytes
+ qa/screenshots/production-shop-1440x1000.png       | Bin 813558 -> 813676 bytes
+ qa/screenshots/production-shop-390x844.png         | Bin 142525 -> 142763 bytes
+ qa/screenshots/production-terms-1440x1000.png      | Bin 0 -> 299469 bytes
+ .../production-variant-component-1440x1000.png     | Bin 0 -> 1275581 bytes
+ src/app/about/page.tsx                             |  21 ++-
+ src/app/accessibility/page.tsx                     |  13 +-
+ src/app/account/page.tsx                           |   3 +-
+ src/app/contact/page.tsx                           |  32 +++-
+ src/app/faq/page.tsx                               |  15 +-
+ src/app/forgot-password/page.tsx                   |   3 +-
+ src/app/globals.css                                |  13 ++
+ src/app/layout.tsx                                 |   3 +-
+ src/app/policies/[policy]/page.tsx                 |  56 ++-----
+ src/app/privacy-choices/page.tsx                   |   3 +-
+ src/components/auth-form.tsx                       |   3 +-
+ src/components/cart-drawer.test.tsx                |   1 +
+ src/components/checkout-form.test.tsx              |  36 ++++-
+ src/components/checkout-form.tsx                   |  25 ++-
+ src/components/footer.tsx                          |  53 ++++++-
+ src/components/header.tsx                          |   5 +-
+ src/components/product-detail.tsx                  |  25 ++-
+ src/components/product-presentation.test.tsx       |  55 +++++++
+ src/config/merchant.test.ts                        |  23 +++
+ src/config/merchant.ts                             |  52 +++++++
+ src/config/us-states.ts                            |  15 ++
+ src/content/policies.test.ts                       | 132 ++++++++++++++++
+ src/content/policies.ts                            | 108 +++++++++++++
+ src/lib/cart.test.ts                               |   5 +-
+ src/lib/cart.ts                                    |   3 +-
+ src/lib/catalog-public.test.ts                     |  19 +++
+ src/lib/catalog-public.ts                          |  22 +++
+ src/lib/checkout.test.ts                           |  15 +-
+ src/lib/checkout.ts                                |   9 +-
+ src/lib/commerce.ts                                |   2 +-
+ src/lib/english-copy.test.ts                       |  33 ++++
+ src/lib/english-copy.ts                            |  39 +++++
+ src/lib/types.ts                                   |   1 +
+ src/lib/visitor-copy.test.ts                       | 173 ++++++++++++++++++++-
+ src/store/cart-store.test.ts                       |  36 ++++-
+ src/store/cart-store.ts                            |  12 +-
+ 59 files changed, 1447 insertions(+), 117 deletions(-)
+
+## Diff
+diff --git a/.superpowers/sdd/final-review-fix-report.md b/.superpowers/sdd/final-review-fix-report.md
+new file mode 100644
+index 0000000..b3c5d96
+--- /dev/null
++++ b/.superpowers/sdd/final-review-fix-report.md
+@@ -0,0 +1,67 @@
++# Final Whole-Range Review Fix Report
++
++Date: 2026-07-13
++Branch: `codex/adult-craft-store`
++Base: `8d7f6b6`
++Scope: Important and Minor findings from the final LEANGEL VONIX whole-range review.
++
++## Resolution by finding
++
++1. **Legacy identity and storage** — Public confirmation identifiers now use `LVX-XXXXXXXX`; persisted keys are `leangel-vonix-cart` and `leangel-vonix-checkout-confirmation`. Stale cart and session keys are deleted safely. The parser rejects old identifiers. Unit and browser QA reject legacy identity in rendered/runtime surfaces; raw product evidence was not changed.
++2. **Canonical SKU** — `CartLine` now requires `sku`. Add-to-cart derives it from the canonical catalog variant, persistence retains it, and reconciliation replaces stale or tampered SKU data from the current canonical variant before checkout. Checkout continues to reconcile the complete line set before producing its aggregate confirmation.
++3. **Exact footer** — Exactly four labeled groups render: Shop (`All Products`, `Crochet`, `Embroidery`, `Painting`, `Clay Craft`, `Bookbinding`); Customer Care (`Contact`, `FAQ`, `Shipping`, `Returns`, `Accessibility`); Legal (`Privacy`, `Terms`); Company (`About`, legal name, address, phone, and United States scope). No fifth labeled group, email, or hours render.
++4. **Contact** — The phone workflow now lists product questions, return requests, damaged/defective/incorrect items, privacy requests, and accessibility feedback, and asks callers to have relevant order or product details available. There is no form, email, hours, or response-time promise.
++5. **United States checkout** — A maintained in-repo list supplies all 50 states plus the District of Columbia, with no guessed territories. Unit QA asserts 52 selector options including the placeholder; browser QA submits Washington.
++6. **Shipping** — The policy now covers accurate delivery information, pre-fulfillment address/cancellation requests, estimated delivery dates unless expressly guaranteed, carrier delays, lost/visibly damaged/incorrect deliveries, and applicable delay/cancellation/refund obligations without inventing a carrier or fulfillment timing.
++7. **Returns** — Phone-only authorization, exact 7-day window, rejection conditions, order/shipment records, possible photographs, original shipping charge treatment, merchant/customer return-shipping responsibility, inspection, and conditional original-payment-method handling are stated.
++8. **Privacy** — Security limitations and safe handling, local cart/confirmation retention and deletion, no-current-cookie status, children/adult orientation, update method/effective date, and conditional Colorado rights are complete.
++9. **Terms** — Future actual order acceptance, third-party content/links, readable disclaimers/limitations, Colorado governing-law/jurisdiction language subject to counsel review, and change publication/effective-date behavior are complete. No unrelated subscription, arbitration, marketing, or payment terms were added.
++10. **Accessibility** — Browser zoom, responsive reflow, error feedback, alternative-text practices, and device/browser details for barrier reports are included without certification or response-time claims.
++11. **English boundary** — The validator detects Han characters, U+FFFD, and common UTF-8 mojibake while accepting normal English punctuation. Representative rendered text, `aria-label`, `alt`, `title`, `placeholder`, and exported metadata are validated. Raw catalog/source evidence remains outside this boundary.
++12. **Test strength** — Tests assert exact footer membership, explicit legacy identity rejection, independent requirement matrices for each policy, canonical SKU tamper correction, and a valid state outside the original three.
++
++## Files
++
++- Domain/config: `src/lib/types.ts`, `src/lib/cart.ts`, `src/lib/checkout.ts`, `src/lib/commerce.ts`, `src/store/cart-store.ts`, `src/config/us-states.ts`, `package.json`.
++- Visitor UI/content: `src/components/checkout-form.tsx`, `src/components/footer.tsx`, `src/app/contact/page.tsx`, `src/app/accessibility/page.tsx`, `src/content/policies.ts`, `src/app/globals.css`, `src/lib/english-copy.ts`.
++- Unit/component QA: cart, checkout, cart-store, checkout-form, product-presentation, cart-drawer, policy, visitor-copy, and English-copy test files.
++- Browser/evidence: `qa/production-storefront.spec.js`, `design-qa.md`, and refreshed tracked production screenshots for footer, Contact, policies, Accessibility, cart, checkout, confirmation, and product detail.
++
++## TDD evidence
++
++- Initial focused RED: `npm test -- src/lib/checkout.test.ts src/lib/cart.test.ts src/store/cart-store.test.ts src/components/checkout-form.test.tsx src/content/policies.test.ts src/lib/english-copy.test.ts src/lib/visitor-copy.test.ts` — exit 1 with 22 intended failures. Failures directly identified the old confirmation parser/identifier and keys, missing SKU, incomplete state list/footer/Contact/policies/Accessibility, and absent U+FFFD/mojibake detection.
++- Legacy cart cleanup RED: `npm test -- src/store/cart-store.test.ts` — exit 1; `clearLegacyCartStorage is not a function`, alongside the expected missing-SKU assertions.
++- Focused GREEN: the seven-file command above — 7 files, 82 tests passed.
++- Shipping delivery-date RED/GREEN: `npm test -- src/content/policies.test.ts` first failed specifically on `/delivery dates.*estimates.*expressly guaranteed/`; after the narrow content change, 10/10 passed.
++- First full-suite run: 145/146 passed; the single failure was an existing exact cart-object assertion that correctly received the new canonical SKU. The assertion was updated to include the required field.
++
++## Browser and screenshot evidence
++
++- Build/export: `npm run build` — compiled, type-checked, generated `126/126`, and exported successfully.
++- Browser command: set `QA_BASE_URL=http://localhost:4173` and the machine-local cached Playwright `NODE_PATH`, then run the cached `@playwright/test` CLI for `qa/production-storefront.spec.js --workers=1`.
++- Final accepted result: 3/3 passed in 38.3 seconds. The journey covers exact footer groups/routes, Contact/policies/accessibility, visible and attribute/metadata English/legacy rejection, WA checkout, LVX confirmation refresh, repeat checkout, desktop/mobile overflow, images, focus, scroll locks, reduced motion, and console/page errors.
++- A first attempt against Python `http.server` on port 3001 was rejected because clean static routes produced directory listings; no product defect was inferred. The established clean-URL server on port 4173 was used for accepted evidence.
++- Original-resolution inspection accepted all changed tracked captures: Accessibility, cart, checkout, confirmation, Contact, desktop/mobile footer, Privacy, product detail, Returns, Shipping, and Terms. No loading, clipping, old identity, mixed language, blank field, or horizontal overflow was visible.
++
++## Independent review
++
++- The first complete-range review reported no Critical findings and identified Important gaps in the delivery-date statement, authoritative footer labels, Contact order topic, Privacy advertising/sale disclosure, Terms ownership/eligibility, and browser attribute/metadata enforcement, plus a Minor invalid-region domain boundary.
++- Each finding received a focused RED/GREEN fix. A second review found one remaining Important issue in the browser attribute collector because it selected only the first truthy attribute per element; the collector now validates every present attribute separately.
++- Final re-review result: **no remaining Critical, Important, or Minor findings**.
++
++## Final gates
++
++- `npm test` — exit 0; 14 files and 147 tests passed.
++- `npm run typecheck` — exit 0.
++- `npm run build` — exit 0; compiled successfully and generated 126/126 static pages.
++- Playwright production suite — exit 0; 3/3 passed in 38.3 seconds with one worker.
++- `git diff --check` — exit 0; only line-ending notices were emitted by Git on Windows.
++- `git status --short` — intended code, tests, QA docs, and screenshots only; `.playwright-cli/` and `test-results/` remain preserved and untracked.
++
++## Self-review and concerns
++
++- Raw product catalog and sourcing evidence were not modified.
++- Untracked `.playwright-cli/` and `test-results/` remain preserved and unstaged.
++- Territories were intentionally omitted because neither the approved design nor merchant configuration authorizes them.
++- Confirmation remains deliberately aggregate and browser-local; no item SKU is exposed in confirmation metadata because there is no external order/payment context, while checkout receives and reconciles SKU-bearing cart lines.
++- Legal and operational counsel review remains an internal prerequisite before treating policy text as final legal advice.
+diff --git a/.superpowers/sdd/task-2-report.md b/.superpowers/sdd/task-2-report.md
+new file mode 100644
+index 0000000..1c065cb
+--- /dev/null
++++ b/.superpowers/sdd/task-2-report.md
+@@ -0,0 +1,73 @@
++# Task 2 Report: English-Only Visitor Boundary
++
++## Outcome
++
++Implemented a reusable English-copy validator and a rendered visitor-boundary test spanning Header, Footer, ProductDetail with a meaningful option, CartDrawer, CheckoutForm, FAQ, Contact, Accessibility, and privacy, terms, shipping, and refund policy pages.
++
++Raw catalog JSON, images, source URLs, audit/provenance records, variants, footer architecture, and policy wording were not changed.
++
++The task brief displayed valid punctuation as mojibake in this PowerShell session. A UTF-8/code-point inspection confirmed that the visitor components already contain middle dot `U+00B7` and copyright sign `U+00A9`, not Han characters. Therefore no visitor component rewrite was warranted.
++
++## TDD Evidence
++
++### RED
++
++Command:
++
++```powershell
++npm test -- src/lib/english-copy.test.ts src/lib/visitor-copy.test.ts
++```
++
++Result: exit 1. Both suites failed during import resolution because `src/lib/english-copy.ts` did not exist. The failure specifically identified `./english-copy` in both new boundary consumers. This was the expected missing-feature failure before production implementation.
++
++### GREEN
++
++After adding `src/lib/english-copy.ts`, the same command returned exit 0:
++
++- 2 test files passed
++- 29 tests passed
++
++The validator rejects Han/damaged tokens, accepts English copy plus valid punctuation, reports source indexes, and provides a throwing assertion for build/test boundaries.
++
++## Focused Verification
++
++Command:
++
++```powershell
++npm test -- src/lib/english-copy.test.ts src/lib/visitor-copy.test.ts src/components/product-presentation.test.tsx
++```
++
++Result: exit 0; 3 files passed, 39 tests passed.
++
++## Full Verification
++
++Commands:
++
++```powershell
++npm test
++npm run typecheck
++git diff --check
++```
++
++Results:
++
++- Full suite: exit 0; 13 files passed, 111 tests passed.
++- Typecheck: exit 0; `tsc --noEmit` reported no errors.
++- Diff check: exit 0; no whitespace errors. Git emitted only the repository's LF-to-CRLF working-copy warning for `src/lib/visitor-copy.test.ts`.
++
++## Source and Scope Review
++
++UTF-8 code-point inspection:
++
++```powershell
++node -e "const fs=require('fs'); for(const f of ['src/components/product-detail.tsx','src/components/checkout-form.tsx']){const s=fs.readFileSync(f,'utf8'); const m=[...s].filter(c=>c.codePointAt(0)>127); console.log(f,[...new Set(m)].map(c=>[c,c.codePointAt(0).toString(16)]));}"
++```
++
++Result:
++
++- `src/components/product-detail.tsx`: `·`, code point `b7`
++- `src/components/checkout-form.tsx`: `·`, code point `b7`
++
++A Han scan across `src` excluding `src/data/real-catalog.json` found matches only in the validator's intentionally forbidden-token fixtures and implementation token list. No genuine visitor component violation remained.
++
++Self-review confirmed the diff is task-scoped: one validator module, its unit tests, and the rendered visitor boundary test. Untracked `.playwright-cli/` and `test-results/` were preserved and excluded.
+diff --git a/.superpowers/sdd/task-6-report.md b/.superpowers/sdd/task-6-report.md
+new file mode 100644
+index 0000000..01143ed
+--- /dev/null
++++ b/.superpowers/sdd/task-6-report.md
+@@ -0,0 +1,126 @@
++# Task 6 — Browser QA, Evidence, and Final Verification
++
++Date: 2026-07-13 (Asia/Shanghai)
++
++Status: complete. Independent review found no remaining Critical or Important issues. Legal and operational approval remains an internal pre-launch gate.
++
++## Build and server
++
++- Fresh production build command: `npm run build`.
++- Final result: `Generating static pages (126/126)`, successful static export.
++- Static server command: `npx --yes serve out -l 4173`.
++- QA URL: `http://localhost:4173`.
++- The temporary test-only variant route was removed before the final build; `http://localhost:4173/qa-variant-evidence` returned 404 after removal.
++- An initial preserved Playwright failure context showed the new brand assertions RED against the old export (`Quiet Nature` in desktop header and mobile body). No production facts were changed solely to make QA pass.
++
++## Browser routes, viewports, and interactions
++
++- Desktop 1440 × 1000: `/`, `/shop`, `/shop?category=bookbinding`, first public `/products/[handle]`, `/checkout`, `/contact`, `/faq`, `/about`, `/accessibility`, `/policies/shipping`, `/policies/refund`, `/policies/privacy`, `/policies/terms`, and all five category routes.
++- Mobile 390 × 844: `/shop`, mobile filter dialog, cart dialog, and footer.
++- Footer navigation: verified exact `href`, response below 400, and no 404/directory output for All Kits; Crochet; Embroidery; Painting; Clay Craft; Bookbinding; FAQ; Shipping Policy; Returns and Refunds; Accessibility; Privacy Policy; Terms of Use; About LEANGEL VONIX; and Contact Us.
++- Brand/language: header and footer contain LEANGEL VONIX and exclude Quiet Nature. Visible page text excludes Han characters, replacement characters, and known mojibake tokens. Optional support email/hours labels are not rendered blank.
++- Merchant facts: each reviewed route’s own content (not the shared footer) contains `LEANGEL VONIX INC`, `909 Nocturne Dr, Salt Lake City, UT 84116, United States`, and `654-654-9889`.
++- Commerce: verified unavailable product behavior, quick add, cart currency consistency, checkout validation focus, successful browser-local confirmation, confirmation refresh, and a fresh checkout after adding another item.
++- Navigation/filtering: verified category query restoration and Back/Forward history.
++- Accessibility: verified desktop/mobile footer bounds, dialog focus containment and wrap, Escape dismissal, trigger focus restoration, background wheel-scroll lock, sticky action bounds, and reduced-motion durations of zero.
++
++## Variant evidence
++
++- Public catalog audit: zero products contain multiple variants or non-empty verified `selectedOptions`; production catalog data was not altered to manufacture evidence.
++- Unit/component coverage: `src/components/product-presentation.test.tsx` verifies synthetic complete variants, selection, price/SKU changes, disabled unavailable combinations, and cart state.
++- Test-only browser evidence: temporarily rendered the real `ProductDetail` component with verified synthetic Size/Color data, selected `Large / Sage`, verified `$48.00` and `LARGE-SAGE-SKU`, verified `Small / Clay` disabled, and verified the canonical product/$48 cart line. The temporary route/spec were removed before the final 126-page build.
++
++## Accepted screenshots and visual inspection
++
++All accepted files were opened and inspected at original resolution. They contain no loading state, clipped primary content, old brand, mixed language, blank support field, or horizontal overflow.
++
++- Home/shop/product: `qa/screenshots/production-home-1440x1000.png`, `production-shop-1440x1000.png`, `production-shop-390x844.png`, `production-product-1440x1000.png`.
++- Variant component: `qa/screenshots/production-variant-component-1440x1000.png`.
++- Footer: `qa/screenshots/production-footer-1440x1000.png`, `production-footer-390x844.png`.
++- Customer care/legal: `qa/screenshots/production-contact-1440x1000.png`, `production-shipping-1440x1000.png`, `production-returns-1440x1000.png`, `production-privacy-1440x1000.png`, `production-terms-1440x1000.png`, `production-accessibility-1440x1000.png`.
++- Journey states: `qa/screenshots/production-cart-1440x1000.png`, `production-cart-390x844.png`, `production-checkout-1440x1000.png`, `production-confirmation-1440x1000.png`.
++- Rejected evidence: one desktop shop capture showed a fourth lazy image before paint. Added a first-row image settling assertion, recaptured, and visually accepted the replacement.
++
++## Console, images, and overflow
++
++- Final command: Playwright test runner against `QA_BASE_URL=http://localhost:4173`, `qa/production-storefront.spec.js`, one worker.
++- Final result: 3/3 passed.
++- Collected console errors: 0. Page errors: 0.
++- Horizontal document overflow: 0 at 1440 × 1000 and 390 × 844.
++- Footer right/left bounds remained within each viewport.
++- Viewport-visible images had positive natural dimensions; the desktop first product row was explicitly settled before screenshot capture.
++- One transient Windows PNG overwrite error passed on isolated retry. A later server interruption caused connection refusals; the same server command was restarted and the complete final 3/3 run passed.
++
++## Final verification
++
++- `npm test`: 14 files, 131/131 tests passed.
++- `npm run typecheck`: exit 0.
++- `npm run build`: exit 0; 126/126 static pages.
++- `git diff --check`: exit 0, clean.
++- Final browser QA: 3/3 passed.
++- Independent review: initial Important finding (merchant facts were body-scoped and could be satisfied by the footer) fixed by scoping exact centralized facts to `#main > :first-child`; line-aware blank support-field validation also added. Re-review: no Critical or Important findings, ready to commit.
++
++## Files and commit
++
++- Modified: `qa/production-storefront.spec.js`, `design-qa.md`, and existing production journey screenshots.
++- Added: footer, Contact, policy, Accessibility, and test-only verified-variant screenshots listed above.
++- Preserved but intentionally untracked: `.playwright-cli/` and `test-results/`.
++- Commit subject: `test: verify LEANGEL VONIX storefront review surfaces`.
++- Commit SHA: reported in the controller handoff; this report is included inside that commit, so it cannot embed its own final object ID.
++
++## Remaining concerns
++
++- Legal counsel and operational owners must review and approve merchant identity, service area, support operations, shipping estimate language, return rules, privacy disclosures, Terms of Use, and Accessibility Statement before launch.
++- Checkout and confirmation remain browser-local; no external payment, order, email, inventory, shipment, or fulfillment side effect was tested or claimed.
++- Catalog image/source permissions remain governed by the existing license audit and are outside this browser-QA task.
++
++## Follow-up: complete framing and deterministic assertions
++
++- Recaptured all cited customer-care/legal, product, verified-variant, and checkout evidence with complete document framing. Legacy `1440x1000` names remain stable, while accepted image heights range from 1293 to 2235 pixels: Contact 1293, Shipping 1982, Returns 2002, Privacy 2235, Terms 1945, Accessibility 1608, Product 1847, verified variant 1847, and Checkout 1563.
++- Applied line-aware blank `Email:` / `Support hours:` rejection to the route main content and full body on Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility, as well as the shared footer.
++- Strengthened merchant verification with exact route-specific field selectors, exact single occurrences of legal name/address/phone, a single normalized telephone link, and duplicate/conflict rejection. Contact uses the existing first company-details paragraph: its normalized lines must be exactly the legal name followed by the address, with no production-only hook.
++- Shop now proves at least four product images exist, then waits for and verifies exactly the first four as complete with positive natural dimensions. Generic in-viewport image health uses a bounded five-second readiness poll; failure output includes route, source URL, alt text, completion state, and natural dimensions.
++- Checkout verifies the skip link is unfocused and positioned at `top: -50px`; a screenshot-only rule hides that unfocused off-canvas link to avoid Chromium full-page compositing it into evidence. The resulting 1440x1563 capture contains the entire checkout and footer.
++
++### Exact local Playwright invocation used
++
++The following command is reproducible on this workstation while the shown npm-cache runner remains present; the cache hash and Node installation path are machine-specific.
++
++```powershell
++$env:QA_BASE_URL='http://localhost:4173'
++$env:NODE_PATH='C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules'
++& 'D:\Program Files\nodejs\node.exe' 'C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules\@playwright\test\cli.js' test qa/production-storefront.spec.js --workers=1
++```
++
++Portable bootstrap for another workstation (downloads the runner into local `node_modules` without changing the lockfile):
++
++```powershell
++npm install --no-save --package-lock=false @playwright/test
++npx playwright install chromium
++$env:QA_BASE_URL='http://localhost:4173'
++npx playwright test qa/production-storefront.spec.js --workers=1
++```
++
++### RED/GREEN evidence
++
++- RED: after removing the Task 6-only Contact attribute, the prior `.merchant-details [data-merchant-address]` selector found zero elements. This proved the QA test still depended on a production hook before it was retargeted to the existing company-details paragraph.
++- RED: a later desktop run reached the generic image-health check before one visible lazy image had positive natural dimensions, demonstrating the immediate assertion race.
++- GREEN: after the semantic hook and bounded image readiness poll, the focused desktop journey passed and produced the accepted complete captures. The exact one-worker invocation passed 3/3 (desktop, mobile, and reduced-motion scenarios).
++
++### Follow-up final gate
++
++- `npm test`: 14 files, 131/131 tests passed.
++- `npm run typecheck`: exit 0.
++- `npm run build`: exit 0; 126/126 static pages generated and exported.
++- `git diff --check`: exit 0.
++- Original-resolution visual inspection accepted every changed capture. A multi-image preview briefly rendered black regions in the synthetic variant display, but an isolated original-resolution decode plus direct PNG pixel sampling confirmed the stored file was intact.
++- A first 3/3 attempt encountered a transient Windows PNG overwrite error on the Privacy screenshot; the unchanged exact command then passed all three scenarios. The earlier immediate image assertion race is fixed by bounded readiness polling, not by accepting a retry-only pass.
++
++## Production-hook scope correction
++
++- Restored `src/app/contact/page.tsx` to its pre-Task-6 markup; the cumulative Task 6 diff now contains no production-file modification and no QA-only DOM attribute.
++- Contact address verification uses the existing `.merchant-details > p:first-of-type` structure. Its normalized nonblank lines must equal exactly `[LEANGEL VONIX INC, 909 Nocturne Dr, Salt Lake City, UT 84116, United States]`; route-wide normalized lines must contain each merchant fact exactly once, and the telephone link remains exact and singular.
++- RED command: the focused desktop Playwright invocation with the prior selector failed as expected because `.merchant-details [data-merchant-address]` resolved to zero elements.
++- GREEN command: the same focused desktop invocation with `--workers=1 --grep 'desktop storefront'` passed 1/1 in 26.5 seconds after retargeting the assertion.
++- `npm run build` generated 126/126 pages before RED/GREEN so the static export reflected removal of the hook. The already-green full unit/typecheck/build gates were not repeated after the test/docs-only retargeting.
++- No screenshot evidence is included in this correction; the dynamically regenerated confirmation capture was restored. Self-review found the intentional scope limited to the Contact markup restoration, browser assertion, and QA documentation. `git diff --check` passed before commit.
+diff --git a/design-qa.md b/design-qa.md
+index 964501c..4f4ce73 100644
+--- a/design-qa.md
++++ b/design-qa.md
+@@ -1,11 +1,11 @@
+-# Design QA — Quiet Nature Studio
++# Design QA — LEANGEL VONIX
+ 
+ - Source visual truth: `C:\Users\app\.codex\generated_images\019f4f7a-f2ca-7470-a6fc-d89a5f6a13b5\exec-996f8e4f-f593-4d79-b6be-22318a178952.png`
+ - Desktop implementation: `D:\codex-project\web8\output\playwright\.playwright-cli\page-2026-07-11T11-30-20-620Z.png`
+ - Mobile implementation: `D:\codex-project\web8\output\playwright\.playwright-cli\page-2026-07-11T11-26-17-834Z.png`
+ - Same-canvas comparison: `D:\codex-project\web8\output\playwright\design-comparison.jpg`
+ - Desktop viewport/state: 1440 × 1000, home page, empty cart
+ - Mobile viewport/state: 390 × 844, home page, navigation closed
+ 
+ ## Full-view comparison evidence
+ 
+@@ -144,10 +144,67 @@ Checkout confirmation and persisted state remain browser-local by approved desig
+ - Active-currency collection results now include only structurally valid available variants. Recaptured desktop and mobile collection evidence shows 82 USD products and consistent USD card prices/actions; unavailable or invalid matching variants do not contribute to results or facets.
+ - Fresh static-export QA passed 3/3 tests with the existing console, page-error, overflow, image, reduced-motion, and keyboard invariants intact.
+ 
+ ### Unavailable browsing preservation — 2026-07-13
+ 
+ - Ordinary USD category/search browsing again shows 97 structurally valid products. `Victoria Sponge` remains visible with `Unavailable` and no Quick add control.
+ - Price facets and price sorting use purchasable variants only; unavailable products do not enter price bands and appear after priced products when sorting.
+ - Fresh static-export QA passed 3/3 tests; the recaptured collection evidence was inspected and remains unclipped and currency-consistent.
+ 
+ Production storefront frontend result: passed local frontend browser QA.
++
++## LEANGEL VONIX brand, variants, and customer policies — 2026-07-13
++
++- Production target: a fresh `npm run build` static export served from `out` with `npx --yes serve out -l 4173` at `http://localhost:4173`. The production export generated 126/126 pages before capture.
++- Brand and language boundary: header, footer, home, shop, product, Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility rendered `LEANGEL VONIX` with no visible `Quiet Nature`, Han characters, replacement characters, or known mojibake tokens. No blank support-email or support-hours labels were rendered.
++- Central merchant facts: all reviewed customer-care/legal surfaces matched `src/config/merchant.ts`: `LEANGEL VONIX INC`, `909 Nocturne Dr, Salt Lake City, UT 84116, United States`, and `654-654-9889`. The current configuration intentionally provides no support email or published support hours.
++- Footer routes: every visible footer link was checked for its intended `href`, an HTTP response below 400, and absence of 404/directory output: `/shop`, all five `/shop/[category]` pages, `/faq`, `/contact`, `/accessibility`, `/about`, and all four policy routes.
++- Policy sources: the reviewed route content comes from `src/content/policies.ts`, centralized merchant facts come from `src/config/merchant.ts`, and checkout/shipping behavior is implemented in `src/lib/checkout.ts` and `src/components/checkout-form.tsx`. Accepted policy routes are `/policies/shipping`, `/policies/refund`, `/policies/privacy`, and `/policies/terms`.
++- Variant evidence limit: the imported public catalog contains no meaningful verified option groups, so production catalog data was not altered to manufacture controls. `src/components/product-presentation.test.tsx` covers synthetic verified selection, price/SKU changes, unavailable combinations, and cart state. `qa/screenshots/production-variant-component-1440x1000.png` is a test-only render of the real `ProductDetail` component with synthetic verified Size/Color variants; the selected `Large / Sage` state shows `$48.00` and `LARGE-SAGE-SKU`, while `Small / Clay` is disabled. The temporary evidence route was removed before the final build.
++
++### Accepted screenshot evidence
++
++- Home and catalog: `qa/screenshots/production-home-1440x1000.png`, `qa/screenshots/production-shop-1440x1000.png`, and `qa/screenshots/production-shop-390x844.png`.
++- Product and verified-variant limit: `qa/screenshots/production-product-1440x1000.png` and `qa/screenshots/production-variant-component-1440x1000.png`.
++- Footer bounds: `qa/screenshots/production-footer-1440x1000.png` and `qa/screenshots/production-footer-390x844.png`.
++- Customer care and policies: `qa/screenshots/production-contact-1440x1000.png`, `qa/screenshots/production-shipping-1440x1000.png`, `qa/screenshots/production-returns-1440x1000.png`, `qa/screenshots/production-privacy-1440x1000.png`, `qa/screenshots/production-terms-1440x1000.png`, and `qa/screenshots/production-accessibility-1440x1000.png`.
++- Existing journey states were also recaptured and accepted: desktop/mobile cart, checkout, and confirmation screenshots under `qa/screenshots/production-*.png`.
++- Every changed capture was opened at its original 1440 × 1000 or 390 × 844 resolution. One desktop catalog capture with an unpainted lazy image was rejected; a first-row image settling assertion was added and the accepted capture was recaptured with all four images painted.
++
++### Interaction, accessibility, and runtime result
++
++- Playwright production QA passed all three scenarios. Desktop covered cart, validation focus, checkout, confirmation refresh, repeat checkout, URL/filter history restoration, unavailable products, and all footer/customer-care/legal routes. Mobile covered filter/cart focus traps, Escape dismissal, focus restoration, wheel-scroll locking, sticky actions, and footer bounds. Reduced-motion transition durations resolved to zero.
++- The desktop and mobile documents had zero horizontal overflow; footer bounding boxes stayed within their viewports. All viewport-visible images had positive natural dimensions after settling. Collected console errors and page errors were both zero.
++- Browser-local checkout remains intentionally non-transactional: no payment, external order, email, inventory, shipping, or fulfillment side effect was claimed or tested.
++- Internal gate: legal counsel and operational owners must still review and approve merchant facts, service area, shipping estimate language, return rules, privacy disclosures, terms, accessibility statement, and support operations before launch.
++
++LEANGEL VONIX brand/variants/policies result: passed local browser and evidence review, subject to legal and operational approval.
++
++### Full-page evidence and assertion hardening follow-up - 2026-07-13
++
++- Customer-care/legal and product evidence was recaptured with complete document framing. The legacy `1440x1000` filenames are retained for continuity, but the accepted pixel sizes are Contact 1440x1293, Shipping 1440x1982, Returns 1440x2002, Privacy 1440x2235, Terms 1440x1945, Accessibility 1440x1608, Product 1440x1847, verified variant 1440x1847, and Checkout 1440x1563.
++- Every reviewed Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility main-content surface now receives a line-aware rejection of label-only `Email:` and `Support hours:` fields; the same rejection also runs against the full body and footer.
++- Merchant facts are asserted once each through route-specific semantic fields, with exact legal name, address, phone text, and normalized telephone `href`. Duplicate or conflicting values in those reviewed fields fail the browser test. Contact derives the address from the existing first company-details paragraph, whose normalized lines must be exactly the legal name followed by the address; no production-only QA hook remains.
++- Shop capture waits for at least four product images and requires exactly the first four to be complete with positive natural width and height. The generic visible-image health gate now polls for at most five seconds and reports the failing route, image URL, alt text, completion state, and natural dimensions instead of racing a valid lazy load.
++- Chromium's full-page compositor can paint the negatively positioned, unfocused skip link. Checkout first proves the link is unfocused at `top: -50px`, then applies a screenshot-only visibility rule to that unfocused link so the accepted full-document capture represents its actual hidden state.
++- Exact local PowerShell browser command used (the npm-cache hash and Node installation path are machine-specific):
++
++```powershell
++$env:QA_BASE_URL='http://localhost:4173'
++$env:NODE_PATH='C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules'
++& 'D:\Program Files\nodejs\node.exe' 'C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules\@playwright\test\cli.js' test qa/production-storefront.spec.js --workers=1
++```
++
++  Portable bootstrap: `npm install --no-save --package-lock=false @playwright/test`, `npx playwright install chromium`, set `QA_BASE_URL`, then run `npx playwright test qa/production-storefront.spec.js --workers=1`.
++
++## 2026-07-13 Final whole-range review fixes
++
++- Public and persisted identity now uses LEANGEL VONIX-derived `LVX-XXXXXXXX` confirmation identifiers, `leangel-vonix-cart`, and `leangel-vonix-checkout-confirmation`. The old cart and confirmation keys are removed safely and cannot restore stale state.
++- Canonical cart lines now retain the catalog SKU. Hydration and checkout reconciliation replace caller-controlled or persisted SKU values with the current canonical variant SKU; stale, unavailable, removed, malformed, or wrong-currency variants still fail closed.
++- Footer evidence shows exactly four labeled groups: Shop, Customer Care, Legal, and Company. Desktop and 390px captures show the complete designed membership, legal identity, mailing address, phone, and United States scope without a fifth group, email, or hours.
++- Contact now lists the complete phone topics and asks callers to have relevant order or product details available. Checkout offers all 50 states and the District of Columbia; the browser journey completed with Washington.
++- Shipping, Returns, Privacy, Terms, and Accessibility captures were refreshed for the expanded requirement matrices. Legal and operational review remains required before relying on public policy copy.
++- The English visitor boundary rejects Han characters, U+FFFD, and common UTF-8 mojibake patterns in visible text, accessibility names, image alternatives, titles, placeholders, and exported metadata. Browser QA rejects legacy identity, non-English text, blank support fields, overflow, console errors, and page errors.
++- Original-resolution evidence inspected: `production-footer-1440x1000.png`, `production-footer-390x844.png`, `production-contact-1440x1000.png`, `production-shipping-1440x1000.png`, `production-returns-1440x1000.png`, `production-privacy-1440x1000.png`, `production-terms-1440x1000.png`, `production-accessibility-1440x1000.png`, `production-cart-1440x1000.png`, `production-checkout-1440x1000.png`, `production-confirmation-1440x1000.png`, and `production-product-1440x1000.png`. No loading, clipping, old-brand, mixed-language, blank-field, or horizontal-overflow state was accepted.
++- Fresh static export generated 126/126 pages. The production Playwright journey passed 3/3 against `http://localhost:4173` with the machine-local cached Playwright runner and one worker.
++
++- TDD browser evidence: the route-specific merchant selector first failed RED on Contact because no address field hook existed; the stricter image-health run later reproduced RED on a late visible image. The semantic hook and bounded readiness polling produced GREEN focused desktop runs before the final complete 3/3 run.
+diff --git a/package.json b/package.json
+index 3cb426f..a335144 100644
+--- a/package.json
++++ b/package.json
+@@ -1,12 +1,12 @@
+ {
+-  "name": "quiet-nature-studio",
++  "name": "leangel-vonix-storefront",
+   "version": "0.1.0",
+   "private": true,
+   "scripts": {
+     "dev": "next dev",
+     "build": "next build",
+     "start": "next start",
+     "lint": "next lint",
+     "test": "vitest run",
+     "test:watch": "vitest",
+     "typecheck": "tsc --noEmit"
+diff --git a/qa/production-storefront.spec.js b/qa/production-storefront.spec.js
+index effd966..aa10e7c 100644
+--- a/qa/production-storefront.spec.js
++++ b/qa/production-storefront.spec.js
+@@ -1,34 +1,132 @@
+ const { test, expect } = require("@playwright/test");
+ 
+ const baseURL = process.env.QA_BASE_URL || "http://localhost:3001";
+ const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved|before launch|backend|taxes calculated/i;
++const legacyIdentity = /Quiet Nature|QNS/i;
++const nonEnglish = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]|(?:\u00E2\u20AC|\u00C3.|\u00EF\u00BF\u00BD|\uFFFD)/;
++const merchant = {
++  legalName: "LEANGEL VONIX INC",
++  address: "909 Nocturne Dr, Salt Lake City, UT 84116, United States",
++  phone: "654-654-9889",
++  phoneHref: "tel:+16546549889",
++};
++const footerRoutes = [
++  ["All Products", "/shop"], ["Crochet", "/shop/crochet"], ["Embroidery", "/shop/embroidery"],
++  ["Painting", "/shop/painting"], ["Clay Craft", "/shop/clay"], ["Bookbinding", "/shop/bookbinding"],
++  ["Contact", "/contact"], ["Frequently Asked Questions", "/faq"], ["Shipping Policy", "/policies/shipping"], ["Returns and Refunds", "/policies/refund"],
++  ["Accessibility Statement", "/accessibility"], ["Privacy Policy", "/policies/privacy"], ["Terms of Use", "/policies/terms"],
++  ["About LEANGEL VONIX", "/about"],
++];
++const reviewRoutes = [
++  { route: "/contact", heading: "How can we help?", screenshot: "production-contact-1440x1000.png", factSelectors: [".merchant-details strong", { selector: ".merchant-details > p:first-of-type", expectedLines: [merchant.legalName, merchant.address] }, 'a[href^="tel:"]'] },
++  { route: "/faq", heading: "Frequently asked questions", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/shipping", heading: "Shipping Policy", screenshot: "production-shipping-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/refund", heading: "Returns and Refunds", screenshot: "production-returns-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/privacy", heading: "Privacy Policy", screenshot: "production-privacy-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/terms", heading: "Terms of Use", screenshot: "production-terms-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/accessibility", heading: "Accessibility statement", screenshot: "production-accessibility-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/about", heading: "Make room for making.", factSelectors: [".about-company > h2", ".about-company > p:nth-of-type(2)", '.about-company > a[href^="tel:"]'] },
++];
+ test.setTimeout(120_000);
+ 
+ function runtimeErrors(page) {
+   const errors = [];
+   page.on("console", (message) => { if (message.type() === "error") errors.push(`console: ${message.text()}`); });
+   page.on("pageerror", (error) => errors.push(`page: ${error.message}`));
+   return errors;
+ }
+ 
++async function assertNoBlankSupportFields(locator) {
++  const lines = (await locator.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
++  expect(lines.some((line) => /^(?:(?:support )?email|support hours):?$/i.test(line))).toBe(false);
++}
++
++async function assertExactMerchantFacts(page, routeContent, selectors) {
++  const expected = [merchant.legalName, merchant.address, merchant.phone];
++  for (let index = 0; index < selectors.length; index += 1) {
++    const fieldSpec = typeof selectors[index] === "string" ? { selector: selectors[index] } : selectors[index];
++    const field = routeContent.locator(fieldSpec.selector);
++    await expect(field).toHaveCount(1);
++    if (fieldSpec.expectedLines) {
++      const lines = (await field.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
++      expect(lines).toEqual(fieldSpec.expectedLines);
++    } else {
++      await expect(field).toHaveText(expected[index]);
++    }
++  }
++  const phoneLinks = routeContent.locator('a[href^="tel:"]');
++  await expect(phoneLinks).toHaveCount(1);
++  await expect(phoneLinks).toHaveAttribute("href", merchant.phoneHref);
++  const routeLines = (await routeContent.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
++  for (const fact of expected) expect(routeLines.filter((line) => line === fact)).toHaveLength(1);
++  await assertNoBlankSupportFields(routeContent);
++  await assertNoBlankSupportFields(page.locator("body"));
++}
++
+ async function assertPageHealth(page) {
+   await expect(page.locator("body")).not.toContainText(forbidden);
++  await expect(page.locator("body")).not.toContainText(legacyIdentity);
++  const visibleText = await page.locator("body").innerText();
++  expect(visibleText).not.toMatch(nonEnglish);
++  const visitorBoundaryValues = await page.evaluate(() => [
++    document.title,
++    ...Array.from(document.querySelectorAll('meta[name="description"], [aria-label], [alt], [title], [placeholder]')).flatMap((node) =>
++      ["content", "aria-label", "alt", "title", "placeholder"].flatMap((attribute) => {
++        const value = node.getAttribute(attribute);
++        return value === null ? [] : [value];
++      })),
++  ]);
++  for (const value of visitorBoundaryValues) {
++    expect(value).not.toMatch(nonEnglish);
++    expect(value).not.toMatch(legacyIdentity);
++  }
+   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+   expect(overflow).toBeLessThanOrEqual(0);
+-  const images = await page.locator("img:visible").evaluateAll((nodes) => nodes
+-    .filter((image) => {
+-      const bounds = image.getBoundingClientRect();
+-      return bounds.bottom > 0 && bounds.top < window.innerHeight;
+-    })
+-    .map((image) => ({ complete: image.complete, width: image.naturalWidth, height: image.naturalHeight })));
+-  expect(images.every((image) => image.complete && image.width > 0 && image.height > 0)).toBe(true);
++  let visibleImages = [];
++  try {
++    await expect.poll(async () => {
++      visibleImages = await page.locator("img:visible").evaluateAll((nodes) => nodes
++        .filter((image) => {
++          const bounds = image.getBoundingClientRect();
++          return bounds.bottom > 0 && bounds.top < window.innerHeight;
++        })
++        .map((image) => ({
++          src: image.currentSrc || image.src,
++          alt: image.alt,
++          complete: image.complete,
++          width: image.naturalWidth,
++          height: image.naturalHeight,
++        })));
++      return visibleImages.every((image) => image.complete && image.width > 0 && image.height > 0);
++    }, { message: `visible images should load on ${page.url()}`, timeout: 5_000 }).toBe(true);
++  } catch (error) {
++    const failedImages = visibleImages.filter((image) => !image.complete || image.width <= 0 || image.height <= 0);
++    throw new Error(`Visible images failed to load on ${page.url()}: ${JSON.stringify(failedImages)}\n${error.message}`);
++  }
++}
++
++async function assertBrandAndFooter(page) {
++  const footer = page.locator("footer");
++  await expect(page.locator("header")).toContainText("LEANGEL VONIX");
++  await expect(footer).toContainText("LEANGEL VONIX");
++  await expect(page.locator("header")).not.toContainText(legacyIdentity);
++  await expect(footer).not.toContainText(legacyIdentity);
++  await assertNoBlankSupportFields(footer);
++}
++
++async function expectHorizontalBounds(page, locator) {
++  const bounds = await locator.boundingBox();
++  const viewport = page.viewportSize();
++  expect(bounds).not.toBeNull();
++  expect(bounds.x).toBeGreaterThanOrEqual(0);
++  expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+ }
+ 
+ async function expectWithinViewport(page, locator) {
+   const bounds = await locator.boundingBox();
+   const viewport = page.viewportSize();
+   expect(bounds).not.toBeNull();
+   expect(bounds.x).toBeGreaterThanOrEqual(0);
+   expect(bounds.y).toBeGreaterThanOrEqual(0);
+   expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+   expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+@@ -54,75 +152,120 @@ async function expectWheelScrollLocked(page) {
+   expect(await page.evaluate(() => window.scrollY)).toBe(before);
+ }
+ 
+ test("desktop storefront journey and production evidence", async ({ page }) => {
+   const errors = runtimeErrors(page);
+   await page.setViewportSize({ width: 1440, height: 1000 });
+   await page.emulateMedia({ reducedMotion: "reduce" });
+ 
+   await page.goto(baseURL, { waitUntil: "networkidle" });
+   await expect(page.getByText("FEATURED PROJECTS")).toBeVisible();
++  await assertBrandAndFooter(page);
+   await assertPageHealth(page);
+   await page.screenshot({ path: "qa/screenshots/production-home-1440x1000.png" });
+ 
++  const footer = page.locator("footer");
++  await footer.scrollIntoViewIfNeeded();
++  await expect(footer.locator("nav.footer-group > h3")).toHaveText(["Shop", "Customer Care", "Legal", "Company"]);
++  await expect(footer.getByRole("navigation", { name: "Shop" }).getByRole("link")).toHaveText(["All Products", "Crochet", "Embroidery", "Painting", "Clay Craft", "Bookbinding"]);
++  await expect(footer.getByRole("navigation", { name: "Customer Care" }).getByRole("link")).toHaveText(["Contact", "Frequently Asked Questions", "Shipping Policy", "Returns and Refunds", "Accessibility Statement"]);
++  await expect(footer.getByRole("navigation", { name: "Legal" }).getByRole("link")).toHaveText(["Privacy Policy", "Terms of Use"]);
++  await expectHorizontalBounds(page, footer);
++  await page.screenshot({ path: "qa/screenshots/production-footer-1440x1000.png" });
++
++  for (const [label, href] of footerRoutes) {
++    await page.goto(baseURL, { waitUntil: "domcontentloaded" });
++    const link = page.locator("footer").getByRole("link", { name: label, exact: true });
++    await expect(link).toHaveAttribute("href", href);
++    const response = await page.goto(`${baseURL}${href}`, { waitUntil: "networkidle" });
++    expect(response?.status()).toBeLessThan(400);
++    await expect(page.locator("body")).not.toContainText(/404|directory listing|index of \/|this page could not be found/i);
++    await assertPageHealth(page);
++  }
++
++  for (const { route, heading, screenshot, factSelectors } of reviewRoutes) {
++    const response = await page.goto(`${baseURL}${route}`, { waitUntil: "networkidle" });
++    expect(response?.status()).toBeLessThan(400);
++    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
++    const routeContent = page.locator("#main > :first-child");
++    await assertExactMerchantFacts(page, routeContent, factSelectors);
++    await assertBrandAndFooter(page);
++    await assertPageHealth(page);
++    if (screenshot) await page.screenshot({ path: `qa/screenshots/${screenshot}`, fullPage: true });
++  }
++
+   await page.goto(`${baseURL}/shop?category=bookbinding`, { waitUntil: "networkidle" });
+   await expect(page.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
+   const restoredURL = page.url();
+   await page.goto(`${baseURL}/about`, { waitUntil: "networkidle" });
+   await page.goBack({ waitUntil: "networkidle" });
+   await expect(page).toHaveURL(restoredURL);
+   await expect(page.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
+   await page.goForward({ waitUntil: "networkidle" });
+   await page.goBack({ waitUntil: "networkidle" });
+   await expect(page).toHaveURL(restoredURL);
+   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
+   await expect(page.locator(".product-card")).toHaveCount(24);
+   const unavailableCard = page.locator(".product-card").filter({ has: page.getByRole("heading", { name: "Victoria Sponge" }) });
+   await expect(unavailableCard).toHaveCount(1);
+   await expect(unavailableCard).toContainText("Unavailable");
+   await expect(unavailableCard.getByRole("button", { name: /quick add/i })).toHaveCount(0);
+   await assertPageHealth(page);
++  const productImages = page.locator(".product-card img");
++  await expect.poll(() => productImages.count()).toBeGreaterThanOrEqual(4);
++  await expect.poll(() => productImages.evaluateAll((images) => images.slice(0, 4)
++    .map((image) => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0)))
++    .toEqual([true, true, true, true]);
++  await page.waitForTimeout(250);
+   await page.screenshot({ path: "qa/screenshots/production-shop-1440x1000.png" });
+ 
+   const productHref = await page.locator(".product-card a").first().getAttribute("href");
+   await page.goto(`${baseURL}${productHref}`, { waitUntil: "networkidle" });
+   await assertPageHealth(page);
+-  await page.screenshot({ path: "qa/screenshots/production-product-1440x1000.png" });
++  await page.screenshot({ path: "qa/screenshots/production-product-1440x1000.png", fullPage: true });
+ 
+   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
+   await page.getByRole("button", { name: /quick add/i }).first().click();
+   const cart = page.getByRole("dialog", { name: "Shopping cart" });
+   await expect(cart).toBeVisible();
+   await expect(cart).not.toContainText(/USD.*AUD|AUD.*USD/);
+   await page.screenshot({ path: "qa/screenshots/production-cart-1440x1000.png" });
+   await cart.getByRole("link", { name: /continue to checkout/i }).click();
+   const placeOrder = page.getByRole("button", { name: /place order/i });
+   await expect(placeOrder).toBeVisible();
+   await assertPageHealth(page);
+   await placeOrder.scrollIntoViewIfNeeded();
+   await expectWithinViewport(page, placeOrder);
+-  await page.screenshot({ path: "qa/screenshots/production-checkout-1440x1000.png" });
++  await page.locator(".brand").focus();
++  await expect(page.locator(".skip-link")).not.toBeFocused();
++  await expect.poll(() => page.locator(".skip-link").evaluate((link) => getComputedStyle(link).top)).toBe("-50px");
++  await page.screenshot({
++    path: "qa/screenshots/production-checkout-1440x1000.png",
++    fullPage: true,
++    // Chromium can composite a negatively positioned fixed link into full-page captures.
++    style: ".skip-link:not(:focus) { visibility: hidden !important; }",
++  });
+ 
+   await placeOrder.click();
+   await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();
+   await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+   await page.getByRole("textbox", { name: "Email" }).fill("maker@example.com");
+-  await page.getByRole("textbox", { name: "First name" }).fill("Quiet");
++  await page.getByRole("textbox", { name: "First name" }).fill("Lea");
+   await page.getByRole("textbox", { name: "Last name" }).fill("Maker");
+   await page.getByRole("textbox", { name: "Address" }).fill("123 Forest Lane");
+   await page.getByRole("textbox", { name: "City" }).fill("Boulder");
+-  await page.getByRole("combobox", { name: "State" }).selectOption("CO");
++  await page.getByRole("combobox", { name: "State" }).selectOption("WA");
+   await page.getByRole("textbox", { name: "ZIP code" }).fill("80301");
+   await page.getByRole("button", { name: /place order/i }).click();
+   await expect(page.getByRole("heading", { name: "Order confirmed" })).toBeVisible();
+   await expect(page.locator("body")).not.toContainText(/paid|email sent|shipped|reserved|fulfilled/i);
+-  const confirmationText = await page.getByText(/^ORDER QNS-/).textContent();
++  const confirmationText = await page.getByText(/^ORDER LVX-/).textContent();
+   await page.reload({ waitUntil: "networkidle" });
+   await expect(page.getByRole("heading", { name: "Order confirmed" })).toBeVisible();
+   await expect(page.getByText(confirmationText)).toBeVisible();
+   await page.screenshot({ path: "qa/screenshots/production-confirmation-1440x1000.png" });
+   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
+   await page.getByRole("button", { name: /quick add/i }).first().click();
+   await page.getByRole("dialog", { name: "Shopping cart" }).getByRole("link", { name: /continue to checkout/i }).click();
+   await expect(page.getByRole("button", { name: /place order/i })).toBeVisible();
+   await expect(page.getByRole("heading", { name: "Order confirmed" })).toHaveCount(0);
+   expect(errors).toEqual([]);
+@@ -143,20 +286,26 @@ test("mobile filter and cart keyboard flow and production evidence", async ({ pa
+   await expectFocusTrapWrap(page, filterDialog);
+   await expectWheelScrollLocked(page);
+   await expectWithinViewport(page, filterDialog.locator(".catalog-filter-drawer-actions"));
+   await page.keyboard.press("Escape");
+   await expect(filterTrigger).toBeFocused();
+   expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
+   await page.evaluate(() => window.scrollTo(0, 0));
+   await assertPageHealth(page);
+   await page.screenshot({ path: "qa/screenshots/production-shop-390x844.png" });
+ 
++  const footer = page.locator("footer");
++  await footer.scrollIntoViewIfNeeded();
++  await expectHorizontalBounds(page, footer);
++  await assertBrandAndFooter(page);
++  await page.screenshot({ path: "qa/screenshots/production-footer-390x844.png" });
++
+   await page.evaluate(() => window.scrollTo(0, 600));
+   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+   await page.getByRole("button", { name: /quick add/i }).first().click();
+   const cart = page.getByRole("dialog", { name: "Shopping cart" });
+   await expect(cart).toBeVisible();
+   await expectWithinViewport(page, cart);
+   expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+   await expectFocusTrapWrap(page, cart);
+   await expectWheelScrollLocked(page);
+   await expectWithinViewport(page, cart.locator(".drawer-summary .button"));
+diff --git a/qa/screenshots/production-accessibility-1440x1000.png b/qa/screenshots/production-accessibility-1440x1000.png
+new file mode 100644
+index 0000000..0da0e3a
+Binary files /dev/null and b/qa/screenshots/production-accessibility-1440x1000.png differ
+diff --git a/qa/screenshots/production-cart-1440x1000.png b/qa/screenshots/production-cart-1440x1000.png
+index 923c392..fc100cc 100644
+Binary files a/qa/screenshots/production-cart-1440x1000.png and b/qa/screenshots/production-cart-1440x1000.png differ
+diff --git a/qa/screenshots/production-cart-390x844.png b/qa/screenshots/production-cart-390x844.png
+index df0bfbd..62e7193 100644
+Binary files a/qa/screenshots/production-cart-390x844.png and b/qa/screenshots/production-cart-390x844.png differ
+diff --git a/qa/screenshots/production-checkout-1440x1000.png b/qa/screenshots/production-checkout-1440x1000.png
+index 17bf310..21039d8 100644
+Binary files a/qa/screenshots/production-checkout-1440x1000.png and b/qa/screenshots/production-checkout-1440x1000.png differ
+diff --git a/qa/screenshots/production-confirmation-1440x1000.png b/qa/screenshots/production-confirmation-1440x1000.png
+index 4552cf7..5cdb104 100644
+Binary files a/qa/screenshots/production-confirmation-1440x1000.png and b/qa/screenshots/production-confirmation-1440x1000.png differ
+diff --git a/qa/screenshots/production-contact-1440x1000.png b/qa/screenshots/production-contact-1440x1000.png
+new file mode 100644
+index 0000000..b047a3f
+Binary files /dev/null and b/qa/screenshots/production-contact-1440x1000.png differ
+diff --git a/qa/screenshots/production-footer-1440x1000.png b/qa/screenshots/production-footer-1440x1000.png
+new file mode 100644
+index 0000000..73c91f3
+Binary files /dev/null and b/qa/screenshots/production-footer-1440x1000.png differ
+diff --git a/qa/screenshots/production-footer-390x844.png b/qa/screenshots/production-footer-390x844.png
+new file mode 100644
+index 0000000..fa5d2db
+Binary files /dev/null and b/qa/screenshots/production-footer-390x844.png differ
+diff --git a/qa/screenshots/production-home-1440x1000.png b/qa/screenshots/production-home-1440x1000.png
+index 18fe766..94eeff4 100644
+Binary files a/qa/screenshots/production-home-1440x1000.png and b/qa/screenshots/production-home-1440x1000.png differ
+diff --git a/qa/screenshots/production-privacy-1440x1000.png b/qa/screenshots/production-privacy-1440x1000.png
+new file mode 100644
+index 0000000..d18f482
+Binary files /dev/null and b/qa/screenshots/production-privacy-1440x1000.png differ
+diff --git a/qa/screenshots/production-product-1440x1000.png b/qa/screenshots/production-product-1440x1000.png
+index 0a041eb..2e27d7f 100644
+Binary files a/qa/screenshots/production-product-1440x1000.png and b/qa/screenshots/production-product-1440x1000.png differ
+diff --git a/qa/screenshots/production-returns-1440x1000.png b/qa/screenshots/production-returns-1440x1000.png
+new file mode 100644
+index 0000000..498cc54
+Binary files /dev/null and b/qa/screenshots/production-returns-1440x1000.png differ
+diff --git a/qa/screenshots/production-shipping-1440x1000.png b/qa/screenshots/production-shipping-1440x1000.png
+new file mode 100644
+index 0000000..420bfd8
+Binary files /dev/null and b/qa/screenshots/production-shipping-1440x1000.png differ
+diff --git a/qa/screenshots/production-shop-1440x1000.png b/qa/screenshots/production-shop-1440x1000.png
+index 6be918b..1f352ce 100644
+Binary files a/qa/screenshots/production-shop-1440x1000.png and b/qa/screenshots/production-shop-1440x1000.png differ
+diff --git a/qa/screenshots/production-shop-390x844.png b/qa/screenshots/production-shop-390x844.png
+index 1864e6f..8f217aa 100644
+Binary files a/qa/screenshots/production-shop-390x844.png and b/qa/screenshots/production-shop-390x844.png differ
+diff --git a/qa/screenshots/production-terms-1440x1000.png b/qa/screenshots/production-terms-1440x1000.png
+new file mode 100644
+index 0000000..8d1c829
+Binary files /dev/null and b/qa/screenshots/production-terms-1440x1000.png differ
+diff --git a/qa/screenshots/production-variant-component-1440x1000.png b/qa/screenshots/production-variant-component-1440x1000.png
+new file mode 100644
+index 0000000..24820b5
+Binary files /dev/null and b/qa/screenshots/production-variant-component-1440x1000.png differ
+diff --git a/src/app/about/page.tsx b/src/app/about/page.tsx
+index 93eb4f9..2d8168f 100644
+--- a/src/app/about/page.tsx
++++ b/src/app/about/page.tsx
+@@ -1,2 +1,21 @@
+ import Image from "next/image";
+-export default function AboutPage(){return <div className="story-page"><section><p className="eyebrow">OUR STORY</p><h1>Less scrolling.<br/>More making.</h1><p>Quiet Nature Studio is a concept for adults who want to rediscover the satisfaction of making something by hand. Each kit is designed to make the first step feel clear, inviting, and genuinely restorative.</p></section><Image src="/images/hero-studio.png" alt="Adult maker working in a calm home studio" width={1000} height={800}/></div>}
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++export default function AboutPage() {
++  return <main className="about-page">
++    <section className="about-intro">
++      <p className="eyebrow">About {merchant.brandName}</p>
++      <h1>Make room for making.</h1>
++      <p>{merchant.brandName} brings crochet, embroidery, painting, clay craft, and bookbinding projects together in one catalog for adults.</p>
++      <p>Explore by category, skill level, or price to find a project that fits what you want to make next.</p>
++    </section>
++    <div className="about-image"><Image src="/images/hero-studio.png" alt="Adult maker working in a calm home studio" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
++    <section className="about-company" aria-labelledby="about-company-heading">
++      <p className="eyebrow">Company information</p>
++      <h2 id="about-company-heading">{merchant.legalName}</h2>
++      <p>{formatMerchantAddress()}</p>
++      <p>Serving customers in {merchant.serviceCountries.join(" and ")}.</p>
++      <a className="company-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
++    </section>
++  </main>;
++}
+diff --git a/src/app/accessibility/page.tsx b/src/app/accessibility/page.tsx
+index dfbb19c..d211815 100644
+--- a/src/app/accessibility/page.tsx
++++ b/src/app/accessibility/page.tsx
+@@ -1 +1,12 @@
+-export default function Accessibility(){return <article className="policy-page"><p className="eyebrow">ACCESSIBILITY</p><h1>Accessibility statement</h1><p className="policy-intro">We want everyone to enjoy a clear and comfortable shopping experience.</p><section><h2>Using this site</h2><p>You can navigate pages with a keyboard, use visible focus indicators, enlarge text, reduce motion through your device preferences, and hear labeled form feedback with assistive technology.</p></section><section><h2>Accessibility feedback</h2><p>If something on this site is difficult to use, visit our contact page and tell us which page or feature caused trouble.</p></section></article>}
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++export default function Accessibility() {
++  return <article className="policy-page">
++    <p className="eyebrow">ACCESSIBILITY</p>
++    <h1>Accessibility statement</h1>
++    <p className="policy-intro">We want everyone to have a clear and comfortable experience while browsing our site.</p>
++    <section><h2>Using this site</h2><p>The site is designed to support keyboard navigation, visible focus, browser zoom and responsive reflow, reduced-motion preferences, descriptive headings, labeled controls, and clear error feedback. Product and editorial images use alternative text practices appropriate to their purpose. Accessibility needs and technologies vary, and this statement does not claim certification to a particular standard.</p></section>
++    <section><h2>Accessibility feedback</h2><p>If a page or feature is difficult to use, use the phone number or mailing address below. Please identify the page or feature, your device and browser, and the problem encountered so we can review it.</p></section>
++    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a></address>
++  </article>;
++}
+diff --git a/src/app/account/page.tsx b/src/app/account/page.tsx
+index 050bf3d..4151d3c 100644
+--- a/src/app/account/page.tsx
++++ b/src/app/account/page.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export default function AccountPage() {
+   return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>Keep making</h1>
+     <p>Explore the collection and save your next project in your cart.</p>
+     <Link href="/shop" className="button">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/app/contact/page.tsx b/src/app/contact/page.tsx
+index 4bf4f9a..02e2d24 100644
+--- a/src/app/contact/page.tsx
++++ b/src/app/contact/page.tsx
+@@ -1,10 +1,28 @@
+-import Link from "next/link";
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++const phoneTopics = [
++  "Product questions",
++  "Order questions",
++  "Return requests",
++  "Damaged, defective, or incorrect items",
++  "Privacy requests",
++  "Accessibility feedback",
++];
+ 
+ export default function ContactPage() {
+-  return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
+-    <h1>Keep exploring</h1>
+-    <p>Browse the collection and find a creative project for your next quiet moment.</p>
+-    <Link href="/shop" className="button">Explore kits</Link>
+-  </div>;
++  return <main className="standard-page narrow company-page">
++    <p className="eyebrow">Contact {merchant.brandName}</p>
++    <h1>How can we help?</h1>
++    <p>Call us for customer care. Please have relevant order or product details available when calling.</p>
++    <a className="company-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
++    <section className="contact-topics" aria-labelledby="contact-topics-heading">
++      <h2 id="contact-topics-heading">Topics for your call</h2>
++      <ul>{phoneTopics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
++    </section>
++    <section className="merchant-details" aria-labelledby="contact-company-heading">
++      <h2 id="contact-company-heading">Company details</h2>
++      <p><strong>{merchant.legalName}</strong><br />{formatMerchantAddress()}</p>
++      <p>Serving customers in {merchant.serviceCountries.join(" and ")}.</p>
++    </section>
++  </main>;
+ }
+diff --git a/src/app/faq/page.tsx b/src/app/faq/page.tsx
+index c71908d..6d8ed50 100644
+--- a/src/app/faq/page.tsx
++++ b/src/app/faq/page.tsx
+@@ -1,10 +1,11 @@
+-const faqs = [
+-  ["Who are these projects for?", "Quiet Nature Studio is a collection of creative projects for adults."],
+-  ["How can I explore the collection?", "Browse all projects or use the category, skill level, price, currency, and search filters on the shop page."],
+-  ["Can I keep track of a project?", "Add a project to your cart to keep it available while you continue browsing on this device."],
+-  ["Where can I find project details?", "Each project page presents the currently available description, images, and catalog details."],
+-] as const;
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++import { faqContent } from "@/content/policies";
+ 
+ export default function FAQPage() {
+-  return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([question, answer]) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
++  return <div className="standard-page narrow">
++    <p className="eyebrow">HELP</p>
++    <h1>Frequently asked questions</h1>
++    {faqContent.map(({ question, answer }) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}
++    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a></address>
++  </div>;
+ }
+diff --git a/src/app/forgot-password/page.tsx b/src/app/forgot-password/page.tsx
+index e2b08be..fc94d71 100644
+--- a/src/app/forgot-password/page.tsx
++++ b/src/app/forgot-password/page.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export default function ForgotPasswordPage() {
+   return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>Find your next project</h1>
+     <p>Browse creative projects and keep your selections in your cart.</p>
+     <Link href="/shop" className="button">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 7d5d01e..6b73527 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -18,16 +18,29 @@
+ @media(max-width:1000px){.hero:after{background:rgba(243,238,228,.15)}}
+ @media(max-width:640px){.hero:after{background:rgba(243,238,228,.28)}.hero-content{padding:28px;margin:0 18px;background:rgba(243,238,228,.94)}}
+ .auth-help{font-size:11px;text-decoration:underline;width:max-content}.account-dashboard{width:min(900px,100%);background:var(--cream);padding:55px}.account-welcome{display:flex;gap:25px;align-items:center}.account-welcome>svg{width:72px;height:72px;color:var(--forest)}.account-welcome h1{font-family:var(--font-display);font-size:54px;font-weight:400;margin:0}.account-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}.account-panels section{border:1px solid #d7cfc2;padding:30px}.account-panels section>svg{width:34px;height:34px;color:var(--forest)}.account-panels h2{font-size:30px;margin:16px 0}.account-panels p{line-height:1.7}.demo-order{display:flex;justify-content:space-between;background:var(--parchment);padding:14px;margin:20px 0;font-size:11px}.demo-order strong{color:var(--apricot)}
+ @media(max-width:640px){.account-dashboard{padding:35px 22px}.account-welcome{align-items:flex-start}.account-welcome h1{font-size:42px}.account-panels{grid-template-columns:1fr}.demo-order{flex-direction:column;gap:6px}}
+ 
+ /* Catalog filters */
+ .catalog-filter-trigger,.catalog-filter-mobile-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--forest);background:transparent;color:var(--forest);font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-trigger svg,.catalog-filter-mobile-trigger svg{width:17px;height:17px}.catalog-filter-mobile-trigger{display:none}.catalog-filter-panel{margin:-1px 0 24px;padding:26px;background:var(--parchment);border:1px solid #d6cfc3}.catalog-filter-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}.catalog-filter-groups fieldset{min-width:0;margin:0;padding:0;border:0}.catalog-filter-groups legend{margin-bottom:14px;color:var(--forest);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.catalog-filter-groups label{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:11px;line-height:1.45;cursor:pointer}.catalog-filter-groups input{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:var(--forest)}.catalog-filter-chips{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}.catalog-filter-chip,.catalog-filter-clear{min-height:36px;padding:7px 11px;border:1px solid rgba(36,72,58,.45);background:transparent;color:var(--forest);font-size:10px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-clear{border-color:transparent;text-decoration:underline;text-underline-offset:4px}.catalog-filter-mobile-shell{position:fixed;inset:0;z-index:150}.catalog-filter-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,27,22,.55);cursor:pointer}.catalog-filter-drawer{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(360px,92vw);height:100dvh;background:var(--cream);border-left:1px solid #d6cfc3;box-shadow:-12px 0 34px rgba(20,27,22,.16)}.catalog-filter-drawer-header{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:22px;border-bottom:1px solid #d6cfc3}.catalog-filter-drawer-header h2{font-size:34px}.catalog-filter-drawer-header button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer}.catalog-filter-drawer-header svg{width:22px;height:22px}.catalog-filter-drawer-body{flex:1;min-height:0;overflow-y:auto;padding:24px 22px}.catalog-filter-drawer .catalog-filter-groups{grid-template-columns:1fr;gap:26px}.catalog-filter-drawer-actions{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:10px;flex:0 0 auto;padding:16px 22px;background:var(--parchment);border-top:1px solid #d6cfc3}.catalog-filter-drawer-actions>*{min-height:44px}.catalog-filter-apply{width:100%;padding:12px 16px}
+ @media(max-width:640px){.shop-toolbar{display:grid;grid-template-columns:1fr auto;gap:12px 10px}.shop-search{grid-column:1/-1;width:100%;min-height:44px}.shop-toolbar label:last-child{grid-column:1;margin:0;min-height:44px}.shop-toolbar select{min-height:44px}.catalog-filter-trigger{display:none}.catalog-filter-mobile-trigger{display:inline-flex;grid-column:2;grid-row:2;min-height:44px}.catalog-filter-panel{display:none}.catalog-filter-groups label{min-height:44px;align-items:center}.catalog-filter-groups input{width:19px;height:19px}.catalog-filter-chip,.catalog-filter-clear{min-height:44px}}
+ .catalog-currency{display:flex;align-items:center;gap:10px}.catalog-load-more{display:flex;margin:48px auto 0}.catalog-facet-count{margin-left:auto;color:#777;font-size:10px}
+ @media(max-width:640px){.catalog-currency{grid-column:1/-1;grid-row:3;min-width:0}.catalog-currency select{max-width:100%}}
++.policy-page{max-width:780px}.policy-page section p{max-width:70ch}.policy-page a,.standard-page.narrow a{text-decoration:underline;text-underline-offset:4px}.policy-page a:focus-visible,.standard-page.narrow a:focus-visible,.faq summary:focus-visible{outline:3px solid var(--apricot);outline-offset:4px}.policy-contact{display:flex;flex-direction:column;gap:8px;margin-top:55px;padding:28px 0;border-block:1px solid #d5cdc0;font-style:normal;line-height:1.6}.policy-contact a{display:inline-flex;align-items:center;width:max-content;min-height:44px}.faq summary{min-height:44px;padding:7px 0}.faq p{max-width:70ch}
+ .cart-message{margin:18px 30px 0;padding:16px;border-left:3px solid var(--apricot);background:var(--parchment)}
+ .cart-message p{margin:0 0 10px}
+ .cart-message button{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}
+ .field-error{color:#8b2f26;font-size:12px;margin:7px 0 0}
+ .checkout-form [aria-invalid="true"]{border-color:#8b2f26}
+ .checkout-success{max-width:720px;margin:0 auto;padding:100px 24px;text-align:center}
++
++/* Verified product variants */
++.variant-options{display:grid;gap:14px;margin:24px 0}.variant-option-groups{display:flex;flex-wrap:wrap;gap:12px 24px;color:#6f6a62;font-size:11px}.variant-option-groups span{display:flex;gap:7px}.variant-option-groups strong{color:var(--forest);text-transform:uppercase;letter-spacing:.07em}.variant-option-list{display:flex;flex-wrap:wrap;gap:10px}.variant-choice{min-height:44px;cursor:pointer}.variant-choice[aria-pressed="true"]{border-color:var(--forest);background:var(--parchment)}.variant-choice:disabled{cursor:not-allowed;opacity:.5}.variant-choice:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
++.variant-sku{display:flex;gap:8px;color:#6f6a62;font-size:11px}.variant-sku strong{color:var(--forest);letter-spacing:.08em}
++
++/* Footer and company pages */
++.footer-main{grid-template-columns:minmax(220px,1.35fr) repeat(4,minmax(110px,1fr));gap:clamp(24px,3vw,52px)}
++.footer-group{display:flex;min-width:0;flex-direction:column;gap:12px;font-size:12px;line-height:1.55}.footer-group h3,.footer-group-label{margin:0 0 12px;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.15em}.footer-group a{width:max-content;max-width:100%}.footer-contact{font-style:normal}.footer-contact span{overflow-wrap:anywhere}.footer-phone,.company-phone{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
++.company-page>p{max-width:650px}.contact-topics,.merchant-details{margin-top:48px;padding-top:34px;border-top:1px solid #d5cdc0}.contact-topics ul{padding-left:20px;line-height:2}.merchant-details p{overflow-wrap:anywhere}
++.about-page{display:grid;grid-template-columns:1fr 1fr}.about-intro,.about-company{padding:clamp(70px,9vw,140px) 6vw}.about-intro{display:flex;flex-direction:column;justify-content:center}.about-intro h1{font-size:clamp(54px,6vw,88px);line-height:.92;margin:18px 0 30px}.about-intro>p:not(.eyebrow),.about-company p{max-width:620px;line-height:1.9}.about-image{position:relative;min-height:680px}.about-image img{object-fit:cover}.about-company{grid-column:1/-1;background:var(--parchment)}.about-company h2{font-size:clamp(38px,4vw,56px);margin:18px 0 24px}.about-company p{overflow-wrap:anywhere}
++@media(max-width:1000px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-brand{grid-column:1/-1}.about-image{min-height:600px}}
++@media(max-width:640px){.footer-main{grid-template-columns:1fr 1fr;gap:36px 24px}.footer-brand{grid-column:1/-1}.footer-contact{grid-column:1/-1}.about-page{grid-template-columns:1fr}.about-intro,.about-company{padding:72px 22px}.about-image{min-height:480px}.company-phone{min-width:44px}.company-page{padding-inline:22px}}
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index b1e0cbf..55aa795 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,18 +1,19 @@
+ import type { Metadata } from "next";
+ import { Cormorant_Garamond, Manrope } from "next/font/google";
+ import "./globals.css";
+ import { Header } from "@/components/header";
+ import { Footer } from "@/components/footer";
++import { merchant } from "@/config/merchant";
+ 
+ const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600"] });
+ const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
+ 
+ export const metadata: Metadata = {
+-  title: { default: "Quiet Nature Studio | Creative Projects for Adults", template: "%s | Quiet Nature Studio" },
++  title: { default: `${merchant.brandName} | Creative Projects for Adults`, template: `%s | ${merchant.brandName}` },
+   description: "Creative projects for crochet, embroidery, painting, clay craft, and bookbinding.",
+   icons: { icon: "/images/embroidery-kit.jpg" },
+ };
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+   return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><Header/><main id="main">{children}</main><Footer/></body></html>;
+ }
+diff --git a/src/app/policies/[policy]/page.tsx b/src/app/policies/[policy]/page.tsx
+index e8c99d6..f633e4c 100644
+--- a/src/app/policies/[policy]/page.tsx
++++ b/src/app/policies/[policy]/page.tsx
+@@ -1,49 +1,25 @@
+ import { notFound } from "next/navigation";
+-
+-const policies = {
+-  privacy: {
+-    title: "Privacy Information",
+-    intro: "Information about the current onsite browsing experience.",
+-    sections: [
+-      ["Browsing", "The project collection can be viewed without creating an account."],
+-      ["Cart", "Cart selections are kept in this browser so they remain available while you browse."],
+-      ["Forms", "This site does not provide account, newsletter, or privacy-request forms."],
+-    ],
+-  },
+-  terms: {
+-    title: "Site Information",
+-    intro: "General information about using Quiet Nature Studio.",
+-    sections: [
+-      ["Using the site", "Browse project pages, use collection filters, and keep selected projects in your cart."],
+-      ["Catalog details", "Project pages present the descriptions, images, and catalog details currently available on the site."],
+-      ["Availability", "A project can be added to the cart only when its catalog entry is marked as purchasable."],
+-    ],
+-  },
+-  shipping: {
+-    title: "Shipping Information",
+-    intro: "Shipping arrangements are not provided through the current onsite experience.",
+-    sections: [
+-      ["Project discovery", "Browse the collection and open a project page to review its available catalog details."],
+-      ["Cart", "Use the cart to keep track of projects while browsing."],
+-    ],
+-  },
+-  refund: {
+-    title: "Returns Information",
+-    intro: "A returns workflow is not provided through the current onsite experience.",
+-    sections: [
+-      ["Project details", "Review the information presented on each project page before adding it to the cart."],
+-      ["Browsing", "Return to the collection at any time to compare other projects."],
+-    ],
+-  },
+-} as const;
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++import { policyContent, type PolicyKey } from "@/content/policies";
+ 
+ export function generateStaticParams() {
+-  return Object.keys(policies).map((policy) => ({ policy }));
++  return Object.keys(policyContent).map((policy) => ({ policy }));
+ }
+ 
+ export default async function PolicyPage({ params }: { params: Promise<{ policy: string }> }) {
+   const { policy } = await params;
+-  const content = policies[policy as keyof typeof policies];
++  const content = policyContent[policy as PolicyKey];
+   if (!content) notFound();
+-  return <article className="policy-page"><p className="eyebrow">SITE INFORMATION</p><h1>{content.title}</h1><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</article>;
++
++  return <article className="policy-page">
++    <p className="eyebrow">CUSTOMER INFORMATION</p>
++    <h1>{content.title}</h1>
++    <p className="policy-updated">Effective {content.effectiveDate}</p>
++    <p className="policy-intro">{content.intro}</p>
++    {content.sections.map(({ heading, paragraphs }) => <section key={heading}>
++      <h2>{heading}</h2>
++      {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
++    </section>)}
++    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a></address>
++  </article>;
+ }
+diff --git a/src/app/privacy-choices/page.tsx b/src/app/privacy-choices/page.tsx
+index 7ba0fab..d61e243 100644
+--- a/src/app/privacy-choices/page.tsx
++++ b/src/app/privacy-choices/page.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export default function PrivacyChoicesPage() {
+   return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>Browse at your pace</h1>
+     <p>Explore the collection and save your next project in your cart.</p>
+     <Link href="/shop" className="button">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/components/auth-form.tsx b/src/components/auth-form.tsx
+index 837509f..aa09a58 100644
+--- a/src/components/auth-form.tsx
++++ b/src/components/auth-form.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export function AuthForm({ mode }: { mode: "login" | "register" }) {
+   return <div className="auth-card">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>{mode === "login" ? "Keep making" : "Find your next project"}</h1>
+     <p>Explore the collection and save your next project in your cart.</p>
+     <Link href="/shop" className="button button-full">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/components/cart-drawer.test.tsx b/src/components/cart-drawer.test.tsx
+index f10b562..962a55e 100644
+--- a/src/components/cart-drawer.test.tsx
++++ b/src/components/cart-drawer.test.tsx
+@@ -1,18 +1,19 @@
+ import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+ import { afterEach, beforeEach, describe, expect, it } from "vitest";
+ import * as React from "react";
+ import { CartDrawer } from "./cart-drawer";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ const line = {
+   variantId: "v-1",
++  sku: "STARTER-SAGE",
+   productHandle: "starter",
+   title: "Starter kit",
+   variantTitle: "Sage",
+   price: 39.99,
+   currencyCode: "USD",
+   image: "/test.jpg",
+   quantity: 2,
+ };
+ 
+ describe("CartDrawer", () => {
+diff --git a/src/components/checkout-form.test.tsx b/src/components/checkout-form.test.tsx
+index 24a2dbd..a5a5829 100644
+--- a/src/components/checkout-form.test.tsx
++++ b/src/components/checkout-form.test.tsx
+@@ -1,42 +1,43 @@
+-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
++import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import * as React from "react";
+ import { useCartStore } from "@/store/cart-store";
+ import { CheckoutForm } from "./checkout-form";
+ import { commerce } from "@/lib/commerce";
+ import { catalog } from "@/lib/catalog";
+ 
+ const checkoutProduct = catalog.find((product) => product.variants.some((variant) => variant.availableForSale && variant.price.currencyCode === "USD"))!;
+ const checkoutVariant = checkoutProduct.variants.find((variant) => variant.availableForSale && variant.price.currencyCode === "USD")!;
+ const line = {
+   variantId: checkoutVariant.id,
++  sku: checkoutVariant.sku,
+   productHandle: checkoutProduct.handle,
+   title: checkoutProduct.title,
+   variantTitle: checkoutVariant.title,
+   price: checkoutVariant.price.amount,
+   currencyCode: checkoutVariant.price.currencyCode,
+   image: checkoutProduct.image,
+   quantity: 2,
+ };
+ 
+ function seedUsdCart() {
+   useCartStore.setState({ lines: [line], open: false, message: null });
+ }
+ 
+-function fillValidCheckoutFields() {
++function fillValidCheckoutFields(region = "WA") {
+   fireEvent.change(screen.getByRole("textbox", { name: "Email" }), { target: { value: "maker@example.com" } });
+   fireEvent.change(screen.getByRole("textbox", { name: "First name" }), { target: { value: "River" } });
+   fireEvent.change(screen.getByRole("textbox", { name: "Last name" }), { target: { value: "Stone" } });
+   fireEvent.change(screen.getByRole("textbox", { name: "Address" }), { target: { value: "10 Pine Street" } });
+   fireEvent.change(screen.getByRole("textbox", { name: "City" }), { target: { value: "Boulder" } });
+-  fireEvent.change(screen.getByRole("combobox", { name: "State" }), { target: { value: "CO" } });
++  fireEvent.change(screen.getByRole("combobox", { name: "State" }), { target: { value: region } });
+   fireEvent.change(screen.getByRole("textbox", { name: "ZIP code" }), { target: { value: "80301" } });
+ }
+ 
+ describe("CheckoutForm", () => {
+   beforeEach(() => {
+     Object.assign(globalThis, { React });
+     sessionStorage.clear();
+     seedUsdCart();
+   });
+   afterEach(cleanup);
+@@ -50,21 +51,23 @@ describe("CheckoutForm", () => {
+     expect(screen.getByRole("textbox", { name: "Email" })).toHaveAttribute("aria-describedby", "checkout-email-error");
+   });
+ 
+   it("shows and stores a browser-session confirmation without external side-effect claims", async () => {
+     render(<CheckoutForm />);
+     fillValidCheckoutFields();
+     fireEvent.click(screen.getByRole("button", { name: /place order/i }));
+ 
+     expect(await screen.findByRole("heading", { name: "Order confirmed" })).toBeInTheDocument();
+     expect(screen.queryByText(/paid|email sent|shipped|reserved|demo/i)).not.toBeInTheDocument();
+-    await waitFor(() => expect(sessionStorage.getItem("qns-checkout-confirmation")).not.toBeNull());
++    await waitFor(() => expect(sessionStorage.getItem("leangel-vonix-checkout-confirmation")).not.toBeNull());
++    expect(screen.getByText(/^ORDER LVX-/)).toBeInTheDocument();
++    expect(document.body.textContent).not.toMatch(/QNS/i);
+     expect(useCartStore.getState().lines).toEqual([]);
+   });
+ 
+   it("submits once while pending and recovers from adapter failure", async () => {
+     let reject!: (error: Error) => void;
+     const pending = new Promise<never>((_, rejectPromise) => { reject = rejectPromise; });
+     const submit = vi.spyOn(commerce, "submitCheckout").mockReturnValueOnce(pending);
+     render(<CheckoutForm />);
+     fillValidCheckoutFields();
+     const button = screen.getByRole("button", { name: /place order/i });
+@@ -73,28 +76,45 @@ describe("CheckoutForm", () => {
+     expect(button).toBeDisabled();
+     reject(new Error("nope"));
+     expect(await screen.findByRole("alert")).toHaveFocus();
+     expect(useCartStore.getState().lines).toEqual([line]);
+     expect(button).not.toBeDisabled();
+     submit.mockRestore();
+   });
+ 
+   it("restores only a valid minimal confirmation after refresh", async () => {
+     useCartStore.setState({ lines: [], open: false, message: null });
+-    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "QNS-1234ABCD", createdAt: new Date().toISOString(), currencyCode: "USD", total: 87.93, itemCount: 2 }));
++    sessionStorage.setItem("leangel-vonix-checkout-confirmation", JSON.stringify({ id: "LVX-1234ABCD", createdAt: new Date().toISOString(), currencyCode: "USD", total: 87.93, itemCount: 2 }));
+     render(<CheckoutForm />);
+     expect(await screen.findByRole("heading", { name: "Order confirmed" })).toBeInTheDocument();
+     cleanup();
+-    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "x", total: 1e99, extra: "bad" }));
++    sessionStorage.setItem("leangel-vonix-checkout-confirmation", JSON.stringify({ id: "x", total: 1e99, extra: "bad" }));
+     render(<CheckoutForm />);
+     expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+-    expect(sessionStorage.getItem("qns-checkout-confirmation")).toBeNull();
++    expect(sessionStorage.getItem("leangel-vonix-checkout-confirmation")).toBeNull();
+   });
+ 
+   it("ignores an old confirmation when a reconciled cart has items", () => {
+-    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "QNS-1234ABCD", createdAt: new Date().toISOString(), currencyCode: "USD", total: 87.93, itemCount: 2 }));
++    sessionStorage.setItem("leangel-vonix-checkout-confirmation", JSON.stringify({ id: "LVX-1234ABCD", createdAt: new Date().toISOString(), currencyCode: "USD", total: 87.93, itemCount: 2 }));
+     render(<CheckoutForm />);
+     expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+     expect(screen.getByRole("button", { name: /place order/i })).toBeInTheDocument();
++    expect(sessionStorage.getItem("leangel-vonix-checkout-confirmation")).toBeNull();
++  });
++
++  it("offers all states and DC, including a valid state outside the original three", () => {
++    render(<CheckoutForm />);
++    const state = screen.getByRole("combobox", { name: "State" });
++    expect(state).toHaveDisplayValue("Select state");
++    expect(screen.getByRole("option", { name: "Washington" })).toHaveValue("WA");
++    expect(screen.getByRole("option", { name: "District of Columbia" })).toHaveValue("DC");
++    expect(within(state).getAllByRole("option")).toHaveLength(52);
++  });
++
++  it("removes stale legacy confirmation storage without restoring it", () => {
++    useCartStore.setState({ lines: [], open: false, message: null });
++    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "QNS-1234ABCD" }));
++    render(<CheckoutForm />);
+     expect(sessionStorage.getItem("qns-checkout-confirmation")).toBeNull();
++    expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+   });
+ });
+diff --git a/src/components/checkout-form.tsx b/src/components/checkout-form.tsx
+index b35941c..1c4e690 100644
+--- a/src/components/checkout-form.tsx
++++ b/src/components/checkout-form.tsx
+@@ -1,19 +1,24 @@
+ "use client";
+ 
+ import Link from "next/link";
+ import { CheckCircle } from "@phosphor-icons/react";
+ import { useEffect, useRef, useState, type FormEvent } from "react";
+ import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout } from "@/lib/checkout";
+ import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib/checkout";
+ import { commerce } from "@/lib/commerce";
+ import { useCartStore } from "@/store/cart-store";
++import { merchant } from "@/config/merchant";
++import { US_STATES_AND_DC } from "@/config/us-states";
++
++const CONFIRMATION_STORAGE_KEY = "leangel-vonix-checkout-confirmation";
++const LEGACY_CONFIRMATION_STORAGE_KEY = "qns-checkout-confirmation";
+ 
+ const initialFields: CheckoutFields = {
+   email: "",
+   firstName: "",
+   lastName: "",
+   address: "",
+   city: "",
+   region: "",
+   postalCode: "",
+ };
+@@ -31,56 +36,60 @@ export function CheckoutForm() {
+   const [errors, setErrors] = useState<CheckoutErrors>({});
+   const [confirmation, setConfirmation] = useState<CheckoutConfirmation | null>(null);
+   const [isSubmitting, setIsSubmitting] = useState(false);
+   const [submitError, setSubmitError] = useState("");
+   const submittingRef = useRef(false);
+   const submitErrorRef = useRef<HTMLDivElement>(null);
+   const refs = useRef<Partial<Record<keyof CheckoutFields, HTMLInputElement | HTMLSelectElement | null>>>({});
+   const quote = lines.length ? createCheckoutQuote(lines) : null;
+ 
+   useEffect(() => {
+-    const stored = sessionStorage.getItem("qns-checkout-confirmation");
++    sessionStorage.removeItem(LEGACY_CONFIRMATION_STORAGE_KEY);
++    const stored = sessionStorage.getItem(CONFIRMATION_STORAGE_KEY);
+     if (lines.length) {
+-      if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
++      if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
+       return;
+     }
+     const parsed = parseCheckoutConfirmation(stored);
+     if (parsed) setConfirmation(parsed);
+-    else if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
++    else if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
+   }, [lines.length]);
+ 
++  useEffect(() => {
++    if (submitError) submitErrorRef.current?.focus();
++  }, [submitError]);
++
+   const updateField = (field: keyof CheckoutFields, value: string) => {
+     setFields((current) => ({ ...current, [field]: value }));
+   };
+ 
+   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+     event.preventDefault();
+     if (submittingRef.current) return;
+     const nextErrors = validateCheckout(fields);
+     setErrors(nextErrors);
+     const firstInvalid = fieldOrder.find((field) => nextErrors[field]);
+     if (firstInvalid) {
+       refs.current[firstInvalid]?.focus();
+       return;
+     }
+     if (!quote || !lines.length) return;
+     submittingRef.current = true;
+     setIsSubmitting(true);
+     setSubmitError("");
+     try {
+       const result = await commerce.submitCheckout({ fields, lines, quote });
+-      sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify(result));
++      sessionStorage.setItem(CONFIRMATION_STORAGE_KEY, JSON.stringify(result));
+       clear();
+       setConfirmation(result);
+     } catch {
+       setSubmitError("We couldn't confirm your order. Please review your details and try again.");
+-      requestAnimationFrame(() => submitErrorRef.current?.focus());
+     } finally {
+       submittingRef.current = false;
+       setIsSubmitting(false);
+     }
+   };
+ 
+   const fieldProps = (field: keyof CheckoutFields) => ({
+     value: fields[field],
+     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => updateField(field, event.target.value),
+     "aria-invalid": Boolean(errors[field]),
+@@ -89,45 +98,45 @@ export function CheckoutForm() {
+ 
+   const errorFor = (field: keyof CheckoutFields) => errors[field]
+     ? <p id={`checkout-${field}-error`} className="field-error">{errors[field]}</p>
+     : null;
+ 
+   if (confirmation) {
+     return <section className="checkout-success">
+       <CheckCircle weight="thin" />
+       <p className="eyebrow">ORDER {confirmation.id}</p>
+       <h1>Order confirmed</h1>
+-      <p>Your order summary is ready.</p>
++      <p>Your {merchant.brandName} order summary is ready.</p>
+       <p>{confirmation.itemCount} items · {formatMoney(confirmation.total, confirmation.currencyCode)}</p>
+       <Link href="/" className="button">Return home</Link>
+     </section>;
+   }
+ 
+   return <div className="checkout-shell">
+     <section className="checkout-form">
+-      <Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link>
++      <Link href="/" className="checkout-brand">{merchant.brandName}</Link>
+       <form noValidate onSubmit={handleSubmit}>
+         {submitError && <div ref={submitErrorRef} className="checkout-submit-error" role="alert" tabIndex={-1}>{submitError}</div>}
+         <fieldset>
+           <legend>Contact</legend>
+           <label htmlFor="checkout-email">Email</label>
+           <input id="checkout-email" ref={(element) => { refs.current.email = element; }} type="email" autoComplete="email" {...fieldProps("email")} />
+           {errorFor("email")}
+         </fieldset>
+         <fieldset>
+           <legend>Delivery</legend>
+           <div className="form-grid">
+             <div><label htmlFor="checkout-firstName">First name</label><input id="checkout-firstName" ref={(element) => { refs.current.firstName = element; }} autoComplete="given-name" {...fieldProps("firstName")} />{errorFor("firstName")}</div>
+             <div><label htmlFor="checkout-lastName">Last name</label><input id="checkout-lastName" ref={(element) => { refs.current.lastName = element; }} autoComplete="family-name" {...fieldProps("lastName")} />{errorFor("lastName")}</div>
+             <div className="wide"><label htmlFor="checkout-address">Address</label><input id="checkout-address" ref={(element) => { refs.current.address = element; }} autoComplete="street-address" {...fieldProps("address")} />{errorFor("address")}</div>
+             <div><label htmlFor="checkout-city">City</label><input id="checkout-city" ref={(element) => { refs.current.city = element; }} autoComplete="address-level2" {...fieldProps("city")} />{errorFor("city")}</div>
+-            <div><label htmlFor="checkout-region">State</label><select id="checkout-region" ref={(element) => { refs.current.region = element; }} autoComplete="address-level1" {...fieldProps("region")}><option value="">Select state</option><option value="CO">Colorado</option><option value="CA">California</option><option value="NY">New York</option></select>{errorFor("region")}</div>
++            <div><label htmlFor="checkout-region">State</label><select id="checkout-region" ref={(element) => { refs.current.region = element; }} autoComplete="address-level1" {...fieldProps("region")}><option value="">Select state</option>{US_STATES_AND_DC.map(([code, name]) => <option value={code} key={code}>{name}</option>)}</select>{errorFor("region")}</div>
+             <div><label htmlFor="checkout-postalCode">ZIP code</label><input id="checkout-postalCode" ref={(element) => { refs.current.postalCode = element; }} inputMode="numeric" autoComplete="postal-code" {...fieldProps("postalCode")} />{errorFor("postalCode")}</div>
+           </div>
+         </fieldset>
+         <fieldset>
+           <legend>Shipping method</legend>
+           <label className="shipping-choice"><input type="radio" checked readOnly /><span>Ground shipping</span><strong>{quote?.shipping ? formatMoney(quote.shipping, quote.currencyCode) : "Free"}</strong></label>
+         </fieldset>
+         <button className="button button-full" type="submit" disabled={!quote || isSubmitting}>{isSubmitting ? "Confirming order" : "Place order"}{quote ? ` · ${formatMoney(quote.total, quote.currencyCode)}` : ""}</button>
+       </form>
+     </section>
+diff --git a/src/components/footer.tsx b/src/components/footer.tsx
+index 042a6ba..c81085d 100644
+--- a/src/components/footer.tsx
++++ b/src/components/footer.tsx
+@@ -1,11 +1,54 @@
+ import Link from "next/link";
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++const shopLinks = [
++  ["All Products", "/shop"],
++  ["Crochet", "/shop/crochet"],
++  ["Embroidery", "/shop/embroidery"],
++  ["Painting", "/shop/painting"],
++  ["Clay Craft", "/shop/clay"],
++  ["Bookbinding", "/shop/bookbinding"],
++] as const;
++
++const careLinks = [
++  ["Contact", "/contact"],
++  ["Frequently Asked Questions", "/faq"],
++  ["Shipping Policy", "/policies/shipping"],
++  ["Returns and Refunds", "/policies/refund"],
++  ["Accessibility Statement", "/accessibility"],
++] as const;
++
++const legalLinks = [
++  ["Privacy Policy", "/policies/privacy"],
++  ["Terms of Use", "/policies/terms"],
++] as const;
++
++const companyLinks = [
++  [`About ${merchant.brandName}`, "/about"],
++] as const;
++
++function FooterLinks({ links }: { links: ReadonlyArray<readonly [string, string]> }) {
++  return links.map(([label, href]) => <Link href={href} key={href}>{label}</Link>);
++}
+ 
+ export function Footer() {
+   return <footer>
+-    <div className="footer-main"><div className="footer-brand"><h2>Quiet Nature</h2><span>STUDIO</span><p>Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p></div>
+-    <div><h3>SHOP</h3><Link href="/shop">All Kits</Link></div>
+-    <div><h3>HELP</h3><Link href="/faq">FAQ</Link><Link href="/contact">Contact Us</Link><Link href="/accessibility">Accessibility</Link></div>
+-    <div><h3>LEGAL</h3><Link href="/policies/privacy">Privacy Policy</Link><Link href="/policies/terms">Terms of Use</Link></div></div>
+-    <div className="footer-bottom"><span>{"\u00A9"} 2026 Quiet Nature Studio</span><span>Creative projects for adults</span></div>
++    <div className="footer-main">
++      <div className="footer-brand">
++        <h2>{merchant.brandName}</h2>
++        <span>{merchant.legalName}</span>
++        <p>Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p>
++      </div>
++      <nav className="footer-group" aria-labelledby="footer-shop"><h3 id="footer-shop">Shop</h3><FooterLinks links={shopLinks} /></nav>
++      <nav className="footer-group" aria-labelledby="footer-care"><h3 id="footer-care">Customer Care</h3><FooterLinks links={careLinks} /></nav>
++      <nav className="footer-group" aria-labelledby="footer-legal"><h3 id="footer-legal">Legal</h3><FooterLinks links={legalLinks} /></nav>
++      <nav className="footer-group footer-contact" aria-labelledby="footer-company"><h3 id="footer-company">Company</h3><FooterLinks links={companyLinks} />
++        <span>{merchant.legalName}</span>
++        <span>{formatMerchantAddress()}</span>
++        <a className="footer-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
++        <span>Serving the United States.</span>
++      </nav>
++    </div>
++    <div className="footer-bottom"><span>{"\u00A9"} 2026 {merchant.brandName}</span><span>Creative projects for adults</span></div>
+   </footer>;
+ }
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index cc01a12..2fbced9 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -1,29 +1,30 @@
+ "use client";
+ 
+ import Link from "next/link";
+ import { List, MagnifyingGlass, ShoppingBag, X } from "@phosphor-icons/react";
+ import { useState } from "react";
+ import { useCartStore } from "@/store/cart-store";
+ import { CartDrawer } from "./cart-drawer";
++import { merchant } from "@/config/merchant";
+ 
+ export function Header() {
+   const [menuOpen, setMenuOpen] = useState(false);
+   const lines = useCartStore((state) => state.lines);
+   const setCartOpen = useCartStore((state) => state.setOpen);
+   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+ 
+   return <>
+     <a href="#main" className="skip-link">Skip to content</a>
+     <header className="site-header">
+-      <Link href="/" className="brand" aria-label="Quiet Nature Studio home">
+-        <span>Quiet Nature</span><small>STUDIO</small>
++      <Link href="/" className="brand" aria-label={`${merchant.brandName} home`}>
++        <span>{merchant.brandName}</span>
+       </Link>
+       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+         <button className="mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={24}/></button>
+         <Link href="/shop">KITS</Link><Link href="/shop">CRAFTS</Link><Link href="/shop?level=beginner">FOR BEGINNERS</Link><Link href="/guides">GUIDES</Link><Link href="/about">ABOUT</Link>
+       </nav>
+       <div className="header-actions">
+         <Link href="/search" aria-label="Search"><MagnifyingGlass size={22}/></Link>
+         <button id="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
+         <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><List size={25}/></button>
+       </div>
+diff --git a/src/components/product-detail.tsx b/src/components/product-detail.tsx
+index fb2b25d..cee0c04 100644
+--- a/src/components/product-detail.tsx
++++ b/src/components/product-detail.tsx
+@@ -1,50 +1,67 @@
+ "use client";
+ 
+ import React, { useState } from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+ import { Check } from "@phosphor-icons/react";
+-import { getDefaultPurchasableVariant, isPurchasableVariant } from "@/lib/catalog-public";
++import { getDefaultPurchasableVariant, getVerifiedOptionGroups, getVerifiedVariantLabel, isPurchasableVariant } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ export function ProductDetail({ product }: { product: Product }) {
+   const add = useCartStore((state) => state.addProduct);
+-  const variants = product.variants.filter(isPurchasableVariant);
++  const variants = product.variants;
++  const optionGroups = getVerifiedOptionGroups(product);
+   const defaultVariant = getDefaultPurchasableVariant(product);
+   const [selectedId, setSelectedId] = useState(defaultVariant?.id ?? "");
+   const variant = variants.find((item) => item.id === selectedId) ?? defaultVariant;
+-  const purchasable = Boolean(variant);
++  const purchasable = isPurchasableVariant(variant) && product.availability === "available";
+   const price = variant
+     ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
+     : "Unavailable";
+   const hasSkill = Boolean(product.skillLevel);
+   const hasTime = Boolean(product.projectHours);
+   const hasVariantChoice = variants.length > 1 || Boolean(variant && variant.title !== "Default" && Object.keys(variant.selectedOptions).length > 0);
+ 
+   return <div className="product-page">
+     <div className="breadcrumbs"><Link href="/shop">Shop</Link><span>/</span><Link href={`/shop/${product.category}`}>{product.categoryLabel}</Link><span>/</span><span>{product.title}</span></div>
+     <div className="product-layout">
+       <div className="product-gallery">
+         <Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight} priority />
+       </div>
+       <section className="product-info">
+         <p className="eyebrow">{product.categoryLabel}{hasSkill && ` · ${product.skillLevel?.replace("-", " ")}`}</p>
+         <h1>{product.title}</h1>
+         <p className="detail-price">{price}</p>
++        {variant && <p className="variant-sku"><strong>SKU</strong><span>{variant.sku}</span></p>}
+         {product.tagline && <p className="tagline">{product.tagline}</p>}
+         {(hasSkill || hasTime) && <div className="detail-facts">
+           {hasSkill && <span><strong>Skill level</strong>{product.skillLevel?.replace("-", " ")}</span>}
+           {hasTime && <span><strong>Project time</strong>{product.projectHours}</span>}
+         </div>}
+-        {hasVariantChoice && variant && <fieldset><legend>Option</legend>{variants.map((option) => <button key={option.id} className="variant-choice" aria-pressed={option.id === variant.id} onClick={() => setSelectedId(option.id)}>{option.id === variant.id && <Check />} {option.title}</button>)}</fieldset>}
++        {hasVariantChoice && <fieldset className="variant-options">
++          <legend>Options</legend>
++          {optionGroups.length > 0 && <div className="variant-option-groups">
++            {optionGroups.map((group) => <span key={group.name}><strong>{group.name}</strong>{group.values.join(", ")}</span>)}
++          </div>}
++          <div className="variant-option-list">
++            {variants.map((option) => <button
++              key={option.id}
++              type="button"
++              className="variant-choice"
++              aria-pressed={option.id === variant?.id}
++              disabled={!isPurchasableVariant(option) || product.availability !== "available"}
++              onClick={() => setSelectedId(option.id)}
++            >{option.id === variant?.id && <Check aria-hidden="true" />} {getVerifiedVariantLabel(option)}</button>)}
++          </div>
++        </fieldset>}
+         <div className="buy-row">
+           <button className="button" onClick={() => variant && add(product, variant)} disabled={!purchasable}>
+             {purchasable ? `Add to cart · ${price}` : "Unavailable"}
+           </button>
+         </div>
+         {Boolean(product.includes?.length) && <details open><summary>Included</summary><ul>{product.includes?.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+         {Boolean(product.materials?.length) && <details><summary>Materials</summary><p>{product.materials?.join(", ")}</p></details>}
+       </section>
+     </div>
+   </div>;
+diff --git a/src/components/product-presentation.test.tsx b/src/components/product-presentation.test.tsx
+index 85a48af..dd36d5c 100644
+--- a/src/components/product-presentation.test.tsx
++++ b/src/components/product-presentation.test.tsx
+@@ -88,11 +88,66 @@ describe("visitor-safe product presentation", () => {
+     fireEvent.click(screen.getByRole("button", { name: /quick add/i }));
+     expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: "usd-card", currencyCode: "USD", price: 25 });
+   });
+ 
+   it("card keeps a valid unavailable currency variant visible without price or Quick add", () => {
+     const unavailable = { ...catalog[0].variants[0], availableForSale: false };
+     render(<ProductCard product={{ ...catalog[0], variants: [unavailable] }} variant={unavailable} />);
+     expect(screen.getByText("Unavailable")).toBeInTheDocument();
+     expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
+   });
++
++  it("selects a verified complete variant and keeps unavailable combinations visible", () => {
++    const base = catalog[0].variants[0];
++    const product = { ...catalog[0], variants: [
++      { ...base, id: "small-sage", sku: "SMALL-SAGE-SKU", title: "Default", selectedOptions: { Size: "Small", Color: "Sage" }, availableForSale: true },
++      { ...base, id: "large-sage", sku: "LARGE-SAGE-SKU", title: "Default", selectedOptions: { Size: "Large", Color: "Sage" }, price: { amount: 48, currencyCode: "USD" }, availableForSale: true },
++      { ...base, id: "small-clay", sku: "SMALL-CLAY-SKU", title: "Default", selectedOptions: { Size: "Small", Color: "Clay" }, availableForSale: false },
++    ] };
++    useCartStore.setState({ lines: [], open: false, message: null });
++
++    render(<ProductDetail product={product} />);
++    expect(screen.getByRole("group", { name: "Options" })).toBeInTheDocument();
++    expect(screen.getByRole("button", { name: /small \/ clay/i })).toBeDisabled();
++    expect(screen.getByText("SMALL-SAGE-SKU")).toBeInTheDocument();
++    fireEvent.click(screen.getByRole("button", { name: /large \/ sage/i }));
++    expect(screen.getByText("$48.00")).toBeInTheDocument();
++    expect(screen.getByText("LARGE-SAGE-SKU")).toBeInTheDocument();
++    fireEvent.click(screen.getByRole("button", { name: /add to cart/i }));
++    expect(useCartStore.getState().lines[0]).toEqual({
++      variantId: "large-sage",
++      sku: "LARGE-SAGE-SKU",
++      productHandle: product.handle,
++      title: product.title,
++      variantTitle: "Default",
++      price: 48,
++      currencyCode: "USD",
++      image: product.image,
++      quantity: 1,
++    });
++  });
++
++  it("does not show an options selector for a single Default variant", () => {
++    const product = { ...catalog[0], variants: [{
++      ...catalog[0].variants[0],
++      title: "Default",
++      selectedOptions: {},
++    }] };
++
++    render(<ProductDetail product={product} />);
++    expect(screen.queryByRole("group", { name: "Options" })).not.toBeInTheDocument();
++  });
++
++  it("shows the selected canonical SKU and updates it with the variant", () => {
++    const base = catalog[0].variants[0];
++    const product = { ...catalog[0], variants: [
++      { ...base, id: "small", sku: "SMALL-SKU", title: "Small" },
++      { ...base, id: "large", sku: "LARGE-SKU", title: "Large" },
++    ] };
++
++    render(<ProductDetail product={product} />);
++    expect(screen.getByText("SMALL-SKU")).toBeInTheDocument();
++    fireEvent.click(screen.getByRole("button", { name: "Large" }));
++    expect(screen.getByText("LARGE-SKU")).toBeInTheDocument();
++    expect(screen.queryByText("SMALL-SKU")).not.toBeInTheDocument();
++  });
+ });
+diff --git a/src/config/merchant.test.ts b/src/config/merchant.test.ts
+new file mode 100644
+index 0000000..89a6252
+--- /dev/null
++++ b/src/config/merchant.test.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from "vitest";
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "./merchant";
++
++describe("merchant configuration", () => {
++  it("contains the verified public merchant facts", () => {
++    expect(merchant).toMatchObject({
++      brandName: "LEANGEL VONIX",
++      legalName: "LEANGEL VONIX INC",
++      jurisdiction: "Colorado",
++      phone: "654-654-9889",
++      serviceCountries: ["United States"],
++      returnWindowDays: 7,
++      supportEmail: null,
++      supportHours: null,
++    });
++    expect(formatMerchantAddress()).toBe("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(merchantPhoneHref()).toBe("tel:+16546549889");
++  });
++
++  it("never contains internal identity or banking fields", () => {
++    expect(JSON.stringify(merchant)).not.toMatch(/driver|license|bank|routing|account|entity.?id/i);
++  });
++});
+diff --git a/src/config/merchant.ts b/src/config/merchant.ts
+new file mode 100644
+index 0000000..9f1fdbb
+--- /dev/null
++++ b/src/config/merchant.ts
+@@ -0,0 +1,52 @@
++export interface MerchantConfig {
++  brandName: string;
++  legalName: string;
++  entityForm: "Corporation";
++  jurisdiction: "Colorado";
++  address: {
++    street: string;
++    city: string;
++    region: string;
++    postalCode: string;
++    country: "United States";
++  };
++  phone: string;
++  supportEmail: string | null;
++  supportHours: string | null;
++  serviceCountries: readonly ["United States"];
++  returnWindowDays: 7;
++  changeOfMindReturnShipping: "customer";
++  merchantErrorReturnShipping: "merchant";
++  policyEffectiveDate: "July 13, 2026";
++}
++
++export const merchant: MerchantConfig = {
++  brandName: "LEANGEL VONIX",
++  legalName: "LEANGEL VONIX INC",
++  entityForm: "Corporation",
++  jurisdiction: "Colorado",
++  address: {
++    street: "909 Nocturne Dr",
++    city: "Salt Lake City",
++    region: "UT",
++    postalCode: "84116",
++    country: "United States",
++  },
++  phone: "654-654-9889",
++  supportEmail: null,
++  supportHours: null,
++  serviceCountries: ["United States"],
++  returnWindowDays: 7,
++  changeOfMindReturnShipping: "customer",
++  merchantErrorReturnShipping: "merchant",
++  policyEffectiveDate: "July 13, 2026",
++};
++
++export function formatMerchantAddress(): string {
++  const { street, city, region, postalCode, country } = merchant.address;
++  return `${street}, ${city}, ${region} ${postalCode}, ${country}`;
++}
++
++export function merchantPhoneHref(): string {
++  return `tel:+1${merchant.phone.replace(/\D/g, "")}`;
++}
+diff --git a/src/config/us-states.ts b/src/config/us-states.ts
+new file mode 100644
+index 0000000..7833b7f
+--- /dev/null
++++ b/src/config/us-states.ts
+@@ -0,0 +1,15 @@
++export const US_STATES_AND_DC = [
++  ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"],
++  ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"],
++  ["DC", "District of Columbia"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"],
++  ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"],
++  ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"],
++  ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"],
++  ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"],
++  ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"],
++  ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"],
++  ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"],
++  ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"],
++  ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"],
++  ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"],
++] as const;
+diff --git a/src/content/policies.test.ts b/src/content/policies.test.ts
+new file mode 100644
+index 0000000..2c4cbd9
+--- /dev/null
++++ b/src/content/policies.test.ts
+@@ -0,0 +1,132 @@
++import { describe, expect, it } from "vitest";
++import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout, type CheckoutFields } from "@/lib/checkout";
++import type { CartLine } from "@/lib/types";
++import { faqContent, policyContent } from "./policies";
++
++const rendered = JSON.stringify({ policyContent, faqContent });
++const checkoutLine = (price: number): CartLine => ({
++  variantId: "policy-contract",
++  sku: "POLICY-CONTRACT",
++  productHandle: "policy-contract",
++  title: "Policy contract",
++  variantTitle: "Default",
++  price,
++  currencyCode: "USD",
++  image: "/policy-contract.jpg",
++  quantity: 1,
++});
++
++describe("public policy content", () => {
++  it("uses consistent verified merchant facts", () => {
++    expect(rendered).toContain("LEANGEL VONIX INC");
++    expect(rendered).toContain("909 Nocturne Dr");
++    expect(rendered).toContain("654-654-9889");
++    expect(rendered).toContain("United States");
++    expect(rendered).toMatch(/7 calendar days/i);
++  });
++
++  it("states the approved return responsibilities", () => {
++    expect(rendered).toMatch(/unused, unopened, and in original condition/i);
++    expect(rendered).toMatch(/customer.*return shipping/i);
++    expect(rendered).toMatch(/damaged, defective, or incorrect/i);
++    expect(rendered).toContain("LEANGEL VONIX INC will cover return shipping for a verified damaged, defective, or incorrect item.");
++    expect(rendered).not.toMatch(/reasonable return shipping/i);
++  });
++
++  it("accurately describes checkout field handling and local confirmation storage", () => {
++    const privacy = JSON.stringify(policyContent.privacy);
++
++    expect(privacy).toMatch(/checkout form.*email.*delivery address/i);
++    expect(privacy).toMatch(/component state.*page session/i);
++    expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
++    expect(privacy).toMatch(/local.*browser-session confirmation/i);
++    expect(privacy).toMatch(/not.*transmit.*server/i);
++    expect(privacy).toMatch(/does not.*external order/i);
++    expect(privacy).toMatch(/does not.*payment/i);
++    expect(privacy).toMatch(/does not.*email.*fulfillment/i);
++    expect(privacy).not.toMatch(/does not provide.*checkout.*form/i);
++  });
++
++  it("keeps privacy and shipping claims linked to actual checkout behavior", () => {
++    const emptyFields: CheckoutFields = { email: "", firstName: "", lastName: "", address: "", city: "", region: "", postalCode: "" };
++    const requiredCheckoutFields = Object.keys(validateCheckout(emptyFields));
++    const confirmation = parseCheckoutConfirmation(JSON.stringify({
++      id: "LVX-ABCD1234",
++      createdAt: "2026-07-13T00:00:00.000Z",
++      currencyCode: "USD",
++      total: 20,
++      itemCount: 1,
++    }));
++    const audLine = { ...checkoutLine(1), currencyCode: "AUD" };
++    const paidEstimate = createCheckoutQuote([audLine]);
++    const freeAt = Array.from({ length: 200 }, (_, index) => index + 1)
++      .find((subtotal) => createCheckoutQuote([checkoutLine(subtotal)]).shipping === 0);
++    const privacy = JSON.stringify(policyContent.privacy);
++    const shipping = JSON.stringify(policyContent.shipping);
++
++    expect(requiredCheckoutFields).toEqual(expect.arrayContaining(["email", "address", "city", "region", "postalCode"]));
++    expect(privacy).toMatch(/email address.*delivery address/i);
++    expect(confirmation).not.toBeNull();
++    expect(Object.keys(confirmation ?? {})).not.toEqual(expect.arrayContaining(["email", "address"]));
++    expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
++    expect(paidEstimate).toMatchObject({ currencyCode: "AUD", shipping: 7.95 });
++    expect(shipping).toContain(`${paidEstimate.shipping.toFixed(2)} in the selected cart currency`);
++    expect(freeAt).toBeDefined();
++    expect(shipping).toContain(`${freeAt} threshold in that same currency`);
++    expect(shipping).toMatch(/browser-local.*Ground shipping estimate/i);
++    expect(shipping).toMatch(/Free at or above/i);
++    expect(shipping).not.toMatch(/\$|USD|U\.S\. dollars/i);
++    expect(shipping).toMatch(/not.*carrier quote.*shipment booking.*fulfillment commitment.*external.*order/i);
++  });
++
++  it("describes only the current local browser experience", () => {
++    expect(rendered).toMatch(/browser.*device/i);
++    expect(rendered).not.toMatch(/cookie banner|analytics provider|payment processor|sell your personal data/i);
++  });
++
++  it("omits unset and unsupported claims", () => {
++    expect(rendered).not.toMatch(/support email|business hours|coming soon|before launch|live backend|free shipping|guaranteed delivery|instant refund/i);
++  });
++
++  it("covers every Shipping Policy requirement on that page", () => {
++    const shipping = JSON.stringify(policyContent.shipping);
++    for (const requirement of [
++      /valid United States delivery addresses/i, /accurate delivery information/i,
++      /delivery dates.*estimates.*expressly guaranteed/i,
++      /address change.*cancellation.*before fulfillment/i, /carrier delays/i, /lost packages/i,
++      /visibly damaged/i, /incorrect deliver/i, /delay.*cancellation.*refund obligations/i,
++    ]) expect(shipping).toMatch(requirement);
++  });
++
++  it("covers every Returns lifecycle requirement on that page", () => {
++    const returns = JSON.stringify(policyContent.refund);
++    for (const requirement of [
++      /without authorization/i, /after the window/i, /opened/i, /used/i, /altered/i,
++      /damaged after delivery/i, /missing original contents/i, /order and shipment information/i,
++      /photograph/i, /original shipping charge/i, /original payment method.*real payment/i,
++      /call/i, /7 calendar days/i,
++    ]) expect(returns).toMatch(requirement);
++    expect(returns).not.toMatch(/write to|written authorization/i);
++  });
++
++  it("covers every Privacy requirement on that page", () => {
++    const privacy = JSON.stringify(policyContent.privacy);
++    for (const requirement of [
++      /security.*cannot be guaranteed|security limitations/i, /safely/i,
++      /confirmation.*sessionStorage.*browser tab/i, /delete|deletion/i,
++      /does not use cookies/i, /children|under 13/i, /adults/i,
++      /updated.*effective date/i,
++      /no targeted advertising/i, /does not sell personal data/i,
++    ]) expect(privacy).toMatch(requirement);
++  });
++
++  it("covers every Terms requirement on that page", () => {
++    const terms = JSON.stringify(policyContent.terms);
++    for (const requirement of [
++      /future.*actual order.*accepted/i, /third-party content|third-party links/i,
++      /disclaimer/i, /limitation/i, /Colorado law/i, /jurisdiction/i, /changes.*effective date/i,
++      /owns and operates/i, /adults.*general audience/i,
++    ]) expect(terms).toMatch(requirement);
++    expect(terms).not.toMatch(/subscription|auto-renew|arbitration|marketing consent/i);
++  });
++});
+diff --git a/src/content/policies.ts b/src/content/policies.ts
+new file mode 100644
+index 0000000..b0b2626
+--- /dev/null
++++ b/src/content/policies.ts
+@@ -0,0 +1,108 @@
++import { formatMerchantAddress, merchant } from "@/config/merchant";
++
++export type PolicyKey = "privacy" | "terms" | "shipping" | "refund";
++export interface PolicySection { heading: string; paragraphs: string[] }
++export interface PolicyPageContent { title: string; intro: string; effectiveDate: string; sections: PolicySection[] }
++export interface FAQEntry { question: string; answer: string }
++
++const address = formatMerchantAddress();
++const country = merchant.serviceCountries.join(", ");
++const returnWindow = `${merchant.returnWindowDays} calendar days after delivery`;
++const customerReturnShipping = merchant.changeOfMindReturnShipping === "customer"
++  ? "The customer is responsible for return shipping for a change-of-mind return."
++  : "The merchant is responsible for return shipping for a change-of-mind return.";
++const merchantErrorShipping = merchant.merchantErrorReturnShipping === "merchant"
++  ? `${merchant.legalName} will cover return shipping for a verified damaged, defective, or incorrect item.`
++  : "The customer is responsible for return shipping for a damaged, defective, or incorrect item.";
++
++export const policyContent: Record<PolicyKey, PolicyPageContent> = {
++  privacy: {
++    title: "Privacy Policy",
++    intro: `This policy explains how ${merchant.legalName} handles information in the current ${merchant.brandName} website experience.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Information used on this site", paragraphs: [
++        "You can browse the collection without creating an account. The site stores cart selections in your browser on your device so they can remain available as you move between pages.",
++        "The checkout form accepts an email address and delivery address. Entered values are held in browser component state during the current page session.",
++        "Submitting the form creates only a local browser-session confirmation. Confirmation metadata is stored in sessionStorage for that browser tab; the entered email and delivery address are not included in that confirmation metadata.",
++      ] },
++      { heading: "Sharing and retention", paragraphs: ["No external analytics, advertising, account, checkout, or payment services are connected to the current site. There is no targeted advertising, and the current site does not sell personal data. Cart selections remain in the browser on your device until you clear them through the site or your browser storage controls."] },
++      { heading: "Browser storage and cookies", paragraphs: [
++        "The current site does not use cookies. It uses localStorage for the cart and sessionStorage for minimal confirmation metadata.",
++        "Cart data remains until you clear the cart or browser storage. Confirmation metadata remains for that browser tab until the tab session ends, a new cart replaces it, or you delete it through browser storage controls.",
++      ] },
++      { heading: "Security and safe handling", paragraphs: ["Browser and internet security cannot be guaranteed. Keep your device and browser secure, handle information safely, and do not enter payment-card, banking, or other sensitive information because this local checkout does not request or process it."] },
++      { heading: "No external checkout processing", paragraphs: [
++        "The current checkout does not transmit entered values to a server. It does not create an external order, process a payment, send an email, or begin fulfillment.",
++      ] },
++      { heading: "Colorado privacy rights", paragraphs: [
++        `Where Colorado law applies, Colorado residents may contact ${merchant.legalName} to ask about applicable rights concerning personal data. Because the current site does not provide an online request form, call ${merchant.phone} or write to ${address}. We may need information sufficient to understand and verify a request.`,
++        "Rights and exceptions depend on the circumstances and applicable law. This policy does not provide legal advice.",
++      ] },
++      { heading: "Children and adult-oriented service", paragraphs: [`${merchant.brandName} presents creative projects for adults and is not directed to children under 13. The current site does not knowingly collect children's personal information through an external service.`] },
++      { heading: "Policy updates", paragraphs: ["We may update this policy as the site changes. The revised policy will be posted here with an updated effective date."] },
++      { heading: "Contact", paragraphs: [`Privacy questions may be directed to ${merchant.legalName} by phone at ${merchant.phone} or by mail at ${address}.`] },
++    ],
++  },
++  terms: {
++    title: "Terms of Use",
++    intro: `${merchant.legalName} owns and operates the ${merchant.brandName} website. These terms describe its use.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Current website experience", paragraphs: [
++        "The site lets visitors browse projects, review catalog information, select available variants, and keep selections in a browser-local cart.",
++        "The current site does not accept orders, collect payment information, process payments, or create a purchase contract. Adding an item to the cart is not an order or acceptance of an order.",
++      ] },
++      { heading: "Eligibility and audience", paragraphs: ["The site presents creative projects for adults and remains available to a general audience. Use of the site must be lawful, and a parent or guardian should supervise any child who visits it."] },
++      { heading: "Catalog information", paragraphs: ["We aim to present catalog descriptions, images, prices, currency, variants, and availability accurately. Information may be corrected or updated, and a cart selection does not reserve an item."] },
++      { heading: "Future order acceptance", paragraphs: ["If external commerce is connected in the future, an actual order would be accepted only at the point stated in the checkout or order communication then in effect; cart placement and local confirmation would still not constitute acceptance."] },
++      { heading: "Acceptable use", paragraphs: ["Use the site lawfully and do not interfere with its operation, attempt unauthorized access, or misuse its content. Product names, text, images, and site design may be protected by applicable intellectual-property laws."] },
++      { heading: "Third-party content and links", paragraphs: ["The site may identify source-backed product information or link to third-party websites. Third-party content and links are controlled by their respective operators, and their terms and privacy practices may differ from ours."] },
++      { heading: "Disclaimers and limitations", paragraphs: ["The site is provided for browsing and local order review. To the extent permitted by law, we disclaim implied warranties about uninterrupted or error-free operation.", "To the extent permitted by law, our limitation of liability excludes indirect or consequential loss arising only from use of this frontend. These disclaimers and limitations do not remove rights that cannot lawfully be excluded."] },
++      { heading: "Governing law and jurisdiction", paragraphs: [`${merchant.legalName} is a ${merchant.entityForm.toLowerCase()} organized in ${merchant.jurisdiction}. Subject to applicable consumer protections and counsel review, Colorado law governs these terms and courts with appropriate jurisdiction in Colorado may hear disputes. Questions may be directed to ${merchant.phone} or ${address}.`] },
++      { heading: "Changes to these terms", paragraphs: ["We may change these terms as the site changes. Revised terms will be posted here with an updated effective date."] },
++    ],
++  },
++  shipping: {
++    title: "Shipping Policy",
++    intro: `${merchant.legalName} serves customers in the ${country}. This site currently provides browsing and a browser-local cart, but does not accept orders or payments.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Service area", paragraphs: ["Shipping under this policy is limited to valid United States delivery addresses. No international shipping is offered."] },
++      { heading: "Shipping information", paragraphs: [
++        "The on-page checkout calculates and displays a browser-local Ground shipping estimate: 7.95 in the selected cart currency when the cart subtotal is below a 75 threshold in that same currency, and Free at or above that threshold.",
++        "This estimate is not a carrier quote, shipment booking, fulfillment commitment, or externally created order. It does not provide a fulfillment schedule or delivery date, and adding a project to the cart does not begin fulfillment or shipping. Any delivery dates presented for a future accepted order are estimates unless expressly guaranteed.",
++      ] },
++      { heading: "Delivery information and changes", paragraphs: ["Customers are responsible for providing accurate delivery information. For any future accepted order, call us to request an address change or cancellation before fulfillment; a request may not be possible after fulfillment begins."] },
++      { heading: "Delivery issues", paragraphs: [`Call ${merchant.phone} about carrier delays, lost packages, visibly damaged packages, or incorrect deliveries. Keep relevant order and shipment details available so the issue can be reviewed.`] },
++      { heading: "Delays and cancellation", paragraphs: ["If an accepted order cannot be shipped within the promised time, we will seek consent to the delay or offer cancellation and a prompt refund where required. We will follow all applicable delay, cancellation, and refund obligations. We do not guarantee carrier or delivery timing."] },
++      { heading: "Questions", paragraphs: [`Shipping questions may be directed to ${merchant.legalName} at ${merchant.phone} or ${address}.`] },
++    ],
++  },
++  refund: {
++    title: "Returns and Refunds",
++    intro: `This policy explains the return rules of ${merchant.legalName} for customers in the ${country}.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Return window", paragraphs: [`Call ${merchant.phone} within ${returnWindow} to request return authorization. Have relevant order and shipment information available, including the item and reason for the request.`] },
++      { heading: "Change-of-mind returns", paragraphs: [`A change-of-mind item must be unused, unopened, and in original condition. ${customerReturnShipping}`, "Do not send an item until return instructions and the return address have been confirmed."] },
++      { heading: "Items that may be rejected", paragraphs: ["Items returned without authorization, after the window, opened, used, altered, damaged after delivery, or missing original contents may be rejected."] },
++      { heading: "Damaged, defective, or incorrect items", paragraphs: [`Call us within ${returnWindow} if an item is damaged, defective, or incorrect. Keep order and shipment information; photographs may be requested to review the issue. ${merchantErrorShipping}`] },
++      { heading: "Shipping charges", paragraphs: ["For a change-of-mind return, original shipping charges are not refunded unless applicable law requires otherwise. For a verified damaged, defective, or incorrect item, applicable original shipping charges and return shipping are handled at our cost."] },
++      { heading: "Review and refunds", paragraphs: ["Eligibility is reviewed after the returned item and relevant information are received. If a real payment exists and a refund is approved, the refund is made to the original payment method. Without a real payment, there is no payment method to refund. This policy does not promise a specific carrier, inspection, bank-posting, or refund-completion time."] },
++    ],
++  },
++};
++
++export const faqContent: FAQEntry[] = [
++  { question: "Who are these projects for?", answer: `${merchant.brandName} offers creative projects for adults.` },
++  { question: "Where do you serve customers?", answer: `Service is limited to the ${country}. International shipping is not offered.` },
++  { question: "How can I explore the collection?", answer: "Browse all projects or use the category, skill level, price, currency, and search filters on the shop page." },
++  { question: "Can I choose a project variant?", answer: "When verified options are available, the product page shows the variants you can select before adding the project to your cart." },
++  { question: "What currency is shown?", answer: "Catalog prices are shown in the currency selected in the shop controls. The current site does not accept or process payments." },
++  { question: "Will my cart be saved?", answer: "Cart selections are stored in your browser on this device. Clearing the cart or browser storage removes them, and they may not appear on another device or browser." },
++  { question: "How long do I have to request a return?", answer: `Contact us within ${returnWindow}. Change-of-mind items must be unused, unopened, and in original condition.` },
++  { question: "Who pays return shipping?", answer: `${customerReturnShipping} ${merchantErrorShipping}` },
++  { question: "How can I contact you?", answer: `Call ${merchant.phone} or write to ${merchant.legalName}, ${address}.` },
++  { question: "How do I report an accessibility problem?", answer: `Call ${merchant.phone} or write to ${address}. Please identify the page or feature and describe the difficulty.` },
++];
+diff --git a/src/lib/cart.test.ts b/src/lib/cart.test.ts
+index 045f909..fd6a104 100644
+--- a/src/lib/cart.test.ts
++++ b/src/lib/cart.test.ts
+@@ -1,16 +1,17 @@
+ import { describe, expect, it } from "vitest";
+ import { catalog } from "./catalog";
+ import { addCartItem, cartSubtotal, reconcileCartLines, updateCartItem, validateCartLines } from "./cart";
+ 
+ const line = {
+   variantId: "v-1",
++  sku: "STARTER-SAGE",
+   productHandle: "starter",
+   title: "Starter kit",
+   variantTitle: "Sage",
+   price: 39.99,
+   currencyCode: "USD",
+   image: "/test.jpg",
+   quantity: 1,
+ };
+ 
+ describe("cart", () => {
+@@ -52,23 +53,23 @@ describe("cart", () => {
+   it("never totals mixed currencies", () => {
+     expect(() => cartSubtotal([
+       { ...line, currencyCode: "USD" },
+       { ...line, variantId: "aud", currencyCode: "AUD" },
+     ])).toThrow("Mixed currencies cannot be totaled");
+   });
+ 
+   it("reconciles restored lines against authoritative catalog data", () => {
+     const product = catalog[0];
+     const variant = product.variants[0];
+-    const tampered = { ...line, productHandle: product.handle, variantId: variant.id, title: "Fake", variantTitle: "Fake", price: 0.01, currencyCode: "CAD", image: "/fake.jpg" };
++    const tampered = { ...line, productHandle: product.handle, variantId: variant.id, sku: "FAKE", title: "Fake", variantTitle: "Fake", price: 0.01, currencyCode: "CAD", image: "/fake.jpg" };
+     expect(reconcileCartLines([tampered], catalog)).toEqual([{
+-      productHandle: product.handle, variantId: variant.id, title: product.title,
++      productHandle: product.handle, variantId: variant.id, sku: variant.sku, title: product.title,
+       variantTitle: variant.title, price: variant.price.amount,
+       currencyCode: variant.price.currencyCode, image: product.image, quantity: 1,
+     }]);
+   });
+ 
+   it("does not let a tampered first-line currency discard later canonical lines", () => {
+     const products = catalog.filter((product) => product.variants[0]?.availableForSale && product.variants[0].price.currencyCode === "USD").slice(0, 2);
+     const restored = products.map((product, index) => ({ ...line, productHandle: product.handle, variantId: product.variants[0].id, currencyCode: index === 0 ? "CAD" : "USD" }));
+     expect(reconcileCartLines(restored, catalog)).toHaveLength(2);
+   });
+diff --git a/src/lib/cart.ts b/src/lib/cart.ts
+index 064eb6d..c1bf50c 100644
+--- a/src/lib/cart.ts
++++ b/src/lib/cart.ts
+@@ -9,20 +9,21 @@ export type AddCartItemResult =
+ 
+ export function cartCurrency(lines: CartLine[]): string | null {
+   return lines[0]?.currencyCode ?? null;
+ }
+ 
+ function parseCartLines(value: unknown): CartLine[] {
+   if (!Array.isArray(value)) return [];
+   return value.filter((line): line is CartLine => Boolean(
+     line && typeof line === "object" &&
+     typeof line.variantId === "string" &&
++    typeof line.sku === "string" && line.sku.length > 0 &&
+     typeof line.productHandle === "string" &&
+     typeof line.title === "string" &&
+     typeof line.variantTitle === "string" &&
+     typeof line.image === "string" &&
+     typeof line.price === "number" && Number.isFinite(line.price) && line.price >= 0 &&
+     typeof line.currencyCode === "string" && /^[A-Z]{3}$/.test(line.currencyCode) &&
+     Number.isInteger(line.quantity) && line.quantity > 0,
+   ));
+ }
+ 
+@@ -30,21 +31,21 @@ export function validateCartLines(value: unknown): CartLine[] {
+   const valid = parseCartLines(value);
+   const currency = valid[0]?.currencyCode;
+   return currency ? valid.filter((line) => line.currencyCode === currency) : [];
+ }
+ 
+ export function reconcileCartLines(value: unknown, products: Product[]): CartLine[] {
+   const reconciled = parseCartLines(value).flatMap((line) => {
+     const product = products.find((entry) => entry.handle === line.productHandle);
+     const variant = product?.variants.find((entry) => entry.id === line.variantId);
+     if (!product || product.availability !== "available" || !isPurchasableVariant(variant)) return [];
+-    return [{ variantId: variant.id, productHandle: product.handle, title: product.title,
++    return [{ variantId: variant.id, sku: variant.sku, productHandle: product.handle, title: product.title,
+       variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode,
+       image: product.image, quantity: line.quantity }];
+   });
+   const currency = reconciled[0]?.currencyCode;
+   return currency ? reconciled.filter((line) => line.currencyCode === currency) : [];
+ }
+ 
+ export function addCartItem(lines: CartLine[], item: NewCartLine, quantity = 1): AddCartItemResult {
+   const currency = cartCurrency(lines);
+   if (currency && currency !== item.currencyCode) {
+diff --git a/src/lib/catalog-public.test.ts b/src/lib/catalog-public.test.ts
+index d6f414a..cae5537 100644
+--- a/src/lib/catalog-public.test.ts
++++ b/src/lib/catalog-public.test.ts
+@@ -1,19 +1,20 @@
+ import { describe, expect, it } from "vitest";
+ import { rawCatalogFixtures as catalogDataForTesting } from "@/test/catalog-fixtures";
+ import {
+   canAddToCart,
+   deriveCatalogFacets,
+   getCatalogCurrencies,
+   toPublicProduct,
+   getActivePurchasableVariant,
+   getCurrencyVariant,
++  getVerifiedOptionGroups,
+ } from "./catalog-public";
+ 
+ describe("public catalog projection", () => {
+   it("removes all internal provenance from visitor products", () => {
+     const product = toPublicProduct(catalogDataForTesting[0]);
+     expect(product).not.toHaveProperty("source");
+     expect(JSON.stringify(product)).not.toMatch(/license|fetchedAt|pageUrl|imageUrl/i);
+   });
+ 
+   it("does not project newly added internal fields", () => {
+@@ -56,11 +57,29 @@ describe("public catalog projection", () => {
+     expect(getCatalogCurrencies([synthetic])).toEqual(["AUD", "USD"]);
+   });
+ 
+   it("separates a valid currency variant from a purchasable variant", () => {
+     const product = toPublicProduct(catalogDataForTesting[0]);
+     const base = product.variants[0];
+     const unavailable = { ...product, variants: [{ ...base, availableForSale: false, price: { amount: 30, currencyCode: "USD" } }] };
+     expect(getCurrencyVariant(unavailable, "USD")?.price.amount).toBe(30);
+     expect(getActivePurchasableVariant(unavailable, "USD")).toBeUndefined();
+   });
++
++  it("derives option groups only from verified variant selections", () => {
++    const product = toPublicProduct(catalogDataForTesting[0]);
++    const base = product.variants[0];
++    const multiVariant = {
++      ...product,
++      variants: [
++        { ...base, id: "small-sage", title: "Small / Sage", selectedOptions: { Size: "Small", Color: "Sage" }, availableForSale: true },
++        { ...base, id: "large-sage", title: "Large / Sage", selectedOptions: { Size: "Large", Color: "Sage" }, price: { amount: 48, currencyCode: "USD" }, availableForSale: true },
++        { ...base, id: "small-clay", title: "Small / Clay", selectedOptions: { Size: "Small", Color: "Clay" }, availableForSale: false },
++      ],
++    };
++
++    expect(getVerifiedOptionGroups(multiVariant)).toEqual([
++      { name: "Size", values: ["Small", "Large"] },
++      { name: "Color", values: ["Sage", "Clay"] },
++    ]);
++  });
+ });
+diff --git a/src/lib/catalog-public.ts b/src/lib/catalog-public.ts
+index 0950c7a..385b40e 100644
+--- a/src/lib/catalog-public.ts
++++ b/src/lib/catalog-public.ts
+@@ -1,18 +1,23 @@
+ import type { CatalogProduct, Product, ProductVariant } from "./types";
+ 
+ export interface CatalogFacets {
+   levels: NonNullable<Product["skillLevel"]>[];
+   times: string[];
+   materials: string[];
+ }
+ 
++export interface VerifiedOptionGroup {
++  name: string;
++  values: string[];
++}
++
+ export function toPublicProduct(raw: CatalogProduct): Product {
+   return {
+     id: raw.id,
+     handle: raw.handle,
+     title: raw.title,
+     brand: raw.brand || undefined,
+     tagline: raw.tagline || undefined,
+     description: raw.description,
+     category: raw.category,
+     categoryLabel: raw.categoryLabel,
+@@ -53,20 +58,37 @@ export function getDefaultPurchasableVariant(product: Product): ProductVariant |
+ 
+ export function getActivePurchasableVariant(product: Product, currency?: string): ProductVariant | undefined {
+   if (product.availability !== "available") return undefined;
+   return product.variants.find((variant) => isPurchasableVariant(variant) && (!currency || variant.price.currencyCode === currency));
+ }
+ 
+ export function canAddToCart(product: Product): boolean {
+   return getDefaultPurchasableVariant(product) !== undefined;
+ }
+ 
++export function getVerifiedOptionGroups(product: Product): VerifiedOptionGroup[] {
++  const names = [...new Set(product.variants.flatMap((variant) => Object.keys(variant.selectedOptions)))];
++  return names.map((name) => ({
++    name,
++    values: [...new Set(product.variants.flatMap((variant) =>
++      variant.selectedOptions[name] ? [variant.selectedOptions[name]] : [],
++    ))],
++  })).filter((group) => group.values.length > 0);
++}
++
++export function getVerifiedVariantLabel(variant: ProductVariant): string {
++  const selectedValues = Object.values(variant.selectedOptions).filter(Boolean);
++  return selectedValues.length > 0
++    ? selectedValues.join(" / ")
++    : variant.title.trim() || variant.sku;
++}
++
+ export function getCatalogCurrencies(products: Product[]): string[] {
+   return [...new Set(products.flatMap((product) =>
+     product.variants.filter(isPurchasableVariant).map((variant) => variant.price.currencyCode),
+   ))];
+ }
+ 
+ export function deriveCatalogFacets(products: Product[]): CatalogFacets {
+   return {
+     levels: [...new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []))],
+     times: [...new Set(products.flatMap((product) => product.projectHours ? [product.projectHours] : []))],
+diff --git a/src/lib/checkout.test.ts b/src/lib/checkout.test.ts
+index 82de00c..9b9c3c6 100644
+--- a/src/lib/checkout.test.ts
++++ b/src/lib/checkout.test.ts
+@@ -1,47 +1,60 @@
+ import { describe, expect, it } from "vitest";
+-import { createCheckoutQuote, validateCheckout } from "./checkout";
++import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout } from "./checkout";
+ 
+ const valid = {
+   email: "maker@example.com",
+   firstName: "River",
+   lastName: "Stone",
+   address: "10 Pine Street",
+   city: "Boulder",
+   region: "CO",
+   postalCode: "80301",
+ };
+ 
+ const line = {
+   variantId: "v",
++  sku: "KIT-DEFAULT",
+   productHandle: "p",
+   title: "Kit",
+   variantTitle: "Default",
+   price: 40,
+   image: "/kit.jpg",
+   quantity: 2,
+   currencyCode: "USD",
+ };
+ 
+ describe("checkout domain", () => {
+   it("associates errors with every required field", () => {
+     expect(validateCheckout({ ...valid, email: "", postalCode: "x" })).toEqual({
+       email: "Enter a valid email address.",
+       postalCode: "Enter a valid 5-digit ZIP code.",
+     });
+   });
+ 
++  it("accepts only states and DC for the United States delivery region", () => {
++    expect(validateCheckout({ ...valid, region: "WA" }).region).toBeUndefined();
++    expect(validateCheckout({ ...valid, region: "DC" }).region).toBeUndefined();
++    expect(validateCheckout({ ...valid, region: "XX" }).region).toBe("Select a valid U.S. state or the District of Columbia.");
++  });
++
+   it("creates a currency-preserving presentation quote", () => {
+     expect(createCheckoutQuote([line])).toEqual({
+       currencyCode: "USD",
+       subtotal: 80,
+       shipping: 0,
+       total: 80,
+     });
+   });
+ 
+   it("rejects empty and mixed-currency carts", () => {
+     expect(() => createCheckoutQuote([])).toThrow("Cart is empty");
+     expect(() => createCheckoutQuote([line, { ...line, variantId: "v-2", currencyCode: "CAD" }]))
+       .toThrow("Mixed currencies cannot be totaled");
+   });
++
++  it("accepts only LEANGEL VONIX-derived confirmation identifiers", () => {
++    const confirmation = { id: "LVX-ABCD1234", createdAt: "2026-07-13T00:00:00.000Z", currencyCode: "USD", total: 40, itemCount: 1 };
++    expect(parseCheckoutConfirmation(JSON.stringify(confirmation))).toEqual(confirmation);
++    expect(parseCheckoutConfirmation(JSON.stringify({ ...confirmation, id: "QNS-ABCD1234" }))).toBeNull();
++  });
+ });
+diff --git a/src/lib/checkout.ts b/src/lib/checkout.ts
+index 30945ef..eb08a25 100644
+--- a/src/lib/checkout.ts
++++ b/src/lib/checkout.ts
+@@ -1,12 +1,15 @@
+ import { cartCurrency, cartSubtotal } from "./cart";
+ import type { CartLine } from "./types";
++import { US_STATES_AND_DC } from "@/config/us-states";
++
++const validRegions = new Set<string>(US_STATES_AND_DC.map(([code]) => code));
+ 
+ export interface CheckoutFields {
+   email: string;
+   firstName: string;
+   lastName: string;
+   address: string;
+   city: string;
+   region: string;
+   postalCode: string;
+ }
+@@ -29,37 +32,39 @@ export interface CheckoutConfirmation {
+ }
+ 
+ export function parseCheckoutConfirmation(value: string | null): CheckoutConfirmation | null {
+   if (!value || value.length > 1_000) return null;
+   try {
+     const parsed: unknown = JSON.parse(value);
+     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+     const keys = Object.keys(parsed).sort();
+     if (keys.join(",") !== "createdAt,currencyCode,id,itemCount,total") return null;
+     const confirmation = parsed as Record<string, unknown>;
+-    if (typeof confirmation.id !== "string" || !/^QNS-[A-Z0-9]{8}$/.test(confirmation.id) ||
++    if (typeof confirmation.id !== "string" || !/^LVX-[A-Z0-9]{8}$/.test(confirmation.id) ||
+       typeof confirmation.createdAt !== "string" || !Number.isFinite(Date.parse(confirmation.createdAt)) ||
+       typeof confirmation.currencyCode !== "string" || !/^[A-Z]{3}$/.test(confirmation.currencyCode) ||
+       typeof confirmation.total !== "number" || !Number.isFinite(confirmation.total) || confirmation.total < 0 || confirmation.total > 1_000_000 ||
+       typeof confirmation.itemCount !== "number" || !Number.isInteger(confirmation.itemCount) || confirmation.itemCount < 1 || confirmation.itemCount > 1_000) return null;
+     return confirmation as unknown as CheckoutConfirmation;
+   } catch { return null; }
+ }
+ 
+ export function validateCheckout(fields: CheckoutFields): CheckoutErrors {
+   const errors: CheckoutErrors = {};
+   if (!/^\S+@\S+\.\S+$/.test(fields.email)) errors.email = "Enter a valid email address.";
+   if (!fields.firstName.trim()) errors.firstName = "Enter your first name.";
+   if (!fields.lastName.trim()) errors.lastName = "Enter your last name.";
+   if (!fields.address.trim()) errors.address = "Enter your address.";
+   if (!fields.city.trim()) errors.city = "Enter your city.";
+-  if (!fields.region.trim()) errors.region = "Select your state.";
++  if (!validRegions.has(fields.region)) errors.region = fields.region.trim()
++    ? "Select a valid U.S. state or the District of Columbia."
++    : "Select your state.";
+   if (!/^\d{5}$/.test(fields.postalCode)) errors.postalCode = "Enter a valid 5-digit ZIP code.";
+   return errors;
+ }
+ 
+ export function createCheckoutQuote(lines: CartLine[]): CheckoutQuote {
+   const currencyCode = cartCurrency(lines);
+   if (!currencyCode) throw new Error("Cart is empty");
+   const subtotal = cartSubtotal(lines);
+   const shipping = subtotal >= 75 ? 0 : 7.95;
+   return { currencyCode, subtotal, shipping, total: subtotal + shipping };
+diff --git a/src/lib/commerce.ts b/src/lib/commerce.ts
+index 2278b2d..fefcf61 100644
+--- a/src/lib/commerce.ts
++++ b/src/lib/commerce.ts
+@@ -23,20 +23,20 @@ export class LocalCommerceAdapter implements CommerceAdapter {
+     return filtered.slice(0, query.limit ?? filtered.length);
+   }
+   async getProduct(handle: string) { return getProduct(handle) ?? null; }
+   async submitCheckout(input: SubmitCheckoutInput): Promise<CheckoutConfirmation> {
+     if (Object.keys(validateCheckout(input.fields)).length) throw new Error("Checkout fields are invalid");
+     const lines = reconcileCartLines(input.lines, catalog);
+     if (!lines.length || lines.length !== input.lines.length) throw new Error("Cart contents are no longer available");
+     const quote = createCheckoutQuote(lines);
+     if (JSON.stringify(quote) !== JSON.stringify(input.quote)) throw new Error("Checkout quote is invalid");
+     return {
+-      id: `QNS-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
++      id: `LVX-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+       createdAt: new Date().toISOString(),
+       currencyCode: input.quote.currencyCode,
+       total: input.quote.total,
+       itemCount: lines.reduce((sum, line) => sum + line.quantity, 0),
+     };
+   }
+ }
+ 
+ export const commerce: CommerceAdapter = new LocalCommerceAdapter();
+diff --git a/src/lib/english-copy.test.ts b/src/lib/english-copy.test.ts
+new file mode 100644
+index 0000000..8a382ff
+--- /dev/null
++++ b/src/lib/english-copy.test.ts
+@@ -0,0 +1,33 @@
++import { describe, expect, it } from "vitest";
++import { assertEnglishVisitorCopy, findEnglishCopyViolations } from "./english-copy";
++
++describe("English visitor copy", () => {
++  it.each(["涓枃", "Add to cart 璺?$20", "40閳?9", "390鑴?44", "婕?2026", "bad 锟?text"])(
++    "rejects non-English or damaged copy: %s",
++    (value) => expect(findEnglishCopyViolations(value).length).toBeGreaterThan(0),
++  );
++
++  it.each(["LEANGEL VONIX", "Add to cart — $20.00", "© 2026", "7-day returns", "Crochet & Embroidery"])(
++    "accepts English copy and valid punctuation: %s",
++    (value) => expect(findEnglishCopyViolations(value)).toEqual([]),
++  );
++
++  it("reports each violation at its source index", () => {
++    expect(findEnglishCopyViolations("OK 中 then 锟?"))
++      .toEqual(expect.arrayContaining([
++        { token: "中", index: 3 },
++        { token: "锟", index: 10 },
++        { token: "锟?", index: 10 },
++      ]));
++  });
++
++  it("throws a diagnostic error for invalid visitor copy", () => {
++    expect(() => assertEnglishVisitorCopy("English 锟?"))
++      .toThrow(/Non-English or damaged visitor copy/);
++  });
++
++  it.each(["broken \uFFFD text", "FranÃ§ais", "itâ€™s broken", "price Â£20"])(
++    "rejects replacement characters and common mojibake: %s",
++    (value) => expect(findEnglishCopyViolations(value)).not.toEqual([]),
++  );
++});
+diff --git a/src/lib/english-copy.ts b/src/lib/english-copy.ts
+new file mode 100644
+index 0000000..87eff7d
+--- /dev/null
++++ b/src/lib/english-copy.ts
+@@ -0,0 +1,39 @@
++export interface EnglishCopyViolation {
++  token: string;
++  index: number;
++}
++
++const han = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/gu;
++const mojibake = /\uFFFD|(?:Ã.|Â.|â€.|ï¿½)/gu;
++const damagedTokens = ["璺?", "閳?", "鑴?", "婕?", "锟?"];
++
++export function findEnglishCopyViolations(value: string): EnglishCopyViolation[] {
++  const violations: EnglishCopyViolation[] = [];
++
++  for (const match of value.matchAll(han)) {
++    violations.push({ token: match[0], index: match.index ?? 0 });
++  }
++
++  for (const token of damagedTokens) {
++    let index = value.indexOf(token);
++    while (index >= 0) {
++      if (!violations.some((violation) => violation.index === index && violation.token === token)) {
++        violations.push({ token, index });
++      }
++      index = value.indexOf(token, index + token.length);
++    }
++  }
++
++  for (const match of value.matchAll(mojibake)) {
++    violations.push({ token: match[0], index: match.index ?? 0 });
++  }
++
++  return violations.sort((a, b) => a.index - b.index);
++}
++
++export function assertEnglishVisitorCopy(value: string): void {
++  const violations = findEnglishCopyViolations(value);
++  if (violations.length) {
++    throw new Error(`Non-English or damaged visitor copy: ${JSON.stringify(violations)}`);
++  }
++}
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index a849991..79c5ca0 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -49,18 +49,19 @@ export interface CatalogProduct extends Omit<Product, "availability" | "skillLev
+     license: string;
+     pageUrl: string;
+     imageUrl: string;
+     licenseUrl: string;
+     fetchedAt: string;
+   };
+ }
+ 
+ export interface CartLine {
+   variantId: string;
++  sku: string;
+   productHandle: string;
+   title: string;
+   variantTitle: string;
+   price: number;
+   currencyCode: string;
+   image: string;
+   quantity: number;
+ }
+diff --git a/src/lib/visitor-copy.test.ts b/src/lib/visitor-copy.test.ts
+index fbd123e..5fa772b 100644
+--- a/src/lib/visitor-copy.test.ts
++++ b/src/lib/visitor-copy.test.ts
+@@ -1,27 +1,39 @@
+-import { cleanup, render, screen } from "@testing-library/react";
++import { cleanup, render, screen, within } from "@testing-library/react";
+ import React from "react";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import Home from "@/app/page";
++import AboutPage from "@/app/about/page";
++import { metadata } from "@/app/layout";
+ import FAQPage from "@/app/faq/page";
+ import AccountPage from "@/app/account/page";
+ import ForgotPasswordPage from "@/app/forgot-password/page";
+ import PrivacyChoicesPage from "@/app/privacy-choices/page";
+ import ContactPage from "@/app/contact/page";
+ import RegisterPage from "@/app/register/page";
+ import AccessibilityPage from "@/app/accessibility/page";
+ import CartPage from "@/app/cart/page";
+ import PolicyPage from "@/app/policies/[policy]/page";
+ import { Footer } from "@/components/footer";
+ import { Header } from "@/components/header";
++import { CartDrawer } from "@/components/cart-drawer";
++import { CheckoutForm } from "@/components/checkout-form";
++import { ProductDetail } from "@/components/product-detail";
+ import { ShopGrid } from "@/components/shop-grid";
+ import { catalog } from "./catalog";
++import { assertEnglishVisitorCopy } from "./english-copy";
++import { useCartStore } from "@/store/cart-store";
++
++vi.mock("next/font/google", () => ({
++  Cormorant_Garamond: () => ({ variable: "--font-display" }),
++  Manrope: () => ({ variable: "--font-sans" }),
++}));
+ 
+ vi.mock("@/components/reveal", async () => {
+   const { createElement } = await import("react");
+   return {
+     Reveal: ({ children, className }: { children: React.ReactNode; className?: string }) => createElement("div", { className }, children),
+   };
+ });
+ 
+ class TestIntersectionObserver {
+   observe() {}
+@@ -29,62 +41,219 @@ class TestIntersectionObserver {
+   disconnect() {}
+ }
+ 
+ Object.assign(globalThis, { React, IntersectionObserver: TestIntersectionObserver });
+ afterEach(cleanup);
+ 
+ const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval/i;
+ const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
+ 
+ describe("visitor copy", () => {
++  it("keeps representative commerce, help, and policy surfaces English-only", async () => {
++    const baseVariant = catalog[0].variants[0];
++    const meaningfulProduct = {
++      ...catalog[0],
++      variants: [{ ...baseVariant, id: "english-option", title: "Ocean blue", selectedOptions: { Color: "Ocean blue" } }],
++    };
++    useCartStore.setState({
++      lines: [{
++        variantId: "english-option",
++        sku: baseVariant.sku,
++        productHandle: meaningfulProduct.handle,
++        title: meaningfulProduct.title,
++        variantTitle: "Ocean blue",
++        price: baseVariant.price.amount,
++        currencyCode: baseVariant.price.currencyCode,
++        image: meaningfulProduct.image,
++        quantity: 1,
++      }],
++      open: true,
++      message: null,
++    });
++    const policies = await Promise.all(["privacy", "terms", "shipping", "refund"].map((policy) =>
++      PolicyPage({ params: Promise.resolve({ policy }) }),
++    ));
++    const { container } = render(React.createElement(
++      React.Fragment,
++      null,
++      React.createElement(Header),
++      React.createElement(Footer),
++      React.createElement(ProductDetail, { product: meaningfulProduct }),
++      React.createElement(CartDrawer),
++      React.createElement(CheckoutForm),
++      React.createElement(FAQPage),
++      React.createElement(ContactPage),
++      React.createElement(AccessibilityPage),
++      ...policies,
++    ));
++
++    const visitorValues = [
++      container.textContent ?? "",
++      ...Array.from(container.querySelectorAll("[aria-label], [alt], [title], [placeholder]"), (node) =>
++        ["aria-label", "alt", "title", "placeholder"].map((attribute) => node.getAttribute(attribute) ?? "").join(" ")),
++      JSON.stringify(metadata),
++    ];
++    visitorValues.forEach(assertEnglishVisitorCopy);
++  });
++
++  it("uses LEANGEL VONIX branding and omits the old public brand", () => {
++    const { container } = render(React.createElement(React.Fragment, null, React.createElement(Header), React.createElement(Footer)));
++    expect(container).toHaveTextContent("LEANGEL VONIX");
++    expect(container.textContent).not.toMatch(/Quiet Nature/i);
++    expect(metadata.title).toEqual({
++      default: "LEANGEL VONIX | Creative Projects for Adults",
++      template: "%s | LEANGEL VONIX",
++    });
++    expect(JSON.stringify(metadata)).not.toMatch(/QNS/i);
++  });
++
+   it("does not render internal or unsupported language on primary visitor surfaces", () => {
+     const { container, rerender } = render(React.createElement(Home));
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.textContent).not.toMatch(unsupportedClaims);
+ 
+     rerender(React.createElement(ShopGrid, { products: catalog }));
+     expect(container.textContent).not.toMatch(forbidden);
+ 
+     rerender(React.createElement(Footer));
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.textContent).not.toMatch(unsupportedClaims);
+-    expect(container).toHaveTextContent("© 2026 Quiet Nature Studio");
++    expect(container).toHaveTextContent("© 2026 LEANGEL VONIX");
+   });
+ 
+   it("does not expose unfinished global entry points", () => {
+     const { rerender } = render(React.createElement(Header));
+     expect(screen.queryByRole("link", { name: /account/i })).not.toBeInTheDocument();
+ 
+     rerender(React.createElement(Footer));
+     expect(screen.queryByRole("link", { name: /privacy choices|best sellers|new arrivals/i })).not.toBeInTheDocument();
+     expect(screen.queryByRole("textbox", { name: /email address/i })).not.toBeInTheDocument();
+   });
+ 
++  it("provides complete footer navigation and only configured contact details", () => {
++    const { container } = render(React.createElement(Footer));
++
++    expect(Array.from(container.querySelectorAll("nav h3"), (heading) => heading.textContent)).toEqual([
++      "Shop",
++      "Customer Care",
++      "Legal",
++      "Company",
++    ]);
++    const groups = Array.from(container.querySelectorAll("nav.footer-group"));
++    expect(groups.map((group) => ({
++      heading: group.querySelector("h3")?.textContent,
++      links: Array.from(group.querySelectorAll("a"), (link) => link.textContent),
++    }))).toEqual([
++      { heading: "Shop", links: ["All Products", "Crochet", "Embroidery", "Painting", "Clay Craft", "Bookbinding"] },
++      { heading: "Customer Care", links: ["Contact", "Frequently Asked Questions", "Shipping Policy", "Returns and Refunds", "Accessibility Statement"] },
++      { heading: "Legal", links: ["Privacy Policy", "Terms of Use"] },
++      { heading: "Company", links: ["About LEANGEL VONIX", "654-654-9889"] },
++    ]);
++    const legal = screen.getByRole("navigation", { name: "Legal" });
++    expect(within(legal).getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/policies/privacy");
++    expect(within(legal).getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/policies/terms");
++    const company = screen.getByRole("navigation", { name: "Company" });
++    expect(within(company).queryByRole("link", { name: /privacy policy|terms of use/i })).not.toBeInTheDocument();
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    expect(within(company).getByText("LEANGEL VONIX INC")).toBeInTheDocument();
++    expect(within(company).getByText("909 Nocturne Dr, Salt Lake City, UT 84116, United States")).toBeInTheDocument();
++    expect(within(company).getByText("Serving the United States.")).toBeInTheDocument();
++    expect(container.querySelectorAll(".footer-group")).toHaveLength(4);
++    expect(screen.queryByText(/email|support hours/i)).not.toBeInTheDocument();
++  });
++
++  it("lists the complete phone-only Contact topics and caller preparation", () => {
++    const { container } = render(React.createElement(ContactPage));
++    expect(Array.from(container.querySelectorAll(".contact-topics li"), (item) => item.textContent)).toEqual([
++      "Product questions",
++      "Order questions",
++      "Return requests",
++      "Damaged, defective, or incorrect items",
++      "Privacy requests",
++      "Accessibility feedback",
++    ]);
++    expect(container).toHaveTextContent(/have relevant order or product details available/i);
++    expect(container.textContent).not.toMatch(/email|form|hours|response time|written/i);
++  });
++
++  it("describes accessibility support without overclaiming", () => {
++    const { container } = render(React.createElement(AccessibilityPage));
++    for (const requirement of [/zoom/i, /reflow/i, /error feedback/i, /alternative text|alt text/i, /device.*browser/i]) {
++      expect(container.textContent).toMatch(requirement);
++    }
++    expect(container.textContent).not.toMatch(/certified|guaranteed response|within \d+ (?:hours|days)/i);
++  });
++
++  it.each([
++    ["contact", React.createElement(ContactPage)],
++    ["about", React.createElement(AboutPage)],
++  ])("shows verified merchant facts without unset fields on the %s page", (_name, page) => {
++    const { container } = render(page);
++
++    expect(container).toHaveTextContent("LEANGEL VONIX INC");
++    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    expect(container).toHaveTextContent("United States");
++    expect(container.querySelector("form")).not.toBeInTheDocument();
++    expect(container.textContent).not.toMatch(/email|support hours/i);
++  });
++
+   it.each([
+     ["account", React.createElement(AccountPage)],
+     ["password reset", React.createElement(ForgotPasswordPage)],
+     ["privacy controls", React.createElement(PrivacyChoicesPage)],
+     ["contact", React.createElement(ContactPage)],
+     ["registration", React.createElement(RegisterPage)],
+     ["FAQ", React.createElement(FAQPage)],
+     ["accessibility", React.createElement(AccessibilityPage)],
+     ["cart", React.createElement(CartPage)],
++    ["about", React.createElement(AboutPage)],
+   ])("keeps the directly accessible %s surface neutral and non-interactive", (_name, page) => {
+     const { container } = render(page);
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.querySelector("form")).not.toBeInTheDocument();
+     expect(container.textContent).not.toMatch(/before launch|backend|taxes calculated/i);
++    expect(container.textContent).not.toMatch(/Quiet Nature/i);
+   });
+ 
+   it("describes only filters supported by the current collection", () => {
+     const { container } = render(React.createElement(FAQPage));
+     expect(container).toHaveTextContent(/category, skill level, price, currency, and search filters/i);
+     expect(container.textContent).not.toMatch(/project time|material filters/i);
+   });
+ 
+   it.each(["privacy", "terms", "shipping", "refund"])("keeps the %s policy informational", async (policy) => {
+     const page = await PolicyPage({ params: Promise.resolve({ policy }) });
+     const { container } = render(page);
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.textContent).not.toMatch(/processing time|return(?:ed)? within 30 days|insert the|before launch|when connected|live (?:site|service|policy|checkout|order)/i);
++    expect(container.textContent).not.toMatch(/Quiet Nature/i);
++  });
++
++  it.each([
++    ["privacy", "Privacy Policy"],
++    ["terms", "Terms of Use"],
++    ["shipping", "Shipping Policy"],
++    ["refund", "Returns and Refunds"],
++  ])("renders the complete %s policy", async (policy, heading) => {
++    const page = await PolicyPage({ params: Promise.resolve({ policy }) });
++    const { container } = render(page);
++
++    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
++    expect(container).toHaveTextContent("Effective July 13, 2026");
++    expect(container).toHaveTextContent("LEANGEL VONIX INC");
++    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    assertEnglishVisitorCopy(container.textContent ?? "");
++  });
++
++  it.each([
++    ["FAQ", React.createElement(FAQPage), "Frequently asked questions"],
++    ["accessibility", React.createElement(AccessibilityPage), "Accessibility statement"],
++  ])("renders complete %s customer information", (_name, page, heading) => {
++    const { container } = render(page);
++    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
++    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    assertEnglishVisitorCopy(container.textContent ?? "");
+   });
+ });
+diff --git a/src/store/cart-store.test.ts b/src/store/cart-store.test.ts
+index ea26792..b91cf73 100644
+--- a/src/store/cart-store.test.ts
++++ b/src/store/cart-store.test.ts
+@@ -1,48 +1,74 @@
+ import { describe, expect, it } from "vitest";
+ import { cartSubtotal } from "@/lib/cart";
+-import { mergeCartPersistedState, migrateCartPersistedState, useCartStore } from "./cart-store";
++import { clearLegacyCartStorage, mergeCartPersistedState, migrateCartPersistedState, useCartStore } from "./cart-store";
+ import { catalog } from "@/lib/catalog";
++import type { CartLine } from "@/lib/types";
+ 
+-const current = {
++const current: { lines: CartLine[]; open: boolean; message: null } = {
+   lines: [],
+   open: false,
+   message: null,
+ };
+ 
+ const line = {
+   variantId: "v-1",
++  sku: "STARTER-SAGE",
+   productHandle: "starter",
+   title: "Starter kit",
+   variantTitle: "Sage",
+   price: 39.99,
+   currencyCode: "USD",
+   image: "/test.jpg",
+   quantity: 1,
+ };
+ 
+ describe("cart persistence", () => {
++  it("removes the stale legacy cart namespace", () => {
++    localStorage.setItem("qns-cart", JSON.stringify({ state: { lines: [line] } }));
++    clearLegacyCartStorage();
++    expect(localStorage.getItem("qns-cart")).toBeNull();
++  });
+   it("drops legacy lines without recoverable currency on version mismatch", () => {
+     const legacy = { lines: [{ ...line, currencyCode: undefined }] };
+     expect(migrateCartPersistedState(legacy, 1)).toEqual({ lines: [] });
+   });
+ 
+   it("does not install a mixed-currency hydrated state that crashes totals", () => {
+     const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+     const variant = product.variants[0];
+     const authoritative = { ...line, productHandle: product.handle, variantId: variant.id };
+     const restored = mergeCartPersistedState({
+       lines: [authoritative, { ...line, variantId: "aud", currencyCode: "AUD" }],
+     }, current);
+ 
+-    expect(restored.lines).toEqual([{ ...authoritative, title: product.title, variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode, image: product.image }]);
++    expect(restored.lines).toEqual([{ ...authoritative, sku: variant.sku, title: product.title, variantTitle: variant.title, price: variant.price.amount, currencyCode: variant.price.currencyCode, image: product.image }]);
+     expect(() => cartSubtotal(restored.lines)).not.toThrow();
+   });
+ 
+   it("uses the canonical product variant rather than caller-controlled fields", () => {
+     const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+     const canonical = product.variants[0];
+     useCartStore.setState({ lines: [], open: false, message: null });
+-    useCartStore.getState().addProduct(product, { ...canonical, title: "Fake", availableForSale: true, price: { amount: 0.01, currencyCode: "CAD" } });
+-    expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: canonical.id, variantTitle: canonical.title, price: canonical.price.amount, currencyCode: canonical.price.currencyCode });
++    useCartStore.getState().addProduct(product, { ...canonical, sku: "FAKE-SKU", title: "Fake", availableForSale: true, price: { amount: 0.01, currencyCode: "CAD" } });
++    expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: canonical.id, sku: canonical.sku, variantTitle: canonical.title, price: canonical.price.amount, currencyCode: canonical.price.currencyCode });
++  });
++
++  it("rederives a tampered persisted SKU from the canonical variant", () => {
++    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
++    const variant = product.variants[0];
++    const restored = mergeCartPersistedState({ lines: [{ ...line, productHandle: product.handle, variantId: variant.id, sku: "TAMPERED" }] }, current);
++
++    expect(restored.lines).toHaveLength(1);
++    expect(restored.lines[0].sku).toBe(variant.sku);
++  });
++
++  it("rejects an unavailable verified variant selected by id", () => {
++    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
++    const unavailable = { ...product.variants[0], id: "sold-out", availableForSale: false };
++    const withUnavailable = { ...product, variants: [...product.variants, unavailable] };
++    useCartStore.setState({ lines: [], open: false, message: null });
++
++    expect(useCartStore.getState().addProduct(withUnavailable, unavailable)).toBe(false);
++    expect(useCartStore.getState().lines).toEqual([]);
+   });
+ });
+diff --git a/src/store/cart-store.ts b/src/store/cart-store.ts
+index 76c2543..0aaa1f4 100644
+--- a/src/store/cart-store.ts
++++ b/src/store/cart-store.ts
+@@ -12,55 +12,65 @@ interface CartState {
+   open: boolean;
+   message: "currency-mismatch" | null;
+   addProduct: (product: Product, variant?: ProductVariant) => boolean;
+   removeLine: (variantId: string) => void;
+   updateQuantity: (variantId: string, quantity: number) => void;
+   setOpen: (open: boolean) => void;
+   clearMessage: () => void;
+   clear: () => void;
+ }
+ 
++const CART_STORAGE_KEY = "leangel-vonix-cart";
++const LEGACY_CART_STORAGE_KEY = "qns-cart";
++
++export function clearLegacyCartStorage(): void {
++  if (typeof localStorage !== "undefined") localStorage.removeItem(LEGACY_CART_STORAGE_KEY);
++}
++
++clearLegacyCartStorage();
++
+ export function migrateCartPersistedState(_persisted: unknown, _version: number): { lines: CartLine[] } {
+   return { lines: [] };
+ }
+ 
+ export function mergeCartPersistedState<T extends { lines: CartLine[] }>(persisted: unknown, current: T): T {
+   const saved = persisted as { lines?: unknown } | null;
+   return { ...current, lines: reconcileCartLines(saved?.lines, catalog) };
+ }
+ 
+ export const useCartStore = create<CartState>()(persist((set, get) => ({
+   lines: [],
+   open: false,
+   message: null,
+   addProduct: (product, selectedVariant) => {
+     const requestedId = selectedVariant?.id;
+     const variant = requestedId ? product.variants.find((item) => item.id === requestedId) : product.variants.find(isPurchasableVariant);
+     if (product.availability !== "available" || !isPurchasableVariant(variant)) return false;
+     const result = addCartItem(get().lines, {
+       variantId: variant.id,
++      sku: variant.sku,
+       productHandle: product.handle,
+       title: product.title,
+       variantTitle: variant.title,
+       price: variant.price.amount,
+       currencyCode: variant.price.currencyCode,
+       image: product.image,
+     });
+     if (!result.ok) {
+       set({ message: result.reason });
+       return false;
+     }
+     set({ lines: result.lines, open: true, message: null });
+     return true;
+   },
+   removeLine: (variantId) => set((state) => ({ lines: state.lines.filter((line) => line.variantId !== variantId) })),
+   updateQuantity: (variantId, quantity) => set((state) => ({ lines: updateCartItem(state.lines, variantId, quantity) })),
+   setOpen: (open) => set({ open }),
+   clearMessage: () => set({ message: null }),
+   clear: () => set({ lines: [], message: null }),
+ }), {
+-  name: "qns-cart",
++  name: CART_STORAGE_KEY,
+   version: 2,
+   migrate: migrateCartPersistedState,
+   partialize: (state) => ({ lines: state.lines }),
+   merge: mergeCartPersistedState,
+ }));

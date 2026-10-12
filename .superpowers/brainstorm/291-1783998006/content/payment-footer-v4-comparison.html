@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Approved V4 and production footer comparison</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #151816; color: #f6f1e7; font: 12px Arial, sans-serif; }
+      main { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; min-height: 100vh; background: #4b504d; }
+      figure { margin: 0; background: #101311; }
+      figcaption { height: 36px; padding: 11px 16px; text-transform: uppercase; letter-spacing: .12em; }
+      img { display: block; width: 100%; height: calc(100vh - 36px); object-fit: contain; object-position: bottom; background: #faf8f3; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <figure><figcaption>Approved V4</figcaption><img src="/qa/screenshots/payment-footer-signature-v4-reference.png" alt="Approved V4 footer signature"></figure>
+      <figure><figcaption>Production</figcaption><img src="/qa/screenshots/production-footer-1440x1000.png" alt="Production footer signature"></figure>
+    </main>
+  </body>
+</html>

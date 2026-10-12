@@ -1,0 +1,2804 @@
+COMMITS
+f0441dc test: strengthen storefront QA evidence
+de2da0e test: verify production storefront journey
+12edcf5 chore: keep subagent reports local
+7b4dc3b fix: tighten visitor copy claims
+831b077 fix: remove unsupported visitor copy
+0bdd4ef feat: add frontend checkout confirmation flow
+f882833 test: strengthen cart drawer interactions
+e5c6bf6 feat: add accessible cart drawer lifecycle
+13ea8d5 fix: harden cart persistence hydration
+f7dbee8 feat: make cart currency safe
+6a70538 fix: scope catalog prices to selected currency
+47d3a08 feat: add currency-safe dynamic catalog filters
+59ce343 fix: harden public product rendering
+246adf9 feat: enforce visitor-safe catalog boundary
+STAT
+ .superpowers/sdd/task-6-and-7-report.md            |  34 +++++
+ .superpowers/sdd/task-8-report.md                  |  44 ++++++
+ design-qa.md                                       |  29 ++++
+ qa/production-storefront.spec.js                   | 168 +++++++++++++++++++++
+ qa/screenshots/production-cart-1440x1000.png       | Bin 0 -> 498714 bytes
+ qa/screenshots/production-cart-390x844.png         | Bin 0 -> 63417 bytes
+ qa/screenshots/production-checkout-1440x1000.png   | Bin 0 -> 39406 bytes
+ .../production-confirmation-1440x1000.png          | Bin 0 -> 48059 bytes
+ qa/screenshots/production-home-1440x1000.png       | Bin 0 -> 1116274 bytes
+ qa/screenshots/production-product-1440x1000.png    | Bin 0 -> 895689 bytes
+ qa/screenshots/production-shop-1440x1000.png       | Bin 0 -> 813558 bytes
+ qa/screenshots/production-shop-390x844.png         | Bin 0 -> 142525 bytes
+ src/app/account/page.tsx                           |  11 +-
+ src/app/cart/page.tsx                              |  23 ++-
+ src/app/checkout/page.tsx                          |   2 +-
+ src/app/contact/page.tsx                           |  11 +-
+ src/app/faq/page.tsx                               |  12 +-
+ src/app/forgot-password/page.tsx                   |  12 +-
+ src/app/globals.css                                |   8 +
+ src/app/layout.tsx                                 |   4 +-
+ src/app/page.tsx                                   |  10 +-
+ src/app/policies/[policy]/page.tsx                 |  54 ++++++-
+ src/app/privacy-choices/page.tsx                   |  13 +-
+ src/app/search/page.tsx                            |  26 +++-
+ src/components/auth-form.tsx                       |  30 +---
+ src/components/cart-drawer.test.tsx                | 103 +++++++++++++
+ src/components/cart-drawer.tsx                     |  60 +++++++-
+ src/components/checkout-form.test.tsx              |  59 ++++++++
+ src/components/checkout-form.tsx                   | 112 +++++++++++++-
+ src/components/footer.tsx                          |  11 +-
+ src/components/header.tsx                          |   5 +-
+ src/components/product-card.tsx                    |  16 +-
+ src/components/product-detail.tsx                  |  36 +++--
+ src/components/product-presentation.test.tsx       |  57 +++++--
+ src/components/shop-grid.test.tsx                  |  42 +++++-
+ src/components/shop-grid.tsx                       |  64 ++++++--
+ src/lib/cart.test.ts                               |  55 ++++++-
+ src/lib/cart.ts                                    |  40 ++++-
+ src/lib/catalog-filters.test.ts                    | 100 ++++++++++++
+ src/lib/catalog-filters.ts                         |  59 +++++++-
+ src/lib/catalog-public.test.ts                     |  41 +++++
+ src/lib/catalog-public.ts                          |  58 +++++++
+ src/lib/catalog.test.ts                            |   4 +-
+ src/lib/catalog.ts                                 |   7 +-
+ src/lib/checkout.test.ts                           |  47 ++++++
+ src/lib/checkout.ts                                |  49 ++++++
+ src/lib/commerce.ts                                |  23 ++-
+ src/lib/types.ts                                   |  28 ++--
+ src/lib/visitor-copy.test.ts                       |  85 +++++++++++
+ src/store/cart-store.test.ts                       |  36 +++++
+ src/store/cart-store.ts                            |  56 +++++--
+ 51 files changed, 1573 insertions(+), 171 deletions(-)
+DIFF
+diff --git a/.superpowers/sdd/task-6-and-7-report.md b/.superpowers/sdd/task-6-and-7-report.md
+new file mode 100644
+index 0000000..ba460cc
+--- /dev/null
++++ b/.superpowers/sdd/task-6-and-7-report.md
+@@ -0,0 +1,34 @@
++# Tasks 6 + 7 Implementation Report
++
++## Status
++
++Complete. Implemented the frontend checkout domain, replaceable local commerce adapter contract, controlled accessible checkout form, and browser-session confirmation.
++
++## TDD Evidence
++
++- Domain RED: `npm test -- src/lib/checkout.test.ts` failed because `src/lib/checkout.ts` did not exist.
++- Domain GREEN: the same command passed 3 tests after the minimal checkout domain and quote implementation.
++- Component RED: `npm test -- src/components/checkout-form.test.tsx` failed against the old native-validation form and development-only submit copy.
++- Component GREEN: `npm test -- src/lib/checkout.test.ts src/components/checkout-form.test.tsx` passed 5 tests across 2 files.
++
++## Implementation
++
++- Added checkout field validation, currency-preserving subtotal/shipping/total quotes, and confirmation types.
++- Replaced `createCheckout` with `submitCheckout`; the local adapter revalidates fields and quote before returning a browser-only confirmation.
++- Added controlled fields, associated errors, `aria-invalid`/`aria-describedby`, and first-invalid focus.
++- Added guarded submission, currency-aware display, confirmation-only `sessionStorage`, and cart clearing after success.
++- Removed checkout tax calculations, payment placeholders, marketing/legal checkboxes, hard-coded confirmation, shipping estimate, and development/demo copy.
++- Added scoped error and confirmation styles.
++
++## Verification
++
++- Focused: 2 files passed, 5 tests passed.
++- Full `npm test`: 10 files passed, 61 tests passed.
++- `npm run typecheck`: passed.
++- `git diff --check`: passed.
++- Checkout forbidden-copy scan: no matches in the new checkout component/domain/adapter.
++
++## Concerns
++
++- This remains frontend-only. The confirmation is a browser interaction result and does not represent payment, transmission, reservation, email, shipment, or fulfillment.
++- No external services or dependencies were added.
+diff --git a/.superpowers/sdd/task-8-report.md b/.superpowers/sdd/task-8-report.md
+new file mode 100644
+index 0000000..a91dc07
+--- /dev/null
++++ b/.superpowers/sdd/task-8-report.md
+@@ -0,0 +1,44 @@
++# Task 8 Report
++
++## Status
++
++Complete. Visitor-facing development language and unsupported operational claims were removed from the scoped storefront surfaces, unfinished global entry points were removed, directly accessible unfinished routes are neutral and non-interactive, and safe public metadata is in place.
++
++## TDD evidence
++
++- RED: `npm test -- src/lib/visitor-copy.test.ts` failed on all 10 rendered-surface checks after the test harness was corrected, including home/footer copy, the account link, account/password/privacy/FAQ pages, and all four policy routes.
++- GREEN: `npm test -- src/lib/visitor-copy.test.ts` passed 10/10 tests.
++- Focused regression: `npm test -- src/lib/visitor-copy.test.ts src/components/product-presentation.test.tsx src/components/shop-grid.test.tsx` passed 23/23 tests across 3 files.
++
++## Verification
++
++- `npm test`: passed 71/71 tests across 11 files.
++- `npm run typecheck`: passed.
++- `git diff --check`: passed.
++- Forbidden-language search found no visitor-rendered copy. Remaining matches are the intentional negative assertion in `checkout-form.test.tsx` and unused CSS class identifiers (`demo-alert`, `demo-order`), not visitor text.
++
++## Boundary
++
++- Updated home mood links and featured-project copy.
++- Replaced collection intro copy.
++- Removed account, newsletter, privacy-control, best-seller, new-arrival, refund, and shipping entry points from global navigation/footer.
++- Replaced account, registration component, password-reset, privacy-control, and contact interactions with neutral collection links.
++- Rewrote FAQ and policy routes as supportable onsite information without operational promises.
++- Removed development wording from checkout metadata and search input source while preserving behavior and accessibility.
++- Updated default title and description metadata.
++
++## Concerns
++
++- The policy routes remain intentionally limited informational pages until real merchant operations and reviewed policies exist.
++- Existing unused CSS selectors with development-oriented class names remain to avoid unrelated visual stylesheet cleanup; they do not render visitor copy.
++
++## Review follow-up
++
++- Limited FAQ filter copy to the controls rendered for the current catalog: category, skill level, price, currency, and search.
++- Replaced unsupported homepage quality claims and the footer lifestyle claim with catalog-backed project-discovery copy.
++- Corrected the visible footer copyright symbol.
++- Expanded the rendered guard to reject the reviewed claims, verify the copyright, and cover Contact plus Register/AuthForm surfaces.
++- TDD RED: the expanded guard failed on the homepage claims and unsupported FAQ facet list before implementation.
++- TDD GREEN: the focused guard passed 13/13 tests.
++- Focused regression passed 26/26 tests across 3 files with no unhandled errors after adding explicit test cleanup.
++- Full verification passed 74/74 tests across 11 files; `npm run typecheck` and `git diff --check` passed.
+diff --git a/design-qa.md b/design-qa.md
+index 2f7571b..d13dab8 100644
+--- a/design-qa.md
++++ b/design-qa.md
+@@ -95,10 +95,39 @@ Catalog filters result: passed
+ 
+ ### Real-browser verification
+ 
+ - Desktop 1440 ¡Á 1000: passed category filtering, normalized URL restoration, route-level Back navigation, clear-all recovery, no-match empty state, sourced product detail, original-listing link, zero horizontal overflow, and zero console/page errors.
+ - Mobile 390 ¡Á 844: passed URL restoration, filter dialog opening, Tab/Shift+Tab keyboard operation, Escape dismissal, focus restoration, category replacement, apply action, image loading, zero horizontal overflow, and zero console/page errors.
+ - Visual inspection: the real photography remains compatible with the confirmed mature natural botanical direction. Product cards keep the parchment/forest hierarchy, legible two-column mobile density, and clear product-first crops. No synthetic review scores or demo-photography labels remain.
+ - Data honesty: unspecified skill and time values are omitted from product presentation; zero/unverified reviews are hidden; price currency is preserved from the source listing (USD or AUD); unavailable source variants are disabled.
+ - Automated browser QA: `qa/real-catalog.spec.js` passed 2/2 scenarios. Unit/component regression passed 24/24 tests; typecheck and the 126-page production build passed.
+ 
+ Real catalog replacement result: passed for local pre-launch review; blocked from publication until source permissions are obtained.
++
++## Production storefront frontend ¡ª 2026-07-13
++
++- Production-faithful target: Next.js static export generated by `npm run build` (126/126 pages), served from `D:\codex-project\web8\out` with `npx --yes serve out` at `http://localhost:51911` (the serving tool selected the available local port). Browser journeys used `/`, `/shop`, `/about`, the first linked `/products/...` route, and `/checkout`.
++- Desktop home, 1440 ¡Á 1000: `qa/screenshots/production-home-1440x1000.png` ¡ª loaded hero and featured-project state.
++- Desktop collection, 1440 ¡Á 1000: `qa/screenshots/production-shop-1440x1000.png` ¡ª 24-card initial batch, currency control, loaded viewport images, and no horizontal overflow.
++- Desktop product, 1440 ¡Á 1000: `qa/screenshots/production-product-1440x1000.png` ¡ª loaded product image, visitor-safe facts, price, and available add-to-cart control.
++- Desktop cart, 1440 ¡Á 1000: `qa/screenshots/production-cart-1440x1000.png` ¡ª open modal drawer with one USD line, quantity controls, subtotal, and checkout action.
++- Desktop checkout, 1440 ¡Á 1000: `qa/screenshots/production-checkout-1440x1000.png` ¡ª lower delivery fields, one shipping presentation, and the full `Place order ¡¤ $24.44` action visibly inside the captured viewport.
++- Desktop confirmation, 1440 ¡Á 1000: `qa/screenshots/production-confirmation-1440x1000.png` ¡ª browser-session order identifier, item count, total, and return-home action with no payment, transmission, inventory, email, shipping, or fulfillment claim.
++- Mobile collection, 390 ¡Á 844: `qa/screenshots/production-shop-390x844.png` ¡ª toolbar and two-column cards with loaded viewport images and no horizontal overflow.
++- Mobile cart, 390 ¡Á 844: `qa/screenshots/production-cart-390x844.png` ¡ª settled open drawer with complete title, close control, price, and unclipped sticky checkout/view-cart actions.
++
++### Interaction, accessibility, and runtime results
++
++- Desktop journey passed home, collection, product, quick add, cart, checkout first-error focus, valid form submission, and confirmation. The empty submit focused Email and exposed its associated validation message.
++- URL restoration passed for `?category=bookbinding`; the checked filter and URL survived route navigation plus Back/Forward traversal.
++- Mobile filter and cart dialogs passed Escape dismissal and trigger focus restoration. `document.activeElement` remained inside each dialog; Shift+Tab wrapped first-to-last and Tab wrapped last-to-first. From recorded non-zero page positions, attempted wheel scrolling left `window.scrollY` unchanged while each dialog was open, and normal scrolling resumed after close.
++- Mobile sticky actions passed explicit viewport geometry checks: the filter action region and cart checkout button had non-negative top/left bounds and right/bottom edges no greater than 390 ¡Á 844.
++- Reduced motion passed: checked transition durations resolved to zero with `prefers-reduced-motion: reduce`. Evidence captures were made in reduced-motion mode to avoid transitional/cropped states.
++- Runtime invariants passed with 0 console errors and 0 page errors, no horizontal document overflow at either viewport, no visitor-visible forbidden development language, and no mixed-currency cart total. The stable `Victoria Sponge` unavailable card rendered `Unavailable` and contained zero Quick add buttons. All viewport-visible images had positive natural dimensions.
++- Accessible facet copy passed the singular/plural rule: `1 result` and plural `results` otherwise.
++- All eight accepted screenshots were opened at original resolution and visually inspected. A transitional mobile-cart capture was rejected and recaptured after animations were disabled; only the settled image listed above is accepted.
++
++### Technical limit
++
++Checkout confirmation and persisted state remain browser-local by approved design. This QA did not test or claim any external payment, server order creation, email delivery, inventory reservation, shipment, or fulfillment side effect.
++
++Production storefront frontend result: passed local frontend browser QA.
+diff --git a/qa/production-storefront.spec.js b/qa/production-storefront.spec.js
+new file mode 100644
+index 0000000..5d3ce7a
+--- /dev/null
++++ b/qa/production-storefront.spec.js
+@@ -0,0 +1,168 @@
++const { test, expect } = require("@playwright/test");
++
++const baseURL = process.env.QA_BASE_URL || "http://localhost:3001";
++const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved/i;
++test.setTimeout(120_000);
++
++function runtimeErrors(page) {
++  const errors = [];
++  page.on("console", (message) => { if (message.type() === "error") errors.push(`console: ${message.text()}`); });
++  page.on("pageerror", (error) => errors.push(`page: ${error.message}`));
++  return errors;
++}
++
++async function assertPageHealth(page) {
++  await expect(page.locator("body")).not.toContainText(forbidden);
++  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
++  expect(overflow).toBeLessThanOrEqual(0);
++  const images = await page.locator("img:visible").evaluateAll((nodes) => nodes
++    .filter((image) => {
++      const bounds = image.getBoundingClientRect();
++      return bounds.bottom > 0 && bounds.top < window.innerHeight;
++    })
++    .map((image) => ({ complete: image.complete, width: image.naturalWidth, height: image.naturalHeight })));
++  expect(images.every((image) => image.complete && image.width > 0 && image.height > 0)).toBe(true);
++}
++
++async function expectWithinViewport(page, locator) {
++  const bounds = await locator.boundingBox();
++  const viewport = page.viewportSize();
++  expect(bounds).not.toBeNull();
++  expect(bounds.x).toBeGreaterThanOrEqual(0);
++  expect(bounds.y).toBeGreaterThanOrEqual(0);
++  expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
++  expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
++}
++
++async function expectFocusTrapWrap(page, dialog) {
++  const selector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
++  await expect.poll(() => dialog.evaluate((node) => node.contains(document.activeElement))).toBe(true);
++  await expect.poll(() => dialog.evaluate((node, focusableSelector) => document.activeElement === node.querySelector(focusableSelector), selector)).toBe(true);
++  await page.keyboard.press("Shift+Tab");
++  await expect.poll(() => dialog.evaluate((node, focusableSelector) => {
++    const focusable = [...node.querySelectorAll(focusableSelector)];
++    return node.contains(document.activeElement) && document.activeElement === focusable.at(-1);
++  }, selector)).toBe(true);
++  await page.keyboard.press("Tab");
++  await expect.poll(() => dialog.evaluate((node, focusableSelector) => document.activeElement === node.querySelector(focusableSelector), selector)).toBe(true);
++}
++
++async function expectWheelScrollLocked(page) {
++  const before = await page.evaluate(() => window.scrollY);
++  await page.mouse.wheel(0, 600);
++  await page.waitForTimeout(100);
++  expect(await page.evaluate(() => window.scrollY)).toBe(before);
++}
++
++test("desktop storefront journey and production evidence", async ({ page }) => {
++  const errors = runtimeErrors(page);
++  await page.setViewportSize({ width: 1440, height: 1000 });
++  await page.emulateMedia({ reducedMotion: "reduce" });
++
++  await page.goto(baseURL, { waitUntil: "networkidle" });
++  await expect(page.getByText("FEATURED PROJECTS")).toBeVisible();
++  await assertPageHealth(page);
++  await page.screenshot({ path: "qa/screenshots/production-home-1440x1000.png" });
++
++  await page.goto(`${baseURL}/shop?category=bookbinding`, { waitUntil: "networkidle" });
++  await expect(page.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
++  const restoredURL = page.url();
++  await page.goto(`${baseURL}/about`, { waitUntil: "networkidle" });
++  await page.goBack({ waitUntil: "networkidle" });
++  await expect(page).toHaveURL(restoredURL);
++  await expect(page.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
++  await page.goForward({ waitUntil: "networkidle" });
++  await page.goBack({ waitUntil: "networkidle" });
++  await expect(page).toHaveURL(restoredURL);
++  await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
++  await expect(page.locator(".product-card")).toHaveCount(24);
++  const unavailableCard = page.locator(".product-card").filter({ has: page.getByRole("heading", { name: "Victoria Sponge" }) });
++  await expect(unavailableCard).toHaveCount(1);
++  await expect(unavailableCard).toContainText("Unavailable");
++  await expect(unavailableCard.getByRole("button", { name: /quick add/i })).toHaveCount(0);
++  await assertPageHealth(page);
++  await page.screenshot({ path: "qa/screenshots/production-shop-1440x1000.png" });
++
++  const productHref = await page.locator(".product-card a").first().getAttribute("href");
++  await page.goto(`${baseURL}${productHref}`, { waitUntil: "networkidle" });
++  await assertPageHealth(page);
++  await page.screenshot({ path: "qa/screenshots/production-product-1440x1000.png" });
++
++  await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
++  await page.getByRole("button", { name: /quick add/i }).first().click();
++  const cart = page.getByRole("dialog", { name: "Shopping cart" });
++  await expect(cart).toBeVisible();
++  await expect(cart).not.toContainText(/USD.*AUD|AUD.*USD/);
++  await page.screenshot({ path: "qa/screenshots/production-cart-1440x1000.png" });
++  await cart.getByRole("link", { name: /continue to checkout/i }).click();
++  const placeOrder = page.getByRole("button", { name: /place order/i });
++  await expect(placeOrder).toBeVisible();
++  await assertPageHealth(page);
++  await placeOrder.scrollIntoViewIfNeeded();
++  await expectWithinViewport(page, placeOrder);
++  await page.screenshot({ path: "qa/screenshots/production-checkout-1440x1000.png" });
++
++  await placeOrder.click();
++  await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();
++  await expect(page.getByText("Enter a valid email address.")).toBeVisible();
++  await page.getByRole("textbox", { name: "Email" }).fill("maker@example.com");
++  await page.getByRole("textbox", { name: "First name" }).fill("Quiet");
++  await page.getByRole("textbox", { name: "Last name" }).fill("Maker");
++  await page.getByRole("textbox", { name: "Address" }).fill("123 Forest Lane");
++  await page.getByRole("textbox", { name: "City" }).fill("Boulder");
++  await page.getByRole("combobox", { name: "State" }).selectOption("CO");
++  await page.getByRole("textbox", { name: "ZIP code" }).fill("80301");
++  await page.getByRole("button", { name: /place order/i }).click();
++  await expect(page.getByRole("heading", { name: "Order confirmed" })).toBeVisible();
++  await expect(page.locator("body")).not.toContainText(/paid|email sent|shipped|reserved|fulfilled/i);
++  await page.screenshot({ path: "qa/screenshots/production-confirmation-1440x1000.png" });
++  expect(errors).toEqual([]);
++});
++
++test("mobile filter and cart keyboard flow and production evidence", async ({ page }) => {
++  const errors = runtimeErrors(page);
++  await page.setViewportSize({ width: 390, height: 844 });
++  await page.emulateMedia({ reducedMotion: "reduce" });
++  await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
++  await page.evaluate(() => window.scrollTo(0, 300));
++  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
++  const filterTrigger = page.getByRole("button", { name: "Open mobile filters" });
++  await filterTrigger.click();
++  const filterDialog = page.getByRole("dialog", { name: "Filter kits" });
++  await expect(filterDialog).toBeVisible();
++  expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
++  await expectFocusTrapWrap(page, filterDialog);
++  await expectWheelScrollLocked(page);
++  await expectWithinViewport(page, filterDialog.locator(".catalog-filter-drawer-actions"));
++  await page.keyboard.press("Escape");
++  await expect(filterTrigger).toBeFocused();
++  expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
++  await page.evaluate(() => window.scrollTo(0, 0));
++  await assertPageHealth(page);
++  await page.screenshot({ path: "qa/screenshots/production-shop-390x844.png" });
++
++  await page.evaluate(() => window.scrollTo(0, 600));
++  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
++  await page.getByRole("button", { name: /quick add/i }).first().click();
++  const cart = page.getByRole("dialog", { name: "Shopping cart" });
++  await expect(cart).toBeVisible();
++  await expectWithinViewport(page, cart);
++  expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
++  await expectFocusTrapWrap(page, cart);
++  await expectWheelScrollLocked(page);
++  await expectWithinViewport(page, cart.locator(".drawer-summary .button"));
++  await page.screenshot({ path: "qa/screenshots/production-cart-390x844.png" });
++  await page.keyboard.press("Escape");
++  await expect(page.getByRole("button", { name: /cart with 1 items/i })).toBeFocused();
++  expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
++  await assertPageHealth(page);
++  expect(errors).toEqual([]);
++});
++
++test("reduced motion disables transition duration", async ({ page }) => {
++  await page.emulateMedia({ reducedMotion: "reduce" });
++  await page.setViewportSize({ width: 390, height: 844 });
++  await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
++  const durations = await page.locator(".product-card, .catalog-filter-mobile-trigger").evaluateAll((nodes) => nodes.flatMap((node) => getComputedStyle(node).transitionDuration.split(",")));
++  expect(durations.every((duration) => Number.parseFloat(duration) === 0)).toBe(true);
++});
+diff --git a/qa/screenshots/production-cart-1440x1000.png b/qa/screenshots/production-cart-1440x1000.png
+new file mode 100644
+index 0000000..6b7d469
+Binary files /dev/null and b/qa/screenshots/production-cart-1440x1000.png differ
+diff --git a/qa/screenshots/production-cart-390x844.png b/qa/screenshots/production-cart-390x844.png
+new file mode 100644
+index 0000000..5781e32
+Binary files /dev/null and b/qa/screenshots/production-cart-390x844.png differ
+diff --git a/qa/screenshots/production-checkout-1440x1000.png b/qa/screenshots/production-checkout-1440x1000.png
+new file mode 100644
+index 0000000..17bf310
+Binary files /dev/null and b/qa/screenshots/production-checkout-1440x1000.png differ
+diff --git a/qa/screenshots/production-confirmation-1440x1000.png b/qa/screenshots/production-confirmation-1440x1000.png
+new file mode 100644
+index 0000000..7bc0f4d
+Binary files /dev/null and b/qa/screenshots/production-confirmation-1440x1000.png differ
+diff --git a/qa/screenshots/production-home-1440x1000.png b/qa/screenshots/production-home-1440x1000.png
+new file mode 100644
+index 0000000..18fe766
+Binary files /dev/null and b/qa/screenshots/production-home-1440x1000.png differ
+diff --git a/qa/screenshots/production-product-1440x1000.png b/qa/screenshots/production-product-1440x1000.png
+new file mode 100644
+index 0000000..0a041eb
+Binary files /dev/null and b/qa/screenshots/production-product-1440x1000.png differ
+diff --git a/qa/screenshots/production-shop-1440x1000.png b/qa/screenshots/production-shop-1440x1000.png
+new file mode 100644
+index 0000000..6be918b
+Binary files /dev/null and b/qa/screenshots/production-shop-1440x1000.png differ
+diff --git a/qa/screenshots/production-shop-390x844.png b/qa/screenshots/production-shop-390x844.png
+new file mode 100644
+index 0000000..1864e6f
+Binary files /dev/null and b/qa/screenshots/production-shop-390x844.png differ
+diff --git a/src/app/account/page.tsx b/src/app/account/page.tsx
+index e6cbe28..050bf3d 100644
+--- a/src/app/account/page.tsx
++++ b/src/app/account/page.tsx
+@@ -1 +1,10 @@
+-import { AuthForm } from "@/components/auth-form";export default function AccountPage(){return <div className="auth-page"><AuthForm mode="login"/></div>}
++import Link from "next/link";
++
++export default function AccountPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Keep making</h1>
++    <p>Explore the collection and save your next project in your cart.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/cart/page.tsx b/src/app/cart/page.tsx
+index b151eb7..453ce8e 100644
+--- a/src/app/cart/page.tsx
++++ b/src/app/cart/page.tsx
+@@ -1,7 +1,26 @@
+ "use client";
++
+ import Image from "next/image";
+ import Link from "next/link";
+ import { Minus, Plus } from "@phosphor-icons/react";
+-import { cartSubtotal } from "@/lib/cart";
++import { cartCurrency, cartSubtotal } from "@/lib/cart";
+ import { useCartStore } from "@/store/cart-store";
+-export default function CartPage(){const {lines,updateQuantity}=useCartStore();const subtotal=cartSubtotal(lines);return <div className="standard-page cart-page"><p className="eyebrow">YOUR CREATIVE PLANS</p><h1>Your cart</h1>{!lines.length?<div className="no-results"><h2>Make room for something new</h2><p>Your cart is empty.</p><Link href="/shop" className="button">Explore kits</Link></div>:<div className="cart-layout"><div>{lines.map(line=><div className="cart-page-line" key={line.variantId}><Image src={line.image} alt="" width={160} height={160}/><div><h2>{line.title}</h2><p>{line.variantTitle}</p><div className="line-controls"><button onClick={()=>updateQuantity(line.variantId,line.quantity-1)}><Minus/></button><span>{line.quantity}</span><button onClick={()=>updateQuantity(line.variantId,line.quantity+1)}><Plus/></button></div></div><strong>${(line.price*line.quantity).toFixed(2)}</strong></div>)}</div><aside className="order-card"><h2>Order summary</h2><div><span>Subtotal</span><strong>${subtotal.toFixed(2)}</strong></div><div><span>Shipping</span><span>Calculated next</span></div><p>Taxes are an estimate until a live commerce backend is connected.</p><Link href="/checkout" className="button button-full">Checkout</Link></aside></div>}</div>}
++
++export default function CartPage() {
++  const { lines, removeLine, updateQuantity } = useCartStore();
++  const currency = cartCurrency(lines);
++  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency: currency ?? "USD" });
++  const subtotal = cartSubtotal(lines);
++
++  return <div className="standard-page cart-page">
++    <p className="eyebrow">YOUR CREATIVE PLANS</p><h1>Your cart</h1>
++    {!lines.length ? <div className="no-results"><h2>Make room for something new</h2><p>Your cart is empty.</p><Link href="/shop" className="button">Explore kits</Link></div> :
++      <div className="cart-layout"><div>{lines.map((line) => <div className="cart-page-line" key={line.variantId}>
++        <Image src={line.image} alt="" width={160} height={160}/><div><h2>{line.title}</h2><p>{line.variantTitle}</p>
++          <div className="line-controls"><button aria-label={`Decrease quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity - 1)}><Minus/></button><span>{line.quantity}</span><button aria-label={`Increase quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity + 1)}><Plus/></button></div>
++          <button onClick={() => removeLine(line.variantId)}>Remove</button>
++        </div><strong>{formatter.format(line.price * line.quantity)}</strong></div>)}</div>
++        <aside className="order-card"><h2>Order summary</h2><div><span>Subtotal</span><strong>{formatter.format(subtotal)}</strong></div><div><span>Shipping</span><span>Calculated next</span></div><p>Taxes are an estimate until a live commerce backend is connected.</p><Link href="/checkout" className="button button-full">Checkout</Link></aside>
++      </div>}
++  </div>;
++}
+diff --git a/src/app/checkout/page.tsx b/src/app/checkout/page.tsx
+index ecbacb7..e8f43a3 100644
+--- a/src/app/checkout/page.tsx
++++ b/src/app/checkout/page.tsx
+@@ -1,3 +1,3 @@
+ import { CheckoutForm } from "@/components/checkout-form";
+-export const metadata={title:"Demo Checkout"};
++export const metadata={title:"Checkout"};
+ export default function CheckoutPage(){return <CheckoutForm/>}
+diff --git a/src/app/contact/page.tsx b/src/app/contact/page.tsx
+index cd79b48..4bf4f9a 100644
+--- a/src/app/contact/page.tsx
++++ b/src/app/contact/page.tsx
+@@ -1 +1,10 @@
+-export default function ContactPage(){return <div className="standard-page narrow"><p className="eyebrow">CONTACT</p><h1>We¡¯re here to help.</h1><p>This demo storefront is not operated by a real merchant. Before launch, replace the project contact details below with the Colorado company¡¯s verified information.</p><form className="contact-form"><label>Name<input required/></label><label>Email<input required type="email"/></label><label>How can we help?<textarea rows={6} required/></label><button className="button" type="button">Demo form ¡ª not submitted</button></form></div>}
++import Link from "next/link";
++
++export default function ContactPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Keep exploring</h1>
++    <p>Browse the collection and find a creative project for your next quiet moment.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/faq/page.tsx b/src/app/faq/page.tsx
+index 2a9dac7..c71908d 100644
+--- a/src/app/faq/page.tsx
++++ b/src/app/faq/page.tsx
+@@ -1,2 +1,10 @@
+-const faqs=[["Are these kits for children?","No. The catalog, tools, project pacing, and instructions are designed for adults and older general audiences."],["What is included?","Every product page lists the exact materials, tools, printed guide, and lesson format included in that kit."],["When will my order ship?","This is a demonstration storefront. Live processing and delivery commitments will appear only after fulfillment operations are connected."],["Can I return a kit?","The proposed launch policy allows unopened materials to be returned within 30 days. Final terms require legal and operational approval."]];
+-export default function FAQPage(){return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([q,a])=><details className="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>}
++const faqs = [
++  ["Who are these projects for?", "Quiet Nature Studio is a collection of creative projects for adults."],
++  ["How can I explore the collection?", "Browse all projects or use the category, skill level, price, currency, and search filters on the shop page."],
++  ["Can I keep track of a project?", "Add a project to your cart to keep it available while you continue browsing on this device."],
++  ["Where can I find project details?", "Each project page presents the currently available description, images, and catalog details."],
++] as const;
++
++export default function FAQPage() {
++  return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([question, answer]) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
++}
+diff --git a/src/app/forgot-password/page.tsx b/src/app/forgot-password/page.tsx
+index f86fc6d..e2b08be 100644
+--- a/src/app/forgot-password/page.tsx
++++ b/src/app/forgot-password/page.tsx
+@@ -1,4 +1,10 @@
+-"use client";
+-import { useState } from "react";
+ import Link from "next/link";
+-export default function ForgotPassword(){const [sent,setSent]=useState(false);return <div className="auth-page"><div className="auth-card"><p className="eyebrow">DEMO ACCOUNT</p><h1>Reset your password</h1>{sent?<><p>If this were live, reset instructions would be sent now. No email was transmitted.</p><Link href="/account" className="button">Return to sign in</Link></>:<form onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Email address<input type="email" required autoComplete="email"/></label><div className="demo-alert">Demo only ¡ª no email will be sent.</div><button className="button button-full">Send demo reset link</button></form>}</div></div>}
++
++export default function ForgotPasswordPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Find your next project</h1>
++    <p>Browse creative projects and keep your selections in your cart.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/globals.css b/src/app/globals.css
+index b6a123c..7d5d01e 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -16,10 +16,18 @@
+ .category-tile:after{inset:auto 0 0;height:34%;background:rgba(20,30,24,.72)}
+ @media(min-width:1001px){.hero{height:680px;min-height:680px;max-height:680px}}
+ @media(max-width:1000px){.hero:after{background:rgba(243,238,228,.15)}}
+ @media(max-width:640px){.hero:after{background:rgba(243,238,228,.28)}.hero-content{padding:28px;margin:0 18px;background:rgba(243,238,228,.94)}}
+ .auth-help{font-size:11px;text-decoration:underline;width:max-content}.account-dashboard{width:min(900px,100%);background:var(--cream);padding:55px}.account-welcome{display:flex;gap:25px;align-items:center}.account-welcome>svg{width:72px;height:72px;color:var(--forest)}.account-welcome h1{font-family:var(--font-display);font-size:54px;font-weight:400;margin:0}.account-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}.account-panels section{border:1px solid #d7cfc2;padding:30px}.account-panels section>svg{width:34px;height:34px;color:var(--forest)}.account-panels h2{font-size:30px;margin:16px 0}.account-panels p{line-height:1.7}.demo-order{display:flex;justify-content:space-between;background:var(--parchment);padding:14px;margin:20px 0;font-size:11px}.demo-order strong{color:var(--apricot)}
+ @media(max-width:640px){.account-dashboard{padding:35px 22px}.account-welcome{align-items:flex-start}.account-welcome h1{font-size:42px}.account-panels{grid-template-columns:1fr}.demo-order{flex-direction:column;gap:6px}}
+ 
+ /* Catalog filters */
+ .catalog-filter-trigger,.catalog-filter-mobile-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--forest);background:transparent;color:var(--forest);font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-trigger svg,.catalog-filter-mobile-trigger svg{width:17px;height:17px}.catalog-filter-mobile-trigger{display:none}.catalog-filter-panel{margin:-1px 0 24px;padding:26px;background:var(--parchment);border:1px solid #d6cfc3}.catalog-filter-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}.catalog-filter-groups fieldset{min-width:0;margin:0;padding:0;border:0}.catalog-filter-groups legend{margin-bottom:14px;color:var(--forest);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.catalog-filter-groups label{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:11px;line-height:1.45;cursor:pointer}.catalog-filter-groups input{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:var(--forest)}.catalog-filter-chips{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}.catalog-filter-chip,.catalog-filter-clear{min-height:36px;padding:7px 11px;border:1px solid rgba(36,72,58,.45);background:transparent;color:var(--forest);font-size:10px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-clear{border-color:transparent;text-decoration:underline;text-underline-offset:4px}.catalog-filter-mobile-shell{position:fixed;inset:0;z-index:150}.catalog-filter-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,27,22,.55);cursor:pointer}.catalog-filter-drawer{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(360px,92vw);height:100dvh;background:var(--cream);border-left:1px solid #d6cfc3;box-shadow:-12px 0 34px rgba(20,27,22,.16)}.catalog-filter-drawer-header{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:22px;border-bottom:1px solid #d6cfc3}.catalog-filter-drawer-header h2{font-size:34px}.catalog-filter-drawer-header button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer}.catalog-filter-drawer-header svg{width:22px;height:22px}.catalog-filter-drawer-body{flex:1;min-height:0;overflow-y:auto;padding:24px 22px}.catalog-filter-drawer .catalog-filter-groups{grid-template-columns:1fr;gap:26px}.catalog-filter-drawer-actions{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:10px;flex:0 0 auto;padding:16px 22px;background:var(--parchment);border-top:1px solid #d6cfc3}.catalog-filter-drawer-actions>*{min-height:44px}.catalog-filter-apply{width:100%;padding:12px 16px}
+ @media(max-width:640px){.shop-toolbar{display:grid;grid-template-columns:1fr auto;gap:12px 10px}.shop-search{grid-column:1/-1;width:100%;min-height:44px}.shop-toolbar label:last-child{grid-column:1;margin:0;min-height:44px}.shop-toolbar select{min-height:44px}.catalog-filter-trigger{display:none}.catalog-filter-mobile-trigger{display:inline-flex;grid-column:2;grid-row:2;min-height:44px}.catalog-filter-panel{display:none}.catalog-filter-groups label{min-height:44px;align-items:center}.catalog-filter-groups input{width:19px;height:19px}.catalog-filter-chip,.catalog-filter-clear{min-height:44px}}
++.catalog-currency{display:flex;align-items:center;gap:10px}.catalog-load-more{display:flex;margin:48px auto 0}.catalog-facet-count{margin-left:auto;color:#777;font-size:10px}
++@media(max-width:640px){.catalog-currency{grid-column:1/-1;grid-row:3;min-width:0}.catalog-currency select{max-width:100%}}
++.cart-message{margin:18px 30px 0;padding:16px;border-left:3px solid var(--apricot);background:var(--parchment)}
++.cart-message p{margin:0 0 10px}
++.cart-message button{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}
++.field-error{color:#8b2f26;font-size:12px;margin:7px 0 0}
++.checkout-form [aria-invalid="true"]{border-color:#8b2f26}
++.checkout-success{max-width:720px;margin:0 auto;padding:100px 24px;text-align:center}
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 5ec9f33..b1e0cbf 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,18 +1,18 @@
+ import type { Metadata } from "next";
+ import { Cormorant_Garamond, Manrope } from "next/font/google";
+ import "./globals.css";
+ import { Header } from "@/components/header";
+ import { Footer } from "@/components/footer";
+ 
+ const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600"] });
+ const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
+ 
+ export const metadata: Metadata = {
+-  title: { default: "Quiet Nature Studio | Creative Kits for Screen-Free Hobbies", template: "%s | Quiet Nature Studio" },
+-  description: "Thoughtful adult craft kits for crochet, embroidery, painting, clay craft, and bookbinding.",
++  title: { default: "Quiet Nature Studio | Creative Projects for Adults", template: "%s | Quiet Nature Studio" },
++  description: "Creative projects for crochet, embroidery, painting, clay craft, and bookbinding.",
+   icons: { icon: "/images/embroidery-kit.jpg" },
+ };
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+   return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><Header/><main id="main">{children}</main><Footer/></body></html>;
+ }
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index 5b7c0b8..25af2e4 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -3,23 +3,23 @@ import Link from "next/link";
+ import { ArrowRight, Gift, Heart, Leaf, Package, PlayCircle, Sparkle } from "@phosphor-icons/react/dist/ssr";
+ import { ProductCard } from "@/components/product-card";
+ import { Reveal } from "@/components/reveal";
+ import { categories, getFeaturedProducts } from "@/lib/catalog";
+ 
+ export default function Home() {
+   const products = getFeaturedProducts();
+   return <>
+     <section className="hero">
+       <Image src="/images/hero-studio.png" alt="Adult maker embroidering in a warm, botanical home studio" fill priority sizes="100vw"/>
+-      <div className="hero-content"><p className="eyebrow">CREATIVE KITS FOR<br/>SCREEN-FREE HOBBIES</p><h1>Make room<br/>for making</h1><p>Thoughtful kits and quality materials for slow moments and lasting projects.</p><div><Link className="button" href="/shop">Choose a kit <ArrowRight/></Link><Link className="text-link" href="#moods">Shop by mood</Link></div></div>
++      <div className="hero-content"><p className="eyebrow">CREATIVE KITS FOR<br/>SCREEN-FREE HOBBIES</p><h1>Make room<br/>for making</h1><p>Browse creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p><div><Link className="button" href="/shop">Choose a kit <ArrowRight/></Link><Link className="text-link" href="#moods">Shop by mood</Link></div></div>
+     </section>
+     <section className="moods section" id="moods"><div className="section-kicker"><span></span><p>SHOP BY MOOD</p><span></span></div><div className="mood-grid">
+-      <Reveal className="mood-card"><Leaf/><span>01</span><h2>Unwind</h2><p>Kits for calm minds and quiet evenings.</p><Link href="/shop?mood=unwind">Explore <ArrowRight/></Link></Reveal>
++      <Reveal className="mood-card"><Leaf/><span>01</span><h2>Unwind</h2><p>Kits for calm minds and quiet evenings.</p><Link href="/shop">Explore <ArrowRight/></Link></Reveal>
+       <Reveal className="mood-card"><Sparkle/><span>02</span><h2>Learn something new</h2><p>Build a new skill and grow your creative confidence.</p><Link href="/shop?level=beginner">Explore <ArrowRight/></Link></Reveal>
+-      <Reveal className="mood-card"><Gift/><span>03</span><h2>Make a gift</h2><p>Beautiful projects for people who appreciate the handmade.</p><Link href="/shop?mood=gift">Explore <ArrowRight/></Link></Reveal>
++      <Reveal className="mood-card"><Gift/><span>03</span><h2>Make a gift</h2><p>Beautiful projects for people who appreciate the handmade.</p><Link href="/shop">Explore <ArrowRight/></Link></Reveal>
+     </div></section>
+     <section className="section"><div className="section-heading"><div><p className="eyebrow">EXPLORE THE STUDIO</p><h2>Find your next ritual</h2></div><Link href="/shop" className="text-link">View all kits <ArrowRight/></Link></div><div className="category-strip">{categories.map((category) => <Link href={`/shop/${category.slug}`} className="category-tile" key={category.slug}><Image src={category.image} alt={`${category.label} starter kits`} width={700} height={700}/><div><span>20 KITS</span><h3>{category.label}</h3><ArrowRight/></div></Link>)}</div></section>
+-    <section className="section bestsellers"><div className="section-heading"><div><p className="eyebrow">BEST SELLERS</p><h2>Our most-loved kits</h2></div><Link href="/shop" className="text-link">View all kits <ArrowRight/></Link></div><div className="product-grid">{products.map((product) => <ProductCard product={product} key={product.id}/>)}</div></section>
++    <section className="section bestsellers"><div className="section-heading"><div><p className="eyebrow">FEATURED PROJECTS</p><h2>A project for every kind of maker</h2></div><Link href="/shop" className="text-link">View all kits <ArrowRight/></Link></div><div className="product-grid">{products.map((product) => <ProductCard product={product} key={product.id}/>)}</div></section>
+     <section className="evening"><Image src="/images/hero-studio.png" alt="A slow creative evening in the studio" fill sizes="100vw"/><div><p className="eyebrow">A GENTLER WAY TO SPEND AN EVENING</p><h2>A slower kind<br/>of evening</h2><p>No notifications. No rush.<br/>Just you, your hands, and something beautiful taking shape.</p><Link href="/shop" className="button button-light">Find your next project</Link></div></section>
+-    <section className="how section"><p className="eyebrow center">HOW IT WORKS</p><h2>Thoughtfully simple</h2><div className="how-grid"><div><Package/><h3>1. Choose your kit</h3><p>Pick a project that fits your mood and skill level.</p></div><div><PlayCircle/><h3>2. Unbox & create</h3><p>Use quality materials and clear guidance at your own pace.</p></div><div><Heart/><h3>3. Feel accomplished</h3><p>Finish something beautiful and feel good doing it.</p></div></div></section>
++    <section className="how section"><p className="eyebrow center">HOW IT WORKS</p><h2>Thoughtfully simple</h2><div className="how-grid"><div><Package/><h3>1. Choose your kit</h3><p>Pick a project that fits your mood and skill level.</p></div><div><PlayCircle/><h3>2. Explore the details</h3><p>Review the project information and make at your own pace.</p></div><div><Heart/><h3>3. Feel accomplished</h3><p>Finish something beautiful and feel good doing it.</p></div></div></section>
+   </>;
+ }
+diff --git a/src/app/policies/[policy]/page.tsx b/src/app/policies/[policy]/page.tsx
+index 6b0b3b0..e8c99d6 100644
+--- a/src/app/policies/[policy]/page.tsx
++++ b/src/app/policies/[policy]/page.tsx
+@@ -1,9 +1,49 @@
+ import { notFound } from "next/navigation";
+-const policies={
+- privacy:{title:"Privacy Policy",updated:"July 11, 2026",intro:"This implementation-ready draft explains how the future Colorado merchant should describe its data practices. The current static demo does not transmit account, checkout, payment, contact, or newsletter data.",sections:[["Information we collect","When connected to a commerce backend, the store may process contact details, shipping and billing information, order history, device data, and your communications. Payment credentials must be handled by a PCI-compliant hosted provider and not stored by this frontend."],["How information is used","To provide orders and support, maintain security, meet legal obligations, improve the store with consent, and send marketing only when requested."],["Colorado privacy rights","Eligible Colorado consumers may request access, correction, deletion, and a portable copy of personal data, and may opt out of sale, targeted advertising, and certain profiling. The live service must provide an appeal process and recognize supported universal opt-out signals, including Global Privacy Control."],["Retention and sharing","The live policy must name retention periods or criteria, categories of processors, and every category of data shared. Data must not be retained longer than necessary."],["Contact","Before launch, insert the verified legal company name, Colorado mailing address, privacy email, and telephone number here."]]},
+- terms:{title:"Terms of Use",updated:"July 11, 2026",intro:"These terms are a launch draft for legal review. This site is currently a demonstration and does not accept real orders.",sections:[["Using the site","You must use the service lawfully and provide accurate information. The store is designed for a general adult audience and is not directed to children under 13."],["Products and pricing","Descriptions, materials, availability, prices, promotions, and images must be accurate when the live catalog launches. Demo products and reviews are clearly labeled and are not offers for sale."],["Orders","A live order is accepted only after payment authorization and merchant confirmation. The merchant may cancel and promptly refund orders it cannot fulfill."],["Reviews","Customers retain the right to share honest reviews. Final terms must not prohibit or penalize lawful negative feedback."],["Legal review","Governing law, dispute resolution, warranty limits, and company identification must be approved by Colorado counsel before launch."]]},
+- shipping:{title:"Shipping Policy",updated:"July 11, 2026",intro:"The following operational targets are not active promises in this demo.",sections:[["Processing","Proposed processing time: 1¨C3 business days. Publish this only after fulfillment capacity is verified."],["Delivery","Live checkout must show the carrier, cost, and a reasonable delivery estimate before purchase."],["Delays","If the merchant cannot ship within the promised time¡ªor within 30 days when no time is stated¡ªit must request the customer¡¯s consent to the delay or issue a prompt refund, consistent with the FTC Mail, Internet, or Telephone Order Merchandise Rule."],["Address changes","Customers should contact support before fulfillment. The live policy must state whether rerouting fees apply."]]},
+- refund:{title:"Return & Refund Policy",updated:"July 11, 2026",intro:"Proposed policy for operational and legal approval before launch.",sections:[["Return window","Unopened, unused materials may be requested for return within 30 days of delivery. Final exclusions must be stated clearly before purchase."],["Damaged or incorrect kits","Customers should contact support with the order number and photos. Verified damaged or incorrect goods should receive replacement or refund options without hidden fees."],["Refund timing","The live policy must identify inspection timing, refund method, and when customers can expect funds to appear."],["How to start","Insert the live support email, return authorization process, and verified return address before launch."]]},
++
++const policies = {
++  privacy: {
++    title: "Privacy Information",
++    intro: "Information about the current onsite browsing experience.",
++    sections: [
++      ["Browsing", "The project collection can be viewed without creating an account."],
++      ["Cart", "Cart selections are kept in this browser so they remain available while you browse."],
++      ["Forms", "This site does not provide account, newsletter, or privacy-request forms."],
++    ],
++  },
++  terms: {
++    title: "Site Information",
++    intro: "General information about using Quiet Nature Studio.",
++    sections: [
++      ["Using the site", "Browse project pages, use collection filters, and keep selected projects in your cart."],
++      ["Catalog details", "Project pages present the descriptions, images, and catalog details currently available on the site."],
++      ["Availability", "A project can be added to the cart only when its catalog entry is marked as purchasable."],
++    ],
++  },
++  shipping: {
++    title: "Shipping Information",
++    intro: "Shipping arrangements are not provided through the current onsite experience.",
++    sections: [
++      ["Project discovery", "Browse the collection and open a project page to review its available catalog details."],
++      ["Cart", "Use the cart to keep track of projects while browsing."],
++    ],
++  },
++  refund: {
++    title: "Returns Information",
++    intro: "A returns workflow is not provided through the current onsite experience.",
++    sections: [
++      ["Project details", "Review the information presented on each project page before adding it to the cart."],
++      ["Browsing", "Return to the collection at any time to compare other projects."],
++    ],
++  },
+ } as const;
+-export function generateStaticParams(){return Object.keys(policies).map(policy=>({policy}))}
+-export default async function PolicyPage({params}:{params:Promise<{policy:string}>}){const {policy}=await params;const content=policies[policy as keyof typeof policies];if(!content)notFound();return <article className="policy-page"><p className="eyebrow">LEGAL & STORE POLICIES</p><h1>{content.title}</h1><p className="policy-updated">Last updated: {content.updated}</p><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}<div className="legal-note">This draft is not legal advice. Colorado counsel, a privacy professional, and a tax adviser must review it against the real company, services, vendors, and sales footprint before launch.</div></article>}
++
++export function generateStaticParams() {
++  return Object.keys(policies).map((policy) => ({ policy }));
++}
++
++export default async function PolicyPage({ params }: { params: Promise<{ policy: string }> }) {
++  const { policy } = await params;
++  const content = policies[policy as keyof typeof policies];
++  if (!content) notFound();
++  return <article className="policy-page"><p className="eyebrow">SITE INFORMATION</p><h1>{content.title}</h1><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</article>;
++}
+diff --git a/src/app/privacy-choices/page.tsx b/src/app/privacy-choices/page.tsx
+index f12e897..7ba0fab 100644
+--- a/src/app/privacy-choices/page.tsx
++++ b/src/app/privacy-choices/page.tsx
+@@ -1,3 +1,10 @@
+-"use client";
+-import { useState } from "react";
+-export default function PrivacyChoices(){const [saved,setSaved]=useState(false);return <div className="standard-page narrow"><p className="eyebrow">COLORADO PRIVACY CENTER</p><h1>Your privacy choices</h1><p>The current demo does not load advertising or analytics trackers. This interface reserves the controls required when those services are connected.</p><div className="privacy-box"><label><span><strong>Essential storage</strong><small>Required for cart and accessibility preferences.</small></span><input type="checkbox" checked readOnly/></label><label><span><strong>Analytics</strong><small>Off until you choose to allow measurement.</small></span><input type="checkbox"/></label><label><span><strong>Targeted advertising / sale</strong><small>Off by default. A live site must also honor supported Global Privacy Control signals.</small></span><input type="checkbox"/></label><button className="button" onClick={()=>setSaved(true)}>Save choices</button>{saved&&<p role="status">Your demo preferences have been saved in this session.</p>}</div><h2>Colorado consumer requests</h2><p>The live service will provide verified requests for access, correction, deletion, portability, opt-out, and appeal. Company contact information and a secure request endpoint must be inserted before launch.</p></div>}
++import Link from "next/link";
++
++export default function PrivacyChoicesPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Browse at your pace</h1>
++    <p>Explore the collection and save your next project in your cart.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/search/page.tsx b/src/app/search/page.tsx
+index d0683bc..817da81 100644
+--- a/src/app/search/page.tsx
++++ b/src/app/search/page.tsx
+@@ -1,5 +1,29 @@
+ "use client";
++
+ import { useState } from "react";
+ import { ProductCard } from "@/components/product-card";
+ import { catalog } from "@/lib/catalog";
+-export default function SearchPage(){const [q,setQ]=useState("");const results=q?catalog.filter(p=>(p.title+p.categoryLabel+p.materials.join(" ")).toLowerCase().includes(q.toLowerCase())).slice(0,20):[];return <div className="standard-page"><p className="eyebrow">SEARCH THE STUDIO</p><h1>What would you like to make?</h1><label className="big-search"><span className="sr-only">Search products</span><input autoFocus value={q} onChange={e=>setQ(e.target.value)} placeholder="Try ¡°embroidery¡± or ¡°beginner¡±"/></label>{q&&<p className="result-count">{results.length} results</p>}<div className="product-grid shop-products">{results.map(p=><ProductCard key={p.id} product={p}/>)}</div></div>}
++
++export default function SearchPage() {
++  const [query, setQuery] = useState("");
++  const results = query
++    ? catalog
++      .filter((product) => (
++        product.title + product.categoryLabel + (product.materials ?? []).join(" ")
++      ).toLowerCase().includes(query.toLowerCase()))
++      .slice(0, 20)
++    : [];
++
++  return <div className="standard-page">
++    <p className="eyebrow">SEARCH THE STUDIO</p>
++    <h1>What would you like to make?</h1>
++    <label className="big-search">
++      <span className="sr-only">Search products</span>
++      <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} />
++    </label>
++    {query && <p className="result-count">{results.length} results</p>}
++    <div className="product-grid shop-products">
++      {results.map((product) => <ProductCard key={product.id} product={product} />)}
++    </div>
++  </div>;
++}
+diff --git a/src/components/auth-form.tsx b/src/components/auth-form.tsx
+index 103a7c8..837509f 100644
+--- a/src/components/auth-form.tsx
++++ b/src/components/auth-form.tsx
+@@ -1,32 +1,10 @@
+-"use client";
+-
+-import { useState } from "react";
+ import Link from "next/link";
+-import { MapPin, Package, UserCircle } from "@phosphor-icons/react";
+ 
+ export function AuthForm({ mode }: { mode: "login" | "register" }) {
+-  const [done, setDone] = useState(false);
+-
+-  if (done) return <div className="account-dashboard">
+-    <div className="account-welcome"><UserCircle weight="thin"/><div><p className="eyebrow">DEMO ACCOUNT</p><h1>Welcome to the studio.</h1><p>Nothing below is stored or connected to a real customer account.</p></div></div>
+-    <div className="account-panels">
+-      <section><Package/><h2>Order history</h2><p>No real orders yet.</p><div className="demo-order"><span>Demo order QNS-08264</span><strong>Not submitted</strong></div><Link href="/shop" className="text-link">Find a project</Link></section>
+-      <section><MapPin/><h2>Addresses</h2><p>Saved addresses will appear here after a secure account service is connected.</p><button className="button" type="button">Add demo address</button></section>
+-    </div>
+-  </div>;
+-
+   return <div className="auth-card">
+-    <p className="eyebrow">{mode === "login" ? "WELCOME BACK" : "JOIN THE STUDIO"}</p>
+-    <h1>{mode === "login" ? "Sign in" : "Create an account"}</h1>
+-    <p>Save favorite kits and keep future projects in one peaceful place.</p>
+-    <form onSubmit={(event) => { event.preventDefault(); setDone(true); }}>
+-      {mode === "register" && <label>Full name<input required autoComplete="name"/></label>}
+-      <label>Email address<input type="email" required autoComplete="email"/></label>
+-      <label>Password<input type="password" required minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"}/></label>
+-      {mode === "login" && <Link href="/forgot-password" className="auth-help">Forgot password?</Link>}
+-      <div className="demo-alert">Demo only ¡ª these details are not transmitted or stored.</div>
+-      <button className="button button-full">{mode === "login" ? "Sign in" : "Create demo account"}</button>
+-    </form>
+-    <p>{mode === "login" ? <>New here? <Link href="/register">Create an account</Link></> : <>Already have an account? <Link href="/account">Sign in</Link></>}</p>
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>{mode === "login" ? "Keep making" : "Find your next project"}</h1>
++    <p>Explore the collection and save your next project in your cart.</p>
++    <Link href="/shop" className="button button-full">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/components/cart-drawer.test.tsx b/src/components/cart-drawer.test.tsx
+new file mode 100644
+index 0000000..f10b562
+--- /dev/null
++++ b/src/components/cart-drawer.test.tsx
+@@ -0,0 +1,103 @@
++import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import * as React from "react";
++import { CartDrawer } from "./cart-drawer";
++import { useCartStore } from "@/store/cart-store";
++
++const line = {
++  variantId: "v-1",
++  productHandle: "starter",
++  title: "Starter kit",
++  variantTitle: "Sage",
++  price: 39.99,
++  currencyCode: "USD",
++  image: "/test.jpg",
++  quantity: 2,
++};
++
++describe("CartDrawer", () => {
++  beforeEach(() => {
++    Object.assign(globalThis, { React });
++    useCartStore.setState({ lines: [], open: false, message: null });
++    document.body.style.overflow = "";
++  });
++  afterEach(cleanup);
++
++  it("contains focus, closes with Escape, and restores the cart trigger", () => {
++    render(<><button id="cart-trigger">Cart</button><CartDrawer /></>);
++    act(() => useCartStore.getState().setOpen(true));
++    const dialog = screen.getByRole("dialog", { name: "Shopping cart" });
++    expect(dialog).toBeVisible();
++    expect(within(dialog).getByRole("button", { name: "Close cart" })).toHaveFocus();
++    expect(document.body).toHaveStyle({ overflow: "hidden" });
++
++    fireEvent.keyDown(document, { key: "Escape" });
++
++    expect(dialog).not.toBeVisible();
++    expect(document.getElementById("cart-trigger")).toHaveFocus();
++    expect(document.body.style.overflow).toBe("");
++  });
++
++  it("announces a currency mismatch without changing the cart", () => {
++    useCartStore.setState({ message: "currency-mismatch" });
++    render(<CartDrawer />);
++    expect(screen.getByRole("alert")).toHaveTextContent(/one currency/i);
++    expect(useCartStore.getState().lines).toEqual([]);
++  });
++
++  it("wraps Tab and Shift+Tab between the last and first dialog controls", () => {
++    useCartStore.setState({ lines: [line], open: true });
++    render(<CartDrawer />);
++    const dialog = screen.getByRole("dialog", { name: "Shopping cart" });
++    const first = within(dialog).getByRole("button", { name: "Close cart" });
++    const last = within(dialog).getByRole("link", { name: "View cart" });
++
++    last.focus();
++    fireEvent.keyDown(document, { key: "Tab" });
++    expect(first).toHaveFocus();
++
++    first.focus();
++    fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
++    expect(last).toHaveFocus();
++  });
++
++  it("returns escaped focus to the first dialog control", () => {
++    useCartStore.setState({ lines: [line], open: true });
++    render(<><button>Outside</button><CartDrawer /></>);
++    const dialog = screen.getByRole("dialog", { name: "Shopping cart" });
++    const first = within(dialog).getByRole("button", { name: "Close cart" });
++    screen.getByRole("button", { name: "Outside" }).focus();
++
++    fireEvent.keyDown(document, { key: "Tab" });
++
++    expect(first).toHaveFocus();
++  });
++
++  it("dismisses the currency mismatch message", () => {
++    useCartStore.setState({ message: "currency-mismatch" });
++    render(<CartDrawer />);
++
++    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
++
++    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
++    expect(useCartStore.getState().message).toBeNull();
++  });
++
++  it("formats line and subtotal prices in the cart currency", () => {
++    useCartStore.setState({ lines: [line], open: true });
++    render(<CartDrawer />);
++    const expected = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(79.98);
++
++    expect(screen.getAllByText(expected)).toHaveLength(2);
++  });
++
++  it("removes a cart line", () => {
++    useCartStore.setState({ lines: [line], open: true });
++    render(<CartDrawer />);
++
++    fireEvent.click(screen.getByRole("button", { name: "Remove" }));
++
++    expect(screen.queryByText("Starter kit")).not.toBeInTheDocument();
++    expect(useCartStore.getState().lines).toEqual([]);
++  });
++});
+diff --git a/src/components/cart-drawer.tsx b/src/components/cart-drawer.tsx
+index 8ad9722..485d635 100644
+--- a/src/components/cart-drawer.tsx
++++ b/src/components/cart-drawer.tsx
+@@ -1,23 +1,71 @@
+ "use client";
+ 
+ import Image from "next/image";
+ import Link from "next/link";
+ import { Minus, Plus, X } from "@phosphor-icons/react";
++import { useEffect, useRef } from "react";
+ import { cartSubtotal } from "@/lib/cart";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ export function CartDrawer() {
+-  const { lines, open, setOpen, updateQuantity } = useCartStore();
+-  return <div className={open ? "drawer-shell drawer-visible" : "drawer-shell"} aria-hidden={!open}>
++  const { lines, open, message, setOpen, clearMessage, removeLine, updateQuantity } = useCartStore();
++  const drawerRef = useRef<HTMLElement>(null);
++  const currency = lines[0]?.currencyCode ?? "USD";
++  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency });
++
++  useEffect(() => {
++    if (!open) return;
++    const previousOverflow = document.body.style.overflow;
++    const focusableSelector = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
++    const focusable = () => Array.from(drawerRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
++    document.body.style.overflow = "hidden";
++    drawerRef.current?.querySelector<HTMLElement>('[aria-label="Close cart"]')?.focus();
++
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.key === "Escape") {
++        event.preventDefault();
++        setOpen(false);
++        return;
++      }
++      if (event.key !== "Tab") return;
++      const elements = focusable();
++      if (!elements.length) return;
++      const first = elements[0];
++      const last = elements.at(-1)!;
++      if (!drawerRef.current?.contains(document.activeElement)) {
++        event.preventDefault();
++        (event.shiftKey ? last : first).focus();
++        return;
++      }
++      if (event.shiftKey && document.activeElement === first) {
++        event.preventDefault();
++        last.focus();
++      } else if (!event.shiftKey && document.activeElement === last) {
++        event.preventDefault();
++        first.focus();
++      }
++    };
++
++    document.addEventListener("keydown", onKeyDown);
++    return () => {
++      document.removeEventListener("keydown", onKeyDown);
++      document.body.style.overflow = previousOverflow;
++      document.getElementById("cart-trigger")?.focus();
++    };
++  }, [open, setOpen]);
++
++  return <>
++    {message === "currency-mismatch" && <div className="cart-message" role="alert"><p>Your cart can contain one currency at a time.</p><button onClick={clearMessage}>Dismiss</button></div>}
++    <div className={open ? "drawer-shell drawer-visible" : "drawer-shell"} aria-hidden={!open}>
+     <button className="drawer-backdrop" onClick={() => setOpen(false)} aria-label="Close cart" tabIndex={open ? 0 : -1}/>
+-    <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
++    <aside ref={drawerRef} className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden={!open}>
+       <div className="drawer-heading"><div><span className="eyebrow">YOUR CART</span><h2>A little time for you</h2></div><button onClick={() => setOpen(false)} aria-label="Close cart"><X size={24}/></button></div>
+       {lines.length === 0 ? <div className="empty-cart"><p>Your cart is ready for a new creative ritual.</p><Link href="/shop" onClick={() => setOpen(false)} className="button">Explore kits</Link></div> : <>
+         <div className="drawer-lines">{lines.map((line) => <div className="drawer-line" key={line.variantId}>
+-          <Image src={line.image} alt="" width={110} height={110}/><div><h3>{line.title}</h3><small>{line.variantTitle}</small><div className="line-controls"><button onClick={() => updateQuantity(line.variantId, line.quantity - 1)} aria-label="Decrease quantity"><Minus/></button><span>{line.quantity}</span><button onClick={() => updateQuantity(line.variantId, line.quantity + 1)} aria-label="Increase quantity"><Plus/></button><strong>${(line.price * line.quantity).toFixed(2)}</strong></div></div>
++          <Image src={line.image} alt="" width={110} height={110}/><div><h3>{line.title}</h3><small>{line.variantTitle}</small><div className="line-controls"><button onClick={() => updateQuantity(line.variantId, line.quantity - 1)} aria-label="Decrease quantity"><Minus/></button><span>{line.quantity}</span><button onClick={() => updateQuantity(line.variantId, line.quantity + 1)} aria-label="Increase quantity"><Plus/></button><strong>{formatter.format(line.price * line.quantity)}</strong></div><button onClick={() => removeLine(line.variantId)}>Remove</button></div>
+         </div>)}</div>
+-        <div className="drawer-summary"><div><span>Subtotal</span><strong>${cartSubtotal(lines).toFixed(2)}</strong></div><p>Shipping and taxes calculated at checkout.</p><Link href="/checkout" onClick={() => setOpen(false)} className="button button-full">Continue to checkout</Link><Link href="/cart" onClick={() => setOpen(false)} className="text-link">View cart</Link></div>
++        <div className="drawer-summary"><div><span>Subtotal</span><strong>{formatter.format(cartSubtotal(lines))}</strong></div><p>Shipping and taxes calculated at checkout.</p><Link href="/checkout" onClick={() => setOpen(false)} className="button button-full">Continue to checkout</Link><Link href="/cart" onClick={() => setOpen(false)} className="text-link">View cart</Link></div>
+       </>}
+     </aside>
+-  </div>;
++  </div></>;
+ }
+diff --git a/src/components/checkout-form.test.tsx b/src/components/checkout-form.test.tsx
+new file mode 100644
+index 0000000..dda0b60
+--- /dev/null
++++ b/src/components/checkout-form.test.tsx
+@@ -0,0 +1,59 @@
++import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import * as React from "react";
++import { useCartStore } from "@/store/cart-store";
++import { CheckoutForm } from "./checkout-form";
++
++const line = {
++  variantId: "v-1",
++  productHandle: "starter",
++  title: "Starter kit",
++  variantTitle: "Sage",
++  price: 39.99,
++  currencyCode: "USD",
++  image: "/test.jpg",
++  quantity: 2,
++};
++
++function seedUsdCart() {
++  useCartStore.setState({ lines: [line], open: false, message: null });
++}
++
++function fillValidCheckoutFields() {
++  fireEvent.change(screen.getByRole("textbox", { name: "Email" }), { target: { value: "maker@example.com" } });
++  fireEvent.change(screen.getByRole("textbox", { name: "First name" }), { target: { value: "River" } });
++  fireEvent.change(screen.getByRole("textbox", { name: "Last name" }), { target: { value: "Stone" } });
++  fireEvent.change(screen.getByRole("textbox", { name: "Address" }), { target: { value: "10 Pine Street" } });
++  fireEvent.change(screen.getByRole("textbox", { name: "City" }), { target: { value: "Boulder" } });
++  fireEvent.change(screen.getByRole("combobox", { name: "State" }), { target: { value: "CO" } });
++  fireEvent.change(screen.getByRole("textbox", { name: "ZIP code" }), { target: { value: "80301" } });
++}
++
++describe("CheckoutForm", () => {
++  beforeEach(() => {
++    Object.assign(globalThis, { React });
++    sessionStorage.clear();
++    seedUsdCart();
++  });
++  afterEach(cleanup);
++
++  it("focuses the first invalid field and renders associated errors", async () => {
++    render(<CheckoutForm />);
++    fireEvent.click(screen.getByRole("button", { name: /place order/i }));
++
++    expect(await screen.findByText("Enter a valid email address.")).toBeInTheDocument();
++    expect(screen.getByRole("textbox", { name: "Email" })).toHaveFocus();
++    expect(screen.getByRole("textbox", { name: "Email" })).toHaveAttribute("aria-describedby", "checkout-email-error");
++  });
++
++  it("shows and stores a browser-session confirmation without external side-effect claims", async () => {
++    render(<CheckoutForm />);
++    fillValidCheckoutFields();
++    fireEvent.click(screen.getByRole("button", { name: /place order/i }));
++
++    expect(await screen.findByRole("heading", { name: "Order confirmed" })).toBeInTheDocument();
++    expect(screen.queryByText(/paid|email sent|shipped|reserved|demo/i)).not.toBeInTheDocument();
++    await waitFor(() => expect(sessionStorage.getItem("qns-checkout-confirmation")).not.toBeNull());
++    expect(useCartStore.getState().lines).toEqual([]);
++  });
++});
+diff --git a/src/components/checkout-form.tsx b/src/components/checkout-form.tsx
+index 8f812d7..6d92ddb 100644
+--- a/src/components/checkout-form.tsx
++++ b/src/components/checkout-form.tsx
+@@ -1,8 +1,112 @@
+ "use client";
+-import { useState } from "react";
++
+ import Link from "next/link";
+-import { CheckCircle, Lock } from "@phosphor-icons/react";
+-import { cartSubtotal } from "@/lib/cart";
++import { CheckCircle } from "@phosphor-icons/react";
++import { useRef, useState, type FormEvent } from "react";
++import { createCheckoutQuote, validateCheckout } from "@/lib/checkout";
++import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib/checkout";
++import { commerce } from "@/lib/commerce";
+ import { useCartStore } from "@/store/cart-store";
+ 
+-export function CheckoutForm(){const lines=useCartStore((s)=>s.lines);const clear=useCartStore((s)=>s.clear);const [complete,setComplete]=useState(false);const subtotal=cartSubtotal(lines);const shipping=subtotal>=75?0:7.95;const tax=Number((subtotal*.029).toFixed(2));if(complete)return <div className="checkout-success"><CheckCircle weight="thin"/><p className="eyebrow">DEMO ORDER QNS-08264</p><h1>Your quiet time is planned.</h1><p>This was a front-end demonstration. No order, account, payment, or personal information was submitted.</p><Link href="/" className="button">Return home</Link></div>;return <div className="checkout-shell"><section className="checkout-form"><Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link><div className="demo-alert"><Lock/>Demo checkout ¡ª information stays in this browser and is not submitted.</div><form onSubmit={(e)=>{e.preventDefault();setComplete(true);clear()}}><fieldset><legend>Contact</legend><label>Email<input type="email" required autoComplete="email"/></label><label className="checkbox"><input type="checkbox"/> Email me occasional studio notes (optional)</label></fieldset><fieldset><legend>Delivery</legend><div className="form-grid"><label>First name<input required autoComplete="given-name"/></label><label>Last name<input required autoComplete="family-name"/></label><label className="wide">Address<input required autoComplete="street-address"/></label><label>City<input required autoComplete="address-level2"/></label><label>State<select required defaultValue="CO"><option value="CO">Colorado</option><option value="CA">California</option><option value="NY">New York</option></select></label><label>ZIP code<input required pattern="[0-9]{5}" inputMode="numeric" autoComplete="postal-code"/></label></div></fieldset><fieldset><legend>Shipping method</legend><label className="shipping-choice"><input type="radio" checked readOnly/><span>Ground shipping<small>Estimated 4¨C7 business days</small></span><strong>{shipping?`$${shipping.toFixed(2)}`:"FREE"}</strong></label></fieldset><fieldset><legend>Payment demonstration</legend><div className="fake-payment"><Lock/><div><strong>Secure payment placeholder</strong><p>Card fields are intentionally disabled until a PCI-compliant hosted checkout is connected.</p></div></div></fieldset><label className="checkbox legal-check"><input type="checkbox" required/> I understand this is a demo and agree to the <Link href="/policies/terms">Terms</Link> and <Link href="/policies/privacy">Privacy Policy</Link>.</label><button className="button button-full" type="submit" disabled={!lines.length}>Place demo order ¡¤ ${(subtotal+shipping+tax).toFixed(2)}</button></form></section><aside className="checkout-summary"><h2>Order summary</h2>{lines.map(line=><div className="checkout-line" key={line.variantId}><img src={line.image} alt=""/><span>{line.title}<small>{line.variantTitle} ¡¤ Qty {line.quantity}</small></span><strong>${(line.price*line.quantity).toFixed(2)}</strong></div>)}<div className="totals"><p><span>Subtotal</span><strong>${subtotal.toFixed(2)}</strong></p><p><span>Shipping</span><strong>{shipping?`$${shipping.toFixed(2)}`:"Free"}</strong></p><p><span>Estimated Colorado state tax</span><strong>${tax.toFixed(2)}</strong></p><p className="total"><span>Total</span><strong>${(subtotal+shipping+tax).toFixed(2)}</strong></p></div></aside></div>}
++const initialFields: CheckoutFields = {
++  email: "",
++  firstName: "",
++  lastName: "",
++  address: "",
++  city: "",
++  region: "",
++  postalCode: "",
++};
++
++const fieldOrder: (keyof CheckoutFields)[] = ["email", "firstName", "lastName", "address", "city", "region", "postalCode"];
++
++function formatMoney(amount: number, currencyCode: string) {
++  return new Intl.NumberFormat(undefined, { style: "currency", currency: currencyCode }).format(amount);
++}
++
++export function CheckoutForm() {
++  const lines = useCartStore((state) => state.lines);
++  const clear = useCartStore((state) => state.clear);
++  const [fields, setFields] = useState(initialFields);
++  const [errors, setErrors] = useState<CheckoutErrors>({});
++  const [confirmation, setConfirmation] = useState<CheckoutConfirmation | null>(null);
++  const refs = useRef<Partial<Record<keyof CheckoutFields, HTMLInputElement | HTMLSelectElement | null>>>({});
++  const quote = lines.length ? createCheckoutQuote(lines) : null;
++
++  const updateField = (field: keyof CheckoutFields, value: string) => {
++    setFields((current) => ({ ...current, [field]: value }));
++  };
++
++  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
++    event.preventDefault();
++    const nextErrors = validateCheckout(fields);
++    setErrors(nextErrors);
++    const firstInvalid = fieldOrder.find((field) => nextErrors[field]);
++    if (firstInvalid) {
++      refs.current[firstInvalid]?.focus();
++      return;
++    }
++    if (!quote || !lines.length) return;
++    const result = await commerce.submitCheckout({ fields, lines, quote });
++    sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify(result));
++    clear();
++    setConfirmation(result);
++  };
++
++  const fieldProps = (field: keyof CheckoutFields) => ({
++    value: fields[field],
++    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => updateField(field, event.target.value),
++    "aria-invalid": Boolean(errors[field]),
++    "aria-describedby": errors[field] ? `checkout-${field}-error` : undefined,
++  });
++
++  const errorFor = (field: keyof CheckoutFields) => errors[field]
++    ? <p id={`checkout-${field}-error`} className="field-error">{errors[field]}</p>
++    : null;
++
++  if (confirmation) {
++    return <section className="checkout-success">
++      <CheckCircle weight="thin" />
++      <p className="eyebrow">ORDER {confirmation.id}</p>
++      <h1>Order confirmed</h1>
++      <p>Your order summary is ready.</p>
++      <p>{confirmation.itemCount} items ¡¤ {formatMoney(confirmation.total, confirmation.currencyCode)}</p>
++      <Link href="/" className="button">Return home</Link>
++    </section>;
++  }
++
++  return <div className="checkout-shell">
++    <section className="checkout-form">
++      <Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link>
++      <form noValidate onSubmit={handleSubmit}>
++        <fieldset>
++          <legend>Contact</legend>
++          <label htmlFor="checkout-email">Email</label>
++          <input id="checkout-email" ref={(element) => { refs.current.email = element; }} type="email" autoComplete="email" {...fieldProps("email")} />
++          {errorFor("email")}
++        </fieldset>
++        <fieldset>
++          <legend>Delivery</legend>
++          <div className="form-grid">
++            <div><label htmlFor="checkout-firstName">First name</label><input id="checkout-firstName" ref={(element) => { refs.current.firstName = element; }} autoComplete="given-name" {...fieldProps("firstName")} />{errorFor("firstName")}</div>
++            <div><label htmlFor="checkout-lastName">Last name</label><input id="checkout-lastName" ref={(element) => { refs.current.lastName = element; }} autoComplete="family-name" {...fieldProps("lastName")} />{errorFor("lastName")}</div>
++            <div className="wide"><label htmlFor="checkout-address">Address</label><input id="checkout-address" ref={(element) => { refs.current.address = element; }} autoComplete="street-address" {...fieldProps("address")} />{errorFor("address")}</div>
++            <div><label htmlFor="checkout-city">City</label><input id="checkout-city" ref={(element) => { refs.current.city = element; }} autoComplete="address-level2" {...fieldProps("city")} />{errorFor("city")}</div>
++            <div><label htmlFor="checkout-region">State</label><select id="checkout-region" ref={(element) => { refs.current.region = element; }} autoComplete="address-level1" {...fieldProps("region")}><option value="">Select state</option><option value="CO">Colorado</option><option value="CA">California</option><option value="NY">New York</option></select>{errorFor("region")}</div>
++            <div><label htmlFor="checkout-postalCode">ZIP code</label><input id="checkout-postalCode" ref={(element) => { refs.current.postalCode = element; }} inputMode="numeric" autoComplete="postal-code" {...fieldProps("postalCode")} />{errorFor("postalCode")}</div>
++          </div>
++        </fieldset>
++        <fieldset>
++          <legend>Shipping method</legend>
++          <label className="shipping-choice"><input type="radio" checked readOnly /><span>Ground shipping</span><strong>{quote?.shipping ? formatMoney(quote.shipping, quote.currencyCode) : "Free"}</strong></label>
++        </fieldset>
++        <button className="button button-full" type="submit" disabled={!quote}>Place order{quote ? ` ¡¤ ${formatMoney(quote.total, quote.currencyCode)}` : ""}</button>
++      </form>
++    </section>
++    <aside className="checkout-summary">
++      <h2>Order summary</h2>
++      {lines.map((line) => <div className="checkout-line" key={line.variantId}><img src={line.image} alt="" /><span>{line.title}<small>{line.variantTitle} ¡¤ Qty {line.quantity}</small></span><strong>{formatMoney(line.price * line.quantity, line.currencyCode)}</strong></div>)}
++      {quote && <div className="totals"><p><span>Subtotal</span><strong>{formatMoney(quote.subtotal, quote.currencyCode)}</strong></p><p><span>Shipping</span><strong>{quote.shipping ? formatMoney(quote.shipping, quote.currencyCode) : "Free"}</strong></p><p className="total"><span>Total</span><strong>{formatMoney(quote.total, quote.currencyCode)}</strong></p></div>}
++    </aside>
++  </div>;
++}
+diff --git a/src/components/footer.tsx b/src/components/footer.tsx
+index 5cbeb17..042a6ba 100644
+--- a/src/components/footer.tsx
++++ b/src/components/footer.tsx
+@@ -1,12 +1,11 @@
+ import Link from "next/link";
+ 
+ export function Footer() {
+   return <footer>
+-    <div className="footer-main"><div className="footer-brand"><h2>Quiet Nature</h2><span>STUDIO</span><p>Creative kits for screen-free hobbies and a more intentional way of life.</p></div>
+-    <div><h3>SHOP</h3><Link href="/shop">All Kits</Link><Link href="/shop">New Arrivals</Link><Link href="/shop">Best Sellers</Link></div>
+-    <div><h3>HELP</h3><Link href="/faq">FAQ</Link><Link href="/policies/shipping">Shipping & Returns</Link><Link href="/contact">Contact Us</Link><Link href="/accessibility">Accessibility</Link></div>
+-    <div><h3>LEGAL</h3><Link href="/policies/privacy">Privacy Policy</Link><Link href="/policies/terms">Terms of Use</Link><Link href="/privacy-choices">Your Privacy Choices</Link><Link href="/policies/refund">Refund Policy</Link></div>
+-    <div className="newsletter"><h3>STAY IN THE KNOW</h3><p>New kits, gentle inspiration, and studio notes.</p><form><label className="sr-only" htmlFor="newsletter">Email address</label><input id="newsletter" type="email" placeholder="Enter your email"/><button type="submit">Join</button></form><small>Demo only. No email is submitted.</small></div></div>
+-    <div className="footer-bottom"><span>? 2026 Quiet Nature Studio ¡ª project name</span><span>Designed for adults ¡¤ Demo storefront</span></div>
++    <div className="footer-main"><div className="footer-brand"><h2>Quiet Nature</h2><span>STUDIO</span><p>Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p></div>
++    <div><h3>SHOP</h3><Link href="/shop">All Kits</Link></div>
++    <div><h3>HELP</h3><Link href="/faq">FAQ</Link><Link href="/contact">Contact Us</Link><Link href="/accessibility">Accessibility</Link></div>
++    <div><h3>LEGAL</h3><Link href="/policies/privacy">Privacy Policy</Link><Link href="/policies/terms">Terms of Use</Link></div></div>
++    <div className="footer-bottom"><span>{"\u00A9"} 2026 Quiet Nature Studio</span><span>Creative projects for adults</span></div>
+   </footer>;
+ }
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index e1022c5..cc01a12 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -1,14 +1,14 @@
+ "use client";
+ 
+ import Link from "next/link";
+-import { List, MagnifyingGlass, ShoppingBag, User, X } from "@phosphor-icons/react";
++import { List, MagnifyingGlass, ShoppingBag, X } from "@phosphor-icons/react";
+ import { useState } from "react";
+ import { useCartStore } from "@/store/cart-store";
+ import { CartDrawer } from "./cart-drawer";
+ 
+ export function Header() {
+   const [menuOpen, setMenuOpen] = useState(false);
+   const lines = useCartStore((state) => state.lines);
+   const setCartOpen = useCartStore((state) => state.setOpen);
+   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+ 
+@@ -17,18 +17,17 @@ export function Header() {
+     <header className="site-header">
+       <Link href="/" className="brand" aria-label="Quiet Nature Studio home">
+         <span>Quiet Nature</span><small>STUDIO</small>
+       </Link>
+       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+         <button className="mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={24}/></button>
+         <Link href="/shop">KITS</Link><Link href="/shop">CRAFTS</Link><Link href="/shop?level=beginner">FOR BEGINNERS</Link><Link href="/guides">GUIDES</Link><Link href="/about">ABOUT</Link>
+       </nav>
+       <div className="header-actions">
+         <Link href="/search" aria-label="Search"><MagnifyingGlass size={22}/></Link>
+-        <Link href="/account" aria-label="Account"><User size={22}/></Link>
+-        <button onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
++        <button id="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
+         <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><List size={25}/></button>
+       </div>
+     </header>
+     <CartDrawer />
+   </>;
+ }
+diff --git a/src/components/product-card.tsx b/src/components/product-card.tsx
+index 014fbc5..79058fb 100644
+--- a/src/components/product-card.tsx
++++ b/src/components/product-card.tsx
+@@ -1,24 +1,28 @@
+ "use client";
+ 
+ import React from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+-import { Heart, Star } from "@phosphor-icons/react";
++import { canAddToCart } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ export function ProductCard({ product }: { product: Product }) {
+   const addProduct = useCartStore((state) => state.addProduct);
+-  const price = new Intl.NumberFormat("en-US", { style: "currency", currency: product.variants[0].price.currencyCode }).format(product.variants[0].price.amount);
++  const purchasable = canAddToCart(product);
++  const variant = purchasable ? product.variants[0] : undefined;
++  const price = variant
++    ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
++    : "Unavailable";
+   return <article className="product-card">
+     <div className="product-image-wrap">
+       <Link href={`/products/${product.handle}`}><Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight}/></Link>
+-      <button className="wish-button" aria-label={`Save ${product.title}`}><Heart size={19}/></button>
+-      <button className="quick-add" onClick={() => addProduct(product)}>Quick add</button>
++      {purchasable && (
++        <button className="quick-add" onClick={() => addProduct(product)}>Quick add</button>
++      )}
+     </div>
+-    <div className="product-meta"><span>{product.categoryLabel}</span>{product.projectHours !== "Not specified" && <span>{product.projectHours}</span>}</div>
++    <div className="product-meta"><span>{product.categoryLabel}</span>{product.projectHours && <span>{product.projectHours}</span>}</div>
+     <Link href={`/products/${product.handle}`}><h3>{product.title}</h3></Link>
+-    {product.rating > 0 && product.reviewCount > 0 && <div className="rating"><Star weight="fill"/><span>{product.rating}</span><small>({product.reviewCount})</small></div>}
+     <strong>{price}</strong>
+   </article>;
+ }
+diff --git a/src/components/product-detail.tsx b/src/components/product-detail.tsx
+index 49bfff7..7d93419 100644
+--- a/src/components/product-detail.tsx
++++ b/src/components/product-detail.tsx
+@@ -1,44 +1,48 @@
+ "use client";
+ 
+ import React from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+-import { Check, Heart, Star } from "@phosphor-icons/react";
++import { Check } from "@phosphor-icons/react";
++import { canAddToCart } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ export function ProductDetail({ product }: { product: Product }) {
+   const add = useCartStore((state) => state.addProduct);
+-  const variant = product.variants[0];
+-  const price = new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount);
+-  const hasRating = product.rating > 0 && product.reviewCount > 0;
+-  const hasSkill = product.skillLevel !== "not-specified";
+-  const hasTime = product.projectHours !== "Not specified";
+-  const hasVariantChoice = variant.title !== "Default" && Object.keys(variant.selectedOptions).length > 0;
++  const purchasable = canAddToCart(product);
++  const variant = purchasable ? product.variants[0] : undefined;
++  const price = variant
++    ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
++    : "Unavailable";
++  const hasSkill = Boolean(product.skillLevel);
++  const hasTime = Boolean(product.projectHours);
++  const hasVariantChoice = Boolean(variant && variant.title !== "Default" && Object.keys(variant.selectedOptions).length > 0);
+ 
+   return <div className="product-page">
+     <div className="breadcrumbs"><Link href="/shop">Shop</Link><span>/</span><Link href={`/shop/${product.category}`}>{product.categoryLabel}</Link><span>/</span><span>{product.title}</span></div>
+     <div className="product-layout">
+       <div className="product-gallery">
+         <Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight} priority />
+-        <div className="gallery-note">Product image from the original public listing ¡¤ Usage permission pending before launch</div>
+       </div>
+       <section className="product-info">
+-        <p className="eyebrow">{product.categoryLabel}{hasSkill && ` ¡¤ ${product.skillLevel.replace("-", " ")}`}</p>
++        <p className="eyebrow">{product.categoryLabel}{hasSkill && ` ¡¤ ${product.skillLevel?.replace("-", " ")}`}</p>
+         <h1>{product.title}</h1>
+-        {hasRating && <div className="detail-rating"><span>{Array.from({ length: 5 }).map((_, index) => <Star key={index} weight="fill" />)}</span><span>{product.rating} ({product.reviewCount} reviews)</span></div>}
+         <p className="detail-price">{price}</p>
+         {product.tagline && <p className="tagline">{product.tagline}</p>}
+         {(hasSkill || hasTime) && <div className="detail-facts">
+-          {hasSkill && <span><strong>Skill level</strong>{product.skillLevel.replace("-", " ")}</span>}
++          {hasSkill && <span><strong>Skill level</strong>{product.skillLevel?.replace("-", " ")}</span>}
+           {hasTime && <span><strong>Project time</strong>{product.projectHours}</span>}
+         </div>}
+-        {hasVariantChoice && <fieldset><legend>Option</legend><button className="variant-choice" aria-pressed="true"><Check /> {variant.title}</button></fieldset>}
+-        <div className="buy-row"><button className="button" onClick={() => add(product)} disabled={!variant.availableForSale}>{variant.availableForSale ? `Add to cart ¡¤ ${price}` : "Unavailable"}</button><button className="save-detail" aria-label="Save to wishlist"><Heart /></button></div>
+-        <p className="source-note">Catalog details were captured from the seller¡¯s public listing on {new Date(product.source.fetchedAt).toLocaleDateString("en-US")}. <a href={product.source.pageUrl} target="_blank" rel="noreferrer">View original product page</a>.</p>
+-        {product.includes.length > 0 && <details open><summary>Included</summary><ul>{product.includes.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+-        {product.materials.length > 0 && <details><summary>Materials</summary><p>{product.materials.join(", ")}</p></details>}
++        {hasVariantChoice && variant && <fieldset><legend>Option</legend><button className="variant-choice" aria-pressed="true"><Check /> {variant.title}</button></fieldset>}
++        <div className="buy-row">
++          <button className="button" onClick={() => add(product)} disabled={!purchasable}>
++            {purchasable ? `Add to cart ¡¤ ${price}` : "Unavailable"}
++          </button>
++        </div>
++        {Boolean(product.includes?.length) && <details open><summary>Included</summary><ul>{product.includes?.map((item) => <li key={item}>{item}</li>)}</ul></details>}
++        {Boolean(product.materials?.length) && <details><summary>Materials</summary><p>{product.materials?.join(", ")}</p></details>}
+       </section>
+     </div>
+   </div>;
+ }
+diff --git a/src/components/product-presentation.test.tsx b/src/components/product-presentation.test.tsx
+index 2efa727..988fde9 100644
+--- a/src/components/product-presentation.test.tsx
++++ b/src/components/product-presentation.test.tsx
+@@ -1,24 +1,61 @@
+ import React from "react";
+ import { cleanup, render, screen } from "@testing-library/react";
+ import { afterEach, describe, expect, it } from "vitest";
+ import { catalog } from "@/lib/catalog";
+ import { ProductCard } from "./product-card";
+ import { ProductDetail } from "./product-detail";
+ 
+ afterEach(cleanup);
+ 
+-describe("sourced product presentation", () => {
+-  const unreviewed = { ...catalog[0], rating: 0, reviewCount: 0 };
++describe("visitor-safe product presentation", () => {
++  it("does not expose internal catalog provenance", () => {
++    render(<ProductDetail product={catalog[0]} />);
++    expect(screen.queryByText(/license|permission|original product|captured|listing/i)).not.toBeInTheDocument();
++    expect(screen.queryByRole("link", { name: /original product/i })).not.toBeInTheDocument();
++  });
++
++  it("does not allow unavailable products through card or detail controls", () => {
++    const unavailable = {
++      ...catalog[0],
++      availability: "unavailable" as const,
++      variants: [{ ...catalog[0].variants[0], availableForSale: false }],
++    };
++    const { rerender } = render(<ProductCard product={unavailable} />);
++    expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
++    rerender(<ProductDetail product={unavailable} />);
++    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
++  });
++
++  it("renders products with no variants as unavailable without throwing", () => {
++    const product = { ...catalog[0], variants: [] };
++    const { rerender } = render(<ProductCard product={product} />);
++    expect(screen.getByText("Unavailable")).toBeInTheDocument();
++    expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
++
++    rerender(<ProductDetail product={product} />);
++    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
++  });
++
++  it("renders invalid currency and price variants as unavailable without throwing", () => {
++    const invalidCurrency = {
++      ...catalog[0],
++      variants: [{ ...catalog[0].variants[0], price: { amount: 10, currencyCode: "INVALID" } }],
++    };
++    const invalidPrice = {
++      ...catalog[0],
++      variants: [{ ...catalog[0].variants[0], price: { amount: Number.NaN, currencyCode: "USD" } }],
++    };
++    const { rerender } = render(<ProductCard product={invalidCurrency} />);
++    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+ 
+-  it("does not present unverified ratings as customer reviews", () => {
+-    render(<ProductCard product={unreviewed} />);
+-    expect(screen.queryByText("(0)")).not.toBeInTheDocument();
++    rerender(<ProductDetail product={invalidPrice} />);
++    expect(screen.getByRole("button", { name: /unavailable/i })).toBeDisabled();
+   });
+ 
+-  it("does not show demo photography or invented fulfillment copy", () => {
+-    render(<ProductDetail product={unreviewed} />);
+-    expect(screen.queryByText(/generated demo photography/i)).not.toBeInTheDocument();
+-    expect(screen.queryByText(/demo reviews/i)).not.toBeInTheDocument();
+-    expect(screen.queryByText(/free u\.s\. shipping/i)).not.toBeInTheDocument();
++  it("omits empty facts and non-functional wishlist controls", () => {
++    render(<ProductDetail product={{ ...catalog[0], materials: undefined, includes: undefined }} />);
++    expect(screen.queryByText("Materials")).not.toBeInTheDocument();
++    expect(screen.queryByText("Included")).not.toBeInTheDocument();
++    expect(screen.queryByRole("button", { name: /wishlist|save/i })).not.toBeInTheDocument();
+   });
+ });
+diff --git a/src/components/shop-grid.test.tsx b/src/components/shop-grid.test.tsx
+index 31c0cfb..df166e8 100644
+--- a/src/components/shop-grid.test.tsx
++++ b/src/components/shop-grid.test.tsx
+@@ -13,37 +13,73 @@ describe("ShopGrid catalog filters", () => {
+   afterEach(cleanup);
+ 
+   it("restores supported filters from the URL", () => {
+     window.history.replaceState({}, "", "/shop?category=bookbinding&level=beginner");
+     render(<ShopGrid products={catalog} />);
+     expect(screen.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
+     expect(screen.getByRole("checkbox", { name: "Beginner" })).toBeChecked();
+     expect(screen.getByText(/thoughtfully curated kits$/i)).toBeInTheDocument();
+   });
+ 
++  it("shows only data-backed facets and loads products in batches", () => {
++    render(<ShopGrid products={catalog} />);
++    fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
++    expect(screen.queryByText("Project time")).not.toBeInTheDocument();
++    expect(screen.queryByText("Material")).not.toBeInTheDocument();
++    expect(screen.getAllByRole("article")).toHaveLength(24);
++    fireEvent.click(screen.getByRole("button", { name: /load more/i }));
++    expect(screen.getAllByRole("article")).toHaveLength(48);
++  });
++
++  it("selects a currency before price filtering", () => {
++    render(<ShopGrid products={catalog} />);
++    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
++    expect(window.location.search).toContain("currency=AUD");
++    expect(screen.getByText("3 thoughtfully curated kits")).toBeInTheDocument();
++  });
++
++  it("shows data-backed facet result counts", () => {
++    render(<ShopGrid products={catalog} />);
++    fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
++    expect(screen.getByRole("checkbox", { name: "Under $40, 75 results" })).toBeInTheDocument();
++    expect(screen.getByRole("group", { name: "Price (USD)" })).toBeInTheDocument();
++    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
++    expect(screen.queryByRole("checkbox", { name: /Under \$40/ })).not.toBeInTheDocument();
++    expect(screen.getByRole("checkbox", { name: "$60+, 2 results" })).toBeInTheDocument();
++    expect(screen.getByRole("group", { name: "Price (AUD)" })).toBeInTheDocument();
++  });
++
++  it("uses singular result copy for a facet count of one", () => {
++    render(<ShopGrid products={catalog} />);
++    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
++    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
++
++    expect(screen.getByRole("checkbox", { name: "$40¨C59.99, 1 result" })).toBeInTheDocument();
++  });
++
+   it("updates results, chips, and the URL", () => {
+     render(<ShopGrid products={catalog} />);
+     fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
+     fireEvent.click(screen.getByRole("checkbox", { name: "Bookbinding" }));
+     expect(screen.getByRole("button", { name: "Remove Bookbinding filter" })).toBeInTheDocument();
+-    expect(window.location.search).toBe("?category=bookbinding");
++    expect(window.location.search).toBe("?currency=USD&category=bookbinding");
+     expect(screen.queryByText("Soft Sage Coasters Kit")).not.toBeInTheDocument();
+   });
+ 
+   it("clears all filters from the empty state", () => {
+     render(<ShopGrid products={catalog} />);
+     fireEvent.change(screen.getByRole("textbox", { name: "Search this collection" }), {
+       target: { value: "no-product-has-this-name" },
+     });
+     fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
+-    expect(window.location.search).toBe("");
+-    expect(screen.getByText("100 thoughtfully curated kits")).toBeInTheDocument();
++    expect(window.location.search).toBe("?currency=USD");
++    expect(screen.getByText("97 thoughtfully curated kits")).toBeInTheDocument();
+   });
+ 
+   it("closes the mobile filter dialog with Escape and restores trigger focus", () => {
+     render(<ShopGrid products={catalog} />);
+     const trigger = screen.getByRole("button", { name: "Open mobile filters" });
+     trigger.focus();
+     fireEvent.click(trigger);
+     expect(screen.getByRole("dialog", { name: "Filter kits" })).toBeInTheDocument();
+ 
+     fireEvent.keyDown(document, { key: "Escape" });
+diff --git a/src/components/shop-grid.tsx b/src/components/shop-grid.tsx
+index 9e5edc9..6d331c8 100644
+--- a/src/components/shop-grid.tsx
++++ b/src/components/shop-grid.tsx
+@@ -1,82 +1,103 @@
+ "use client";
+ 
+ import React, { useEffect, useMemo, useRef, useState } from "react";
+ import { Funnel, MagnifyingGlass, X } from "@phosphor-icons/react";
+ import { ProductCard } from "./product-card";
+ import {
+-  catalogFilterOptions,
+   countActiveFilters,
+   describeActiveFilters,
+   emptyCatalogFilterState,
+   filterAndSortProducts,
++  getAvailableFilterOptions,
++  getFacetCounts,
+   parseCatalogFilterState,
+   serializeCatalogFilterState,
+   type CatalogFilterState,
+   type CatalogSort,
+   type FilterGroupKey,
+ } from "@/lib/catalog-filters";
++import { deriveCatalogFacets, getCatalogCurrencies } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ 
+ function FilterGroups({
+   filters,
+   onToggle,
++  options,
++  counts,
+ }: {
+   filters: CatalogFilterState;
+   onToggle: (group: FilterGroupKey, value: string) => void;
++  options: ReturnType<typeof getAvailableFilterOptions>;
++  counts: ReturnType<typeof getFacetCounts>;
+ }) {
+   const labels: Record<FilterGroupKey, string> = {
+     categories: "Category",
+-    prices: "Price",
++    prices: filters.currency ? `Price (${filters.currency})` : "Price",
+     levels: "Skill level",
+     times: "Project time",
+     materials: "Material",
+   };
+ 
+   return (
+     <div className="catalog-filter-groups">
+-      {(Object.keys(catalogFilterOptions) as FilterGroupKey[]).map((group) => (
++      {(Object.keys(options) as FilterGroupKey[]).filter((group) => options[group].length).map((group) => (
+         <fieldset key={group}>
+           <legend>{labels[group]}</legend>
+-          {(catalogFilterOptions[group] as readonly { value: string; label: string }[]).map((option) => (
++          {(options[group] as readonly { value: string; label: string }[]).map((option) => (
+             <label key={option.value}>
+               <input
+                 type="checkbox"
++                aria-label={group === "prices" ? `${option.label}, ${counts[group][option.value]} ${counts[group][option.value] === 1 ? "result" : "results"}` : option.label}
+                 checked={(filters[group] as string[]).includes(option.value)}
+                 onChange={() => onToggle(group, option.value)}
+               />
+               <span>{option.label}</span>
++              <span className="catalog-facet-count">{counts[group][option.value]}</span>
+             </label>
+           ))}
+         </fieldset>
+       ))}
+     </div>
+   );
+ }
+ 
+ export function ShopGrid({ products, title = "All creative kits" }: { products: Product[]; title?: string }) {
++  const currencies = useMemo(() => getCatalogCurrencies(products), [products]);
++  const catalogFacets = useMemo(() => deriveCatalogFacets(products), [products]);
+   const [filters, setFilters] = useState<CatalogFilterState>(emptyCatalogFilterState);
++  const [visibleLimit, setVisibleLimit] = useState(24);
+   const [filtersOpen, setFiltersOpen] = useState(false);
+   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+   const drawerRef = useRef<HTMLDivElement>(null);
++  const options = useMemo(() => {
++    const available = getAvailableFilterOptions(products, filters.currency);
++    return {
++      ...available,
++      levels: catalogFacets.levels.length ? available.levels : [],
++      times: catalogFacets.times.length ? available.times : [],
++      materials: catalogFacets.materials.length ? available.materials : [],
++    };
++  }, [products, filters.currency, catalogFacets]);
+ 
+   useEffect(() => {
+     const syncFromLocation = () => {
+       const next = parseCatalogFilterState(new URLSearchParams(window.location.search));
++      if (!next.currency && currencies.length > 1) next.currency = currencies[0];
+       setFilters(next);
+       if (countActiveFilters(next)) setFiltersOpen(true);
+     };
+     syncFromLocation();
+     window.addEventListener("popstate", syncFromLocation);
+     return () => window.removeEventListener("popstate", syncFromLocation);
+-  }, []);
++  }, [currencies]);
+ 
+   useEffect(() => {
+     if (!mobileFiltersOpen) return;
+     const previousOverflow = document.body.style.overflow;
+     const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+     const drawer = drawerRef.current;
+     const focusable = () => Array.from(drawer?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
+     document.body.style.overflow = "hidden";
+     focusable()[0]?.focus();
+ 
+@@ -117,40 +138,46 @@ export function ShopGrid({ products, title = "All creative kits" }: { products:
+ 
+   const toggleFilter = (group: FilterGroupKey, value: string) => {
+     const current = filters[group] as string[];
+     const rawNext = {
+       ...filters,
+       [group]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
+     } as CatalogFilterState;
+     updateFilters(rawNext);
+   };
+ 
+-  const clearAll = () => updateFilters(emptyCatalogFilterState);
+-  const visible = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
++  const clearAll = () => updateFilters({
++    ...emptyCatalogFilterState,
++    currency: filters.currency || (currencies.length > 1 ? currencies[0] : ""),
++  });
++  const filtered = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
++  const visible = filtered.slice(0, visibleLimit);
++  const counts = useMemo(() => getFacetCounts(products, filters), [products, filters]);
++  const normalizedFilters = serializeCatalogFilterState(filters).toString();
++  useEffect(() => setVisibleLimit(24), [normalizedFilters]);
+   const activeFilters = describeActiveFilters(filters);
+   const activeCount = countActiveFilters(filters);
+ 
+   return (
+     <div className="shop-shell">
+       <div className="shop-heading">
+         <p className="eyebrow">THE COMPLETE COLLECTION</p>
+         <h1>{title}</h1>
+-        <p>Real products gathered from public maker listings, with source details preserved for review before launch.</p>
++        <p>Explore creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p>
+       </div>
+       <div className="shop-toolbar">
+         <label className="shop-search">
+           <MagnifyingGlass />
+           <span className="sr-only">Search this collection</span>
+           <input
+             value={filters.query}
+             onChange={(event) => updateFilters({ ...filters, query: event.target.value })}
+-            placeholder="Search kits"
+           />
+         </label>
+         <button
+           className="catalog-filter-trigger"
+           aria-expanded={filtersOpen}
+           onClick={() => setFiltersOpen((open) => !open)}
+         >
+           <Funnel /> Filters{activeCount ? ` (${activeCount})` : ""}
+         </button>
+         <button
+@@ -166,24 +193,32 @@ export function ShopGrid({ products, title = "All creative kits" }: { products:
+           Sort by
+           <select
+             value={filters.sort}
+             onChange={(event) => updateFilters({ ...filters, sort: event.target.value as CatalogSort })}
+           >
+             <option value="featured">Featured</option>
+             <option value="price-low">Price: low to high</option>
+             <option value="price-high">Price: high to low</option>
+           </select>
+         </label>
++        {currencies.length > 1 && (
++          <label className="catalog-currency">
++            Currency
++            <select aria-label="Catalog currency" value={filters.currency} onChange={(event) => updateFilters({ ...filters, currency: event.target.value, prices: [] })}>
++              {currencies.map((currency) => <option key={currency}>{currency}</option>)}
++            </select>
++          </label>
++        )}
+       </div>
+       {filtersOpen && (
+         <div className="catalog-filter-panel">
+-          <FilterGroups filters={filters} onToggle={toggleFilter} />
++          <FilterGroups filters={filters} onToggle={toggleFilter} options={options} counts={counts} />
+         </div>
+       )}
+       {mobileFiltersOpen && (
+         <div className="catalog-filter-mobile-shell">
+           <button
+             className="catalog-filter-backdrop"
+             aria-label="Close filters"
+             onClick={() => setMobileFiltersOpen(false)}
+           />
+           <div
+@@ -191,51 +226,54 @@ export function ShopGrid({ products, title = "All creative kits" }: { products:
+             className="catalog-filter-drawer"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Filter kits"
+           >
+             <div className="catalog-filter-drawer-header">
+               <h2>Filter kits</h2>
+               <button aria-label="Close filters" onClick={() => setMobileFiltersOpen(false)}><X /></button>
+             </div>
+             <div className="catalog-filter-drawer-body">
+-              <FilterGroups filters={filters} onToggle={toggleFilter} />
++              <FilterGroups filters={filters} onToggle={toggleFilter} options={options} counts={counts} />
+             </div>
+             <div className="catalog-filter-drawer-actions">
+               <button className="catalog-filter-clear" onClick={clearAll}>Clear</button>
+               <button className="button catalog-filter-apply" onClick={() => setMobileFiltersOpen(false)}>
+-                Show {visible.length} {visible.length === 1 ? "kit" : "kits"}
++                Show {filtered.length} {filtered.length === 1 ? "kit" : "kits"}
+               </button>
+             </div>
+           </div>
+         </div>
+       )}
+       {activeFilters.length > 0 && (
+         <div className="catalog-filter-chips" aria-label="Active filters">
+           {activeFilters.map(({ group, value, label }) => (
+             <button
+               key={`${group}-${value}`}
+               className="catalog-filter-chip"
+               aria-label={`Remove ${label} filter`}
+               onClick={() => toggleFilter(group, value)}
+             >
+               {label} ¡Á
+             </button>
+           ))}
+           <button className="catalog-filter-clear" onClick={clearAll}>Clear all</button>
+         </div>
+       )}
+-      <p className="result-count" aria-live="polite">{visible.length} thoughtfully curated kits</p>
++      <p className="result-count" aria-live="polite">{filtered.length} thoughtfully curated kits</p>
+       {visible.length ? (
+         <div className="product-grid shop-products">
+           {visible.map((product) => <ProductCard key={product.id} product={product} />)}
+         </div>
+       ) : (
+         <div className="no-results">
+           <h2>No kits found</h2>
+           <p>Try a broader search or clear the selected filters.</p>
+           <button className="button" onClick={clearAll}>Clear all filters</button>
+         </div>
+       )}
++      {visibleLimit < filtered.length && (
++        <button className="button catalog-load-more" onClick={() => setVisibleLimit((limit) => limit + 24)}>Load more</button>
++      )}
+     </div>
+   );
+ }
+diff --git a/src/lib/cart.test.ts b/src/lib/cart.test.ts
+index f9ddc88..857cadc 100644
+--- a/src/lib/cart.test.ts
++++ b/src/lib/cart.test.ts
+@@ -1,18 +1,57 @@
+ import { describe, expect, it } from "vitest";
+-import { addCartItem, cartSubtotal, updateCartItem } from "./cart";
++import { addCartItem, cartSubtotal, updateCartItem, validateCartLines } from "./cart";
++
++const line = {
++  variantId: "v-1",
++  productHandle: "starter",
++  title: "Starter kit",
++  variantTitle: "Sage",
++  price: 39.99,
++  currencyCode: "USD",
++  image: "/test.jpg",
++  quantity: 1,
++};
+ 
+ describe("cart", () => {
+   it("merges the same variant and calculates subtotal", () => {
+-    const item = { variantId: "v-1", productHandle: "starter", title: "Starter kit", variantTitle: "Sage", price: 39.99, image: "/test.jpg" };
++    const { quantity: _quantity, ...item } = line;
+     const once = addCartItem([], item, 1);
+-    const twice = addCartItem(once, item, 2);
+-    expect(twice).toHaveLength(1);
+-    expect(twice[0].quantity).toBe(3);
+-    expect(cartSubtotal(twice)).toBe(119.97);
++    expect(once.ok).toBe(true);
++    const twice = addCartItem(once.lines, item, 2);
++    expect(twice.lines).toHaveLength(1);
++    expect(twice.lines[0].quantity).toBe(3);
++    expect(cartSubtotal(twice.lines)).toBe(119.97);
+   });
+ 
+   it("removes an item when quantity becomes zero", () => {
+-    const item = { variantId: "v-1", productHandle: "starter", title: "Starter kit", variantTitle: "Sage", price: 39.99, image: "/test.jpg", quantity: 1 };
+-    expect(updateCartItem([item], "v-1", 0)).toEqual([]);
++    expect(updateCartItem([line], "v-1", 0)).toEqual([]);
++  });
++
++  it("rejects a product in a different currency from the cart", () => {
++    const usd = { ...line, currencyCode: "USD" };
++    const aud = { ...line, variantId: "aud", currencyCode: "AUD" };
++    expect(addCartItem([usd], aud)).toEqual({ ok: false, reason: "currency-mismatch", lines: [usd] });
++  });
++
++  it("drops malformed restored lines", () => {
++    expect(validateCartLines([
++      { ...line, quantity: 1, currencyCode: "USD" },
++      { ...line, variantId: "bad", quantity: 0, currencyCode: "USD" },
++    ])).toHaveLength(1);
++  });
++
++  it("retains only the first currency when restored lines are mixed", () => {
++    expect(validateCartLines([
++      line,
++      { ...line, variantId: "aud", currencyCode: "AUD" },
++      { ...line, variantId: "usd-2" },
++    ])).toEqual([line, { ...line, variantId: "usd-2" }]);
++  });
++
++  it("never totals mixed currencies", () => {
++    expect(() => cartSubtotal([
++      { ...line, currencyCode: "USD" },
++      { ...line, variantId: "aud", currencyCode: "AUD" },
++    ])).toThrow("Mixed currencies cannot be totaled");
+   });
+ });
+diff --git a/src/lib/cart.ts b/src/lib/cart.ts
+index c35e367..44f2a8d 100644
+--- a/src/lib/cart.ts
++++ b/src/lib/cart.ts
+@@ -1,20 +1,52 @@
+ import type { CartLine } from "./types";
+ 
+ type NewCartLine = Omit<CartLine, "quantity">;
+ 
+-export function addCartItem(lines: CartLine[], item: NewCartLine, quantity = 1): CartLine[] {
++export type AddCartItemResult =
++  | { ok: true; lines: CartLine[] }
++  | { ok: false; reason: "currency-mismatch"; lines: CartLine[] };
++
++export function cartCurrency(lines: CartLine[]): string | null {
++  return lines[0]?.currencyCode ?? null;
++}
++
++export function validateCartLines(value: unknown): CartLine[] {
++  if (!Array.isArray(value)) return [];
++  const valid = value.filter((line): line is CartLine => Boolean(
++    line && typeof line === "object" &&
++    typeof line.variantId === "string" &&
++    typeof line.productHandle === "string" &&
++    typeof line.title === "string" &&
++    typeof line.variantTitle === "string" &&
++    typeof line.image === "string" &&
++    typeof line.price === "number" && Number.isFinite(line.price) && line.price >= 0 &&
++    typeof line.currencyCode === "string" && /^[A-Z]{3}$/.test(line.currencyCode) &&
++    Number.isInteger(line.quantity) && line.quantity > 0,
++  ));
++  const currency = valid[0]?.currencyCode;
++  return currency ? valid.filter((line) => line.currencyCode === currency) : [];
++}
++
++export function addCartItem(lines: CartLine[], item: NewCartLine, quantity = 1): AddCartItemResult {
++  const currency = cartCurrency(lines);
++  if (currency && currency !== item.currencyCode) {
++    return { ok: false, reason: "currency-mismatch", lines };
++  }
+   const existing = lines.find((line) => line.variantId === item.variantId);
+-  if (!existing) return [...lines, { ...item, quantity }];
+-  return lines.map((line) =>
++  if (!existing) return { ok: true, lines: [...lines, { ...item, quantity }] };
++  return { ok: true, lines: lines.map((line) =>
+     line.variantId === item.variantId ? { ...line, quantity: line.quantity + quantity } : line,
+-  );
++  ) };
+ }
+ 
+ export function updateCartItem(lines: CartLine[], variantId: string, quantity: number): CartLine[] {
+   if (quantity <= 0) return lines.filter((line) => line.variantId !== variantId);
+   return lines.map((line) => (line.variantId === variantId ? { ...line, quantity } : line));
+ }
+ 
+ export function cartSubtotal(lines: CartLine[]): number {
++  if (new Set(lines.map((line) => line.currencyCode)).size > 1) {
++    throw new Error("Mixed currencies cannot be totaled");
++  }
+   return Number(lines.reduce((sum, line) => sum + line.price * line.quantity, 0).toFixed(2));
+ }
+diff --git a/src/lib/catalog-filters.test.ts b/src/lib/catalog-filters.test.ts
+index 54b3901..4b4fde4 100644
+--- a/src/lib/catalog-filters.test.ts
++++ b/src/lib/catalog-filters.test.ts
+@@ -1,53 +1,153 @@
+ import { describe, expect, it } from "vitest";
+ import { catalog } from "./catalog";
+ import {
+   emptyCatalogFilterState,
+   filterAndSortProducts,
++  getAvailableFilterOptions,
++  getFacetCounts,
+   parseCatalogFilterState,
+   serializeCatalogFilterState,
+ } from "./catalog-filters";
+ 
+ describe("catalog filter query state", () => {
+   it("parses supported values and ignores unknown values", () => {
+     const state = parseCatalogFilterState(
+       new URLSearchParams(
+         "q=journal&category=bookbinding,unknown&price=60-plus&level=beginner&time=7-to-10&material=archival-paper&sort=price-high",
+       ),
+     );
+ 
+     expect(state).toEqual({
+       query: "journal",
++      currency: "",
+       categories: ["bookbinding"],
+       prices: ["60-plus"],
+       levels: ["beginner"],
+       times: ["7-to-10"],
+       materials: ["archival-paper"],
+       sort: "price-high",
+     });
+   });
+ 
++  it("round-trips a selected currency", () => {
++    const state = parseCatalogFilterState(new URLSearchParams("currency=AUD"));
++    expect(state.currency).toBe("AUD");
++    expect(serializeCatalogFilterState(state).toString()).toBe("currency=AUD");
++  });
++
+   it("serializes values in stable catalog order and omits defaults", () => {
+     const query = serializeCatalogFilterState({
+       ...emptyCatalogFilterState,
+       categories: ["bookbinding", "crochet"],
+       prices: ["60-plus", "under-40"],
+       levels: ["confident-beginner", "beginner"],
+     });
+ 
+     expect(query.toString()).toBe(
+       "category=crochet%2Cbookbinding&price=under-40%2C60-plus&level=beginner%2Cconfident-beginner",
+     );
+   });
+ });
+ 
+ describe("catalog filtering", () => {
++  it("does not match products with unknown time to a time range", () => {
++    const product = { ...catalog[0], projectHours: undefined };
++    expect(filterAndSortProducts([product], {
++      ...emptyCatalogFilterState,
++      times: ["up-to-6"],
++    })).toEqual([]);
++  });
++
++  it("filters and sorts prices only inside the selected currency", () => {
++    const usd = { ...catalog[0], id: "usd", variants: [{ ...catalog[0].variants[0], price: { amount: 50, currencyCode: "USD" } }] };
++    const aud = { ...catalog[1], id: "aud", variants: [{ ...catalog[1].variants[0], price: { amount: 10, currencyCode: "AUD" } }] };
++    const result = filterAndSortProducts([usd, aud], {
++      ...emptyCatalogFilterState,
++      currency: "USD",
++      sort: "price-low",
++    });
++    expect(result.map((product) => product.id)).toEqual(["usd"]);
++  });
++
++  it("omits filter groups that have no catalog values", () => {
++    const options = getAvailableFilterOptions(catalog, "USD");
++    expect(options.materials).toEqual([]);
++    expect(options.times).toEqual([]);
++  });
++
++  it("filters with the selected-currency variant when it is not first", () => {
++    const product = {
++      ...catalog[0],
++      variants: [
++        { ...catalog[0].variants[0], id: "aud", price: { amount: 10, currencyCode: "AUD" } },
++        { ...catalog[0].variants[0], id: "usd", price: { amount: 65, currencyCode: "USD" } },
++      ],
++    };
++    expect(filterAndSortProducts([product], {
++      ...emptyCatalogFilterState,
++      currency: "USD",
++      prices: ["60-plus"],
++    })).toEqual([product]);
++  });
++
++  it("sorts by selected-currency variants when they are not first", () => {
++    const high = { ...catalog[0], id: "high", variants: [
++      { ...catalog[0].variants[0], id: "high-aud", price: { amount: 1, currencyCode: "AUD" } },
++      { ...catalog[0].variants[0], id: "high-usd", price: { amount: 80, currencyCode: "USD" } },
++    ] };
++    const low = { ...catalog[1], id: "low", variants: [
++      { ...catalog[1].variants[0], id: "low-aud", price: { amount: 100, currencyCode: "AUD" } },
++      { ...catalog[1].variants[0], id: "low-usd", price: { amount: 20, currencyCode: "USD" } },
++    ] };
++    expect(filterAndSortProducts([high, low], {
++      ...emptyCatalogFilterState,
++      currency: "USD",
++      sort: "price-low",
++    }).map(({ id }) => id)).toEqual(["low", "high"]);
++  });
++
++  it("offers only price bands backed by the selected currency", () => {
++    expect(getAvailableFilterOptions(catalog, "USD").prices.map(({ value }) => value)).toEqual([
++      "under-40", "40-60", "60-plus",
++    ]);
++    expect(getAvailableFilterOptions(catalog, "AUD").prices.map(({ value }) => value)).toEqual([
++      "40-60", "60-plus",
++    ]);
++  });
++
++  it("counts each facet against the other active filters", () => {
++    const counts = getFacetCounts(catalog, {
++      ...emptyCatalogFilterState,
++      categories: ["bookbinding"],
++    });
++    expect(counts.categories.bookbinding).toBe(20);
++    expect(counts.categories.crochet).toBe(20);
++    expect(counts.levels.beginner).toBeGreaterThan(0);
++  });
++  it("handles products with omitted optional visitor facts", () => {
++    const product = {
++      ...catalog[0],
++      skillLevel: undefined,
++      projectHours: undefined,
++      materials: undefined,
++    };
++
++    expect(filterAndSortProducts([product], emptyCatalogFilterState)).toEqual([product]);
++    expect(filterAndSortProducts([product], {
++      ...emptyCatalogFilterState,
++      levels: ["beginner"],
++      times: ["up-to-6"],
++      materials: ["archival-paper"],
++    })).toEqual([]);
++  });
++
+   it("uses OR within a family and AND between families", () => {
+     const result = filterAndSortProducts(catalog, {
+       ...emptyCatalogFilterState,
+       categories: ["crochet", "bookbinding"],
+       prices: ["under-40", "40-60"],
+       levels: ["beginner"],
+     });
+ 
+     expect(result.length).toBeGreaterThan(0);
+     expect(result.every((product) => ["crochet", "bookbinding"].includes(product.category))).toBe(true);
+diff --git a/src/lib/catalog-filters.ts b/src/lib/catalog-filters.ts
+index ad99e5b..8b00725 100644
+--- a/src/lib/catalog-filters.ts
++++ b/src/lib/catalog-filters.ts
+@@ -1,20 +1,21 @@
+ import type { CraftCategory, Product } from "./types";
+ 
+ export type PriceFilter = "under-40" | "40-60" | "60-plus";
+ export type TimeFilter = "up-to-6" | "7-to-10" | "11-plus";
+-export type SkillFilter = Product["skillLevel"];
++export type SkillFilter = NonNullable<Product["skillLevel"]>;
+ export type CatalogSort = "featured" | "price-low" | "price-high";
+ export type FilterGroupKey = "categories" | "prices" | "levels" | "times" | "materials";
+ 
+ export interface CatalogFilterState {
+   query: string;
++  currency: string;
+   categories: CraftCategory[];
+   prices: PriceFilter[];
+   levels: SkillFilter[];
+   times: TimeFilter[];
+   materials: string[];
+   sort: CatalogSort;
+ }
+ 
+ type FilterOption<T extends string> = { value: T; label: string };
+ 
+@@ -51,98 +52,140 @@ const materialOptions: FilterOption<string>[] = [
+ export const catalogFilterOptions = {
+   categories: categoryOptions,
+   prices: priceOptions,
+   levels: levelOptions,
+   times: timeOptions,
+   materials: materialOptions,
+ } as const;
+ 
+ export const emptyCatalogFilterState: CatalogFilterState = {
+   query: "",
++  currency: "",
+   categories: [],
+   prices: [],
+   levels: [],
+   times: [],
+   materials: [],
+   sort: "featured",
+ };
+ 
+ const readSupported = <T extends string>(raw: string | null, options: readonly FilterOption<T>[]): T[] => {
+   const requested = new Set((raw ?? "").split(",").filter(Boolean));
+   return options.map(({ value }) => value).filter((value) => requested.has(value));
+ };
+ 
+ export function parseCatalogFilterState(params: URLSearchParams): CatalogFilterState {
+   const sort = params.get("sort");
+   return {
+     query: (params.get("q") ?? "").trim(),
++    currency: (params.get("currency") ?? "").trim().toUpperCase(),
+     categories: readSupported(params.get("category"), categoryOptions),
+     prices: readSupported(params.get("price"), priceOptions),
+     levels: readSupported(params.get("level"), levelOptions),
+     times: readSupported(params.get("time"), timeOptions),
+     materials: readSupported(params.get("material"), materialOptions),
+     sort: sort === "price-low" || sort === "price-high" ? sort : "featured",
+   };
+ }
+ 
+ export function serializeCatalogFilterState(state: CatalogFilterState): URLSearchParams {
+   const normalized = parseCatalogFilterState(new URLSearchParams({
+     q: state.query,
++    currency: state.currency,
+     category: state.categories.join(","),
+     price: state.prices.join(","),
+     level: state.levels.join(","),
+     time: state.times.join(","),
+     material: state.materials.join(","),
+     sort: state.sort,
+   }));
+   const params = new URLSearchParams();
+   if (normalized.query) params.set("q", normalized.query);
++  if (normalized.currency) params.set("currency", normalized.currency);
+   if (normalized.categories.length) params.set("category", normalized.categories.join(","));
+   if (normalized.prices.length) params.set("price", normalized.prices.join(","));
+   if (normalized.levels.length) params.set("level", normalized.levels.join(","));
+   if (normalized.times.length) params.set("time", normalized.times.join(","));
+   if (normalized.materials.length) params.set("material", normalized.materials.join(","));
+   if (normalized.sort !== "featured") params.set("sort", normalized.sort);
+   return params;
+ }
+ 
+ const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+-const lowerProjectHours = (value: string) => Number.parseInt(value.match(/\d+/)?.[0] ?? "0", 10);
++const lowerProjectHours = (value?: string): number | null => {
++  if (!value) return null;
++  const match = value.match(/\d+/);
++  return match ? Number.parseInt(match[0], 10) : null;
++};
+ 
+ const matchesPrice = (price: number, filter: PriceFilter) =>
+   filter === "under-40" ? price < 40 : filter === "40-60" ? price >= 40 && price < 60 : price >= 60;
+ const matchesTime = (hours: number, filter: TimeFilter) =>
+   filter === "up-to-6" ? hours <= 6 : filter === "7-to-10" ? hours >= 7 && hours <= 10 : hours >= 11;
+ 
++const variantForCurrency = (product: Product, currency: string) =>
++  currency ? product.variants.find((variant) => variant.price.currencyCode === currency) : product.variants[0];
++
+ export function filterAndSortProducts(products: Product[], state: CatalogFilterState): Product[] {
+   const query = state.query.toLowerCase();
+   const result = products.filter((product) => {
+-    const price = product.variants[0]?.price.amount;
+-    const materialSlugs = product.materials.map(slugify);
++    const variant = variantForCurrency(product, state.currency);
++    const price = variant?.price.amount;
++    const materialSlugs = (product.materials ?? []).map(slugify);
++    const projectHours = product.projectHours;
+     return (
+       (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
++      (!state.currency || variant !== undefined) &&
+       (!state.categories.length || state.categories.includes(product.category)) &&
+       (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
+-      (!state.levels.length || state.levels.includes(product.skillLevel)) &&
+-      (!state.times.length || state.times.some((filter) => matchesTime(lowerProjectHours(product.projectHours), filter))) &&
++      (!state.levels.length || (product.skillLevel !== undefined && state.levels.includes(product.skillLevel))) &&
++      (!state.times.length || (lowerProjectHours(projectHours) !== null && state.times.some((filter) => matchesTime(lowerProjectHours(projectHours)!, filter)))) &&
+       (!state.materials.length || state.materials.some((material) => materialSlugs.includes(material)))
+     );
+   });
+   if (state.sort === "price-low") {
+-    return [...result].sort((a, b) => a.variants[0].price.amount - b.variants[0].price.amount);
++    return [...result].sort((a, b) => variantForCurrency(a, state.currency)!.price.amount - variantForCurrency(b, state.currency)!.price.amount);
+   }
+   if (state.sort === "price-high") {
+-    return [...result].sort((a, b) => b.variants[0].price.amount - a.variants[0].price.amount);
++    return [...result].sort((a, b) => variantForCurrency(b, state.currency)!.price.amount - variantForCurrency(a, state.currency)!.price.amount);
+   }
+   return result;
+ }
+ 
++export function getAvailableFilterOptions(products: Product[], currency: string) {
++  const categories = new Set(products.map((product) => product.category));
++  const levels = new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []));
++  const materials = new Set(products.flatMap((product) => product.materials ?? []).map(slugify));
++  const hasTime = products.some((product) => lowerProjectHours(product.projectHours) !== null);
++  return {
++    categories: categoryOptions.filter((option) => categories.has(option.value)),
++    prices: priceOptions.filter((option) => products.some((product) => {
++      const variant = variantForCurrency(product, currency);
++      return variant !== undefined && matchesPrice(variant.price.amount, option.value);
++    })),
++    levels: levelOptions.filter((option) => levels.has(option.value)),
++    times: hasTime ? timeOptions : [],
++    materials: materialOptions.filter((option) => materials.has(option.value)),
++  };
++}
++
++export function getFacetCounts(products: Product[], state: CatalogFilterState) {
++  return (Object.keys(catalogFilterOptions) as FilterGroupKey[]).reduce((groups, group) => {
++    const base = { ...state, [group]: [] } as CatalogFilterState;
++    groups[group] = Object.fromEntries(catalogFilterOptions[group].map((option) => [
++      option.value,
++      filterAndSortProducts(products, { ...base, [group]: [option.value] } as CatalogFilterState).length,
++    ]));
++    return groups;
++  }, {} as Record<FilterGroupKey, Record<string, number>>);
++}
++
+ export function countActiveFilters(state: CatalogFilterState): number {
+   return state.categories.length + state.prices.length + state.levels.length + state.times.length + state.materials.length;
+ }
+ 
+ export function describeActiveFilters(state: CatalogFilterState) {
+   return (Object.keys(catalogFilterOptions) as FilterGroupKey[]).flatMap((group) =>
+     catalogFilterOptions[group]
+       .filter((option) => (state[group] as string[]).includes(option.value))
+       .map((option) => ({ group, value: option.value, label: option.label })),
+   );
+diff --git a/src/lib/catalog-public.test.ts b/src/lib/catalog-public.test.ts
+new file mode 100644
+index 0000000..d0b21f6
+--- /dev/null
++++ b/src/lib/catalog-public.test.ts
+@@ -0,0 +1,41 @@
++import { describe, expect, it } from "vitest";
++import { catalogDataForTesting } from "./catalog";
++import {
++  canAddToCart,
++  deriveCatalogFacets,
++  getCatalogCurrencies,
++  toPublicProduct,
++} from "./catalog-public";
++
++describe("public catalog projection", () => {
++  it("removes all internal provenance from visitor products", () => {
++    const product = toPublicProduct(catalogDataForTesting[0]);
++    expect(product).not.toHaveProperty("source");
++    expect(JSON.stringify(product)).not.toMatch(/license|fetchedAt|pageUrl|imageUrl/i);
++  });
++
++  it("does not project newly added internal fields", () => {
++    const raw = { ...catalogDataForTesting[0], internalNote: "do not publish" };
++    const product = toPublicProduct(raw);
++
++    expect(product).not.toHaveProperty("internalNote");
++    expect(JSON.stringify(product)).not.toContain("do not publish");
++  });
++
++  it("requires a complete available variant before allowing add to cart", () => {
++    const product = toPublicProduct(catalogDataForTesting[0]);
++    expect(canAddToCart(product)).toBe(product.variants[0].availableForSale);
++    expect(canAddToCart({ ...product, variants: [] })).toBe(false);
++    expect(canAddToCart({
++      ...product,
++      variants: [{ ...product.variants[0], price: { amount: Number.NaN, currencyCode: "USD" } }],
++    })).toBe(false);
++  });
++
++  it("derives only facts that exist in the catalog", () => {
++    const products = catalogDataForTesting.map(toPublicProduct);
++    expect(getCatalogCurrencies(products)).toEqual(["USD", "AUD"]);
++    expect(deriveCatalogFacets(products).materials).toEqual([]);
++    expect(deriveCatalogFacets(products).times).toEqual([]);
++  });
++});
+diff --git a/src/lib/catalog-public.ts b/src/lib/catalog-public.ts
+new file mode 100644
+index 0000000..d408db7
+--- /dev/null
++++ b/src/lib/catalog-public.ts
+@@ -0,0 +1,58 @@
++import type { CatalogProduct, Product } from "./types";
++
++export interface CatalogFacets {
++  levels: NonNullable<Product["skillLevel"]>[];
++  times: string[];
++  materials: string[];
++}
++
++export function toPublicProduct(raw: CatalogProduct): Product {
++  return {
++    id: raw.id,
++    handle: raw.handle,
++    title: raw.title,
++    brand: raw.brand || undefined,
++    tagline: raw.tagline || undefined,
++    description: raw.description,
++    category: raw.category,
++    categoryLabel: raw.categoryLabel,
++    skillLevel: raw.skillLevel === "not-specified" ? undefined : raw.skillLevel,
++    projectHours: raw.projectHours === "Not specified" ? undefined : raw.projectHours,
++    materials: raw.materials?.length ? raw.materials : undefined,
++    includes: raw.includes?.length ? raw.includes : undefined,
++    image: raw.image,
++    imageWidth: raw.imageWidth,
++    imageHeight: raw.imageHeight,
++    imageAlt: raw.imageAlt,
++    colors: raw.colors?.length ? raw.colors : undefined,
++    featured: raw.featured,
++    availability: raw.variants.some((variant) => variant.availableForSale)
++      ? "available"
++      : "unavailable",
++    variants: raw.variants,
++  };
++}
++
++export function canAddToCart(product: Product): boolean {
++  const variant = product.variants[0];
++  return Boolean(
++    product.availability === "available" &&
++    variant && variant.id && variant.sku && variant.availableForSale &&
++    Number.isFinite(variant.price.amount) && variant.price.amount >= 0 &&
++    /^[A-Z]{3}$/.test(variant.price.currencyCode),
++  );
++}
++
++export function getCatalogCurrencies(products: Product[]): string[] {
++  return [...new Set(products.flatMap((product) =>
++    product.variants.map((variant) => variant.price.currencyCode),
++  ))];
++}
++
++export function deriveCatalogFacets(products: Product[]): CatalogFacets {
++  return {
++    levels: [...new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []))],
++    times: [...new Set(products.flatMap((product) => product.projectHours ? [product.projectHours] : []))],
++    materials: [...new Set(products.flatMap((product) => product.materials ?? []))],
++  };
++}
+diff --git a/src/lib/catalog.test.ts b/src/lib/catalog.test.ts
+index af07073..abec863 100644
+--- a/src/lib/catalog.test.ts
++++ b/src/lib/catalog.test.ts
+@@ -1,31 +1,31 @@
+ import { describe, expect, it } from "vitest";
+-import { catalog, getFeaturedProducts, getProductsByCategory } from "./catalog";
++import { catalog, catalogDataForTesting, getFeaturedProducts, getProductsByCategory } from "./catalog";
+ 
+ describe("catalog", () => {
+   it("contains at least twenty unique SKUs in each craft category", () => {
+     const categories = ["crochet", "embroidery", "painting", "clay", "bookbinding"] as const;
+ 
+     expect(new Set(catalog.flatMap((product) => product.variants.map((variant) => variant.sku))).size)
+       .toBe(catalog.reduce((count, product) => count + product.variants.length, 0));
+     categories.forEach((category) => {
+       expect(getProductsByCategory(category).length).toBeGreaterThanOrEqual(20);
+     });
+   });
+ 
+   it("returns a balanced featured selection", () => {
+     const featured = getFeaturedProducts(5);
+     expect(featured).toHaveLength(5);
+     expect(new Set(featured.map((product) => product.category)).size).toBe(5);
+   });
+ 
+   it("uses traceable scraped products and local high-resolution images", () => {
+-    catalog.forEach((product) => {
++    catalogDataForTesting.forEach((product) => {
+       expect(product.source.type).toBe("scraped-pending-license");
+       expect(product.source.pageUrl).toMatch(/^https:\/\//);
+       expect(product.source.fetchedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+       expect(product.image).toMatch(/^\/images\/products\//);
+       expect(product.imageWidth).toBeGreaterThanOrEqual(1200);
+       expect(product.imageHeight).toBeGreaterThanOrEqual(1200);
+     });
+   });
+ });
+diff --git a/src/lib/catalog.ts b/src/lib/catalog.ts
+index b1ccd20..7f5e1e9 100644
+--- a/src/lib/catalog.ts
++++ b/src/lib/catalog.ts
+@@ -1,22 +1,25 @@
+ import catalogData from "@/data/real-catalog.json";
+-import type { CraftCategory, Product } from "./types";
++import { toPublicProduct } from "./catalog-public";
++import type { CatalogProduct, CraftCategory, Product } from "./types";
+ 
+ const categoryLabels: Record<CraftCategory, string> = {
+   crochet: "Crochet",
+   embroidery: "Embroidery",
+   painting: "Painting",
+   clay: "Clay Craft",
+   bookbinding: "Bookbinding",
+ };
+ 
+-export const catalog = catalogData as Product[];
++const rawCatalog = catalogData as CatalogProduct[];
++export const catalogDataForTesting = rawCatalog;
++export const catalog: Product[] = rawCatalog.map(toPublicProduct);
+ 
+ export function getProductsByCategory(category: CraftCategory): Product[] {
+   return catalog.filter((product) => product.category === category);
+ }
+ 
+ export function getFeaturedProducts(limit = 5): Product[] {
+   return (Object.keys(categoryLabels) as CraftCategory[])
+     .map((category) => catalog.find((product) => product.category === category && product.featured)!)
+     .slice(0, limit);
+ }
+diff --git a/src/lib/checkout.test.ts b/src/lib/checkout.test.ts
+new file mode 100644
+index 0000000..82de00c
+--- /dev/null
++++ b/src/lib/checkout.test.ts
+@@ -0,0 +1,47 @@
++import { describe, expect, it } from "vitest";
++import { createCheckoutQuote, validateCheckout } from "./checkout";
++
++const valid = {
++  email: "maker@example.com",
++  firstName: "River",
++  lastName: "Stone",
++  address: "10 Pine Street",
++  city: "Boulder",
++  region: "CO",
++  postalCode: "80301",
++};
++
++const line = {
++  variantId: "v",
++  productHandle: "p",
++  title: "Kit",
++  variantTitle: "Default",
++  price: 40,
++  image: "/kit.jpg",
++  quantity: 2,
++  currencyCode: "USD",
++};
++
++describe("checkout domain", () => {
++  it("associates errors with every required field", () => {
++    expect(validateCheckout({ ...valid, email: "", postalCode: "x" })).toEqual({
++      email: "Enter a valid email address.",
++      postalCode: "Enter a valid 5-digit ZIP code.",
++    });
++  });
++
++  it("creates a currency-preserving presentation quote", () => {
++    expect(createCheckoutQuote([line])).toEqual({
++      currencyCode: "USD",
++      subtotal: 80,
++      shipping: 0,
++      total: 80,
++    });
++  });
++
++  it("rejects empty and mixed-currency carts", () => {
++    expect(() => createCheckoutQuote([])).toThrow("Cart is empty");
++    expect(() => createCheckoutQuote([line, { ...line, variantId: "v-2", currencyCode: "CAD" }]))
++      .toThrow("Mixed currencies cannot be totaled");
++  });
++});
+diff --git a/src/lib/checkout.ts b/src/lib/checkout.ts
+new file mode 100644
+index 0000000..7538466
+--- /dev/null
++++ b/src/lib/checkout.ts
+@@ -0,0 +1,49 @@
++import { cartCurrency, cartSubtotal } from "./cart";
++import type { CartLine } from "./types";
++
++export interface CheckoutFields {
++  email: string;
++  firstName: string;
++  lastName: string;
++  address: string;
++  city: string;
++  region: string;
++  postalCode: string;
++}
++
++export type CheckoutErrors = Partial<Record<keyof CheckoutFields, string>>;
++
++export interface CheckoutQuote {
++  currencyCode: string;
++  subtotal: number;
++  shipping: number;
++  total: number;
++}
++
++export interface CheckoutConfirmation {
++  id: string;
++  createdAt: string;
++  currencyCode: string;
++  total: number;
++  itemCount: number;
++}
++
++export function validateCheckout(fields: CheckoutFields): CheckoutErrors {
++  const errors: CheckoutErrors = {};
++  if (!/^\S+@\S+\.\S+$/.test(fields.email)) errors.email = "Enter a valid email address.";
++  if (!fields.firstName.trim()) errors.firstName = "Enter your first name.";
++  if (!fields.lastName.trim()) errors.lastName = "Enter your last name.";
++  if (!fields.address.trim()) errors.address = "Enter your address.";
++  if (!fields.city.trim()) errors.city = "Enter your city.";
++  if (!fields.region.trim()) errors.region = "Select your state.";
++  if (!/^\d{5}$/.test(fields.postalCode)) errors.postalCode = "Enter a valid 5-digit ZIP code.";
++  return errors;
++}
++
++export function createCheckoutQuote(lines: CartLine[]): CheckoutQuote {
++  const currencyCode = cartCurrency(lines);
++  if (!currencyCode) throw new Error("Cart is empty");
++  const subtotal = cartSubtotal(lines);
++  const shipping = subtotal >= 75 ? 0 : 7.95;
++  return { currencyCode, subtotal, shipping, total: subtotal + shipping };
++}
+diff --git a/src/lib/commerce.ts b/src/lib/commerce.ts
+index 8013232..91edcef 100644
+--- a/src/lib/commerce.ts
++++ b/src/lib/commerce.ts
+@@ -1,24 +1,39 @@
++import { createCheckoutQuote, validateCheckout } from "./checkout";
++import type { CheckoutConfirmation, CheckoutFields, CheckoutQuote } from "./checkout";
+ import type { CartLine, CraftCategory, Product } from "./types";
+ import { catalog, getProduct, getProductsByCategory } from "./catalog";
+ 
+ export interface ProductQuery { category?: CraftCategory; search?: string; limit?: number }
+-export interface CheckoutResult { checkoutUrl: string | null; demo: boolean; message: string }
++export interface SubmitCheckoutInput {
++  fields: CheckoutFields;
++  lines: CartLine[];
++  quote: CheckoutQuote;
++}
+ export interface CommerceAdapter {
+   listProducts(query?: ProductQuery): Promise<Product[]>;
+   getProduct(handle: string): Promise<Product | null>;
+-  createCheckout(lines: CartLine[]): Promise<CheckoutResult>;
++  submitCheckout(input: SubmitCheckoutInput): Promise<CheckoutConfirmation>;
+ }
+ 
+ export class LocalCommerceAdapter implements CommerceAdapter {
+   async listProducts(query: ProductQuery = {}) {
+     const source = query.category ? getProductsByCategory(query.category) : catalog;
+     const filtered = query.search ? source.filter((product) => product.title.toLowerCase().includes(query.search!.toLowerCase())) : source;
+     return filtered.slice(0, query.limit ?? filtered.length);
+   }
+   async getProduct(handle: string) { return getProduct(handle) ?? null; }
+-  async createCheckout(lines: CartLine[]): Promise<CheckoutResult> {
+-    return { checkoutUrl: null, demo: true, message: lines.length ? "Demo checkout ready" : "Cart is empty" };
++  async submitCheckout(input: SubmitCheckoutInput): Promise<CheckoutConfirmation> {
++    if (Object.keys(validateCheckout(input.fields)).length) throw new Error("Checkout fields are invalid");
++    const quote = createCheckoutQuote(input.lines);
++    if (JSON.stringify(quote) !== JSON.stringify(input.quote)) throw new Error("Checkout quote is invalid");
++    return {
++      id: `QNS-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
++      createdAt: new Date().toISOString(),
++      currencyCode: input.quote.currencyCode,
++      total: input.quote.total,
++      itemCount: input.lines.reduce((sum, line) => sum + line.quantity, 0),
++    };
+   }
+ }
+ 
+ export const commerce: CommerceAdapter = new LocalCommerceAdapter();
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 6ffc177..a849991 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -7,50 +7,60 @@ export interface Money {
+ 
+ export interface ProductVariant {
+   id: string;
+   sku: string;
+   title: string;
+   price: Money;
+   selectedOptions: Record<string, string>;
+   availableForSale: boolean;
+ }
+ 
++export type ProductAvailability = "available" | "unavailable";
++
+ export interface Product {
+   id: string;
+   handle: string;
+   title: string;
+-  tagline: string;
++  brand?: string;
++  tagline?: string;
+   description: string;
+   category: CraftCategory;
+   categoryLabel: string;
+-  skillLevel: "beginner" | "confident-beginner" | "intermediate" | "not-specified";
+-  projectHours: string;
+-  materials: string[];
+-  includes: string[];
++  skillLevel?: "beginner" | "confident-beginner" | "intermediate";
++  projectHours?: string;
++  materials?: string[];
++  includes?: string[];
+   image: string;
+   imageWidth: number;
+   imageHeight: number;
+   imageAlt: string;
+-  colors: string[];
+-  rating: number;
+-  reviewCount: number;
++  colors?: string[];
+   featured: boolean;
++  availability: ProductAvailability;
+   variants: ProductVariant[];
++}
++
++export interface CatalogProduct extends Omit<Product, "availability" | "skillLevel" | "projectHours"> {
++  skillLevel: Product["skillLevel"] | "not-specified";
++  projectHours: string;
++  rating: number;
++  reviewCount: number;
+   source: {
+     type: "scraped-pending-license";
+-    license: "Pending commercial-use approval before launch";
++    license: string;
+     pageUrl: string;
+     imageUrl: string;
+     licenseUrl: string;
+     fetchedAt: string;
+   };
+ }
+ 
+ export interface CartLine {
+   variantId: string;
+   productHandle: string;
+   title: string;
+   variantTitle: string;
+   price: number;
++  currencyCode: string;
+   image: string;
+   quantity: number;
+ }
+diff --git a/src/lib/visitor-copy.test.ts b/src/lib/visitor-copy.test.ts
+new file mode 100644
+index 0000000..8fbce20
+--- /dev/null
++++ b/src/lib/visitor-copy.test.ts
+@@ -0,0 +1,85 @@
++import { cleanup, render, screen } from "@testing-library/react";
++import React from "react";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import Home from "@/app/page";
++import FAQPage from "@/app/faq/page";
++import AccountPage from "@/app/account/page";
++import ForgotPasswordPage from "@/app/forgot-password/page";
++import PrivacyChoicesPage from "@/app/privacy-choices/page";
++import ContactPage from "@/app/contact/page";
++import RegisterPage from "@/app/register/page";
++import PolicyPage from "@/app/policies/[policy]/page";
++import { Footer } from "@/components/footer";
++import { Header } from "@/components/header";
++import { ShopGrid } from "@/components/shop-grid";
++import { catalog } from "./catalog";
++
++vi.mock("@/components/reveal", async () => {
++  const { createElement } = await import("react");
++  return {
++    Reveal: ({ children, className }: { children: React.ReactNode; className?: string }) => createElement("div", { className }, children),
++  };
++});
++
++class TestIntersectionObserver {
++  observe() {}
++  unobserve() {}
++  disconnect() {}
++}
++
++Object.assign(globalThis, { React, IntersectionObserver: TestIntersectionObserver });
++afterEach(cleanup);
++
++const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval/i;
++const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
++
++describe("visitor copy", () => {
++  it("does not render internal or unsupported language on primary visitor surfaces", () => {
++    const { container, rerender } = render(React.createElement(Home));
++    expect(container.textContent).not.toMatch(forbidden);
++    expect(container.textContent).not.toMatch(unsupportedClaims);
++
++    rerender(React.createElement(ShopGrid, { products: catalog }));
++    expect(container.textContent).not.toMatch(forbidden);
++
++    rerender(React.createElement(Footer));
++    expect(container.textContent).not.toMatch(forbidden);
++    expect(container.textContent).not.toMatch(unsupportedClaims);
++    expect(container).toHaveTextContent("? 2026 Quiet Nature Studio");
++  });
++
++  it("does not expose unfinished global entry points", () => {
++    const { rerender } = render(React.createElement(Header));
++    expect(screen.queryByRole("link", { name: /account/i })).not.toBeInTheDocument();
++
++    rerender(React.createElement(Footer));
++    expect(screen.queryByRole("link", { name: /privacy choices|best sellers|new arrivals/i })).not.toBeInTheDocument();
++    expect(screen.queryByRole("textbox", { name: /email address/i })).not.toBeInTheDocument();
++  });
++
++  it.each([
++    ["account", React.createElement(AccountPage)],
++    ["password reset", React.createElement(ForgotPasswordPage)],
++    ["privacy controls", React.createElement(PrivacyChoicesPage)],
++    ["contact", React.createElement(ContactPage)],
++    ["registration", React.createElement(RegisterPage)],
++    ["FAQ", React.createElement(FAQPage)],
++  ])("keeps the directly accessible %s surface neutral and non-interactive", (_name, page) => {
++    const { container } = render(page);
++    expect(container.textContent).not.toMatch(forbidden);
++    expect(container.querySelector("form")).not.toBeInTheDocument();
++  });
++
++  it("describes only filters supported by the current collection", () => {
++    const { container } = render(React.createElement(FAQPage));
++    expect(container).toHaveTextContent(/category, skill level, price, currency, and search filters/i);
++    expect(container.textContent).not.toMatch(/project time|material filters/i);
++  });
++
++  it.each(["privacy", "terms", "shipping", "refund"])("keeps the %s policy informational", async (policy) => {
++    const page = await PolicyPage({ params: Promise.resolve({ policy }) });
++    const { container } = render(page);
++    expect(container.textContent).not.toMatch(forbidden);
++    expect(container.textContent).not.toMatch(/processing time|return(?:ed)? within 30 days|insert the|before launch|when connected|live (?:site|service|policy|checkout|order)/i);
++  });
++});
+diff --git a/src/store/cart-store.test.ts b/src/store/cart-store.test.ts
+new file mode 100644
+index 0000000..7b39171
+--- /dev/null
++++ b/src/store/cart-store.test.ts
+@@ -0,0 +1,36 @@
++import { describe, expect, it } from "vitest";
++import { cartSubtotal } from "@/lib/cart";
++import { mergeCartPersistedState, migrateCartPersistedState } from "./cart-store";
++
++const current = {
++  lines: [],
++  open: false,
++  message: null,
++};
++
++const line = {
++  variantId: "v-1",
++  productHandle: "starter",
++  title: "Starter kit",
++  variantTitle: "Sage",
++  price: 39.99,
++  currencyCode: "USD",
++  image: "/test.jpg",
++  quantity: 1,
++};
++
++describe("cart persistence", () => {
++  it("drops legacy lines without recoverable currency on version mismatch", () => {
++    const legacy = { lines: [{ ...line, currencyCode: undefined }] };
++    expect(migrateCartPersistedState(legacy, 1)).toEqual({ lines: [] });
++  });
++
++  it("does not install a mixed-currency hydrated state that crashes totals", () => {
++    const restored = mergeCartPersistedState({
++      lines: [line, { ...line, variantId: "aud", currencyCode: "AUD" }],
++    }, current);
++
++    expect(restored.lines).toEqual([line]);
++    expect(() => cartSubtotal(restored.lines)).not.toThrow();
++  });
++});
+diff --git a/src/store/cart-store.ts b/src/store/cart-store.ts
+index 2606d87..52a53e9 100644
+--- a/src/store/cart-store.ts
++++ b/src/store/cart-store.ts
+@@ -1,34 +1,64 @@
+ "use client";
+ 
+ import { create } from "zustand";
+ import { persist } from "zustand/middleware";
+-import { addCartItem, updateCartItem } from "@/lib/cart";
++import { addCartItem, updateCartItem, validateCartLines } from "@/lib/cart";
++import { canAddToCart } from "@/lib/catalog-public";
+ import type { CartLine, Product } from "@/lib/types";
+ 
+ interface CartState {
+   lines: CartLine[];
+   open: boolean;
+-  addProduct: (product: Product) => void;
++  message: "currency-mismatch" | null;
++  addProduct: (product: Product) => boolean;
++  removeLine: (variantId: string) => void;
+   updateQuantity: (variantId: string, quantity: number) => void;
+   setOpen: (open: boolean) => void;
++  clearMessage: () => void;
+   clear: () => void;
+ }
+ 
+-export const useCartStore = create<CartState>()(persist((set) => ({
++export function migrateCartPersistedState(_persisted: unknown, _version: number): { lines: CartLine[] } {
++  return { lines: [] };
++}
++
++export function mergeCartPersistedState<T extends { lines: CartLine[] }>(persisted: unknown, current: T): T {
++  const saved = persisted as { lines?: unknown } | null;
++  return { ...current, lines: validateCartLines(saved?.lines) };
++}
++
++export const useCartStore = create<CartState>()(persist((set, get) => ({
+   lines: [],
+   open: false,
+-  addProduct: (product) => set((state) => ({
+-    lines: addCartItem(state.lines, {
+-      variantId: product.variants[0].id,
++  message: null,
++  addProduct: (product) => {
++    if (!canAddToCart(product)) return false;
++    const variant = product.variants[0];
++    const result = addCartItem(get().lines, {
++      variantId: variant.id,
+       productHandle: product.handle,
+       title: product.title,
+-      variantTitle: product.variants[0].title,
+-      price: product.variants[0].price.amount,
++      variantTitle: variant.title,
++      price: variant.price.amount,
++      currencyCode: variant.price.currencyCode,
+       image: product.image,
+-    }),
+-    open: true,
+-  })),
++    });
++    if (!result.ok) {
++      set({ message: result.reason });
++      return false;
++    }
++    set({ lines: result.lines, open: true, message: null });
++    return true;
++  },
++  removeLine: (variantId) => set((state) => ({ lines: state.lines.filter((line) => line.variantId !== variantId) })),
+   updateQuantity: (variantId, quantity) => set((state) => ({ lines: updateCartItem(state.lines, variantId, quantity) })),
+   setOpen: (open) => set({ open }),
+-  clear: () => set({ lines: [] }),
+-}), { name: "qns-cart", partialize: (state) => ({ lines: state.lines }) }));
++  clearMessage: () => set({ message: null }),
++  clear: () => set({ lines: [], message: null }),
++}), {
++  name: "qns-cart",
++  version: 2,
++  migrate: migrateCartPersistedState,
++  partialize: (state) => ({ lines: state.lines }),
++  merge: mergeCartPersistedState,
++}));

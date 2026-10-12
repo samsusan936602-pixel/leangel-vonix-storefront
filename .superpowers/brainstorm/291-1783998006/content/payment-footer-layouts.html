@@ -1,0 +1,65 @@
+<style>
+  .layout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+  .layout-card{border:1px solid #d6d0c4;border-radius:16px;overflow:hidden;background:#faf8f3;cursor:pointer}
+  .layout-card.selected{box-shadow:0 0 0 3px #d99370}
+  .layout-name{padding:18px 20px 20px}
+  .layout-name h3{margin:0 0 8px}.layout-name p{margin:0;color:#676159;line-height:1.55}
+  .footer-preview{background:#24483a;color:#f6f1e7;padding:20px;min-height:280px;display:flex;flex-direction:column}
+  .footer-columns{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:12px;font-size:8px;line-height:1.65}
+  .footer-columns strong{font-family:serif;font-size:17px;font-weight:400}.footer-columns b{font-size:7px;letter-spacing:.12em}
+  .placeholder-lines{opacity:.72}.pay-ref{display:block;width:100%;height:auto}
+  .pay-band{margin-top:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+  .pay-band img{border-radius:4px}
+  .pay-card{margin:20px 0 0;padding:12px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:#17352b}
+  .footer-bottom-mini{margin-top:auto;padding-top:13px;border-top:1px solid rgba(255,255,255,.16);font-size:7px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .footer-bottom-mini img{width:65%;border-radius:4px}
+  .badge{display:inline-block;margin-bottom:18px;padding:6px 9px;border-radius:999px;background:#24483a;color:white;font-size:10px;letter-spacing:.08em}
+  @media(max-width:900px){.layout-grid{grid-template-columns:1fr}.footer-preview{min-height:240px}}
+</style>
+
+<h2>支付标识放在页脚哪里最合适？</h2>
+<p class="subtitle">五个品牌均为真实接受的付款方式。标识仅作展示，不设置链接、按钮、悬停状态或点击行为。</p>
+
+<div class="layout-grid">
+  <div class="layout-card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="footer-preview">
+      <div class="footer-columns">
+        <div><strong>LEANGEL VONIX</strong><div class="placeholder-lines">Creative projects<br>for adults</div></div>
+        <div><b>SHOP</b><div class="placeholder-lines">All Products<br>Crochet<br>Embroidery</div></div>
+        <div><b>CARE</b><div class="placeholder-lines">Contact<br>Shipping<br>Returns</div></div>
+        <div><b>COMPANY</b><div class="placeholder-lines">About<br>Address<br>Phone</div></div>
+      </div>
+      <div class="pay-card"><img class="pay-ref" src="/files/payment-networks-reference.png" alt="Payment networks reference strip"></div>
+      <div class="footer-bottom-mini"><span>© 2026 LEANGEL VONIX</span><span>Creative projects for adults</span></div>
+    </div>
+    <div class="layout-name"><h3>A · 独立卡片</h3><p>支付标识装进深色圆角卡片。视觉最接近参考图，但会让现有页脚多出一个较重的容器。</p></div>
+  </div>
+
+  <div class="layout-card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="footer-preview">
+      <span class="badge">推荐</span>
+      <div class="footer-columns">
+        <div><strong>LEANGEL VONIX</strong><div class="placeholder-lines">Creative projects<br>for adults</div></div>
+        <div><b>SHOP</b><div class="placeholder-lines">All Products<br>Crochet<br>Embroidery</div></div>
+        <div><b>CARE</b><div class="placeholder-lines">Contact<br>Shipping<br>Returns</div></div>
+        <div><b>COMPANY</b><div class="placeholder-lines">About<br>Address<br>Phone</div></div>
+      </div>
+      <div class="pay-band"><img class="pay-ref" src="/files/payment-networks-reference.png" alt="Payment networks reference strip"></div>
+      <div class="footer-bottom-mini"><span>© 2026 LEANGEL VONIX</span><span>Creative projects for adults</span></div>
+    </div>
+    <div class="layout-name"><h3>B · 融合分隔带</h3><p>位于导航区和版权栏之间，沿用现有页脚分隔线与留白。信息清晰、整体最稳，移动端可自然换为两行。</p></div>
+  </div>
+
+  <div class="layout-card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="footer-preview">
+      <div class="footer-columns">
+        <div><strong>LEANGEL VONIX</strong><div class="placeholder-lines">Creative projects<br>for adults</div></div>
+        <div><b>SHOP</b><div class="placeholder-lines">All Products<br>Crochet<br>Embroidery</div></div>
+        <div><b>CARE</b><div class="placeholder-lines">Contact<br>Shipping<br>Returns</div></div>
+        <div><b>COMPANY</b><div class="placeholder-lines">About<br>Address<br>Phone</div></div>
+      </div>
+      <div class="footer-bottom-mini"><span>© 2026 LEANGEL VONIX</span><img src="/files/payment-networks-reference.png" alt="Payment networks reference strip"></div>
+    </div>
+    <div class="layout-name"><h3>C · 压缩到底栏</h3><p>最节省高度，但版权、品牌标识与支付信息挤在同一行，桌面和移动端都更容易显得拥挤。</p></div>
+  </div>
+</div>

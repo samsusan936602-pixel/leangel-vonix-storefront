@@ -1,0 +1,121 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f3e3]:
+    - link "LEANGEL VONIX home" [ref=f3e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f3e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=f3e6]:
+      - link "KITS" [ref=f3e7] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f3e8] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f3e9] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f3e10] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f3e11] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f3e12]:
+      - link "Search" [ref=f3e13] [cursor=pointer]:
+        - /url: /search
+      - button "Cart with 0 items" [ref=f3e16] [cursor=pointer]
+  - main [ref=f3e19]:
+    - article [ref=f3e20]:
+      - paragraph [ref=f3e21]: CUSTOMER INFORMATION
+      - heading "Terms of Use" [level=1] [ref=f3e22]
+      - paragraph [ref=f3e23]: Effective July 13, 2026
+      - paragraph [ref=f3e24]: LEANGEL VONIX INC owns and operates the LEANGEL VONIX website. These terms describe its use.
+      - generic [ref=f3e25]:
+        - heading "Shopping and orders" [level=2] [ref=f3e26]
+        - paragraph [ref=f3e27]: You may shop the collection, review product information, select available variants, add items to your cart, and prepare an order request through checkout.
+        - paragraph [ref=f3e28]: You are responsible for providing accurate contact and delivery information and for reviewing the request total before preparation.
+      - generic [ref=f3e29]:
+        - heading "Eligibility and audience" [level=2] [ref=f3e30]
+        - paragraph [ref=f3e31]: The site presents creative projects for adults and remains available to a general audience. Use of the site must be lawful, and a parent or guardian should supervise any child who visits it.
+      - generic [ref=f3e32]:
+        - heading "Order requests, acceptance, and payment" [level=2] [ref=f3e33]
+        - paragraph [ref=f3e34]: Preparing an order request through checkout does not by itself create an accepted order. Contact Customer Care with the request details to confirm availability, payment arrangements, and delivery.
+        - paragraph [ref=f3e35]: An order is accepted only when Customer Care provides explicit confirmation. We may decline a request when an item is unavailable, information cannot be verified, payment arrangements cannot be completed, or the order cannot be fulfilled as presented.
+      - generic [ref=f3e36]:
+        - heading "Catalog information" [level=2] [ref=f3e37]
+        - paragraph [ref=f3e38]: We aim to present catalog descriptions, images, prices, currency, variants, and availability accurately. Information may be corrected or updated before an order request is accepted.
+      - generic [ref=f3e39]:
+        - heading "Shipping and returns" [level=2] [ref=f3e40]
+        - paragraph [ref=f3e41]: Shipping charges and available methods are shown at checkout. Delivery estimates are not guarantees unless expressly stated. Returns and refunds are governed by the Shipping Policy and Returns and Refunds policy in effect when Customer Care accepts the order.
+      - generic [ref=f3e42]:
+        - heading "Acceptable use" [level=2] [ref=f3e43]
+        - paragraph [ref=f3e44]: Use the site lawfully and do not interfere with its operation, attempt unauthorized access, or misuse its content. Product names, text, images, and site design may be protected by applicable intellectual-property laws.
+      - generic [ref=f3e45]:
+        - heading "Third-party services and links" [level=2] [ref=f3e46]
+        - paragraph [ref=f3e47]: The site may use third-party services or link to third-party websites. Those services and websites are controlled by their respective operators, and their terms and privacy practices may differ from ours.
+      - generic [ref=f3e48]:
+        - heading "Disclaimers and limitations" [level=2] [ref=f3e49]
+        - paragraph [ref=f3e50]: To the extent permitted by law, we disclaim implied warranties about uninterrupted or error-free site operation.
+        - paragraph [ref=f3e51]: To the extent permitted by law, our limitation of liability excludes indirect or consequential loss arising from use of the site. These disclaimers and limitations do not remove rights that cannot lawfully be excluded.
+      - generic [ref=f3e52]:
+        - heading "Governing law and jurisdiction" [level=2] [ref=f3e53]
+        - paragraph [ref=f3e54]: LEANGEL VONIX INC, Entity ID 2607071085598B, is a corporation organized in Colorado. Subject to applicable consumer protections, Colorado law governs these terms and courts with appropriate jurisdiction in Colorado may hear disputes. Questions may be directed to 654-654-9889 or 909 Nocturne Dr, Salt Lake City, UT 84116, United States.
+      - generic [ref=f3e55]:
+        - heading "Changes to these terms" [level=2] [ref=f3e56]
+        - paragraph [ref=f3e57]: We may change these terms as the site changes. Revised terms will be posted here with an updated effective date.
+      - generic [ref=f3e58]:
+        - strong [ref=f3e59]: LEANGEL VONIX INC
+        - generic [ref=f3e60]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f3e61] [cursor=pointer]:
+          - /url: tel:+16546549889
+  - contentinfo [ref=f3e62]:
+    - generic [ref=f3e63]:
+      - generic [ref=f3e64]:
+        - heading "LEANGEL VONIX" [level=2] [ref=f3e65]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=f3e66]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=f3e67]:
+        - heading "Shop" [level=3] [ref=f3e68]
+        - link "All Products" [ref=f3e69] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=f3e70] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=f3e71] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=f3e72] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=f3e73] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=f3e74] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=f3e75]:
+        - heading "Customer Care" [level=3] [ref=f3e76]
+        - link "Contact" [ref=f3e77] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=f3e78] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=f3e79] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=f3e80] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=f3e81] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=f3e82]:
+        - heading "Legal" [level=3] [ref=f3e83]
+        - link "Privacy Policy" [ref=f3e84] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=f3e85] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=f3e86] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=f3e87]:
+        - heading "Company" [level=3] [ref=f3e88]
+        - link "About LEANGEL VONIX" [ref=f3e89] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=f3e90]: LEANGEL VONIX INC
+        - generic [ref=f3e91]: Entity ID 2607071085598B
+        - generic [ref=f3e92]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f3e93] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=f3e94]: Serving the United States.
+    - generic [ref=f3e95]:
+      - generic [ref=f3e96]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=f3e97]:
+        - generic [ref=f3e99]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=f3e111]: Creative projects for adults

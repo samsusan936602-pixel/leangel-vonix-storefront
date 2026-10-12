@@ -1,0 +1,239 @@
+# Review package: e3fae82995ee5d65de8f5cc4eb042aa0292d1bac..HEAD
+
+## Commits
+75bd712 fix: restore footer legal navigation group
+58ac8f6 feat: complete footer and customer contact surfaces
+
+## Files changed
+ src/app/about/page.tsx       | 22 ++++++++++++++++--
+ src/app/contact/page.tsx     | 26 +++++++++++++++-------
+ src/app/globals.css          |  8 +++++++
+ src/components/footer.tsx    | 53 +++++++++++++++++++++++++++++++++++++++-----
+ src/lib/visitor-copy.test.ts | 38 ++++++++++++++++++++++++++++++-
+ 5 files changed, 131 insertions(+), 16 deletions(-)
+
+## Diff
+diff --git a/src/app/about/page.tsx b/src/app/about/page.tsx
+index fe57e8f..2d8168f 100644
+--- a/src/app/about/page.tsx
++++ b/src/app/about/page.tsx
+@@ -1,3 +1,21 @@
+ import Image from "next/image";
+-import { merchant } from "@/config/merchant";
+-export default function AboutPage(){return <div className="story-page"><section><p className="eyebrow">OUR STORY</p><h1>Less scrolling.<br/>More making.</h1><p>{merchant.brandName} is a concept for adults who want to rediscover the satisfaction of making something by hand. Each kit is designed to make the first step feel clear, inviting, and genuinely restorative.</p></section><Image src="/images/hero-studio.png" alt="Adult maker working in a calm home studio" width={1000} height={800}/></div>}
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++export default function AboutPage() {
++  return <main className="about-page">
++    <section className="about-intro">
++      <p className="eyebrow">About {merchant.brandName}</p>
++      <h1>Make room for making.</h1>
++      <p>{merchant.brandName} brings crochet, embroidery, painting, clay craft, and bookbinding projects together in one catalog for adults.</p>
++      <p>Explore by category, skill level, or price to find a project that fits what you want to make next.</p>
++    </section>
++    <div className="about-image"><Image src="/images/hero-studio.png" alt="Adult maker working in a calm home studio" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
++    <section className="about-company" aria-labelledby="about-company-heading">
++      <p className="eyebrow">Company information</p>
++      <h2 id="about-company-heading">{merchant.legalName}</h2>
++      <p>{formatMerchantAddress()}</p>
++      <p>Serving customers in {merchant.serviceCountries.join(" and ")}.</p>
++      <a className="company-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
++    </section>
++  </main>;
++}
+diff --git a/src/app/contact/page.tsx b/src/app/contact/page.tsx
+index ae7a903..2469a13 100644
+--- a/src/app/contact/page.tsx
++++ b/src/app/contact/page.tsx
+@@ -1,11 +1,21 @@
+-import Link from "next/link";
+-import { merchant } from "@/config/merchant";
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++const phoneTopics = ["Product and catalog questions", "Order questions", "Returns and refunds questions"];
+ 
+ export default function ContactPage() {
+-  return <div className="standard-page narrow">
+-    <p className="eyebrow">{merchant.brandName}</p>
+-    <h1>Keep exploring</h1>
+-    <p>Browse the collection and find a creative project for your next quiet moment.</p>
+-    <Link href="/shop" className="button">Explore kits</Link>
+-  </div>;
++  return <main className="standard-page narrow company-page">
++    <p className="eyebrow">Contact {merchant.brandName}</p>
++    <h1>How can we help?</h1>
++    <p>Call us about products, orders, or returns and refunds.</p>
++    <a className="company-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
++    <section className="contact-topics" aria-labelledby="contact-topics-heading">
++      <h2 id="contact-topics-heading">Topics for your call</h2>
++      <ul>{phoneTopics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
++    </section>
++    <section className="merchant-details" aria-labelledby="contact-company-heading">
++      <h2 id="contact-company-heading">Company details</h2>
++      <p><strong>{merchant.legalName}</strong><br />{formatMerchantAddress()}</p>
++      <p>Serving customers in {merchant.serviceCountries.join(" and ")}.</p>
++    </section>
++  </main>;
+ }
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 08b1457..dcc6c2c 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -28,10 +28,18 @@
+ .cart-message{margin:18px 30px 0;padding:16px;border-left:3px solid var(--apricot);background:var(--parchment)}
+ .cart-message p{margin:0 0 10px}
+ .cart-message button{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}
+ .field-error{color:#8b2f26;font-size:12px;margin:7px 0 0}
+ .checkout-form [aria-invalid="true"]{border-color:#8b2f26}
+ .checkout-success{max-width:720px;margin:0 auto;padding:100px 24px;text-align:center}
+ 
+ /* Verified product variants */
+ .variant-options{display:grid;gap:14px;margin:24px 0}.variant-option-groups{display:flex;flex-wrap:wrap;gap:12px 24px;color:#6f6a62;font-size:11px}.variant-option-groups span{display:flex;gap:7px}.variant-option-groups strong{color:var(--forest);text-transform:uppercase;letter-spacing:.07em}.variant-option-list{display:flex;flex-wrap:wrap;gap:10px}.variant-choice{min-height:44px;cursor:pointer}.variant-choice[aria-pressed="true"]{border-color:var(--forest);background:var(--parchment)}.variant-choice:disabled{cursor:not-allowed;opacity:.5}.variant-choice:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
+ .variant-sku{display:flex;gap:8px;color:#6f6a62;font-size:11px}.variant-sku strong{color:var(--forest);letter-spacing:.08em}
++
++/* Footer and company pages */
++.footer-main{grid-template-columns:minmax(220px,1.35fr) repeat(5,minmax(110px,1fr));gap:clamp(24px,3vw,52px)}
++.footer-group{display:flex;min-width:0;flex-direction:column;gap:12px;font-size:12px;line-height:1.55}.footer-group h3,.footer-group-label{margin:0 0 12px;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.15em}.footer-group a{width:max-content;max-width:100%}.footer-contact{font-style:normal}.footer-contact span{overflow-wrap:anywhere}.footer-phone,.company-phone{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
++.company-page>p{max-width:650px}.contact-topics,.merchant-details{margin-top:48px;padding-top:34px;border-top:1px solid #d5cdc0}.contact-topics ul{padding-left:20px;line-height:2}.merchant-details p{overflow-wrap:anywhere}
++.about-page{display:grid;grid-template-columns:1fr 1fr}.about-intro,.about-company{padding:clamp(70px,9vw,140px) 6vw}.about-intro{display:flex;flex-direction:column;justify-content:center}.about-intro h1{font-size:clamp(54px,6vw,88px);line-height:.92;margin:18px 0 30px}.about-intro>p:not(.eyebrow),.about-company p{max-width:620px;line-height:1.9}.about-image{position:relative;min-height:680px}.about-image img{object-fit:cover}.about-company{grid-column:1/-1;background:var(--parchment)}.about-company h2{font-size:clamp(38px,4vw,56px);margin:18px 0 24px}.about-company p{overflow-wrap:anywhere}
++@media(max-width:1000px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-brand{grid-column:1/-1}.about-image{min-height:600px}}
++@media(max-width:640px){.footer-main{grid-template-columns:1fr 1fr;gap:36px 24px}.footer-brand{grid-column:1/-1}.footer-contact{grid-column:1/-1}.about-page{grid-template-columns:1fr}.about-intro,.about-company{padding:72px 22px}.about-image{min-height:480px}.company-phone{min-width:44px}.company-page{padding-inline:22px}}
+diff --git a/src/components/footer.tsx b/src/components/footer.tsx
+index b7cdb18..b2e3263 100644
+--- a/src/components/footer.tsx
++++ b/src/components/footer.tsx
+@@ -1,12 +1,55 @@
+ import Link from "next/link";
+-import { merchant } from "@/config/merchant";
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++const shopLinks = [
++  ["All Kits", "/shop"],
++  ["Crochet", "/shop/crochet"],
++  ["Embroidery", "/shop/embroidery"],
++  ["Painting", "/shop/painting"],
++  ["Clay Craft", "/shop/clay"],
++  ["Bookbinding", "/shop/bookbinding"],
++] as const;
++
++const careLinks = [
++  ["FAQ", "/faq"],
++  ["Shipping Policy", "/policies/shipping"],
++  ["Returns and Refunds", "/policies/refund"],
++  ["Accessibility", "/accessibility"],
++] as const;
++
++const legalLinks = [
++  ["Privacy Policy", "/policies/privacy"],
++  ["Terms of Use", "/policies/terms"],
++] as const;
++
++const companyLinks = [
++  [`About ${merchant.brandName}`, "/about"],
++  ["Contact Us", "/contact"],
++] as const;
++
++function FooterLinks({ links }: { links: ReadonlyArray<readonly [string, string]> }) {
++  return links.map(([label, href]) => <Link href={href} key={href}>{label}</Link>);
++}
+ 
+ export function Footer() {
+   return <footer>
+-    <div className="footer-main"><div className="footer-brand"><h2>{merchant.brandName}</h2><span>{merchant.legalName}</span><p>Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p></div>
+-    <div><h3>SHOP</h3><Link href="/shop">All Kits</Link></div>
+-    <div><h3>HELP</h3><Link href="/faq">FAQ</Link><Link href="/contact">Contact Us</Link><Link href="/accessibility">Accessibility</Link></div>
+-    <div><h3>LEGAL</h3><Link href="/policies/privacy">Privacy Policy</Link><Link href="/policies/terms">Terms of Use</Link></div></div>
++    <div className="footer-main">
++      <div className="footer-brand">
++        <h2>{merchant.brandName}</h2>
++        <span>{merchant.legalName}</span>
++        <p>Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p>
++      </div>
++      <nav className="footer-group" aria-labelledby="footer-shop"><h3 id="footer-shop">Shop</h3><FooterLinks links={shopLinks} /></nav>
++      <nav className="footer-group" aria-labelledby="footer-care"><h3 id="footer-care">Customer Care</h3><FooterLinks links={careLinks} /></nav>
++      <nav className="footer-group" aria-labelledby="footer-legal"><h3 id="footer-legal">Legal</h3><FooterLinks links={legalLinks} /></nav>
++      <nav className="footer-group" aria-labelledby="footer-company"><h3 id="footer-company">Company</h3><FooterLinks links={companyLinks} /></nav>
++      <address className="footer-group footer-contact" aria-label="Contact information">
++        <span className="footer-group-label">Contact information</span>
++        <span>{merchant.legalName}</span>
++        <span>{formatMerchantAddress()}</span>
++        <a className="footer-phone" href={merchantPhoneHref()}>{merchant.phone}</a>
++      </address>
++    </div>
+     <div className="footer-bottom"><span>{"\u00A9"} 2026 {merchant.brandName}</span><span>Creative projects for adults</span></div>
+   </footer>;
+ }
+diff --git a/src/lib/visitor-copy.test.ts b/src/lib/visitor-copy.test.ts
+index 585e026..97ec84f 100644
+--- a/src/lib/visitor-copy.test.ts
++++ b/src/lib/visitor-copy.test.ts
+@@ -1,11 +1,11 @@
+-import { cleanup, render, screen } from "@testing-library/react";
++import { cleanup, render, screen, within } from "@testing-library/react";
+ import React from "react";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import Home from "@/app/page";
+ import AboutPage from "@/app/about/page";
+ import { metadata } from "@/app/layout";
+ import FAQPage from "@/app/faq/page";
+ import AccountPage from "@/app/account/page";
+ import ForgotPasswordPage from "@/app/forgot-password/page";
+ import PrivacyChoicesPage from "@/app/privacy-choices/page";
+ import ContactPage from "@/app/contact/page";
+@@ -114,20 +114,56 @@ describe("visitor copy", () => {
+ 
+   it("does not expose unfinished global entry points", () => {
+     const { rerender } = render(React.createElement(Header));
+     expect(screen.queryByRole("link", { name: /account/i })).not.toBeInTheDocument();
+ 
+     rerender(React.createElement(Footer));
+     expect(screen.queryByRole("link", { name: /privacy choices|best sellers|new arrivals/i })).not.toBeInTheDocument();
+     expect(screen.queryByRole("textbox", { name: /email address/i })).not.toBeInTheDocument();
+   });
+ 
++  it("provides complete footer navigation and only configured contact details", () => {
++    const { container } = render(React.createElement(Footer));
++
++    expect(Array.from(container.querySelectorAll("nav h3"), (heading) => heading.textContent)).toEqual([
++      "Shop",
++      "Customer Care",
++      "Legal",
++      "Company",
++    ]);
++    expect(screen.getByRole("link", { name: "Crochet" })).toHaveAttribute("href", "/shop/crochet");
++    expect(screen.getByRole("link", { name: "Shipping Policy" })).toHaveAttribute("href", "/policies/shipping");
++    expect(screen.getByRole("link", { name: "Returns and Refunds" })).toHaveAttribute("href", "/policies/refund");
++    expect(screen.getByRole("link", { name: "About LEANGEL VONIX" })).toHaveAttribute("href", "/about");
++    const legal = screen.getByRole("navigation", { name: "Legal" });
++    expect(within(legal).getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/policies/privacy");
++    expect(within(legal).getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/policies/terms");
++    const company = screen.getByRole("navigation", { name: "Company" });
++    expect(within(company).queryByRole("link", { name: /privacy policy|terms of use/i })).not.toBeInTheDocument();
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    expect(screen.queryByText(/email|support hours/i)).not.toBeInTheDocument();
++  });
++
++  it.each([
++    ["contact", React.createElement(ContactPage)],
++    ["about", React.createElement(AboutPage)],
++  ])("shows verified merchant facts without unset fields on the %s page", (_name, page) => {
++    const { container } = render(page);
++
++    expect(container).toHaveTextContent("LEANGEL VONIX INC");
++    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    expect(container).toHaveTextContent("United States");
++    expect(container.querySelector("form")).not.toBeInTheDocument();
++    expect(container.textContent).not.toMatch(/email|support hours/i);
++  });
++
+   it.each([
+     ["account", React.createElement(AccountPage)],
+     ["password reset", React.createElement(ForgotPasswordPage)],
+     ["privacy controls", React.createElement(PrivacyChoicesPage)],
+     ["contact", React.createElement(ContactPage)],
+     ["registration", React.createElement(RegisterPage)],
+     ["FAQ", React.createElement(FAQPage)],
+     ["accessibility", React.createElement(AccessibilityPage)],
+     ["cart", React.createElement(CartPage)],
+     ["about", React.createElement(AboutPage)],

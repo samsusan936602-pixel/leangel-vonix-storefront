@@ -1,0 +1,292 @@
+# Review package: bf8911cbcb9b09f180fe10d284215c884e41fe33..HEAD
+
+## Commits
+b2c0cc3 feat: add verified product variant selection
+
+## Files changed
+ src/app/globals.css                          |  3 +++
+ src/components/product-detail.tsx            | 24 +++++++++++++++++++----
+ src/components/product-presentation.test.tsx | 29 ++++++++++++++++++++++++++++
+ src/lib/catalog-public.test.ts               | 19 ++++++++++++++++++
+ src/lib/catalog-public.ts                    | 15 ++++++++++++++
+ src/store/cart-store.test.ts                 | 10 ++++++++++
+ 6 files changed, 96 insertions(+), 4 deletions(-)
+
+## Diff
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 7d5d01e..24c107d 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -24,10 +24,13 @@
+ .catalog-filter-trigger,.catalog-filter-mobile-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--forest);background:transparent;color:var(--forest);font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-trigger svg,.catalog-filter-mobile-trigger svg{width:17px;height:17px}.catalog-filter-mobile-trigger{display:none}.catalog-filter-panel{margin:-1px 0 24px;padding:26px;background:var(--parchment);border:1px solid #d6cfc3}.catalog-filter-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}.catalog-filter-groups fieldset{min-width:0;margin:0;padding:0;border:0}.catalog-filter-groups legend{margin-bottom:14px;color:var(--forest);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.catalog-filter-groups label{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:11px;line-height:1.45;cursor:pointer}.catalog-filter-groups input{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:var(--forest)}.catalog-filter-chips{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}.catalog-filter-chip,.catalog-filter-clear{min-height:36px;padding:7px 11px;border:1px solid rgba(36,72,58,.45);background:transparent;color:var(--forest);font-size:10px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-clear{border-color:transparent;text-decoration:underline;text-underline-offset:4px}.catalog-filter-mobile-shell{position:fixed;inset:0;z-index:150}.catalog-filter-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,27,22,.55);cursor:pointer}.catalog-filter-drawer{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(360px,92vw);height:100dvh;background:var(--cream);border-left:1px solid #d6cfc3;box-shadow:-12px 0 34px rgba(20,27,22,.16)}.catalog-filter-drawer-header{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:22px;border-bottom:1px solid #d6cfc3}.catalog-filter-drawer-header h2{font-size:34px}.catalog-filter-drawer-header button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer}.catalog-filter-drawer-header svg{width:22px;height:22px}.catalog-filter-drawer-body{flex:1;min-height:0;overflow-y:auto;padding:24px 22px}.catalog-filter-drawer .catalog-filter-groups{grid-template-columns:1fr;gap:26px}.catalog-filter-drawer-actions{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:10px;flex:0 0 auto;padding:16px 22px;background:var(--parchment);border-top:1px solid #d6cfc3}.catalog-filter-drawer-actions>*{min-height:44px}.catalog-filter-apply{width:100%;padding:12px 16px}
+ @media(max-width:640px){.shop-toolbar{display:grid;grid-template-columns:1fr auto;gap:12px 10px}.shop-search{grid-column:1/-1;width:100%;min-height:44px}.shop-toolbar label:last-child{grid-column:1;margin:0;min-height:44px}.shop-toolbar select{min-height:44px}.catalog-filter-trigger{display:none}.catalog-filter-mobile-trigger{display:inline-flex;grid-column:2;grid-row:2;min-height:44px}.catalog-filter-panel{display:none}.catalog-filter-groups label{min-height:44px;align-items:center}.catalog-filter-groups input{width:19px;height:19px}.catalog-filter-chip,.catalog-filter-clear{min-height:44px}}
+ .catalog-currency{display:flex;align-items:center;gap:10px}.catalog-load-more{display:flex;margin:48px auto 0}.catalog-facet-count{margin-left:auto;color:#777;font-size:10px}
+ @media(max-width:640px){.catalog-currency{grid-column:1/-1;grid-row:3;min-width:0}.catalog-currency select{max-width:100%}}
+ .cart-message{margin:18px 30px 0;padding:16px;border-left:3px solid var(--apricot);background:var(--parchment)}
+ .cart-message p{margin:0 0 10px}
+ .cart-message button{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}
+ .field-error{color:#8b2f26;font-size:12px;margin:7px 0 0}
+ .checkout-form [aria-invalid="true"]{border-color:#8b2f26}
+ .checkout-success{max-width:720px;margin:0 auto;padding:100px 24px;text-align:center}
++
++/* Verified product variants */
++.variant-options{display:grid;gap:14px;margin:24px 0}.variant-option-groups{display:flex;flex-wrap:wrap;gap:12px 24px;color:#6f6a62;font-size:11px}.variant-option-groups span{display:flex;gap:7px}.variant-option-groups strong{color:var(--forest);text-transform:uppercase;letter-spacing:.07em}.variant-option-list{display:flex;flex-wrap:wrap;gap:10px}.variant-choice{min-height:44px;cursor:pointer}.variant-choice[aria-pressed="true"]{border-color:var(--forest);background:var(--parchment)}.variant-choice:disabled{cursor:not-allowed;opacity:.5}.variant-choice:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
+diff --git a/src/components/product-detail.tsx b/src/components/product-detail.tsx
+index fb2b25d..ac5bef2 100644
+--- a/src/components/product-detail.tsx
++++ b/src/components/product-detail.tsx
+@@ -1,27 +1,28 @@
+ "use client";
+ 
+ import React, { useState } from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+ import { Check } from "@phosphor-icons/react";
+-import { getDefaultPurchasableVariant, isPurchasableVariant } from "@/lib/catalog-public";
++import { getDefaultPurchasableVariant, getVerifiedOptionGroups, isPurchasableVariant } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ import { useCartStore } from "@/store/cart-store";
+ 
+ export function ProductDetail({ product }: { product: Product }) {
+   const add = useCartStore((state) => state.addProduct);
+-  const variants = product.variants.filter(isPurchasableVariant);
++  const variants = product.variants;
++  const optionGroups = getVerifiedOptionGroups(product);
+   const defaultVariant = getDefaultPurchasableVariant(product);
+   const [selectedId, setSelectedId] = useState(defaultVariant?.id ?? "");
+   const variant = variants.find((item) => item.id === selectedId) ?? defaultVariant;
+-  const purchasable = Boolean(variant);
++  const purchasable = isPurchasableVariant(variant) && product.availability === "available";
+   const price = variant
+     ? new Intl.NumberFormat("en-US", { style: "currency", currency: variant.price.currencyCode }).format(variant.price.amount)
+     : "Unavailable";
+   const hasSkill = Boolean(product.skillLevel);
+   const hasTime = Boolean(product.projectHours);
+   const hasVariantChoice = variants.length > 1 || Boolean(variant && variant.title !== "Default" && Object.keys(variant.selectedOptions).length > 0);
+ 
+   return <div className="product-page">
+     <div className="breadcrumbs"><Link href="/shop">Shop</Link><span>/</span><Link href={`/shop/${product.category}`}>{product.categoryLabel}</Link><span>/</span><span>{product.title}</span></div>
+     <div className="product-layout">
+@@ -30,21 +31,36 @@ export function ProductDetail({ product }: { product: Product }) {
+       </div>
+       <section className="product-info">
+         <p className="eyebrow">{product.categoryLabel}{hasSkill && ` · ${product.skillLevel?.replace("-", " ")}`}</p>
+         <h1>{product.title}</h1>
+         <p className="detail-price">{price}</p>
+         {product.tagline && <p className="tagline">{product.tagline}</p>}
+         {(hasSkill || hasTime) && <div className="detail-facts">
+           {hasSkill && <span><strong>Skill level</strong>{product.skillLevel?.replace("-", " ")}</span>}
+           {hasTime && <span><strong>Project time</strong>{product.projectHours}</span>}
+         </div>}
+-        {hasVariantChoice && variant && <fieldset><legend>Option</legend>{variants.map((option) => <button key={option.id} className="variant-choice" aria-pressed={option.id === variant.id} onClick={() => setSelectedId(option.id)}>{option.id === variant.id && <Check />} {option.title}</button>)}</fieldset>}
++        {hasVariantChoice && <fieldset className="variant-options">
++          <legend>Options</legend>
++          {optionGroups.length > 0 && <div className="variant-option-groups">
++            {optionGroups.map((group) => <span key={group.name}><strong>{group.name}</strong>{group.values.join(", ")}</span>)}
++          </div>}
++          <div className="variant-option-list">
++            {variants.map((option) => <button
++              key={option.id}
++              type="button"
++              className="variant-choice"
++              aria-pressed={option.id === variant?.id}
++              disabled={!isPurchasableVariant(option) || product.availability !== "available"}
++              onClick={() => setSelectedId(option.id)}
++            >{option.id === variant?.id && <Check aria-hidden="true" />} {option.title}</button>)}
++          </div>
++        </fieldset>}
+         <div className="buy-row">
+           <button className="button" onClick={() => variant && add(product, variant)} disabled={!purchasable}>
+             {purchasable ? `Add to cart · ${price}` : "Unavailable"}
+           </button>
+         </div>
+         {Boolean(product.includes?.length) && <details open><summary>Included</summary><ul>{product.includes?.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+         {Boolean(product.materials?.length) && <details><summary>Materials</summary><p>{product.materials?.join(", ")}</p></details>}
+       </section>
+     </div>
+   </div>;
+diff --git a/src/components/product-presentation.test.tsx b/src/components/product-presentation.test.tsx
+index 85a48af..39173d2 100644
+--- a/src/components/product-presentation.test.tsx
++++ b/src/components/product-presentation.test.tsx
+@@ -88,11 +88,40 @@ describe("visitor-safe product presentation", () => {
+     fireEvent.click(screen.getByRole("button", { name: /quick add/i }));
+     expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: "usd-card", currencyCode: "USD", price: 25 });
+   });
+ 
+   it("card keeps a valid unavailable currency variant visible without price or Quick add", () => {
+     const unavailable = { ...catalog[0].variants[0], availableForSale: false };
+     render(<ProductCard product={{ ...catalog[0], variants: [unavailable] }} variant={unavailable} />);
+     expect(screen.getByText("Unavailable")).toBeInTheDocument();
+     expect(screen.queryByRole("button", { name: /quick add/i })).not.toBeInTheDocument();
+   });
++
++  it("selects a verified complete variant and keeps unavailable combinations visible", () => {
++    const base = catalog[0].variants[0];
++    const product = { ...catalog[0], variants: [
++      { ...base, id: "small-sage", title: "Small / Sage", selectedOptions: { Size: "Small", Color: "Sage" }, availableForSale: true },
++      { ...base, id: "large-sage", title: "Large / Sage", selectedOptions: { Size: "Large", Color: "Sage" }, price: { amount: 48, currencyCode: "USD" }, availableForSale: true },
++      { ...base, id: "small-clay", title: "Small / Clay", selectedOptions: { Size: "Small", Color: "Clay" }, availableForSale: false },
++    ] };
++    useCartStore.setState({ lines: [], open: false, message: null });
++
++    render(<ProductDetail product={product} />);
++    expect(screen.getByRole("group", { name: "Options" })).toBeInTheDocument();
++    expect(screen.getByRole("button", { name: /small \/ clay/i })).toBeDisabled();
++    fireEvent.click(screen.getByRole("button", { name: /large \/ sage/i }));
++    expect(screen.getByText("$48.00")).toBeInTheDocument();
++    fireEvent.click(screen.getByRole("button", { name: /add to cart/i }));
++    expect(useCartStore.getState().lines[0].variantId).toBe("large-sage");
++  });
++
++  it("does not show an options selector for a single Default variant", () => {
++    const product = { ...catalog[0], variants: [{
++      ...catalog[0].variants[0],
++      title: "Default",
++      selectedOptions: {},
++    }] };
++
++    render(<ProductDetail product={product} />);
++    expect(screen.queryByRole("group", { name: "Options" })).not.toBeInTheDocument();
++  });
+ });
+diff --git a/src/lib/catalog-public.test.ts b/src/lib/catalog-public.test.ts
+index d6f414a..cae5537 100644
+--- a/src/lib/catalog-public.test.ts
++++ b/src/lib/catalog-public.test.ts
+@@ -1,19 +1,20 @@
+ import { describe, expect, it } from "vitest";
+ import { rawCatalogFixtures as catalogDataForTesting } from "@/test/catalog-fixtures";
+ import {
+   canAddToCart,
+   deriveCatalogFacets,
+   getCatalogCurrencies,
+   toPublicProduct,
+   getActivePurchasableVariant,
+   getCurrencyVariant,
++  getVerifiedOptionGroups,
+ } from "./catalog-public";
+ 
+ describe("public catalog projection", () => {
+   it("removes all internal provenance from visitor products", () => {
+     const product = toPublicProduct(catalogDataForTesting[0]);
+     expect(product).not.toHaveProperty("source");
+     expect(JSON.stringify(product)).not.toMatch(/license|fetchedAt|pageUrl|imageUrl/i);
+   });
+ 
+   it("does not project newly added internal fields", () => {
+@@ -56,11 +57,29 @@ describe("public catalog projection", () => {
+     expect(getCatalogCurrencies([synthetic])).toEqual(["AUD", "USD"]);
+   });
+ 
+   it("separates a valid currency variant from a purchasable variant", () => {
+     const product = toPublicProduct(catalogDataForTesting[0]);
+     const base = product.variants[0];
+     const unavailable = { ...product, variants: [{ ...base, availableForSale: false, price: { amount: 30, currencyCode: "USD" } }] };
+     expect(getCurrencyVariant(unavailable, "USD")?.price.amount).toBe(30);
+     expect(getActivePurchasableVariant(unavailable, "USD")).toBeUndefined();
+   });
++
++  it("derives option groups only from verified variant selections", () => {
++    const product = toPublicProduct(catalogDataForTesting[0]);
++    const base = product.variants[0];
++    const multiVariant = {
++      ...product,
++      variants: [
++        { ...base, id: "small-sage", title: "Small / Sage", selectedOptions: { Size: "Small", Color: "Sage" }, availableForSale: true },
++        { ...base, id: "large-sage", title: "Large / Sage", selectedOptions: { Size: "Large", Color: "Sage" }, price: { amount: 48, currencyCode: "USD" }, availableForSale: true },
++        { ...base, id: "small-clay", title: "Small / Clay", selectedOptions: { Size: "Small", Color: "Clay" }, availableForSale: false },
++      ],
++    };
++
++    expect(getVerifiedOptionGroups(multiVariant)).toEqual([
++      { name: "Size", values: ["Small", "Large"] },
++      { name: "Color", values: ["Sage", "Clay"] },
++    ]);
++  });
+ });
+diff --git a/src/lib/catalog-public.ts b/src/lib/catalog-public.ts
+index 0950c7a..fadd03f 100644
+--- a/src/lib/catalog-public.ts
++++ b/src/lib/catalog-public.ts
+@@ -1,18 +1,23 @@
+ import type { CatalogProduct, Product, ProductVariant } from "./types";
+ 
+ export interface CatalogFacets {
+   levels: NonNullable<Product["skillLevel"]>[];
+   times: string[];
+   materials: string[];
+ }
+ 
++export interface VerifiedOptionGroup {
++  name: string;
++  values: string[];
++}
++
+ export function toPublicProduct(raw: CatalogProduct): Product {
+   return {
+     id: raw.id,
+     handle: raw.handle,
+     title: raw.title,
+     brand: raw.brand || undefined,
+     tagline: raw.tagline || undefined,
+     description: raw.description,
+     category: raw.category,
+     categoryLabel: raw.categoryLabel,
+@@ -53,20 +58,30 @@ export function getDefaultPurchasableVariant(product: Product): ProductVariant |
+ 
+ export function getActivePurchasableVariant(product: Product, currency?: string): ProductVariant | undefined {
+   if (product.availability !== "available") return undefined;
+   return product.variants.find((variant) => isPurchasableVariant(variant) && (!currency || variant.price.currencyCode === currency));
+ }
+ 
+ export function canAddToCart(product: Product): boolean {
+   return getDefaultPurchasableVariant(product) !== undefined;
+ }
+ 
++export function getVerifiedOptionGroups(product: Product): VerifiedOptionGroup[] {
++  const names = [...new Set(product.variants.flatMap((variant) => Object.keys(variant.selectedOptions)))];
++  return names.map((name) => ({
++    name,
++    values: [...new Set(product.variants.flatMap((variant) =>
++      variant.selectedOptions[name] ? [variant.selectedOptions[name]] : [],
++    ))],
++  })).filter((group) => group.values.length > 0);
++}
++
+ export function getCatalogCurrencies(products: Product[]): string[] {
+   return [...new Set(products.flatMap((product) =>
+     product.variants.filter(isPurchasableVariant).map((variant) => variant.price.currencyCode),
+   ))];
+ }
+ 
+ export function deriveCatalogFacets(products: Product[]): CatalogFacets {
+   return {
+     levels: [...new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []))],
+     times: [...new Set(products.flatMap((product) => product.projectHours ? [product.projectHours] : []))],
+diff --git a/src/store/cart-store.test.ts b/src/store/cart-store.test.ts
+index ea26792..fe71696 100644
+--- a/src/store/cart-store.test.ts
++++ b/src/store/cart-store.test.ts
+@@ -38,11 +38,21 @@ describe("cart persistence", () => {
+     expect(() => cartSubtotal(restored.lines)).not.toThrow();
+   });
+ 
+   it("uses the canonical product variant rather than caller-controlled fields", () => {
+     const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
+     const canonical = product.variants[0];
+     useCartStore.setState({ lines: [], open: false, message: null });
+     useCartStore.getState().addProduct(product, { ...canonical, title: "Fake", availableForSale: true, price: { amount: 0.01, currencyCode: "CAD" } });
+     expect(useCartStore.getState().lines[0]).toMatchObject({ variantId: canonical.id, variantTitle: canonical.title, price: canonical.price.amount, currencyCode: canonical.price.currencyCode });
+   });
++
++  it("rejects an unavailable verified variant selected by id", () => {
++    const product = catalog.find((entry) => entry.variants[0]?.availableForSale)!;
++    const unavailable = { ...product.variants[0], id: "sold-out", availableForSale: false };
++    const withUnavailable = { ...product, variants: [...product.variants, unavailable] };
++    useCartStore.setState({ lines: [], open: false, message: null });
++
++    expect(useCartStore.getState().addProduct(withUnavailable, unavailable)).toBe(false);
++    expect(useCartStore.getState().lines).toEqual([]);
++  });
+ });

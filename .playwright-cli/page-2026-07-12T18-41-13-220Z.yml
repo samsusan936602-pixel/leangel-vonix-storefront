@@ -1,0 +1,258 @@
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "Quiet Nature Studio home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: Quiet Nature
+      - generic [ref=e6]: STUDIO
+    - navigation "Main navigation" [ref=e7]:
+      - link "KITS" [ref=e8] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=e9] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=e10] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=e11] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=e12] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=e13]:
+      - link "Search" [ref=e14] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [ref=e17] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 1 items" [ref=e240] [cursor=pointer]:
+        - generic [ref=e241]: "1"
+  - generic [ref=e242]:
+    - button "Close cart" [ref=e243] [cursor=pointer]
+    - dialog "Shopping cart" [ref=e244]:
+      - generic [ref=e245]:
+        - generic [ref=e246]:
+          - text: YOUR CART
+          - heading "A little time for you" [level=2] [ref=e247]
+        - button "Close cart" [ref=e248] [cursor=pointer]
+      - generic [ref=e253]:
+        - heading "The Mandala Coasters Crochet Kit" [level=3] [ref=e254]
+        - text: Default
+        - generic [ref=e255]:
+          - button "Decrease quantity" [ref=e256] [cursor=pointer]
+          - generic [ref=e259]: "1"
+          - button "Increase quantity" [ref=e260] [cursor=pointer]
+          - strong [ref=e263]: $16.49
+      - generic [ref=e264]:
+        - generic [ref=e265]:
+          - generic [ref=e266]: Subtotal
+          - strong [ref=e267]: $16.49
+        - paragraph [ref=e268]: Shipping and taxes calculated at checkout.
+        - link "Continue to checkout" [ref=e269] [cursor=pointer]:
+          - /url: /checkout
+        - link "View cart" [ref=e270] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=e23]:
+    - generic [ref=e24]:
+      - img "Adult maker embroidering in a warm, botanical home studio" [ref=e25]
+      - generic [ref=e26]:
+        - paragraph [ref=e27]: CREATIVE KITS FORSCREEN-FREE HOBBIES
+        - heading "Make room for making" [level=1] [ref=e28]: Make roomfor making
+        - paragraph [ref=e29]: Thoughtful kits and quality materials for slow moments and lasting projects.
+        - generic [ref=e30]:
+          - link "Choose a kit" [ref=e31] [cursor=pointer]:
+            - /url: /shop
+          - link "Shop by mood" [ref=e34] [cursor=pointer]:
+            - /url: "#moods"
+    - generic [ref=e35]:
+      - paragraph [ref=e38]: SHOP BY MOOD
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e44]: "01"
+          - heading "Unwind" [level=2] [ref=e45]
+          - paragraph [ref=e46]: Kits for calm minds and quiet evenings.
+          - link "Explore" [ref=e47] [cursor=pointer]:
+            - /url: /shop?mood=unwind
+        - generic [ref=e50]:
+          - generic [ref=e53]: "02"
+          - heading "Learn something new" [level=2] [ref=e54]
+          - paragraph [ref=e55]: Build a new skill and grow your creative confidence.
+          - link "Explore" [ref=e56] [cursor=pointer]:
+            - /url: /shop?level=beginner
+        - generic [ref=e59]:
+          - generic [ref=e62]: "03"
+          - heading "Make a gift" [level=2] [ref=e63]
+          - paragraph [ref=e64]: Beautiful projects for people who appreciate the handmade.
+          - link "Explore" [ref=e65] [cursor=pointer]:
+            - /url: /shop?mood=gift
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - generic [ref=e70]:
+          - paragraph [ref=e71]: EXPLORE THE STUDIO
+          - heading "Find your next ritual" [level=2] [ref=e72]
+        - link "View all kits" [ref=e73] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e76]:
+        - link [ref=e77] [cursor=pointer]:
+          - /url: /shop/crochet
+          - img "Crochet starter kits" [ref=e78]
+          - generic [ref=e79]:
+            - text: 20 KITS
+            - heading "Crochet" [level=3] [ref=e80]
+        - link [ref=e83] [cursor=pointer]:
+          - /url: /shop/embroidery
+          - img "Embroidery starter kits" [ref=e84]
+          - generic [ref=e85]:
+            - text: 20 KITS
+            - heading "Embroidery" [level=3] [ref=e86]
+        - link [ref=e89] [cursor=pointer]:
+          - /url: /shop/painting
+          - img "Painting starter kits" [ref=e90]
+          - generic [ref=e91]:
+            - text: 20 KITS
+            - heading "Painting" [level=3] [ref=e92]
+        - link [ref=e95] [cursor=pointer]:
+          - /url: /shop/clay
+          - img "Clay Craft starter kits" [ref=e96]
+          - generic [ref=e97]:
+            - text: 20 KITS
+            - heading "Clay Craft" [level=3] [ref=e98]
+        - link [ref=e101] [cursor=pointer]:
+          - /url: /shop/bookbinding
+          - img "Bookbinding starter kits" [ref=e102]
+          - generic [ref=e103]:
+            - text: 20 KITS
+            - heading "Bookbinding" [level=3] [ref=e104]
+    - generic [ref=e107]:
+      - generic [ref=e108]:
+        - generic [ref=e109]:
+          - paragraph [ref=e110]: BEST SELLERS
+          - heading "Our most-loved kits" [level=2] [ref=e111]
+        - link "View all kits" [ref=e112] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e115]:
+        - article [ref=e116]:
+          - generic [ref=e117]:
+            - link [ref=e118] [cursor=pointer]:
+              - /url: /products/crochet-the-mandala-coasters-crochet-kit
+              - img "The Mandala Coasters Crochet Kit" [ref=e119]
+            - button "Save The Mandala Coasters Crochet Kit" [ref=e120] [cursor=pointer]
+            - button "Quick add" [active] [ref=e123] [cursor=pointer]
+          - generic [ref=e124]: Crochet
+          - link [ref=e126] [cursor=pointer]:
+            - /url: /products/crochet-the-mandala-coasters-crochet-kit
+            - heading "The Mandala Coasters Crochet Kit" [level=3] [ref=e127]
+          - strong [ref=e128]: $16.49
+        - article [ref=e129]:
+          - generic [ref=e130]:
+            - link [ref=e131] [cursor=pointer]:
+              - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+              - img "Cactus Collection Magic Paper Embroidery Kit" [ref=e132]
+            - button "Save Cactus Collection Magic Paper Embroidery Kit" [ref=e133] [cursor=pointer]
+            - button "Quick add" [ref=e136] [cursor=pointer]
+          - generic [ref=e137]: Embroidery
+          - link [ref=e139] [cursor=pointer]:
+            - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+            - heading "Cactus Collection Magic Paper Embroidery Kit" [level=3] [ref=e140]
+          - strong [ref=e141]: $3.50
+        - article [ref=e142]:
+          - generic [ref=e143]:
+            - link [ref=e144] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-artist-grade-24-vivid-colors-with-p
+              - img "Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [ref=e145]
+            - button "Save Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [ref=e146] [cursor=pointer]
+            - button "Quick add" [ref=e149] [cursor=pointer]
+          - generic [ref=e150]: Painting
+          - link [ref=e152] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-artist-grade-24-vivid-colors-with-p
+            - heading "Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [level=3] [ref=e153]
+          - strong [ref=e154]: $39.99
+        - article [ref=e155]:
+          - generic [ref=e156]:
+            - link [ref=e157] [cursor=pointer]:
+              - /url: /products/clay-sculpd-pottery-kit
+              - img "Sculpd Pottery Kit" [ref=e158]
+            - button "Save Sculpd Pottery Kit" [ref=e159] [cursor=pointer]
+            - button "Quick add" [ref=e162] [cursor=pointer]
+          - generic [ref=e163]: Clay Craft
+          - link [ref=e165] [cursor=pointer]:
+            - /url: /products/clay-sculpd-pottery-kit
+            - heading "Sculpd Pottery Kit" [level=3] [ref=e166]
+          - strong [ref=e167]: $75.00
+        - article [ref=e168]:
+          - generic [ref=e169]:
+            - link [ref=e170] [cursor=pointer]:
+              - /url: /products/bookbinding-basic-bookbinding
+              - img "Basic Bookbinding" [ref=e171]
+            - button "Save Basic Bookbinding" [ref=e172] [cursor=pointer]
+            - button "Quick add" [ref=e175] [cursor=pointer]
+          - generic [ref=e176]: Bookbinding
+          - link [ref=e178] [cursor=pointer]:
+            - /url: /products/bookbinding-basic-bookbinding
+            - heading "Basic Bookbinding" [level=3] [ref=e179]
+          - strong [ref=e180]: $8.95
+    - generic [ref=e181]:
+      - img "A slow creative evening in the studio" [ref=e182]
+      - generic [ref=e183]:
+        - paragraph [ref=e184]: A GENTLER WAY TO SPEND AN EVENING
+        - heading "A slower kind of evening" [level=2] [ref=e185]: A slower kindof evening
+        - paragraph [ref=e186]: No notifications. No rush.Just you, your hands, and something beautiful taking shape.
+        - link "Find your next project" [ref=e187] [cursor=pointer]:
+          - /url: /shop
+    - generic [ref=e188]:
+      - paragraph [ref=e189]: HOW IT WORKS
+      - heading "Thoughtfully simple" [level=2] [ref=e190]
+      - generic [ref=e191]:
+        - generic [ref=e192]:
+          - heading "1. Choose your kit" [level=3] [ref=e195]
+          - paragraph [ref=e196]: Pick a project that fits your mood and skill level.
+        - generic [ref=e197]:
+          - heading "2. Unbox & create" [level=3] [ref=e200]
+          - paragraph [ref=e201]: Use quality materials and clear guidance at your own pace.
+        - generic [ref=e202]:
+          - heading "3. Feel accomplished" [level=3] [ref=e205]
+          - paragraph [ref=e206]: Finish something beautiful and feel good doing it.
+  - contentinfo [ref=e207]:
+    - generic [ref=e208]:
+      - generic [ref=e209]:
+        - heading "Quiet Nature" [level=2] [ref=e210]
+        - text: STUDIO
+        - paragraph [ref=e211]: Creative kits for screen-free hobbies and a more intentional way of life.
+      - generic [ref=e212]:
+        - heading "SHOP" [level=3] [ref=e213]
+        - link "All Kits" [ref=e214] [cursor=pointer]:
+          - /url: /shop
+        - link "New Arrivals" [ref=e215] [cursor=pointer]:
+          - /url: /shop
+        - link "Best Sellers" [ref=e216] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e217]:
+        - heading "HELP" [level=3] [ref=e218]
+        - link "FAQ" [ref=e219] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping & Returns" [ref=e220] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Contact Us" [ref=e221] [cursor=pointer]:
+          - /url: /contact
+        - link "Accessibility" [ref=e222] [cursor=pointer]:
+          - /url: /accessibility
+      - generic [ref=e223]:
+        - heading "LEGAL" [level=3] [ref=e224]
+        - link "Privacy Policy" [ref=e225] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Terms of Use" [ref=e226] [cursor=pointer]:
+          - /url: /policies/terms
+        - link "Your Privacy Choices" [ref=e227] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Refund Policy" [ref=e228] [cursor=pointer]:
+          - /url: /policies/refund
+      - generic [ref=e229]:
+        - heading "STAY IN THE KNOW" [level=3] [ref=e230]
+        - paragraph [ref=e231]: New kits, gentle inspiration, and studio notes.
+        - generic [ref=e232]:
+          - generic [ref=e233]: Email address
+          - textbox "Email address" [ref=e234]:
+            - /placeholder: Enter your email
+          - button "Join" [ref=e235] [cursor=pointer]
+        - text: Demo only. No email is submitted.
+    - generic [ref=e236]:
+      - generic [ref=e237]: © 2026 Quiet Nature Studio — project name
+      - generic [ref=e238]: Designed for adults · Demo storefront
+  - alert [ref=e239]

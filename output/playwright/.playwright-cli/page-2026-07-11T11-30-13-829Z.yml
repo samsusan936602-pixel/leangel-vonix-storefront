@@ -1,0 +1,256 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - link "Quiet Nature Studio home" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e5]: Quiet Nature
+      - generic [ref=f1e6]: STUDIO
+    - navigation "Main navigation" [ref=f1e7]:
+      - link "KITS" [ref=f1e8] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f1e9] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f1e10] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f1e11] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f1e12] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f1e13]:
+      - link "Search" [ref=f1e14] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [ref=f1e17] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 0 items" [ref=f1e20] [cursor=pointer]
+  - main [ref=f1e23]:
+    - generic [ref=f1e24]:
+      - img "Adult maker embroidering in a warm, botanical home studio" [ref=f1e25]
+      - generic [ref=f1e26]:
+        - paragraph [ref=f1e27]: CREATIVE KITS FORSCREEN-FREE HOBBIES
+        - heading "Make room for making" [level=1] [ref=f1e28]: Make roomfor making
+        - paragraph [ref=f1e29]: Thoughtful kits and quality materials for slow moments and lasting projects.
+        - generic [ref=f1e30]:
+          - link "Choose a kit" [ref=f1e31] [cursor=pointer]:
+            - /url: /shop
+          - link "Shop by mood" [ref=f1e34] [cursor=pointer]:
+            - /url: "#moods"
+    - generic [ref=f1e35]:
+      - paragraph [ref=f1e38]: SHOP BY MOOD
+      - generic [ref=f1e40]:
+        - generic [ref=f1e41]:
+          - generic [ref=f1e44]: "01"
+          - heading "Unwind" [level=2] [ref=f1e45]
+          - paragraph [ref=f1e46]: Kits for calm minds and quiet evenings.
+          - link "Explore" [ref=f1e47] [cursor=pointer]:
+            - /url: /shop?mood=unwind
+        - generic [ref=f1e50]:
+          - generic [ref=f1e53]: "02"
+          - heading "Learn something new" [level=2] [ref=f1e54]
+          - paragraph [ref=f1e55]: Build a new skill and grow your creative confidence.
+          - link "Explore" [ref=f1e56] [cursor=pointer]:
+            - /url: /shop?level=beginner
+        - generic [ref=f1e59]:
+          - generic [ref=f1e62]: "03"
+          - heading "Make a gift" [level=2] [ref=f1e63]
+          - paragraph [ref=f1e64]: Beautiful projects for people who appreciate the handmade.
+          - link "Explore" [ref=f1e65] [cursor=pointer]:
+            - /url: /shop?mood=gift
+    - generic [ref=f1e68]:
+      - generic [ref=f1e69]:
+        - generic [ref=f1e70]:
+          - paragraph [ref=f1e71]: EXPLORE THE STUDIO
+          - heading "Find your next ritual" [level=2] [ref=f1e72]
+        - link "View all kits" [ref=f1e73] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=f1e76]:
+        - link [ref=f1e77] [cursor=pointer]:
+          - /url: /shop/crochet
+          - img "Crochet starter kits" [ref=f1e78]
+          - generic [ref=f1e79]:
+            - text: 20 KITS
+            - heading "Crochet" [level=3] [ref=f1e80]
+        - link [ref=f1e83] [cursor=pointer]:
+          - /url: /shop/embroidery
+          - img "Embroidery starter kits" [ref=f1e84]
+          - generic [ref=f1e85]:
+            - text: 20 KITS
+            - heading "Embroidery" [level=3] [ref=f1e86]
+        - link [ref=f1e89] [cursor=pointer]:
+          - /url: /shop/painting
+          - img "Painting starter kits" [ref=f1e90]
+          - generic [ref=f1e91]:
+            - text: 20 KITS
+            - heading "Painting" [level=3] [ref=f1e92]
+        - link [ref=f1e95] [cursor=pointer]:
+          - /url: /shop/clay
+          - img "Clay Craft starter kits" [ref=f1e96]
+          - generic [ref=f1e97]:
+            - text: 20 KITS
+            - heading "Clay Craft" [level=3] [ref=f1e98]
+        - link [ref=f1e101] [cursor=pointer]:
+          - /url: /shop/bookbinding
+          - img "Bookbinding starter kits" [ref=f1e102]
+          - generic [ref=f1e103]:
+            - text: 20 KITS
+            - heading "Bookbinding" [level=3] [ref=f1e104]
+    - generic [ref=f1e107]:
+      - generic [ref=f1e108]:
+        - generic [ref=f1e109]:
+          - paragraph [ref=f1e110]: BEST SELLERS
+          - heading "Our most-loved kits" [level=2] [ref=f1e111]
+        - link "View all kits" [ref=f1e112] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=f1e115]:
+        - article [ref=f1e116]:
+          - generic [ref=f1e117]:
+            - link [ref=f1e118] [cursor=pointer]:
+              - /url: /products/crochet-soft-sage-coasters-1
+              - img "Soft Sage Coasters crochet materials arranged on a warm studio table" [ref=f1e119]
+            - button "Save Soft Sage Coasters Kit" [ref=f1e120] [cursor=pointer]
+            - button "Quick add" [ref=f1e123] [cursor=pointer]
+          - generic [ref=f1e124]:
+            - generic [ref=f1e125]: Crochet
+            - generic [ref=f1e126]: 4–8 hrs
+          - link [ref=f1e127] [cursor=pointer]:
+            - /url: /products/crochet-soft-sage-coasters-1
+            - heading "Soft Sage Coasters Kit" [level=3] [ref=f1e128]
+          - generic [ref=f1e129]:
+            - generic [ref=f1e132]: "4.6"
+            - generic [ref=f1e133]: (84)
+          - strong [ref=f1e134]: $39.99
+        - article [ref=f1e135]:
+          - generic [ref=f1e136]:
+            - link [ref=f1e137] [cursor=pointer]:
+              - /url: /products/embroidery-wildflower-meadow-1
+              - img "Wildflower Meadow embroidery materials arranged on a warm studio table" [ref=f1e138]
+            - button "Save Wildflower Meadow Kit" [ref=f1e139] [cursor=pointer]
+            - button "Quick add" [ref=f1e142] [cursor=pointer]
+          - generic [ref=f1e143]:
+            - generic [ref=f1e144]: Embroidery
+            - generic [ref=f1e145]: 4–8 hrs
+          - link [ref=f1e146] [cursor=pointer]:
+            - /url: /products/embroidery-wildflower-meadow-1
+            - heading "Wildflower Meadow Kit" [level=3] [ref=f1e147]
+          - generic [ref=f1e148]:
+            - generic [ref=f1e151]: "4.6"
+            - generic [ref=f1e152]: (84)
+          - strong [ref=f1e153]: $34.99
+        - article [ref=f1e154]:
+          - generic [ref=f1e155]:
+            - link [ref=f1e156] [cursor=pointer]:
+              - /url: /products/painting-botanical-study-1
+              - img "Botanical Study painting materials arranged on a warm studio table" [ref=f1e157]
+            - button "Save Botanical Study Kit" [ref=f1e158] [cursor=pointer]
+            - button "Quick add" [ref=f1e161] [cursor=pointer]
+          - generic [ref=f1e162]:
+            - generic [ref=f1e163]: Painting
+            - generic [ref=f1e164]: 4–8 hrs
+          - link [ref=f1e165] [cursor=pointer]:
+            - /url: /products/painting-botanical-study-1
+            - heading "Botanical Study Kit" [level=3] [ref=f1e166]
+          - generic [ref=f1e167]:
+            - generic [ref=f1e170]: "4.6"
+            - generic [ref=f1e171]: (84)
+          - strong [ref=f1e172]: $49.99
+        - article [ref=f1e173]:
+          - generic [ref=f1e174]:
+            - link [ref=f1e175] [cursor=pointer]:
+              - /url: /products/clay-handbuilt-tea-bowl-1
+              - img "Handbuilt Tea Bowl clay craft materials arranged on a warm studio table" [ref=f1e176]
+            - button "Save Handbuilt Tea Bowl Kit" [ref=f1e177] [cursor=pointer]
+            - button "Quick add" [ref=f1e180] [cursor=pointer]
+          - generic [ref=f1e181]:
+            - generic [ref=f1e182]: Clay Craft
+            - generic [ref=f1e183]: 4–8 hrs
+          - link [ref=f1e184] [cursor=pointer]:
+            - /url: /products/clay-handbuilt-tea-bowl-1
+            - heading "Handbuilt Tea Bowl Kit" [level=3] [ref=f1e185]
+          - generic [ref=f1e186]:
+            - generic [ref=f1e189]: "4.6"
+            - generic [ref=f1e190]: (84)
+          - strong [ref=f1e191]: $59.99
+        - article [ref=f1e192]:
+          - generic [ref=f1e193]:
+            - link [ref=f1e194] [cursor=pointer]:
+              - /url: /products/bookbinding-field-notes-journal-1
+              - img "Field Notes Journal bookbinding materials arranged on a warm studio table" [ref=f1e195]
+            - button "Save Field Notes Journal Kit" [ref=f1e196] [cursor=pointer]
+            - button "Quick add" [ref=f1e199] [cursor=pointer]
+          - generic [ref=f1e200]:
+            - generic [ref=f1e201]: Bookbinding
+            - generic [ref=f1e202]: 4–8 hrs
+          - link [ref=f1e203] [cursor=pointer]:
+            - /url: /products/bookbinding-field-notes-journal-1
+            - heading "Field Notes Journal Kit" [level=3] [ref=f1e204]
+          - generic [ref=f1e205]:
+            - generic [ref=f1e208]: "4.6"
+            - generic [ref=f1e209]: (84)
+          - strong [ref=f1e210]: $44.99
+    - generic [ref=f1e211]:
+      - img "A slow creative evening in the studio" [ref=f1e212]
+      - generic [ref=f1e213]:
+        - paragraph [ref=f1e214]: A GENTLER WAY TO SPEND AN EVENING
+        - heading "A slower kind of evening" [level=2] [ref=f1e215]: A slower kindof evening
+        - paragraph [ref=f1e216]: No notifications. No rush.Just you, your hands, and something beautiful taking shape.
+        - link "Find your next project" [ref=f1e217] [cursor=pointer]:
+          - /url: /shop
+    - generic [ref=f1e218]:
+      - paragraph [ref=f1e219]: HOW IT WORKS
+      - heading "Thoughtfully simple" [level=2] [ref=f1e220]
+      - generic [ref=f1e221]:
+        - generic [ref=f1e222]:
+          - heading "1. Choose your kit" [level=3] [ref=f1e225]
+          - paragraph [ref=f1e226]: Pick a project that fits your mood and skill level.
+        - generic [ref=f1e227]:
+          - heading "2. Unbox & create" [level=3] [ref=f1e230]
+          - paragraph [ref=f1e231]: Use quality materials and clear guidance at your own pace.
+        - generic [ref=f1e232]:
+          - heading "3. Feel accomplished" [level=3] [ref=f1e235]
+          - paragraph [ref=f1e236]: Finish something beautiful and feel good doing it.
+  - contentinfo [ref=f1e237]:
+    - generic [ref=f1e238]:
+      - generic [ref=f1e239]:
+        - heading "Quiet Nature" [level=2] [ref=f1e240]
+        - text: STUDIO
+        - paragraph [ref=f1e241]: Creative kits for screen-free hobbies and a more intentional way of life.
+      - generic [ref=f1e242]:
+        - heading "SHOP" [level=3] [ref=f1e243]
+        - link "All Kits" [ref=f1e244] [cursor=pointer]:
+          - /url: /shop
+        - link "New Arrivals" [ref=f1e245] [cursor=pointer]:
+          - /url: /shop
+        - link "Best Sellers" [ref=f1e246] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=f1e247]:
+        - heading "HELP" [level=3] [ref=f1e248]
+        - link "FAQ" [ref=f1e249] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping & Returns" [ref=f1e250] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Contact Us" [ref=f1e251] [cursor=pointer]:
+          - /url: /contact
+        - link "Accessibility" [ref=f1e252] [cursor=pointer]:
+          - /url: /accessibility
+      - generic [ref=f1e253]:
+        - heading "LEGAL" [level=3] [ref=f1e254]
+        - link "Privacy Policy" [ref=f1e255] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Terms of Use" [ref=f1e256] [cursor=pointer]:
+          - /url: /policies/terms
+        - link "Your Privacy Choices" [ref=f1e257] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Refund Policy" [ref=f1e258] [cursor=pointer]:
+          - /url: /policies/refund
+      - generic [ref=f1e259]:
+        - heading "STAY IN THE KNOW" [level=3] [ref=f1e260]
+        - paragraph [ref=f1e261]: New kits, gentle inspiration, and studio notes.
+        - generic [ref=f1e262]:
+          - generic [ref=f1e263]: Email address
+          - textbox "Email address" [ref=f1e264]:
+            - /placeholder: Enter your email
+          - button "Join" [ref=f1e265] [cursor=pointer]
+        - text: Demo only. No email is submitted.
+    - generic [ref=f1e266]:
+      - generic [ref=f1e267]: © 2026 Quiet Nature Studio — project name
+      - generic [ref=f1e268]: Designed for adults · Demo storefront

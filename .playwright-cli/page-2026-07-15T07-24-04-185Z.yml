@@ -1,0 +1,101 @@
+- generic [active] [ref=f4e1]:
+  - link "Skip to content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f4e3]:
+    - link "LEANGEL VONIX home" [ref=f4e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f4e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=f4e6]:
+      - link "KITS" [ref=f4e7] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f4e8] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f4e9] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f4e10] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f4e11] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f4e12]:
+      - link "Search" [ref=f4e13] [cursor=pointer]:
+        - /url: /search
+      - button "Cart with 0 items" [ref=f4e16] [cursor=pointer]
+  - main [ref=f4e19]:
+    - main [ref=f4e20]:
+      - generic [ref=f4e21]:
+        - paragraph [ref=f4e22]: About LEANGEL VONIX
+        - heading "Make room for making." [level=1] [ref=f4e23]
+        - paragraph [ref=f4e24]: LEANGEL VONIX brings crochet, embroidery, painting, clay craft, and bookbinding projects together in one catalog for adults.
+        - paragraph [ref=f4e25]: Shop by category, skill level, or price to find the project you want to make next.
+      - img "Adult maker working in a calm home studio" [ref=f4e27]
+      - region [ref=f4e28]:
+        - paragraph [ref=f4e29]: Company information
+        - heading "LEANGEL VONIX INC" [level=2] [ref=f4e30]
+        - paragraph [ref=f4e31]:
+          - strong [ref=f4e32]: "Entity type:"
+          - text: Corporation
+        - paragraph [ref=f4e33]:
+          - strong [ref=f4e34]: "Jurisdiction:"
+          - text: Colorado
+        - paragraph [ref=f4e35]:
+          - strong [ref=f4e36]: "Entity ID:"
+          - text: 2607071085598B
+        - paragraph [ref=f4e37]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - paragraph [ref=f4e38]: Serving customers in United States.
+        - link "654-654-9889" [ref=f4e39] [cursor=pointer]:
+          - /url: tel:+16546549889
+  - contentinfo [ref=f4e40]:
+    - generic [ref=f4e41]:
+      - generic [ref=f4e42]:
+        - heading "LEANGEL VONIX" [level=2] [ref=f4e43]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=f4e44]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=f4e45]:
+        - heading "Shop" [level=3] [ref=f4e46]
+        - link "All Products" [ref=f4e47] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=f4e48] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=f4e49] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=f4e50] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=f4e51] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=f4e52] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=f4e53]:
+        - heading "Customer Care" [level=3] [ref=f4e54]
+        - link "Contact" [ref=f4e55] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=f4e56] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=f4e57] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=f4e58] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=f4e59] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=f4e60]:
+        - heading "Legal" [level=3] [ref=f4e61]
+        - link "Privacy Policy" [ref=f4e62] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=f4e63] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=f4e64] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=f4e65]:
+        - heading "Company" [level=3] [ref=f4e66]
+        - link "About LEANGEL VONIX" [ref=f4e67] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=f4e68]: LEANGEL VONIX INC
+        - generic [ref=f4e69]: Entity ID 2607071085598B
+        - generic [ref=f4e70]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f4e71] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=f4e72]: Serving the United States.
+    - generic [ref=f4e73]:
+      - generic [ref=f4e74]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=f4e75]:
+        - generic [ref=f4e77]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=f4e89]: Creative projects for adults

@@ -1,0 +1,80 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "Quiet Nature Studio home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: Quiet Nature
+      - generic [ref=e6]: STUDIO
+    - navigation "Main navigation" [ref=e7]:
+      - link "KITS" [ref=e8] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=e9] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=e10] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=e11] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=e12] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=e13]:
+      - link "Search" [ref=e14] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [ref=e17] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 0 items" [ref=e387] [cursor=pointer]
+  - main [ref=e23]:
+    - generic [ref=e319]:
+      - paragraph [ref=e390]: DEMO ORDER QNS-08264
+      - heading "Your quiet time is planned." [level=1] [ref=e391]
+      - paragraph [ref=e392]: This was a front-end demonstration. No order, account, payment, or personal information was submitted.
+      - link "Return home" [ref=e393] [cursor=pointer]:
+        - /url: /
+  - contentinfo [ref=e237]:
+    - generic [ref=e238]:
+      - generic [ref=e239]:
+        - heading "Quiet Nature" [level=2] [ref=e240]
+        - text: STUDIO
+        - paragraph [ref=e241]: Creative kits for screen-free hobbies and a more intentional way of life.
+      - generic [ref=e242]:
+        - heading "SHOP" [level=3] [ref=e243]
+        - link "All Kits" [ref=e244] [cursor=pointer]:
+          - /url: /shop
+        - link "New Arrivals" [ref=e245] [cursor=pointer]:
+          - /url: /shop
+        - link "Best Sellers" [ref=e246] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e247]:
+        - heading "HELP" [level=3] [ref=e248]
+        - link "FAQ" [ref=e249] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping & Returns" [ref=e250] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Contact Us" [ref=e251] [cursor=pointer]:
+          - /url: /contact
+        - link "Accessibility" [ref=e252] [cursor=pointer]:
+          - /url: /accessibility
+      - generic [ref=e253]:
+        - heading "LEGAL" [level=3] [ref=e254]
+        - link "Privacy Policy" [ref=e255] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Terms of Use" [ref=e256] [cursor=pointer]:
+          - /url: /policies/terms
+        - link "Your Privacy Choices" [ref=e257] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Refund Policy" [ref=e258] [cursor=pointer]:
+          - /url: /policies/refund
+      - generic [ref=e259]:
+        - heading "STAY IN THE KNOW" [level=3] [ref=e260]
+        - paragraph [ref=e261]: New kits, gentle inspiration, and studio notes.
+        - generic [ref=e262]:
+          - generic [ref=e263]: Email address
+          - textbox "Email address" [ref=e264]:
+            - /placeholder: Enter your email
+          - button "Join" [ref=e265] [cursor=pointer]
+        - text: Demo only. No email is submitted.
+    - generic [ref=e266]:
+      - generic [ref=e267]: © 2026 Quiet Nature Studio — project name
+      - generic [ref=e268]: Designed for adults · Demo storefront
+  - button "Open Next.js Dev Tools" [ref=e274] [cursor=pointer]
+  - alert [ref=e287]: Demo Checkout | Quiet Nature Studio

@@ -1,0 +1,543 @@
+# Review package: d1150306a23262061cdc4c66d1781fa4c483adf1..HEAD
+
+## Commits
+8d7f6b6 test: remove storefront QA production hook
+d5c57e4 test: strengthen storefront QA evidence
+229cf3c test: verify LEANGEL VONIX storefront review surfaces
+
+## Files changed
+ .superpowers/sdd/task-6-report.md                  | 126 +++++++++++++++++
+ design-qa.md                                       |  46 +++++++
+ qa/production-storefront.spec.js                   | 151 +++++++++++++++++++--
+ .../production-accessibility-1440x1000.png         | Bin 0 -> 135647 bytes
+ qa/screenshots/production-cart-1440x1000.png       | Bin 409048 -> 498863 bytes
+ qa/screenshots/production-checkout-1440x1000.png   | Bin 39406 -> 108404 bytes
+ .../production-confirmation-1440x1000.png          | Bin 48241 -> 67768 bytes
+ qa/screenshots/production-contact-1440x1000.png    | Bin 0 -> 98034 bytes
+ qa/screenshots/production-footer-1440x1000.png     | Bin 0 -> 196105 bytes
+ qa/screenshots/production-footer-390x844.png       | Bin 0 -> 41879 bytes
+ qa/screenshots/production-home-1440x1000.png       | Bin 1116274 -> 1116417 bytes
+ qa/screenshots/production-privacy-1440x1000.png    | Bin 0 -> 234005 bytes
+ qa/screenshots/production-product-1440x1000.png    | Bin 895689 -> 1268263 bytes
+ qa/screenshots/production-returns-1440x1000.png    | Bin 0 -> 189117 bytes
+ qa/screenshots/production-shipping-1440x1000.png   | Bin 0 -> 187747 bytes
+ qa/screenshots/production-shop-1440x1000.png       | Bin 813558 -> 813676 bytes
+ qa/screenshots/production-shop-390x844.png         | Bin 142525 -> 142763 bytes
+ qa/screenshots/production-terms-1440x1000.png      | Bin 0 -> 177846 bytes
+ .../production-variant-component-1440x1000.png     | Bin 0 -> 1275581 bytes
+ 19 files changed, 314 insertions(+), 9 deletions(-)
+
+## Diff
+diff --git a/.superpowers/sdd/task-6-report.md b/.superpowers/sdd/task-6-report.md
+new file mode 100644
+index 0000000..01143ed
+--- /dev/null
++++ b/.superpowers/sdd/task-6-report.md
+@@ -0,0 +1,126 @@
++# Task 6 — Browser QA, Evidence, and Final Verification
++
++Date: 2026-07-13 (Asia/Shanghai)
++
++Status: complete. Independent review found no remaining Critical or Important issues. Legal and operational approval remains an internal pre-launch gate.
++
++## Build and server
++
++- Fresh production build command: `npm run build`.
++- Final result: `Generating static pages (126/126)`, successful static export.
++- Static server command: `npx --yes serve out -l 4173`.
++- QA URL: `http://localhost:4173`.
++- The temporary test-only variant route was removed before the final build; `http://localhost:4173/qa-variant-evidence` returned 404 after removal.
++- An initial preserved Playwright failure context showed the new brand assertions RED against the old export (`Quiet Nature` in desktop header and mobile body). No production facts were changed solely to make QA pass.
++
++## Browser routes, viewports, and interactions
++
++- Desktop 1440 × 1000: `/`, `/shop`, `/shop?category=bookbinding`, first public `/products/[handle]`, `/checkout`, `/contact`, `/faq`, `/about`, `/accessibility`, `/policies/shipping`, `/policies/refund`, `/policies/privacy`, `/policies/terms`, and all five category routes.
++- Mobile 390 × 844: `/shop`, mobile filter dialog, cart dialog, and footer.
++- Footer navigation: verified exact `href`, response below 400, and no 404/directory output for All Kits; Crochet; Embroidery; Painting; Clay Craft; Bookbinding; FAQ; Shipping Policy; Returns and Refunds; Accessibility; Privacy Policy; Terms of Use; About LEANGEL VONIX; and Contact Us.
++- Brand/language: header and footer contain LEANGEL VONIX and exclude Quiet Nature. Visible page text excludes Han characters, replacement characters, and known mojibake tokens. Optional support email/hours labels are not rendered blank.
++- Merchant facts: each reviewed route’s own content (not the shared footer) contains `LEANGEL VONIX INC`, `909 Nocturne Dr, Salt Lake City, UT 84116, United States`, and `654-654-9889`.
++- Commerce: verified unavailable product behavior, quick add, cart currency consistency, checkout validation focus, successful browser-local confirmation, confirmation refresh, and a fresh checkout after adding another item.
++- Navigation/filtering: verified category query restoration and Back/Forward history.
++- Accessibility: verified desktop/mobile footer bounds, dialog focus containment and wrap, Escape dismissal, trigger focus restoration, background wheel-scroll lock, sticky action bounds, and reduced-motion durations of zero.
++
++## Variant evidence
++
++- Public catalog audit: zero products contain multiple variants or non-empty verified `selectedOptions`; production catalog data was not altered to manufacture evidence.
++- Unit/component coverage: `src/components/product-presentation.test.tsx` verifies synthetic complete variants, selection, price/SKU changes, disabled unavailable combinations, and cart state.
++- Test-only browser evidence: temporarily rendered the real `ProductDetail` component with verified synthetic Size/Color data, selected `Large / Sage`, verified `$48.00` and `LARGE-SAGE-SKU`, verified `Small / Clay` disabled, and verified the canonical product/$48 cart line. The temporary route/spec were removed before the final 126-page build.
++
++## Accepted screenshots and visual inspection
++
++All accepted files were opened and inspected at original resolution. They contain no loading state, clipped primary content, old brand, mixed language, blank support field, or horizontal overflow.
++
++- Home/shop/product: `qa/screenshots/production-home-1440x1000.png`, `production-shop-1440x1000.png`, `production-shop-390x844.png`, `production-product-1440x1000.png`.
++- Variant component: `qa/screenshots/production-variant-component-1440x1000.png`.
++- Footer: `qa/screenshots/production-footer-1440x1000.png`, `production-footer-390x844.png`.
++- Customer care/legal: `qa/screenshots/production-contact-1440x1000.png`, `production-shipping-1440x1000.png`, `production-returns-1440x1000.png`, `production-privacy-1440x1000.png`, `production-terms-1440x1000.png`, `production-accessibility-1440x1000.png`.
++- Journey states: `qa/screenshots/production-cart-1440x1000.png`, `production-cart-390x844.png`, `production-checkout-1440x1000.png`, `production-confirmation-1440x1000.png`.
++- Rejected evidence: one desktop shop capture showed a fourth lazy image before paint. Added a first-row image settling assertion, recaptured, and visually accepted the replacement.
++
++## Console, images, and overflow
++
++- Final command: Playwright test runner against `QA_BASE_URL=http://localhost:4173`, `qa/production-storefront.spec.js`, one worker.
++- Final result: 3/3 passed.
++- Collected console errors: 0. Page errors: 0.
++- Horizontal document overflow: 0 at 1440 × 1000 and 390 × 844.
++- Footer right/left bounds remained within each viewport.
++- Viewport-visible images had positive natural dimensions; the desktop first product row was explicitly settled before screenshot capture.
++- One transient Windows PNG overwrite error passed on isolated retry. A later server interruption caused connection refusals; the same server command was restarted and the complete final 3/3 run passed.
++
++## Final verification
++
++- `npm test`: 14 files, 131/131 tests passed.
++- `npm run typecheck`: exit 0.
++- `npm run build`: exit 0; 126/126 static pages.
++- `git diff --check`: exit 0, clean.
++- Final browser QA: 3/3 passed.
++- Independent review: initial Important finding (merchant facts were body-scoped and could be satisfied by the footer) fixed by scoping exact centralized facts to `#main > :first-child`; line-aware blank support-field validation also added. Re-review: no Critical or Important findings, ready to commit.
++
++## Files and commit
++
++- Modified: `qa/production-storefront.spec.js`, `design-qa.md`, and existing production journey screenshots.
++- Added: footer, Contact, policy, Accessibility, and test-only verified-variant screenshots listed above.
++- Preserved but intentionally untracked: `.playwright-cli/` and `test-results/`.
++- Commit subject: `test: verify LEANGEL VONIX storefront review surfaces`.
++- Commit SHA: reported in the controller handoff; this report is included inside that commit, so it cannot embed its own final object ID.
++
++## Remaining concerns
++
++- Legal counsel and operational owners must review and approve merchant identity, service area, support operations, shipping estimate language, return rules, privacy disclosures, Terms of Use, and Accessibility Statement before launch.
++- Checkout and confirmation remain browser-local; no external payment, order, email, inventory, shipment, or fulfillment side effect was tested or claimed.
++- Catalog image/source permissions remain governed by the existing license audit and are outside this browser-QA task.
++
++## Follow-up: complete framing and deterministic assertions
++
++- Recaptured all cited customer-care/legal, product, verified-variant, and checkout evidence with complete document framing. Legacy `1440x1000` names remain stable, while accepted image heights range from 1293 to 2235 pixels: Contact 1293, Shipping 1982, Returns 2002, Privacy 2235, Terms 1945, Accessibility 1608, Product 1847, verified variant 1847, and Checkout 1563.
++- Applied line-aware blank `Email:` / `Support hours:` rejection to the route main content and full body on Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility, as well as the shared footer.
++- Strengthened merchant verification with exact route-specific field selectors, exact single occurrences of legal name/address/phone, a single normalized telephone link, and duplicate/conflict rejection. Contact uses the existing first company-details paragraph: its normalized lines must be exactly the legal name followed by the address, with no production-only hook.
++- Shop now proves at least four product images exist, then waits for and verifies exactly the first four as complete with positive natural dimensions. Generic in-viewport image health uses a bounded five-second readiness poll; failure output includes route, source URL, alt text, completion state, and natural dimensions.
++- Checkout verifies the skip link is unfocused and positioned at `top: -50px`; a screenshot-only rule hides that unfocused off-canvas link to avoid Chromium full-page compositing it into evidence. The resulting 1440x1563 capture contains the entire checkout and footer.
++
++### Exact local Playwright invocation used
++
++The following command is reproducible on this workstation while the shown npm-cache runner remains present; the cache hash and Node installation path are machine-specific.
++
++```powershell
++$env:QA_BASE_URL='http://localhost:4173'
++$env:NODE_PATH='C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules'
++& 'D:\Program Files\nodejs\node.exe' 'C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules\@playwright\test\cli.js' test qa/production-storefront.spec.js --workers=1
++```
++
++Portable bootstrap for another workstation (downloads the runner into local `node_modules` without changing the lockfile):
++
++```powershell
++npm install --no-save --package-lock=false @playwright/test
++npx playwright install chromium
++$env:QA_BASE_URL='http://localhost:4173'
++npx playwright test qa/production-storefront.spec.js --workers=1
++```
++
++### RED/GREEN evidence
++
++- RED: after removing the Task 6-only Contact attribute, the prior `.merchant-details [data-merchant-address]` selector found zero elements. This proved the QA test still depended on a production hook before it was retargeted to the existing company-details paragraph.
++- RED: a later desktop run reached the generic image-health check before one visible lazy image had positive natural dimensions, demonstrating the immediate assertion race.
++- GREEN: after the semantic hook and bounded image readiness poll, the focused desktop journey passed and produced the accepted complete captures. The exact one-worker invocation passed 3/3 (desktop, mobile, and reduced-motion scenarios).
++
++### Follow-up final gate
++
++- `npm test`: 14 files, 131/131 tests passed.
++- `npm run typecheck`: exit 0.
++- `npm run build`: exit 0; 126/126 static pages generated and exported.
++- `git diff --check`: exit 0.
++- Original-resolution visual inspection accepted every changed capture. A multi-image preview briefly rendered black regions in the synthetic variant display, but an isolated original-resolution decode plus direct PNG pixel sampling confirmed the stored file was intact.
++- A first 3/3 attempt encountered a transient Windows PNG overwrite error on the Privacy screenshot; the unchanged exact command then passed all three scenarios. The earlier immediate image assertion race is fixed by bounded readiness polling, not by accepting a retry-only pass.
++
++## Production-hook scope correction
++
++- Restored `src/app/contact/page.tsx` to its pre-Task-6 markup; the cumulative Task 6 diff now contains no production-file modification and no QA-only DOM attribute.
++- Contact address verification uses the existing `.merchant-details > p:first-of-type` structure. Its normalized nonblank lines must equal exactly `[LEANGEL VONIX INC, 909 Nocturne Dr, Salt Lake City, UT 84116, United States]`; route-wide normalized lines must contain each merchant fact exactly once, and the telephone link remains exact and singular.
++- RED command: the focused desktop Playwright invocation with the prior selector failed as expected because `.merchant-details [data-merchant-address]` resolved to zero elements.
++- GREEN command: the same focused desktop invocation with `--workers=1 --grep 'desktop storefront'` passed 1/1 in 26.5 seconds after retargeting the assertion.
++- `npm run build` generated 126/126 pages before RED/GREEN so the static export reflected removal of the hook. The already-green full unit/typecheck/build gates were not repeated after the test/docs-only retargeting.
++- No screenshot evidence is included in this correction; the dynamically regenerated confirmation capture was restored. Self-review found the intentional scope limited to the Contact markup restoration, browser assertion, and QA documentation. `git diff --check` passed before commit.
+diff --git a/design-qa.md b/design-qa.md
+index 964501c..99862f8 100644
+--- a/design-qa.md
++++ b/design-qa.md
+@@ -144,10 +144,56 @@ Checkout confirmation and persisted state remain browser-local by approved desig
+ - Active-currency collection results now include only structurally valid available variants. Recaptured desktop and mobile collection evidence shows 82 USD products and consistent USD card prices/actions; unavailable or invalid matching variants do not contribute to results or facets.
+ - Fresh static-export QA passed 3/3 tests with the existing console, page-error, overflow, image, reduced-motion, and keyboard invariants intact.
+ 
+ ### Unavailable browsing preservation — 2026-07-13
+ 
+ - Ordinary USD category/search browsing again shows 97 structurally valid products. `Victoria Sponge` remains visible with `Unavailable` and no Quick add control.
+ - Price facets and price sorting use purchasable variants only; unavailable products do not enter price bands and appear after priced products when sorting.
+ - Fresh static-export QA passed 3/3 tests; the recaptured collection evidence was inspected and remains unclipped and currency-consistent.
+ 
+ Production storefront frontend result: passed local frontend browser QA.
++
++## LEANGEL VONIX brand, variants, and customer policies — 2026-07-13
++
++- Production target: a fresh `npm run build` static export served from `out` with `npx --yes serve out -l 4173` at `http://localhost:4173`. The production export generated 126/126 pages before capture.
++- Brand and language boundary: header, footer, home, shop, product, Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility rendered `LEANGEL VONIX` with no visible `Quiet Nature`, Han characters, replacement characters, or known mojibake tokens. No blank support-email or support-hours labels were rendered.
++- Central merchant facts: all reviewed customer-care/legal surfaces matched `src/config/merchant.ts`: `LEANGEL VONIX INC`, `909 Nocturne Dr, Salt Lake City, UT 84116, United States`, and `654-654-9889`. The current configuration intentionally provides no support email or published support hours.
++- Footer routes: every visible footer link was checked for its intended `href`, an HTTP response below 400, and absence of 404/directory output: `/shop`, all five `/shop/[category]` pages, `/faq`, `/contact`, `/accessibility`, `/about`, and all four policy routes.
++- Policy sources: the reviewed route content comes from `src/content/policies.ts`, centralized merchant facts come from `src/config/merchant.ts`, and checkout/shipping behavior is implemented in `src/lib/checkout.ts` and `src/components/checkout-form.tsx`. Accepted policy routes are `/policies/shipping`, `/policies/refund`, `/policies/privacy`, and `/policies/terms`.
++- Variant evidence limit: the imported public catalog contains no meaningful verified option groups, so production catalog data was not altered to manufacture controls. `src/components/product-presentation.test.tsx` covers synthetic verified selection, price/SKU changes, unavailable combinations, and cart state. `qa/screenshots/production-variant-component-1440x1000.png` is a test-only render of the real `ProductDetail` component with synthetic verified Size/Color variants; the selected `Large / Sage` state shows `$48.00` and `LARGE-SAGE-SKU`, while `Small / Clay` is disabled. The temporary evidence route was removed before the final build.
++
++### Accepted screenshot evidence
++
++- Home and catalog: `qa/screenshots/production-home-1440x1000.png`, `qa/screenshots/production-shop-1440x1000.png`, and `qa/screenshots/production-shop-390x844.png`.
++- Product and verified-variant limit: `qa/screenshots/production-product-1440x1000.png` and `qa/screenshots/production-variant-component-1440x1000.png`.
++- Footer bounds: `qa/screenshots/production-footer-1440x1000.png` and `qa/screenshots/production-footer-390x844.png`.
++- Customer care and policies: `qa/screenshots/production-contact-1440x1000.png`, `qa/screenshots/production-shipping-1440x1000.png`, `qa/screenshots/production-returns-1440x1000.png`, `qa/screenshots/production-privacy-1440x1000.png`, `qa/screenshots/production-terms-1440x1000.png`, and `qa/screenshots/production-accessibility-1440x1000.png`.
++- Existing journey states were also recaptured and accepted: desktop/mobile cart, checkout, and confirmation screenshots under `qa/screenshots/production-*.png`.
++- Every changed capture was opened at its original 1440 × 1000 or 390 × 844 resolution. One desktop catalog capture with an unpainted lazy image was rejected; a first-row image settling assertion was added and the accepted capture was recaptured with all four images painted.
++
++### Interaction, accessibility, and runtime result
++
++- Playwright production QA passed all three scenarios. Desktop covered cart, validation focus, checkout, confirmation refresh, repeat checkout, URL/filter history restoration, unavailable products, and all footer/customer-care/legal routes. Mobile covered filter/cart focus traps, Escape dismissal, focus restoration, wheel-scroll locking, sticky actions, and footer bounds. Reduced-motion transition durations resolved to zero.
++- The desktop and mobile documents had zero horizontal overflow; footer bounding boxes stayed within their viewports. All viewport-visible images had positive natural dimensions after settling. Collected console errors and page errors were both zero.
++- Browser-local checkout remains intentionally non-transactional: no payment, external order, email, inventory, shipping, or fulfillment side effect was claimed or tested.
++- Internal gate: legal counsel and operational owners must still review and approve merchant facts, service area, shipping estimate language, return rules, privacy disclosures, terms, accessibility statement, and support operations before launch.
++
++LEANGEL VONIX brand/variants/policies result: passed local browser and evidence review, subject to legal and operational approval.
++
++### Full-page evidence and assertion hardening follow-up - 2026-07-13
++
++- Customer-care/legal and product evidence was recaptured with complete document framing. The legacy `1440x1000` filenames are retained for continuity, but the accepted pixel sizes are Contact 1440x1293, Shipping 1440x1982, Returns 1440x2002, Privacy 1440x2235, Terms 1440x1945, Accessibility 1440x1608, Product 1440x1847, verified variant 1440x1847, and Checkout 1440x1563.
++- Every reviewed Contact, FAQ, About, Shipping, Returns, Privacy, Terms, and Accessibility main-content surface now receives a line-aware rejection of label-only `Email:` and `Support hours:` fields; the same rejection also runs against the full body and footer.
++- Merchant facts are asserted once each through route-specific semantic fields, with exact legal name, address, phone text, and normalized telephone `href`. Duplicate or conflicting values in those reviewed fields fail the browser test. Contact derives the address from the existing first company-details paragraph, whose normalized lines must be exactly the legal name followed by the address; no production-only QA hook remains.
++- Shop capture waits for at least four product images and requires exactly the first four to be complete with positive natural width and height. The generic visible-image health gate now polls for at most five seconds and reports the failing route, image URL, alt text, completion state, and natural dimensions instead of racing a valid lazy load.
++- Chromium's full-page compositor can paint the negatively positioned, unfocused skip link. Checkout first proves the link is unfocused at `top: -50px`, then applies a screenshot-only visibility rule to that unfocused link so the accepted full-document capture represents its actual hidden state.
++- Exact local PowerShell browser command used (the npm-cache hash and Node installation path are machine-specific):
++
++```powershell
++$env:QA_BASE_URL='http://localhost:4173'
++$env:NODE_PATH='C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules'
++& 'D:\Program Files\nodejs\node.exe' 'C:\Users\app\AppData\Local\npm-cache\_npx\420ff84f11983ee5\node_modules\@playwright\test\cli.js' test qa/production-storefront.spec.js --workers=1
++```
++
++  Portable bootstrap: `npm install --no-save --package-lock=false @playwright/test`, `npx playwright install chromium`, set `QA_BASE_URL`, then run `npx playwright test qa/production-storefront.spec.js --workers=1`.
++
++- TDD browser evidence: the route-specific merchant selector first failed RED on Contact because no address field hook existed; the stricter image-health run later reproduced RED on a late visible image. The semantic hook and bounded readiness polling produced GREEN focused desktop runs before the final complete 3/3 run.
+diff --git a/qa/production-storefront.spec.js b/qa/production-storefront.spec.js
+index effd966..e25e878 100644
+--- a/qa/production-storefront.spec.js
++++ b/qa/production-storefront.spec.js
+@@ -1,34 +1,120 @@
+ const { test, expect } = require("@playwright/test");
+ 
+ const baseURL = process.env.QA_BASE_URL || "http://localhost:3001";
+ const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product page|best sellers|most-loved|before launch|backend|taxes calculated/i;
++const oldBrand = /Quiet Nature/i;
++const nonEnglish = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]|(?:\u00E2\u20AC|\u00C3.|\u00EF\u00BF\u00BD|\uFFFD)/;
++const merchant = {
++  legalName: "LEANGEL VONIX INC",
++  address: "909 Nocturne Dr, Salt Lake City, UT 84116, United States",
++  phone: "654-654-9889",
++  phoneHref: "tel:+16546549889",
++};
++const footerRoutes = [
++  ["All Kits", "/shop"], ["Crochet", "/shop/crochet"], ["Embroidery", "/shop/embroidery"],
++  ["Painting", "/shop/painting"], ["Clay Craft", "/shop/clay"], ["Bookbinding", "/shop/bookbinding"],
++  ["FAQ", "/faq"], ["Shipping Policy", "/policies/shipping"], ["Returns and Refunds", "/policies/refund"],
++  ["Accessibility", "/accessibility"], ["Privacy Policy", "/policies/privacy"], ["Terms of Use", "/policies/terms"],
++  ["About LEANGEL VONIX", "/about"], ["Contact Us", "/contact"],
++];
++const reviewRoutes = [
++  { route: "/contact", heading: "How can we help?", screenshot: "production-contact-1440x1000.png", factSelectors: [".merchant-details strong", { selector: ".merchant-details > p:first-of-type", expectedLines: [merchant.legalName, merchant.address] }, 'a[href^="tel:"]'] },
++  { route: "/faq", heading: "Frequently asked questions", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/shipping", heading: "Shipping Policy", screenshot: "production-shipping-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/refund", heading: "Returns and Refunds", screenshot: "production-returns-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/privacy", heading: "Privacy Policy", screenshot: "production-privacy-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/policies/terms", heading: "Terms of Use", screenshot: "production-terms-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/accessibility", heading: "Accessibility statement", screenshot: "production-accessibility-1440x1000.png", factSelectors: [".policy-contact > strong", ".policy-contact > span", '.policy-contact > a[href^="tel:"]'] },
++  { route: "/about", heading: "Make room for making.", factSelectors: [".about-company > h2", ".about-company > p:nth-of-type(2)", '.about-company > a[href^="tel:"]'] },
++];
+ test.setTimeout(120_000);
+ 
+ function runtimeErrors(page) {
+   const errors = [];
+   page.on("console", (message) => { if (message.type() === "error") errors.push(`console: ${message.text()}`); });
+   page.on("pageerror", (error) => errors.push(`page: ${error.message}`));
+   return errors;
+ }
+ 
++async function assertNoBlankSupportFields(locator) {
++  const lines = (await locator.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
++  expect(lines.some((line) => /^(?:(?:support )?email|support hours):?$/i.test(line))).toBe(false);
++}
++
++async function assertExactMerchantFacts(page, routeContent, selectors) {
++  const expected = [merchant.legalName, merchant.address, merchant.phone];
++  for (let index = 0; index < selectors.length; index += 1) {
++    const fieldSpec = typeof selectors[index] === "string" ? { selector: selectors[index] } : selectors[index];
++    const field = routeContent.locator(fieldSpec.selector);
++    await expect(field).toHaveCount(1);
++    if (fieldSpec.expectedLines) {
++      const lines = (await field.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
++      expect(lines).toEqual(fieldSpec.expectedLines);
++    } else {
++      await expect(field).toHaveText(expected[index]);
++    }
++  }
++  const phoneLinks = routeContent.locator('a[href^="tel:"]');
++  await expect(phoneLinks).toHaveCount(1);
++  await expect(phoneLinks).toHaveAttribute("href", merchant.phoneHref);
++  const routeLines = (await routeContent.innerText()).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
++  for (const fact of expected) expect(routeLines.filter((line) => line === fact)).toHaveLength(1);
++  await assertNoBlankSupportFields(routeContent);
++  await assertNoBlankSupportFields(page.locator("body"));
++}
++
+ async function assertPageHealth(page) {
+   await expect(page.locator("body")).not.toContainText(forbidden);
++  await expect(page.locator("body")).not.toContainText(oldBrand);
++  const visibleText = await page.locator("body").innerText();
++  expect(visibleText).not.toMatch(nonEnglish);
+   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+   expect(overflow).toBeLessThanOrEqual(0);
+-  const images = await page.locator("img:visible").evaluateAll((nodes) => nodes
+-    .filter((image) => {
+-      const bounds = image.getBoundingClientRect();
+-      return bounds.bottom > 0 && bounds.top < window.innerHeight;
+-    })
+-    .map((image) => ({ complete: image.complete, width: image.naturalWidth, height: image.naturalHeight })));
+-  expect(images.every((image) => image.complete && image.width > 0 && image.height > 0)).toBe(true);
++  let visibleImages = [];
++  try {
++    await expect.poll(async () => {
++      visibleImages = await page.locator("img:visible").evaluateAll((nodes) => nodes
++        .filter((image) => {
++          const bounds = image.getBoundingClientRect();
++          return bounds.bottom > 0 && bounds.top < window.innerHeight;
++        })
++        .map((image) => ({
++          src: image.currentSrc || image.src,
++          alt: image.alt,
++          complete: image.complete,
++          width: image.naturalWidth,
++          height: image.naturalHeight,
++        })));
++      return visibleImages.every((image) => image.complete && image.width > 0 && image.height > 0);
++    }, { message: `visible images should load on ${page.url()}`, timeout: 5_000 }).toBe(true);
++  } catch (error) {
++    const failedImages = visibleImages.filter((image) => !image.complete || image.width <= 0 || image.height <= 0);
++    throw new Error(`Visible images failed to load on ${page.url()}: ${JSON.stringify(failedImages)}\n${error.message}`);
++  }
++}
++
++async function assertBrandAndFooter(page) {
++  const footer = page.locator("footer");
++  await expect(page.locator("header")).toContainText("LEANGEL VONIX");
++  await expect(footer).toContainText("LEANGEL VONIX");
++  await expect(page.locator("header")).not.toContainText(oldBrand);
++  await expect(footer).not.toContainText(oldBrand);
++  await assertNoBlankSupportFields(footer);
++}
++
++async function expectHorizontalBounds(page, locator) {
++  const bounds = await locator.boundingBox();
++  const viewport = page.viewportSize();
++  expect(bounds).not.toBeNull();
++  expect(bounds.x).toBeGreaterThanOrEqual(0);
++  expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+ }
+ 
+ async function expectWithinViewport(page, locator) {
+   const bounds = await locator.boundingBox();
+   const viewport = page.viewportSize();
+   expect(bounds).not.toBeNull();
+   expect(bounds.x).toBeGreaterThanOrEqual(0);
+   expect(bounds.y).toBeGreaterThanOrEqual(0);
+   expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+   expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+@@ -54,60 +140,101 @@ async function expectWheelScrollLocked(page) {
+   expect(await page.evaluate(() => window.scrollY)).toBe(before);
+ }
+ 
+ test("desktop storefront journey and production evidence", async ({ page }) => {
+   const errors = runtimeErrors(page);
+   await page.setViewportSize({ width: 1440, height: 1000 });
+   await page.emulateMedia({ reducedMotion: "reduce" });
+ 
+   await page.goto(baseURL, { waitUntil: "networkidle" });
+   await expect(page.getByText("FEATURED PROJECTS")).toBeVisible();
++  await assertBrandAndFooter(page);
+   await assertPageHealth(page);
+   await page.screenshot({ path: "qa/screenshots/production-home-1440x1000.png" });
+ 
++  const footer = page.locator("footer");
++  await footer.scrollIntoViewIfNeeded();
++  await expectHorizontalBounds(page, footer);
++  await page.screenshot({ path: "qa/screenshots/production-footer-1440x1000.png" });
++
++  for (const [label, href] of footerRoutes) {
++    await page.goto(baseURL, { waitUntil: "domcontentloaded" });
++    const link = page.locator("footer").getByRole("link", { name: label, exact: true });
++    await expect(link).toHaveAttribute("href", href);
++    const response = await page.goto(`${baseURL}${href}`, { waitUntil: "networkidle" });
++    expect(response?.status()).toBeLessThan(400);
++    await expect(page.locator("body")).not.toContainText(/404|directory listing|index of \/|this page could not be found/i);
++    await assertPageHealth(page);
++  }
++
++  for (const { route, heading, screenshot, factSelectors } of reviewRoutes) {
++    const response = await page.goto(`${baseURL}${route}`, { waitUntil: "networkidle" });
++    expect(response?.status()).toBeLessThan(400);
++    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
++    const routeContent = page.locator("#main > :first-child");
++    await assertExactMerchantFacts(page, routeContent, factSelectors);
++    await assertBrandAndFooter(page);
++    await assertPageHealth(page);
++    if (screenshot) await page.screenshot({ path: `qa/screenshots/${screenshot}`, fullPage: true });
++  }
++
+   await page.goto(`${baseURL}/shop?category=bookbinding`, { waitUntil: "networkidle" });
+   await expect(page.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
+   const restoredURL = page.url();
+   await page.goto(`${baseURL}/about`, { waitUntil: "networkidle" });
+   await page.goBack({ waitUntil: "networkidle" });
+   await expect(page).toHaveURL(restoredURL);
+   await expect(page.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
+   await page.goForward({ waitUntil: "networkidle" });
+   await page.goBack({ waitUntil: "networkidle" });
+   await expect(page).toHaveURL(restoredURL);
+   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
+   await expect(page.locator(".product-card")).toHaveCount(24);
+   const unavailableCard = page.locator(".product-card").filter({ has: page.getByRole("heading", { name: "Victoria Sponge" }) });
+   await expect(unavailableCard).toHaveCount(1);
+   await expect(unavailableCard).toContainText("Unavailable");
+   await expect(unavailableCard.getByRole("button", { name: /quick add/i })).toHaveCount(0);
+   await assertPageHealth(page);
++  const productImages = page.locator(".product-card img");
++  await expect.poll(() => productImages.count()).toBeGreaterThanOrEqual(4);
++  await expect.poll(() => productImages.evaluateAll((images) => images.slice(0, 4)
++    .map((image) => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0)))
++    .toEqual([true, true, true, true]);
++  await page.waitForTimeout(250);
+   await page.screenshot({ path: "qa/screenshots/production-shop-1440x1000.png" });
+ 
+   const productHref = await page.locator(".product-card a").first().getAttribute("href");
+   await page.goto(`${baseURL}${productHref}`, { waitUntil: "networkidle" });
+   await assertPageHealth(page);
+-  await page.screenshot({ path: "qa/screenshots/production-product-1440x1000.png" });
++  await page.screenshot({ path: "qa/screenshots/production-product-1440x1000.png", fullPage: true });
+ 
+   await page.goto(`${baseURL}/shop`, { waitUntil: "networkidle" });
+   await page.getByRole("button", { name: /quick add/i }).first().click();
+   const cart = page.getByRole("dialog", { name: "Shopping cart" });
+   await expect(cart).toBeVisible();
+   await expect(cart).not.toContainText(/USD.*AUD|AUD.*USD/);
+   await page.screenshot({ path: "qa/screenshots/production-cart-1440x1000.png" });
+   await cart.getByRole("link", { name: /continue to checkout/i }).click();
+   const placeOrder = page.getByRole("button", { name: /place order/i });
+   await expect(placeOrder).toBeVisible();
+   await assertPageHealth(page);
+   await placeOrder.scrollIntoViewIfNeeded();
+   await expectWithinViewport(page, placeOrder);
+-  await page.screenshot({ path: "qa/screenshots/production-checkout-1440x1000.png" });
++  await page.locator(".brand").focus();
++  await expect(page.locator(".skip-link")).not.toBeFocused();
++  await expect.poll(() => page.locator(".skip-link").evaluate((link) => getComputedStyle(link).top)).toBe("-50px");
++  await page.screenshot({
++    path: "qa/screenshots/production-checkout-1440x1000.png",
++    fullPage: true,
++    // Chromium can composite a negatively positioned fixed link into full-page captures.
++    style: ".skip-link:not(:focus) { visibility: hidden !important; }",
++  });
+ 
+   await placeOrder.click();
+   await expect(page.getByRole("textbox", { name: "Email" })).toBeFocused();
+   await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+   await page.getByRole("textbox", { name: "Email" }).fill("maker@example.com");
+   await page.getByRole("textbox", { name: "First name" }).fill("Quiet");
+   await page.getByRole("textbox", { name: "Last name" }).fill("Maker");
+   await page.getByRole("textbox", { name: "Address" }).fill("123 Forest Lane");
+   await page.getByRole("textbox", { name: "City" }).fill("Boulder");
+   await page.getByRole("combobox", { name: "State" }).selectOption("CO");
+@@ -143,20 +270,26 @@ test("mobile filter and cart keyboard flow and production evidence", async ({ pa
+   await expectFocusTrapWrap(page, filterDialog);
+   await expectWheelScrollLocked(page);
+   await expectWithinViewport(page, filterDialog.locator(".catalog-filter-drawer-actions"));
+   await page.keyboard.press("Escape");
+   await expect(filterTrigger).toBeFocused();
+   expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
+   await page.evaluate(() => window.scrollTo(0, 0));
+   await assertPageHealth(page);
+   await page.screenshot({ path: "qa/screenshots/production-shop-390x844.png" });
+ 
++  const footer = page.locator("footer");
++  await footer.scrollIntoViewIfNeeded();
++  await expectHorizontalBounds(page, footer);
++  await assertBrandAndFooter(page);
++  await page.screenshot({ path: "qa/screenshots/production-footer-390x844.png" });
++
+   await page.evaluate(() => window.scrollTo(0, 600));
+   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+   await page.getByRole("button", { name: /quick add/i }).first().click();
+   const cart = page.getByRole("dialog", { name: "Shopping cart" });
+   await expect(cart).toBeVisible();
+   await expectWithinViewport(page, cart);
+   expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+   await expectFocusTrapWrap(page, cart);
+   await expectWheelScrollLocked(page);
+   await expectWithinViewport(page, cart.locator(".drawer-summary .button"));
+diff --git a/qa/screenshots/production-accessibility-1440x1000.png b/qa/screenshots/production-accessibility-1440x1000.png
+new file mode 100644
+index 0000000..5f1014d
+Binary files /dev/null and b/qa/screenshots/production-accessibility-1440x1000.png differ
+diff --git a/qa/screenshots/production-cart-1440x1000.png b/qa/screenshots/production-cart-1440x1000.png
+index 923c392..fc100cc 100644
+Binary files a/qa/screenshots/production-cart-1440x1000.png and b/qa/screenshots/production-cart-1440x1000.png differ
+diff --git a/qa/screenshots/production-checkout-1440x1000.png b/qa/screenshots/production-checkout-1440x1000.png
+index 17bf310..ce544fc 100644
+Binary files a/qa/screenshots/production-checkout-1440x1000.png and b/qa/screenshots/production-checkout-1440x1000.png differ
+diff --git a/qa/screenshots/production-confirmation-1440x1000.png b/qa/screenshots/production-confirmation-1440x1000.png
+index 4552cf7..5ed30d7 100644
+Binary files a/qa/screenshots/production-confirmation-1440x1000.png and b/qa/screenshots/production-confirmation-1440x1000.png differ
+diff --git a/qa/screenshots/production-contact-1440x1000.png b/qa/screenshots/production-contact-1440x1000.png
+new file mode 100644
+index 0000000..de56ecb
+Binary files /dev/null and b/qa/screenshots/production-contact-1440x1000.png differ
+diff --git a/qa/screenshots/production-footer-1440x1000.png b/qa/screenshots/production-footer-1440x1000.png
+new file mode 100644
+index 0000000..0e97844
+Binary files /dev/null and b/qa/screenshots/production-footer-1440x1000.png differ
+diff --git a/qa/screenshots/production-footer-390x844.png b/qa/screenshots/production-footer-390x844.png
+new file mode 100644
+index 0000000..73bc445
+Binary files /dev/null and b/qa/screenshots/production-footer-390x844.png differ
+diff --git a/qa/screenshots/production-home-1440x1000.png b/qa/screenshots/production-home-1440x1000.png
+index 18fe766..94eeff4 100644
+Binary files a/qa/screenshots/production-home-1440x1000.png and b/qa/screenshots/production-home-1440x1000.png differ
+diff --git a/qa/screenshots/production-privacy-1440x1000.png b/qa/screenshots/production-privacy-1440x1000.png
+new file mode 100644
+index 0000000..ed02779
+Binary files /dev/null and b/qa/screenshots/production-privacy-1440x1000.png differ
+diff --git a/qa/screenshots/production-product-1440x1000.png b/qa/screenshots/production-product-1440x1000.png
+index 0a041eb..ef1ff38 100644
+Binary files a/qa/screenshots/production-product-1440x1000.png and b/qa/screenshots/production-product-1440x1000.png differ
+diff --git a/qa/screenshots/production-returns-1440x1000.png b/qa/screenshots/production-returns-1440x1000.png
+new file mode 100644
+index 0000000..93568b2
+Binary files /dev/null and b/qa/screenshots/production-returns-1440x1000.png differ
+diff --git a/qa/screenshots/production-shipping-1440x1000.png b/qa/screenshots/production-shipping-1440x1000.png
+new file mode 100644
+index 0000000..b472092
+Binary files /dev/null and b/qa/screenshots/production-shipping-1440x1000.png differ
+diff --git a/qa/screenshots/production-shop-1440x1000.png b/qa/screenshots/production-shop-1440x1000.png
+index 6be918b..1f352ce 100644
+Binary files a/qa/screenshots/production-shop-1440x1000.png and b/qa/screenshots/production-shop-1440x1000.png differ
+diff --git a/qa/screenshots/production-shop-390x844.png b/qa/screenshots/production-shop-390x844.png
+index 1864e6f..8f217aa 100644
+Binary files a/qa/screenshots/production-shop-390x844.png and b/qa/screenshots/production-shop-390x844.png differ
+diff --git a/qa/screenshots/production-terms-1440x1000.png b/qa/screenshots/production-terms-1440x1000.png
+new file mode 100644
+index 0000000..c2c7d5a
+Binary files /dev/null and b/qa/screenshots/production-terms-1440x1000.png differ
+diff --git a/qa/screenshots/production-variant-component-1440x1000.png b/qa/screenshots/production-variant-component-1440x1000.png
+new file mode 100644
+index 0000000..24820b5
+Binary files /dev/null and b/qa/screenshots/production-variant-component-1440x1000.png differ

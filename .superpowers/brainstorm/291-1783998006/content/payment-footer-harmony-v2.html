@@ -1,0 +1,78 @@
+<style>
+  .revision-note{display:inline-flex;padding:8px 12px;border-radius:999px;background:#e9e2d5;color:#24483a;font-size:11px;font-weight:700;letter-spacing:.06em}
+  .harmony-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:24px}
+  .concept{border:1px solid #d7d0c4;border-radius:16px;overflow:hidden;background:#faf8f3;cursor:pointer}
+  .concept.selected{box-shadow:0 0 0 3px #d99370}
+  .concept-copy{padding:20px 22px}.concept-copy h3{margin:0 0 8px}.concept-copy p{margin:0;color:#686158;line-height:1.55}
+  .footer{background:#24483a;color:#f6f1e7;padding:32px 30px 0;min-height:390px;display:flex;flex-direction:column}
+  .columns{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:24px;font-size:8px;line-height:1.8}
+  .brand{font-family:serif;font-size:20px}.legal{font-size:6px;letter-spacing:.24em}.heading{font-size:7px;font-weight:800;letter-spacing:.14em;margin-bottom:9px}.muted{opacity:.82}
+  .payment-row{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:34px;padding:20px 0;border-top:1px solid rgba(246,241,231,.18)}
+  .payment-title{min-width:135px}.payment-title b{display:block;font-size:8px;letter-spacing:.15em}.payment-title span{display:block;margin-top:5px;font-size:7px;opacity:.66}
+  .logos{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .logo-slice{position:relative;width:88px;height:51px;overflow:hidden;border-radius:5px;background:#faf8f3;flex:0 0 auto}
+  .logo-slice img{position:absolute;width:1012px;height:143px;max-width:none;top:-47px}
+  .visa img{left:-338px}.mastercard img{left:-437px}.amex img{left:-536px}.paypal img{left:-635px}.apple img{left:-734px}
+  .bottom{margin:0 -30px;padding:18px 30px;border-top:1px solid rgba(246,241,231,.14);display:flex;justify-content:space-between;font-size:7px}
+  .quiet .payment-row{justify-content:flex-start}.quiet .logos{justify-content:flex-start}.quiet .logo-slice{width:72px;height:42px;border-radius:3px}
+  .quiet .logo-slice img{transform:scale(.82);transform-origin:top left}.quiet .mastercard img{left:-358px}.quiet .amex img{left:-440px}.quiet .paypal img{left:-521px}.quiet .apple img{left:-603px}.quiet .visa img{left:-277px}.quiet .logo-slice img{top:-39px}
+  .quiet .payment-title{min-width:110px}
+  .design-rule{margin-top:18px;padding:14px 16px;border-left:3px solid #d99370;background:#f3eee4;color:#49433c;font-size:12px;line-height:1.55}
+  @media(max-width:950px){.harmony-grid{grid-template-columns:1fr}.columns{grid-template-columns:1.4fr repeat(2,1fr)}.payment-row{align-items:flex-start;flex-direction:column}.logos{justify-content:flex-start}}
+</style>
+
+<span class="revision-note">V2 · 去除黑框与外接组件感</span>
+<h2>让支付标识成为页脚的一部分</h2>
+<p class="subtitle">直接沿用森林绿背景、细分隔线、页脚标题字号和克制的圆角。支付品牌保持真实色彩，但不设置任何点击或交互。</p>
+
+<div class="harmony-grid">
+  <div class="concept" data-choice="d" onclick="toggleSelect(this)">
+    <div class="footer">
+      <div class="columns">
+        <div><div class="brand">LEANGEL VONIX</div><div class="legal">LEANGEL VONIX INC</div><div class="muted">Creative projects across crochet,<br>embroidery, painting, clay craft,<br>and bookbinding.</div></div>
+        <div><div class="heading">SHOP</div><div class="muted">All Products<br>Crochet<br>Embroidery<br>Painting</div></div>
+        <div><div class="heading">CUSTOMER CARE</div><div class="muted">Contact<br>FAQs<br>Shipping<br>Returns</div></div>
+        <div><div class="heading">LEGAL</div><div class="muted">Privacy Policy<br>Terms of Use</div></div>
+        <div><div class="heading">COMPANY</div><div class="muted">About<br>Address<br>Phone<br>United States</div></div>
+      </div>
+      <div class="payment-row">
+        <div class="payment-title"><b>PAYMENT NETWORKS</b><span>Accepted payment methods</span></div>
+        <div class="logos" aria-label="Visa, Mastercard, American Express, PayPal, and Apple Pay">
+          <div class="logo-slice visa"><img src="/files/payment-networks-reference.png" alt="Visa"></div>
+          <div class="logo-slice mastercard"><img src="/files/payment-networks-reference.png" alt="Mastercard"></div>
+          <div class="logo-slice amex"><img src="/files/payment-networks-reference.png" alt="American Express"></div>
+          <div class="logo-slice paypal"><img src="/files/payment-networks-reference.png" alt="PayPal"></div>
+          <div class="logo-slice apple"><img src="/files/payment-networks-reference.png" alt="Apple Pay"></div>
+        </div>
+      </div>
+      <div class="bottom"><span>© 2026 LEANGEL VONIX</span><span>Creative projects for adults</span></div>
+    </div>
+    <div class="concept-copy"><h3>D · 平衡展示带（推荐）</h3><p>支付区与五列导航同宽，标题左对齐、标识右对齐。没有额外底色容器，分隔线自然延续现有页脚。</p></div>
+  </div>
+
+  <div class="concept" data-choice="e" onclick="toggleSelect(this)">
+    <div class="footer quiet">
+      <div class="columns">
+        <div><div class="brand">LEANGEL VONIX</div><div class="legal">LEANGEL VONIX INC</div><div class="muted">Creative projects<br>for adults.</div></div>
+        <div><div class="heading">SHOP</div><div class="muted">All Products<br>Crochet<br>Embroidery</div></div>
+        <div><div class="heading">CARE</div><div class="muted">Contact<br>Shipping<br>Returns</div></div>
+        <div><div class="heading">LEGAL</div><div class="muted">Privacy<br>Terms</div></div>
+        <div><div class="heading">COMPANY</div><div class="muted">About<br>Address<br>Phone</div></div>
+      </div>
+      <div class="payment-row">
+        <div class="payment-title"><b>WE ACCEPT</b></div>
+        <div class="logos" aria-label="Visa, Mastercard, American Express, PayPal, and Apple Pay">
+          <div class="logo-slice visa"><img src="/files/payment-networks-reference.png" alt="Visa"></div>
+          <div class="logo-slice mastercard"><img src="/files/payment-networks-reference.png" alt="Mastercard"></div>
+          <div class="logo-slice amex"><img src="/files/payment-networks-reference.png" alt="American Express"></div>
+          <div class="logo-slice paypal"><img src="/files/payment-networks-reference.png" alt="PayPal"></div>
+          <div class="logo-slice apple"><img src="/files/payment-networks-reference.png" alt="Apple Pay"></div>
+        </div>
+      </div>
+      <div class="bottom"><span>© 2026 LEANGEL VONIX</span><span>Creative projects for adults</span></div>
+    </div>
+    <div class="concept-copy"><h3>E · 低调紧凑带</h3><p>标识缩小约 18%，整体更安静；适合希望支付信息存在但不抢品牌和导航注意力的方向。</p></div>
+  </div>
+</div>
+
+<div class="design-rule">生产实现不会裁切这张参考图作为最终素材；它只用于本轮布局判断。最终会使用独立、清晰的官方品牌资产，并保持整组内容不可点击。</div>

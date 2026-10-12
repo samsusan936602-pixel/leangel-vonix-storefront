@@ -1,0 +1,78 @@
+<style>
+  .micro-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+  .micro-card{overflow:hidden;border:1px solid #d7d0c4;border-radius:16px;background:#faf8f3;cursor:pointer}
+  .micro-card.selected{box-shadow:0 0 0 3px #d99370}
+  .copy{padding:19px 21px}.copy h3{margin:0 0 8px}.copy p{margin:0;color:#686158;line-height:1.55}
+  .footer{display:flex;min-height:325px;flex-direction:column;padding:30px 28px 0;background:#24483a;color:#f6f1e7}
+  .columns{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:20px;font-size:7px;line-height:1.85}
+  .brand{font-family:serif;font-size:18px}.legal{font-size:6px;letter-spacing:.2em}.heading{margin-bottom:8px;font-size:6px;font-weight:800;letter-spacing:.14em}.muted{opacity:.78}
+  .micro-pay{display:flex;align-items:center;gap:16px;margin-top:auto;padding:13px 0;border-top:1px solid rgba(246,241,231,.15)}
+  .micro-pay b{min-width:112px;font-size:6px;letter-spacing:.16em;opacity:.72}
+  .logos{display:flex;align-items:center;gap:7px}
+  .logo{position:relative;width:48px;height:28px;overflow:hidden;border-radius:3px;background:#faf8f3}
+  .logo img{position:absolute;width:552px;height:78px;max-width:none;top:-26px}
+  .visa img{left:-184px}.mastercard img{left:-238px}.amex img{left:-292px}.paypal img{left:-346px}.apple img{left:-400px}
+  .bottom{display:flex;justify-content:space-between;margin:0 -28px;padding:15px 28px;border-top:1px solid rgba(246,241,231,.12);font-size:6px;letter-spacing:.04em}
+  .inline .micro-pay{justify-content:space-between}.inline .micro-pay b{min-width:auto}.inline .logos{margin-left:auto}
+  .copyright-combined{display:flex;align-items:center;gap:14px}.copyright-combined .logos{gap:5px}.copyright-combined .logo{width:40px;height:23px;border-radius:2px}.copyright-combined .logo img{transform:scale(.83);transform-origin:top left}
+  .copyright-combined .mastercard img{left:-198px}.copyright-combined .amex img{left:-243px}.copyright-combined .paypal img{left:-288px}.copyright-combined .apple img{left:-333px}.copyright-combined .visa img{left:-153px}.copyright-combined .logo img{top:-22px}
+  .option-note{margin-top:16px;padding:13px 15px;border-left:3px solid #d99370;background:#f3eee4;color:#4d473f;font-size:12px;line-height:1.55}
+  @media(max-width:900px){.micro-grid{grid-template-columns:1fr}.columns{grid-template-columns:1.3fr repeat(2,1fr)}.micro-pay{align-items:flex-start;flex-direction:column}.logos{flex-wrap:wrap}.copyright-combined{align-items:flex-start;flex-direction:column}}
+</style>
+
+<h2>把支付标识降到版权级别</h2>
+<p class="subtitle">标识高度从 51px 降至 28px 或 23px，不再形成独立视觉模块。它们仍然只展示、不可点击。</p>
+
+<div class="micro-grid">
+  <div class="micro-card" data-choice="f" onclick="toggleSelect(this)">
+    <div class="footer inline">
+      <div class="columns">
+        <div><div class="brand">LEANGEL VONIX</div><div class="legal">LEANGEL VONIX INC</div><div class="muted">Creative projects across crochet,<br>embroidery, painting, clay craft,<br>and bookbinding.</div></div>
+        <div><div class="heading">SHOP</div><div class="muted">All Products<br>Crochet<br>Embroidery<br>Painting</div></div>
+        <div><div class="heading">CUSTOMER CARE</div><div class="muted">Contact<br>FAQs<br>Shipping<br>Returns</div></div>
+        <div><div class="heading">LEGAL</div><div class="muted">Privacy Policy<br>Terms of Use</div></div>
+        <div><div class="heading">COMPANY</div><div class="muted">About<br>Address<br>Phone</div></div>
+      </div>
+      <div class="micro-pay">
+        <b>ACCEPTED PAYMENT METHODS</b>
+        <div class="logos" aria-label="Visa, Mastercard, American Express, PayPal, and Apple Pay">
+          <div class="logo visa"><img src="/files/payment-networks-reference.png" alt="Visa"></div>
+          <div class="logo mastercard"><img src="/files/payment-networks-reference.png" alt="Mastercard"></div>
+          <div class="logo amex"><img src="/files/payment-networks-reference.png" alt="American Express"></div>
+          <div class="logo paypal"><img src="/files/payment-networks-reference.png" alt="PayPal"></div>
+          <div class="logo apple"><img src="/files/payment-networks-reference.png" alt="Apple Pay"></div>
+        </div>
+      </div>
+      <div class="bottom"><span>© 2026 LEANGEL VONIX</span><span>Creative projects for adults</span></div>
+    </div>
+    <div class="copy"><h3>F · 微型信任行（推荐）</h3><p>导航区下方只占一条窄行。标题弱化、标识缩小，但仍然清楚易辨认，是信息完整度与克制感的平衡点。</p></div>
+  </div>
+
+  <div class="micro-card" data-choice="g" onclick="toggleSelect(this)">
+    <div class="footer">
+      <div class="columns">
+        <div><div class="brand">LEANGEL VONIX</div><div class="legal">LEANGEL VONIX INC</div><div class="muted">Creative projects<br>for adults.</div></div>
+        <div><div class="heading">SHOP</div><div class="muted">All Products<br>Crochet<br>Embroidery</div></div>
+        <div><div class="heading">CARE</div><div class="muted">Contact<br>Shipping<br>Returns</div></div>
+        <div><div class="heading">LEGAL</div><div class="muted">Privacy<br>Terms</div></div>
+        <div><div class="heading">COMPANY</div><div class="muted">About<br>Address<br>Phone</div></div>
+      </div>
+      <div class="bottom" style="margin-top:auto">
+        <div class="copyright-combined">
+          <span>© 2026 LEANGEL VONIX</span>
+          <div class="logos" aria-label="Accepted payment methods">
+            <div class="logo visa"><img src="/files/payment-networks-reference.png" alt="Visa"></div>
+            <div class="logo mastercard"><img src="/files/payment-networks-reference.png" alt="Mastercard"></div>
+            <div class="logo amex"><img src="/files/payment-networks-reference.png" alt="American Express"></div>
+            <div class="logo paypal"><img src="/files/payment-networks-reference.png" alt="PayPal"></div>
+            <div class="logo apple"><img src="/files/payment-networks-reference.png" alt="Apple Pay"></div>
+          </div>
+        </div>
+        <span>Creative projects for adults</span>
+      </div>
+    </div>
+    <div class="copy"><h3>G · 版权栏内嵌</h3><p>尺寸最小、视觉最弱，但付款方式的标签会被移入无障碍文本，普通访客只看到图标。</p></div>
+  </div>
+</div>
+
+<div class="option-note">推荐 F：它不会与品牌和导航争抢注意力，同时比塞进版权栏更易读，移动端也可自然换为“标题一行、图标一行”。</div>

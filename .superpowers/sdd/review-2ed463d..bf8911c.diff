@@ -1,0 +1,259 @@
+# Review package: 2ed463db585e8227619d8c112d8eb26a2cbed55e..HEAD
+
+## Commits
+bf8911c fix: enforce English-only visitor copy
+
+## Files changed
+ .superpowers/sdd/task-2-report.md | 73 +++++++++++++++++++++++++++++++++++++++
+ src/lib/english-copy.test.ts      | 28 +++++++++++++++
+ src/lib/english-copy.ts           | 34 ++++++++++++++++++
+ src/lib/visitor-copy.test.ts      | 45 ++++++++++++++++++++++++
+ 4 files changed, 180 insertions(+)
+
+## Diff
+diff --git a/.superpowers/sdd/task-2-report.md b/.superpowers/sdd/task-2-report.md
+new file mode 100644
+index 0000000..1c065cb
+--- /dev/null
++++ b/.superpowers/sdd/task-2-report.md
+@@ -0,0 +1,73 @@
++# Task 2 Report: English-Only Visitor Boundary
++
++## Outcome
++
++Implemented a reusable English-copy validator and a rendered visitor-boundary test spanning Header, Footer, ProductDetail with a meaningful option, CartDrawer, CheckoutForm, FAQ, Contact, Accessibility, and privacy, terms, shipping, and refund policy pages.
++
++Raw catalog JSON, images, source URLs, audit/provenance records, variants, footer architecture, and policy wording were not changed.
++
++The task brief displayed valid punctuation as mojibake in this PowerShell session. A UTF-8/code-point inspection confirmed that the visitor components already contain middle dot `U+00B7` and copyright sign `U+00A9`, not Han characters. Therefore no visitor component rewrite was warranted.
++
++## TDD Evidence
++
++### RED
++
++Command:
++
++```powershell
++npm test -- src/lib/english-copy.test.ts src/lib/visitor-copy.test.ts
++```
++
++Result: exit 1. Both suites failed during import resolution because `src/lib/english-copy.ts` did not exist. The failure specifically identified `./english-copy` in both new boundary consumers. This was the expected missing-feature failure before production implementation.
++
++### GREEN
++
++After adding `src/lib/english-copy.ts`, the same command returned exit 0:
++
++- 2 test files passed
++- 29 tests passed
++
++The validator rejects Han/damaged tokens, accepts English copy plus valid punctuation, reports source indexes, and provides a throwing assertion for build/test boundaries.
++
++## Focused Verification
++
++Command:
++
++```powershell
++npm test -- src/lib/english-copy.test.ts src/lib/visitor-copy.test.ts src/components/product-presentation.test.tsx
++```
++
++Result: exit 0; 3 files passed, 39 tests passed.
++
++## Full Verification
++
++Commands:
++
++```powershell
++npm test
++npm run typecheck
++git diff --check
++```
++
++Results:
++
++- Full suite: exit 0; 13 files passed, 111 tests passed.
++- Typecheck: exit 0; `tsc --noEmit` reported no errors.
++- Diff check: exit 0; no whitespace errors. Git emitted only the repository's LF-to-CRLF working-copy warning for `src/lib/visitor-copy.test.ts`.
++
++## Source and Scope Review
++
++UTF-8 code-point inspection:
++
++```powershell
++node -e "const fs=require('fs'); for(const f of ['src/components/product-detail.tsx','src/components/checkout-form.tsx']){const s=fs.readFileSync(f,'utf8'); const m=[...s].filter(c=>c.codePointAt(0)>127); console.log(f,[...new Set(m)].map(c=>[c,c.codePointAt(0).toString(16)]));}"
++```
++
++Result:
++
++- `src/components/product-detail.tsx`: `·`, code point `b7`
++- `src/components/checkout-form.tsx`: `·`, code point `b7`
++
++A Han scan across `src` excluding `src/data/real-catalog.json` found matches only in the validator's intentionally forbidden-token fixtures and implementation token list. No genuine visitor component violation remained.
++
++Self-review confirmed the diff is task-scoped: one validator module, its unit tests, and the rendered visitor boundary test. Untracked `.playwright-cli/` and `test-results/` were preserved and excluded.
+diff --git a/src/lib/english-copy.test.ts b/src/lib/english-copy.test.ts
+new file mode 100644
+index 0000000..08da4be
+--- /dev/null
++++ b/src/lib/english-copy.test.ts
+@@ -0,0 +1,28 @@
++import { describe, expect, it } from "vitest";
++import { assertEnglishVisitorCopy, findEnglishCopyViolations } from "./english-copy";
++
++describe("English visitor copy", () => {
++  it.each(["涓枃", "Add to cart 璺?$20", "40閳?9", "390鑴?44", "婕?2026", "bad 锟?text"])(
++    "rejects non-English or damaged copy: %s",
++    (value) => expect(findEnglishCopyViolations(value).length).toBeGreaterThan(0),
++  );
++
++  it.each(["LEANGEL VONIX", "Add to cart — $20.00", "© 2026", "7-day returns", "Crochet & Embroidery"])(
++    "accepts English copy and valid punctuation: %s",
++    (value) => expect(findEnglishCopyViolations(value)).toEqual([]),
++  );
++
++  it("reports each violation at its source index", () => {
++    expect(findEnglishCopyViolations("OK 中 then 锟?"))
++      .toEqual(expect.arrayContaining([
++        { token: "中", index: 3 },
++        { token: "锟", index: 10 },
++        { token: "锟?", index: 10 },
++      ]));
++  });
++
++  it("throws a diagnostic error for invalid visitor copy", () => {
++    expect(() => assertEnglishVisitorCopy("English 锟?"))
++      .toThrow(/Non-English or damaged visitor copy/);
++  });
++});
+diff --git a/src/lib/english-copy.ts b/src/lib/english-copy.ts
+new file mode 100644
+index 0000000..1f2407b
+--- /dev/null
++++ b/src/lib/english-copy.ts
+@@ -0,0 +1,34 @@
++export interface EnglishCopyViolation {
++  token: string;
++  index: number;
++}
++
++const han = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/gu;
++const damagedTokens = ["璺?", "閳?", "鑴?", "婕?", "锟?"];
++
++export function findEnglishCopyViolations(value: string): EnglishCopyViolation[] {
++  const violations: EnglishCopyViolation[] = [];
++
++  for (const match of value.matchAll(han)) {
++    violations.push({ token: match[0], index: match.index ?? 0 });
++  }
++
++  for (const token of damagedTokens) {
++    let index = value.indexOf(token);
++    while (index >= 0) {
++      if (!violations.some((violation) => violation.index === index && violation.token === token)) {
++        violations.push({ token, index });
++      }
++      index = value.indexOf(token, index + token.length);
++    }
++  }
++
++  return violations.sort((a, b) => a.index - b.index);
++}
++
++export function assertEnglishVisitorCopy(value: string): void {
++  const violations = findEnglishCopyViolations(value);
++  if (violations.length) {
++    throw new Error(`Non-English or damaged visitor copy: ${JSON.stringify(violations)}`);
++  }
++}
+diff --git a/src/lib/visitor-copy.test.ts b/src/lib/visitor-copy.test.ts
+index 5743fcf..585e026 100644
+--- a/src/lib/visitor-copy.test.ts
++++ b/src/lib/visitor-copy.test.ts
+@@ -8,22 +8,27 @@ import FAQPage from "@/app/faq/page";
+ import AccountPage from "@/app/account/page";
+ import ForgotPasswordPage from "@/app/forgot-password/page";
+ import PrivacyChoicesPage from "@/app/privacy-choices/page";
+ import ContactPage from "@/app/contact/page";
+ import RegisterPage from "@/app/register/page";
+ import AccessibilityPage from "@/app/accessibility/page";
+ import CartPage from "@/app/cart/page";
+ import PolicyPage from "@/app/policies/[policy]/page";
+ import { Footer } from "@/components/footer";
+ import { Header } from "@/components/header";
++import { CartDrawer } from "@/components/cart-drawer";
++import { CheckoutForm } from "@/components/checkout-form";
++import { ProductDetail } from "@/components/product-detail";
+ import { ShopGrid } from "@/components/shop-grid";
+ import { catalog } from "./catalog";
++import { assertEnglishVisitorCopy } from "./english-copy";
++import { useCartStore } from "@/store/cart-store";
+ 
+ vi.mock("next/font/google", () => ({
+   Cormorant_Garamond: () => ({ variable: "--font-display" }),
+   Manrope: () => ({ variable: "--font-sans" }),
+ }));
+ 
+ vi.mock("@/components/reveal", async () => {
+   const { createElement } = await import("react");
+   return {
+     Reveal: ({ children, className }: { children: React.ReactNode; className?: string }) => createElement("div", { className }, children),
+@@ -36,20 +41,60 @@ class TestIntersectionObserver {
+   disconnect() {}
+ }
+ 
+ Object.assign(globalThis, { React, IntersectionObserver: TestIntersectionObserver });
+ afterEach(cleanup);
+ 
+ const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval/i;
+ const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
+ 
+ describe("visitor copy", () => {
++  it("keeps representative commerce, help, and policy surfaces English-only", async () => {
++    const baseVariant = catalog[0].variants[0];
++    const meaningfulProduct = {
++      ...catalog[0],
++      variants: [{ ...baseVariant, id: "english-option", title: "Ocean blue", selectedOptions: { Color: "Ocean blue" } }],
++    };
++    useCartStore.setState({
++      lines: [{
++        variantId: "english-option",
++        productHandle: meaningfulProduct.handle,
++        title: meaningfulProduct.title,
++        variantTitle: "Ocean blue",
++        price: baseVariant.price.amount,
++        currencyCode: baseVariant.price.currencyCode,
++        image: meaningfulProduct.image,
++        quantity: 1,
++      }],
++      open: true,
++      message: null,
++    });
++    const policies = await Promise.all(["privacy", "terms", "shipping", "refund"].map((policy) =>
++      PolicyPage({ params: Promise.resolve({ policy }) }),
++    ));
++    const { container } = render(React.createElement(
++      React.Fragment,
++      null,
++      React.createElement(Header),
++      React.createElement(Footer),
++      React.createElement(ProductDetail, { product: meaningfulProduct }),
++      React.createElement(CartDrawer),
++      React.createElement(CheckoutForm),
++      React.createElement(FAQPage),
++      React.createElement(ContactPage),
++      React.createElement(AccessibilityPage),
++      ...policies,
++    ));
++
++    assertEnglishVisitorCopy(container.textContent ?? "");
++  });
++
+   it("uses LEANGEL VONIX branding and omits the old public brand", () => {
+     const { container } = render(React.createElement(React.Fragment, null, React.createElement(Header), React.createElement(Footer)));
+     expect(container).toHaveTextContent("LEANGEL VONIX");
+     expect(container.textContent).not.toMatch(/Quiet Nature/i);
+     expect(metadata.title).toEqual({
+       default: "LEANGEL VONIX | Creative Projects for Adults",
+       template: "%s | LEANGEL VONIX",
+     });
+   });
+ 

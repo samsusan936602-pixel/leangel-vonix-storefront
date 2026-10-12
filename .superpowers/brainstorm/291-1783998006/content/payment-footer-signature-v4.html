@@ -1,0 +1,55 @@
+<style>
+  .final-frame{margin-top:24px;overflow:hidden;border:1px solid #d7d0c4;border-radius:16px;background:#faf8f3}
+  .site-tail{height:135px;background:#f8f5ef;display:flex;align-items:center;justify-content:center;color:#24483a}
+  .site-tail span{font-family:serif;font-size:24px}
+  .footer{display:flex;min-height:370px;flex-direction:column;padding:46px 58px 0;background:#24483a;color:#f6f1e7}
+  .columns{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:42px;font-size:10px;line-height:1.9}
+  .brand{font-family:serif;font-size:29px;line-height:1.1}.legal{margin:11px 0 8px;font-size:7px;letter-spacing:.24em}.heading{margin-bottom:12px;font-size:8px;font-weight:800;letter-spacing:.14em}.muted{opacity:.84}
+  .bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;margin:44px -58px 0;padding:19px 58px;border-top:1px solid rgba(246,241,231,.14);font-size:7px;letter-spacing:.05em}
+  .adult{text-align:right}.payments{display:flex;align-items:center;gap:15px;color:rgba(246,241,231,.58)}
+  .payments-label{font-size:6px;font-weight:700;letter-spacing:.16em;white-space:nowrap}
+  .marks{display:flex;align-items:center;gap:13px}
+  .mark{position:relative;width:48px;height:22px;overflow:hidden;opacity:.62}
+  .mark img{position:absolute;width:552px;height:78px;max-width:none;top:-28px;filter:grayscale(1) invert(1);mix-blend-mode:screen}
+  .visa img{left:-184px}.mastercard img{left:-238px}.amex img{left:-292px}.paypal img{left:-346px}.apple img{left:-400px}
+  .reasoning{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 24px}
+  .reasoning div{padding-right:18px;border-right:1px solid #ded7cc}.reasoning div:last-child{border:0}.reasoning b{display:block;margin-bottom:6px;color:#24483a}.reasoning span{color:#6b645b;font-size:12px;line-height:1.55}
+  .approval{padding:0 24px 24px}.approval button{width:100%;padding:13px;border:1px solid #24483a;border-radius:8px;background:#24483a;color:white;font:inherit;cursor:pointer}
+  @media(max-width:900px){.footer{padding:36px 24px 0}.columns{grid-template-columns:1fr 1fr;gap:28px}.columns>div:first-child{grid-column:1/-1}.bottom{grid-template-columns:1fr;margin:34px -24px 0;padding:18px 24px;gap:14px}.payments{grid-row:2;align-items:flex-start;flex-direction:column}.marks{gap:10px;flex-wrap:wrap}.adult{text-align:left}.reasoning{grid-template-columns:1fr}.reasoning div{border-right:0;border-bottom:1px solid #ded7cc;padding:0 0 14px}}
+</style>
+
+<h2>V4 · 页脚签名式支付标识</h2>
+<p class="subtitle">不再把支付方式当成一个区块，只把它作为版权栏中的低对比辅助信息。</p>
+
+<div class="final-frame">
+  <div class="site-tail"><span>Thoughtfully simple</span></div>
+  <div class="footer">
+    <div class="columns">
+      <div><div class="brand">LEANGEL VONIX</div><div class="legal">LEANGEL VONIX INC</div><div class="muted">Creative projects across crochet,<br>embroidery, painting, clay craft,<br>and bookbinding.</div></div>
+      <div><div class="heading">SHOP</div><div class="muted">All Products<br>Crochet<br>Embroidery<br>Painting<br>Clay Craft<br>Bookbinding</div></div>
+      <div><div class="heading">CUSTOMER CARE</div><div class="muted">Contact<br>Frequently Asked Questions<br>Shipping Policy<br>Returns and Refunds<br>Accessibility Statement</div></div>
+      <div><div class="heading">LEGAL</div><div class="muted">Privacy Policy<br>Terms of Use</div></div>
+      <div><div class="heading">COMPANY</div><div class="muted">About LEANGEL VONIX<br>LEANGEL VONIX INC<br>909 Nocturne Dr<br>654-654-9889<br>Serving the United States</div></div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 LEANGEL VONIX</span>
+      <div class="payments">
+        <span class="payments-label">ACCEPTED PAYMENTS</span>
+        <div class="marks" aria-label="Visa, Mastercard, American Express, PayPal, and Apple Pay">
+          <div class="mark visa"><img src="/files/payment-networks-reference.png" alt="Visa"></div>
+          <div class="mark mastercard"><img src="/files/payment-networks-reference.png" alt="Mastercard"></div>
+          <div class="mark amex"><img src="/files/payment-networks-reference.png" alt="American Express"></div>
+          <div class="mark paypal"><img src="/files/payment-networks-reference.png" alt="PayPal"></div>
+          <div class="mark apple"><img src="/files/payment-networks-reference.png" alt="Apple Pay"></div>
+        </div>
+      </div>
+      <span class="adult">Creative projects for adults</span>
+    </div>
+  </div>
+  <div class="reasoning">
+    <div><b>取消亮色卡片</b><span>所有标识统一为暖白单色，白色背景完全消失。</span></div>
+    <div><b>降低视觉权重</b><span>Logo 高度约 18–20px、透明度约 60%，低于页脚导航。</span></div>
+    <div><b>不增加页脚高度</b><span>直接复用现有版权栏，不再增加独立支付区域。</span></div>
+  </div>
+  <div class="approval"><button data-choice="h" onclick="toggleSelect(this)">选择这个协调方向</button></div>
+</div>

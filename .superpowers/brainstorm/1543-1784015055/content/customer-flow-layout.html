@@ -1,0 +1,73 @@
+<style>
+  .flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+  .flow-screen{background:#f7f3eb;border:1px solid #d8d0c3;min-height:520px;display:flex;flex-direction:column}
+  .flow-head{padding:18px 20px;border-bottom:1px solid #d8d0c3;color:#214f40;font-family:Georgia,serif;font-size:18px;letter-spacing:.04em}
+  .flow-body{padding:34px 28px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#214f40;font-weight:700}
+  .flow-title{font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1.05;margin:0;color:#24231f}
+  .flow-copy{font-size:13px;line-height:1.6;color:#5f5a52;margin:0}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#3e3a34}
+  .field-box{height:42px;background:#fff;border:1px solid #bdb5a8;display:flex;align-items:center;padding:0 12px;text-transform:none;letter-spacing:0;font-size:12px;color:#756f66}
+  .primary{height:48px;border:0;background:#214f40;color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+  .text-link{text-align:center;text-decoration:underline;font-size:11px;color:#214f40}
+  .code{display:flex;gap:8px}.code span{width:34px;height:42px;background:#fff;border:1px solid #bdb5a8;display:grid;place-items:center;font-size:17px}
+  .success{border-left:3px solid #d78f68;background:#fff;padding:18px}
+  .success strong{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+  .meta{margin-top:auto;border-top:1px solid #d8d0c3;padding-top:14px;font-size:10px;line-height:1.5;color:#716b62}
+  @media(max-width:900px){.flow-grid{grid-template-columns:1fr}.flow-screen{min-height:auto}}
+</style>
+
+<h2>Local customer-flow simulation</h2>
+<p class="subtitle">One visual system across account access, password recovery, and Customer Care. The proposal reuses the storefront’s existing cream, forest green, editorial serif headings, square fields, and restrained status panels.</p>
+
+<div class="flow-grid">
+  <section class="flow-screen">
+    <div class="flow-head">LEANGEL VONIX</div>
+    <div class="flow-body">
+      <span class="eyebrow">Customer account</span>
+      <h3 class="flow-title">Welcome back</h3>
+      <p class="flow-copy">Sign in to continue your customer-care session.</p>
+      <label class="field">Email<div class="field-box">name@example.com</div></label>
+      <label class="field">Password<div class="field-box">••••••••</div></label>
+      <button class="primary">Sign in</button>
+      <div class="text-link">Forgot password?</div>
+      <div class="text-link">Create an account</div>
+      <p class="meta">Inline validation, loading state, signed-in profile state, and sign out use the same card.</p>
+    </div>
+  </section>
+
+  <section class="flow-screen">
+    <div class="flow-head">PASSWORD RECOVERY</div>
+    <div class="flow-body">
+      <span class="eyebrow">Step 2 of 3</span>
+      <h3 class="flow-title">Enter your code</h3>
+      <p class="flow-copy">Use the one-time verification code prepared for this session.</p>
+      <div class="code" aria-label="Six digit code"><span>4</span><span>8</span><span>2</span><span>1</span><span>6</span><span>0</span></div>
+      <button class="primary">Verify code</button>
+      <div class="text-link">Start again</div>
+      <p class="meta">Email, verification, and new-password steps stay in one calm card with a clear progress label.</p>
+    </div>
+  </section>
+
+  <section class="flow-screen">
+    <div class="flow-head">CUSTOMER CARE</div>
+    <div class="flow-body">
+      <span class="eyebrow">How can we help?</span>
+      <h3 class="flow-title">Send a request</h3>
+      <label class="field">Topic<div class="field-box">Product question</div></label>
+      <label class="field">Message<div class="field-box" style="height:88px;align-items:flex-start;padding-top:12px">Tell us how we can help…</div></label>
+      <button class="primary">Submit request</button>
+      <div class="success"><strong>Request ready</strong><span class="eyebrow">CARE-7F21A8</span><p class="flow-copy">Keep this reference for the current session.</p></div>
+      <p class="meta">Phone and company details remain below the form. No request history is added.</p>
+    </div>
+  </section>
+</div>
+
+<div class="options" style="margin-top:28px">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">A</div><div class="content"><h3>Approve this structure</h3><p>Use the existing storefront language and hierarchy shown above.</p></div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">B</div><div class="content"><h3>Revise the structure</h3><p>Keep the architecture but adjust one or more page layouts.</p></div>
+  </div>
+</div>

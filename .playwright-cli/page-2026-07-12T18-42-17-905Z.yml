@@ -1,0 +1,35 @@
+- generic [active] [ref=e1]:
+  - heading "Directory listing for /shop/" [level=1] [ref=e2]
+  - separator [ref=e3]
+  - list [ref=e4]:
+    - listitem [ref=e5]:
+      - link "bookbinding.html" [ref=e6] [cursor=pointer]:
+        - /url: bookbinding.html
+    - listitem [ref=e7]:
+      - link "bookbinding.txt" [ref=e8] [cursor=pointer]:
+        - /url: bookbinding.txt
+    - listitem [ref=e9]:
+      - link "clay.html" [ref=e10] [cursor=pointer]:
+        - /url: clay.html
+    - listitem [ref=e11]:
+      - link "clay.txt" [ref=e12] [cursor=pointer]:
+        - /url: clay.txt
+    - listitem [ref=e13]:
+      - link "crochet.html" [ref=e14] [cursor=pointer]:
+        - /url: crochet.html
+    - listitem [ref=e15]:
+      - link "crochet.txt" [ref=e16] [cursor=pointer]:
+        - /url: crochet.txt
+    - listitem [ref=e17]:
+      - link "embroidery.html" [ref=e18] [cursor=pointer]:
+        - /url: embroidery.html
+    - listitem [ref=e19]:
+      - link "embroidery.txt" [ref=e20] [cursor=pointer]:
+        - /url: embroidery.txt
+    - listitem [ref=e21]:
+      - link "painting.html" [ref=e22] [cursor=pointer]:
+        - /url: painting.html
+    - listitem [ref=e23]:
+      - link "painting.txt" [ref=e24] [cursor=pointer]:
+        - /url: painting.txt
+  - separator [ref=e25]

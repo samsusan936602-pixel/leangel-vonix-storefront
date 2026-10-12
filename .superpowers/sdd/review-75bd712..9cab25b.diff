@@ -1,0 +1,444 @@
+# Review package: 75bd712d0d84026582afe26da2bb3ee2ea5b9f61..HEAD
+
+## Commits
+9cab25b fix: align shipping policy with checkout estimates
+13926a5 fix: align policies with local checkout behavior
+1bf6f6f feat: add review-ready customer policies
+
+## Files changed
+ src/app/accessibility/page.tsx     | 13 +++++-
+ src/app/faq/page.tsx               | 17 ++++---
+ src/app/globals.css                |  1 +
+ src/app/policies/[policy]/page.tsx | 57 +++++++----------------
+ src/components/checkout-form.tsx   |  5 ++-
+ src/content/policies.test.ts       | 86 +++++++++++++++++++++++++++++++++++
+ src/content/policies.ts            | 92 ++++++++++++++++++++++++++++++++++++++
+ src/lib/visitor-copy.test.ts       | 28 ++++++++++++
+ 8 files changed, 247 insertions(+), 52 deletions(-)
+
+## Diff
+diff --git a/src/app/accessibility/page.tsx b/src/app/accessibility/page.tsx
+index dfbb19c..e71dd6d 100644
+--- a/src/app/accessibility/page.tsx
++++ b/src/app/accessibility/page.tsx
+@@ -1 +1,12 @@
+-export default function Accessibility(){return <article className="policy-page"><p className="eyebrow">ACCESSIBILITY</p><h1>Accessibility statement</h1><p className="policy-intro">We want everyone to enjoy a clear and comfortable shopping experience.</p><section><h2>Using this site</h2><p>You can navigate pages with a keyboard, use visible focus indicators, enlarge text, reduce motion through your device preferences, and hear labeled form feedback with assistive technology.</p></section><section><h2>Accessibility feedback</h2><p>If something on this site is difficult to use, visit our contact page and tell us which page or feature caused trouble.</p></section></article>}
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++
++export default function Accessibility() {
++  return <article className="policy-page">
++    <p className="eyebrow">ACCESSIBILITY</p>
++    <h1>Accessibility statement</h1>
++    <p className="policy-intro">We want everyone to have a clear and comfortable experience while browsing our site.</p>
++    <section><h2>Using this site</h2><p>The site is designed to support keyboard navigation, visible focus, text enlargement, reduced-motion preferences, descriptive headings, and labeled controls. Accessibility needs and technologies vary, and this statement is not a certification of conformance to a particular standard.</p></section>
++    <section><h2>Accessibility feedback</h2><p>If a page or feature is difficult to use, use the phone number or mailing address below. Please identify the page or feature and describe the difficulty so we can review it.</p></section>
++    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a></address>
++  </article>;
++}
+diff --git a/src/app/faq/page.tsx b/src/app/faq/page.tsx
+index 75bcee3..6d8ed50 100644
+--- a/src/app/faq/page.tsx
++++ b/src/app/faq/page.tsx
+@@ -1,12 +1,11 @@
+-import { merchant } from "@/config/merchant";
+-
+-const faqs = [
+-  ["Who are these projects for?", `${merchant.brandName} is a collection of creative projects for adults.`],
+-  ["How can I explore the collection?", "Browse all projects or use the category, skill level, price, currency, and search filters on the shop page."],
+-  ["Can I keep track of a project?", "Add a project to your cart to keep it available while you continue browsing on this device."],
+-  ["Where can I find project details?", "Each project page presents the currently available description, images, and catalog details."],
+-] as const;
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++import { faqContent } from "@/content/policies";
+ 
+ export default function FAQPage() {
+-  return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([question, answer]) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
++  return <div className="standard-page narrow">
++    <p className="eyebrow">HELP</p>
++    <h1>Frequently asked questions</h1>
++    {faqContent.map(({ question, answer }) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}
++    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a></address>
++  </div>;
+ }
+diff --git a/src/app/globals.css b/src/app/globals.css
+index dcc6c2c..4b52709 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -18,20 +18,21 @@
+ @media(max-width:1000px){.hero:after{background:rgba(243,238,228,.15)}}
+ @media(max-width:640px){.hero:after{background:rgba(243,238,228,.28)}.hero-content{padding:28px;margin:0 18px;background:rgba(243,238,228,.94)}}
+ .auth-help{font-size:11px;text-decoration:underline;width:max-content}.account-dashboard{width:min(900px,100%);background:var(--cream);padding:55px}.account-welcome{display:flex;gap:25px;align-items:center}.account-welcome>svg{width:72px;height:72px;color:var(--forest)}.account-welcome h1{font-family:var(--font-display);font-size:54px;font-weight:400;margin:0}.account-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}.account-panels section{border:1px solid #d7cfc2;padding:30px}.account-panels section>svg{width:34px;height:34px;color:var(--forest)}.account-panels h2{font-size:30px;margin:16px 0}.account-panels p{line-height:1.7}.demo-order{display:flex;justify-content:space-between;background:var(--parchment);padding:14px;margin:20px 0;font-size:11px}.demo-order strong{color:var(--apricot)}
+ @media(max-width:640px){.account-dashboard{padding:35px 22px}.account-welcome{align-items:flex-start}.account-welcome h1{font-size:42px}.account-panels{grid-template-columns:1fr}.demo-order{flex-direction:column;gap:6px}}
+ 
+ /* Catalog filters */
+ .catalog-filter-trigger,.catalog-filter-mobile-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--forest);background:transparent;color:var(--forest);font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-trigger svg,.catalog-filter-mobile-trigger svg{width:17px;height:17px}.catalog-filter-mobile-trigger{display:none}.catalog-filter-panel{margin:-1px 0 24px;padding:26px;background:var(--parchment);border:1px solid #d6cfc3}.catalog-filter-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}.catalog-filter-groups fieldset{min-width:0;margin:0;padding:0;border:0}.catalog-filter-groups legend{margin-bottom:14px;color:var(--forest);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.catalog-filter-groups label{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:11px;line-height:1.45;cursor:pointer}.catalog-filter-groups input{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:var(--forest)}.catalog-filter-chips{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}.catalog-filter-chip,.catalog-filter-clear{min-height:36px;padding:7px 11px;border:1px solid rgba(36,72,58,.45);background:transparent;color:var(--forest);font-size:10px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-clear{border-color:transparent;text-decoration:underline;text-underline-offset:4px}.catalog-filter-mobile-shell{position:fixed;inset:0;z-index:150}.catalog-filter-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,27,22,.55);cursor:pointer}.catalog-filter-drawer{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(360px,92vw);height:100dvh;background:var(--cream);border-left:1px solid #d6cfc3;box-shadow:-12px 0 34px rgba(20,27,22,.16)}.catalog-filter-drawer-header{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:22px;border-bottom:1px solid #d6cfc3}.catalog-filter-drawer-header h2{font-size:34px}.catalog-filter-drawer-header button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer}.catalog-filter-drawer-header svg{width:22px;height:22px}.catalog-filter-drawer-body{flex:1;min-height:0;overflow-y:auto;padding:24px 22px}.catalog-filter-drawer .catalog-filter-groups{grid-template-columns:1fr;gap:26px}.catalog-filter-drawer-actions{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:10px;flex:0 0 auto;padding:16px 22px;background:var(--parchment);border-top:1px solid #d6cfc3}.catalog-filter-drawer-actions>*{min-height:44px}.catalog-filter-apply{width:100%;padding:12px 16px}
+ @media(max-width:640px){.shop-toolbar{display:grid;grid-template-columns:1fr auto;gap:12px 10px}.shop-search{grid-column:1/-1;width:100%;min-height:44px}.shop-toolbar label:last-child{grid-column:1;margin:0;min-height:44px}.shop-toolbar select{min-height:44px}.catalog-filter-trigger{display:none}.catalog-filter-mobile-trigger{display:inline-flex;grid-column:2;grid-row:2;min-height:44px}.catalog-filter-panel{display:none}.catalog-filter-groups label{min-height:44px;align-items:center}.catalog-filter-groups input{width:19px;height:19px}.catalog-filter-chip,.catalog-filter-clear{min-height:44px}}
+ .catalog-currency{display:flex;align-items:center;gap:10px}.catalog-load-more{display:flex;margin:48px auto 0}.catalog-facet-count{margin-left:auto;color:#777;font-size:10px}
+ @media(max-width:640px){.catalog-currency{grid-column:1/-1;grid-row:3;min-width:0}.catalog-currency select{max-width:100%}}
++.policy-page{max-width:780px}.policy-page section p{max-width:70ch}.policy-page a,.standard-page.narrow a{text-decoration:underline;text-underline-offset:4px}.policy-page a:focus-visible,.standard-page.narrow a:focus-visible,.faq summary:focus-visible{outline:3px solid var(--apricot);outline-offset:4px}.policy-contact{display:flex;flex-direction:column;gap:8px;margin-top:55px;padding:28px 0;border-block:1px solid #d5cdc0;font-style:normal;line-height:1.6}.policy-contact a{display:inline-flex;align-items:center;width:max-content;min-height:44px}.faq summary{min-height:44px;padding:7px 0}.faq p{max-width:70ch}
+ .cart-message{margin:18px 30px 0;padding:16px;border-left:3px solid var(--apricot);background:var(--parchment)}
+ .cart-message p{margin:0 0 10px}
+ .cart-message button{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}
+ .field-error{color:#8b2f26;font-size:12px;margin:7px 0 0}
+ .checkout-form [aria-invalid="true"]{border-color:#8b2f26}
+ .checkout-success{max-width:720px;margin:0 auto;padding:100px 24px;text-align:center}
+ 
+ /* Verified product variants */
+ .variant-options{display:grid;gap:14px;margin:24px 0}.variant-option-groups{display:flex;flex-wrap:wrap;gap:12px 24px;color:#6f6a62;font-size:11px}.variant-option-groups span{display:flex;gap:7px}.variant-option-groups strong{color:var(--forest);text-transform:uppercase;letter-spacing:.07em}.variant-option-list{display:flex;flex-wrap:wrap;gap:10px}.variant-choice{min-height:44px;cursor:pointer}.variant-choice[aria-pressed="true"]{border-color:var(--forest);background:var(--parchment)}.variant-choice:disabled{cursor:not-allowed;opacity:.5}.variant-choice:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
+ .variant-sku{display:flex;gap:8px;color:#6f6a62;font-size:11px}.variant-sku strong{color:var(--forest);letter-spacing:.08em}
+diff --git a/src/app/policies/[policy]/page.tsx b/src/app/policies/[policy]/page.tsx
+index 335e33d..f633e4c 100644
+--- a/src/app/policies/[policy]/page.tsx
++++ b/src/app/policies/[policy]/page.tsx
+@@ -1,50 +1,25 @@
+ import { notFound } from "next/navigation";
+-import { merchant } from "@/config/merchant";
+-
+-const policies = {
+-  privacy: {
+-    title: "Privacy Information",
+-    intro: "Information about the current onsite browsing experience.",
+-    sections: [
+-      ["Browsing", "The project collection can be viewed without creating an account."],
+-      ["Cart", "Cart selections are kept in this browser so they remain available while you browse."],
+-      ["Forms", "This site does not provide account, newsletter, or privacy-request forms."],
+-    ],
+-  },
+-  terms: {
+-    title: "Site Information",
+-    intro: `General information about using ${merchant.brandName}.`,
+-    sections: [
+-      ["Using the site", "Browse project pages, use collection filters, and keep selected projects in your cart."],
+-      ["Catalog details", "Project pages present the descriptions, images, and catalog details currently available on the site."],
+-      ["Availability", "A project can be added to the cart only when its catalog entry is marked as purchasable."],
+-    ],
+-  },
+-  shipping: {
+-    title: "Shipping Information",
+-    intro: "Shipping arrangements are not provided through the current onsite experience.",
+-    sections: [
+-      ["Project discovery", "Browse the collection and open a project page to review its available catalog details."],
+-      ["Cart", "Use the cart to keep track of projects while browsing."],
+-    ],
+-  },
+-  refund: {
+-    title: "Returns Information",
+-    intro: "A returns workflow is not provided through the current onsite experience.",
+-    sections: [
+-      ["Project details", "Review the information presented on each project page before adding it to the cart."],
+-      ["Browsing", "Return to the collection at any time to compare other projects."],
+-    ],
+-  },
+-} as const;
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "@/config/merchant";
++import { policyContent, type PolicyKey } from "@/content/policies";
+ 
+ export function generateStaticParams() {
+-  return Object.keys(policies).map((policy) => ({ policy }));
++  return Object.keys(policyContent).map((policy) => ({ policy }));
+ }
+ 
+ export default async function PolicyPage({ params }: { params: Promise<{ policy: string }> }) {
+   const { policy } = await params;
+-  const content = policies[policy as keyof typeof policies];
++  const content = policyContent[policy as PolicyKey];
+   if (!content) notFound();
+-  return <article className="policy-page"><p className="eyebrow">SITE INFORMATION</p><h1>{content.title}</h1><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</article>;
++
++  return <article className="policy-page">
++    <p className="eyebrow">CUSTOMER INFORMATION</p>
++    <h1>{content.title}</h1>
++    <p className="policy-updated">Effective {content.effectiveDate}</p>
++    <p className="policy-intro">{content.intro}</p>
++    {content.sections.map(({ heading, paragraphs }) => <section key={heading}>
++      <h2>{heading}</h2>
++      {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
++    </section>)}
++    <address className="policy-contact"><strong>{merchant.legalName}</strong><span>{formatMerchantAddress()}</span><a href={merchantPhoneHref()}>{merchant.phone}</a></address>
++  </article>;
+ }
+diff --git a/src/components/checkout-form.tsx b/src/components/checkout-form.tsx
+index b6b659e..13f760d 100644
+--- a/src/components/checkout-form.tsx
++++ b/src/components/checkout-form.tsx
+@@ -42,20 +42,24 @@ export function CheckoutForm() {
+     const stored = sessionStorage.getItem("qns-checkout-confirmation");
+     if (lines.length) {
+       if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
+       return;
+     }
+     const parsed = parseCheckoutConfirmation(stored);
+     if (parsed) setConfirmation(parsed);
+     else if (stored) sessionStorage.removeItem("qns-checkout-confirmation");
+   }, [lines.length]);
+ 
++  useEffect(() => {
++    if (submitError) submitErrorRef.current?.focus();
++  }, [submitError]);
++
+   const updateField = (field: keyof CheckoutFields, value: string) => {
+     setFields((current) => ({ ...current, [field]: value }));
+   };
+ 
+   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+     event.preventDefault();
+     if (submittingRef.current) return;
+     const nextErrors = validateCheckout(fields);
+     setErrors(nextErrors);
+     const firstInvalid = fieldOrder.find((field) => nextErrors[field]);
+@@ -67,21 +71,20 @@ export function CheckoutForm() {
+     submittingRef.current = true;
+     setIsSubmitting(true);
+     setSubmitError("");
+     try {
+       const result = await commerce.submitCheckout({ fields, lines, quote });
+       sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify(result));
+       clear();
+       setConfirmation(result);
+     } catch {
+       setSubmitError("We couldn't confirm your order. Please review your details and try again.");
+-      requestAnimationFrame(() => submitErrorRef.current?.focus());
+     } finally {
+       submittingRef.current = false;
+       setIsSubmitting(false);
+     }
+   };
+ 
+   const fieldProps = (field: keyof CheckoutFields) => ({
+     value: fields[field],
+     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => updateField(field, event.target.value),
+     "aria-invalid": Boolean(errors[field]),
+diff --git a/src/content/policies.test.ts b/src/content/policies.test.ts
+new file mode 100644
+index 0000000..a0f1dba
+--- /dev/null
++++ b/src/content/policies.test.ts
+@@ -0,0 +1,86 @@
++import { describe, expect, it } from "vitest";
++import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout, type CheckoutFields } from "@/lib/checkout";
++import type { CartLine } from "@/lib/types";
++import { faqContent, policyContent } from "./policies";
++
++const rendered = JSON.stringify({ policyContent, faqContent });
++const checkoutLine = (price: number): CartLine => ({
++  variantId: "policy-contract",
++  productHandle: "policy-contract",
++  title: "Policy contract",
++  variantTitle: "Default",
++  price,
++  currencyCode: "USD",
++  image: "/policy-contract.jpg",
++  quantity: 1,
++});
++
++describe("public policy content", () => {
++  it("uses consistent verified merchant facts", () => {
++    expect(rendered).toContain("LEANGEL VONIX INC");
++    expect(rendered).toContain("909 Nocturne Dr");
++    expect(rendered).toContain("654-654-9889");
++    expect(rendered).toContain("United States");
++    expect(rendered).toMatch(/7 calendar days/i);
++  });
++
++  it("states the approved return responsibilities", () => {
++    expect(rendered).toMatch(/unused, unopened, and in original condition/i);
++    expect(rendered).toMatch(/customer.*return shipping/i);
++    expect(rendered).toMatch(/damaged, defective, or incorrect/i);
++    expect(rendered).toContain("LEANGEL VONIX INC will cover return shipping for a verified damaged, defective, or incorrect item.");
++    expect(rendered).not.toMatch(/reasonable return shipping/i);
++  });
++
++  it("accurately describes checkout field handling and local confirmation storage", () => {
++    const privacy = JSON.stringify(policyContent.privacy);
++
++    expect(privacy).toMatch(/checkout form.*email.*delivery address/i);
++    expect(privacy).toMatch(/component state.*page session/i);
++    expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
++    expect(privacy).toMatch(/local.*browser-session confirmation/i);
++    expect(privacy).toMatch(/not.*transmit.*server/i);
++    expect(privacy).toMatch(/does not.*external order/i);
++    expect(privacy).toMatch(/does not.*payment/i);
++    expect(privacy).toMatch(/does not.*email.*fulfillment/i);
++    expect(privacy).not.toMatch(/does not provide.*checkout.*form/i);
++  });
++
++  it("keeps privacy and shipping claims linked to actual checkout behavior", () => {
++    const emptyFields: CheckoutFields = { email: "", firstName: "", lastName: "", address: "", city: "", region: "", postalCode: "" };
++    const requiredCheckoutFields = Object.keys(validateCheckout(emptyFields));
++    const confirmation = parseCheckoutConfirmation(JSON.stringify({
++      id: "QNS-ABCD1234",
++      createdAt: "2026-07-13T00:00:00.000Z",
++      currencyCode: "USD",
++      total: 20,
++      itemCount: 1,
++    }));
++    const paidEstimate = createCheckoutQuote([checkoutLine(1)]).shipping;
++    const freeAt = Array.from({ length: 200 }, (_, index) => index + 1)
++      .find((subtotal) => createCheckoutQuote([checkoutLine(subtotal)]).shipping === 0);
++    const privacy = JSON.stringify(policyContent.privacy);
++    const shipping = JSON.stringify(policyContent.shipping);
++
++    expect(requiredCheckoutFields).toEqual(expect.arrayContaining(["email", "address", "city", "region", "postalCode"]));
++    expect(privacy).toMatch(/email address.*delivery address/i);
++    expect(confirmation).not.toBeNull();
++    expect(Object.keys(confirmation ?? {})).not.toEqual(expect.arrayContaining(["email", "address"]));
++    expect(privacy).toMatch(/confirmation metadata.*sessionStorage/i);
++    expect(shipping).toContain(`$${paidEstimate.toFixed(2)}`);
++    expect(freeAt).toBeDefined();
++    expect(shipping).toContain(`$${freeAt}`);
++    expect(shipping).toMatch(/browser-local.*Ground shipping estimate/i);
++    expect(shipping).toMatch(/Free at or above/i);
++    expect(shipping).toMatch(/not.*carrier quote.*shipment booking.*fulfillment commitment.*external.*order/i);
++  });
++
++  it("describes only the current local browser experience", () => {
++    expect(rendered).toMatch(/browser.*device/i);
++    expect(rendered).not.toMatch(/cookie banner|analytics provider|payment processor|sell your personal data/i);
++  });
++
++  it("omits unset and unsupported claims", () => {
++    expect(rendered).not.toMatch(/support email|business hours|coming soon|before launch|live backend|free shipping|guaranteed delivery|instant refund/i);
++  });
++});
+diff --git a/src/content/policies.ts b/src/content/policies.ts
+new file mode 100644
+index 0000000..d03049f
+--- /dev/null
++++ b/src/content/policies.ts
+@@ -0,0 +1,92 @@
++import { formatMerchantAddress, merchant } from "@/config/merchant";
++
++export type PolicyKey = "privacy" | "terms" | "shipping" | "refund";
++export interface PolicySection { heading: string; paragraphs: string[] }
++export interface PolicyPageContent { title: string; intro: string; effectiveDate: string; sections: PolicySection[] }
++export interface FAQEntry { question: string; answer: string }
++
++const address = formatMerchantAddress();
++const country = merchant.serviceCountries.join(", ");
++const returnWindow = `${merchant.returnWindowDays} calendar days after delivery`;
++const customerReturnShipping = merchant.changeOfMindReturnShipping === "customer"
++  ? "The customer is responsible for return shipping for a change-of-mind return."
++  : "The merchant is responsible for return shipping for a change-of-mind return.";
++const merchantErrorShipping = merchant.merchantErrorReturnShipping === "merchant"
++  ? `${merchant.legalName} will cover return shipping for a verified damaged, defective, or incorrect item.`
++  : "The customer is responsible for return shipping for a damaged, defective, or incorrect item.";
++
++export const policyContent: Record<PolicyKey, PolicyPageContent> = {
++  privacy: {
++    title: "Privacy Policy",
++    intro: `This policy explains how ${merchant.legalName} handles information in the current ${merchant.brandName} website experience.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Information used on this site", paragraphs: [
++        "You can browse the collection without creating an account. The site stores cart selections in your browser on your device so they can remain available as you move between pages.",
++        "The checkout form accepts an email address and delivery address. Entered values are held in browser component state during the current page session.",
++        "Submitting the form creates only a local browser-session confirmation. Confirmation metadata is stored in sessionStorage for that browser tab; the entered email and delivery address are not included in that confirmation metadata.",
++      ] },
++      { heading: "Sharing and retention", paragraphs: ["No external analytics, advertising, account, checkout, or payment services are connected to the current site. Cart selections remain in the browser on your device until you clear them through the site or your browser storage controls."] },
++      { heading: "No external checkout processing", paragraphs: [
++        "The current checkout does not transmit entered values to a server. It does not create an external order, process a payment, send an email, or begin fulfillment.",
++      ] },
++      { heading: "Colorado privacy rights", paragraphs: [
++        `Where Colorado law applies, Colorado residents may contact ${merchant.legalName} to ask about applicable rights concerning personal data. Because the current site does not provide an online request form, call ${merchant.phone} or write to ${address}. We may need information sufficient to understand and verify a request.`,
++        "Rights and exceptions depend on the circumstances and applicable law. This policy does not provide legal advice.",
++      ] },
++      { heading: "Contact", paragraphs: [`Privacy questions may be directed to ${merchant.legalName} by phone at ${merchant.phone} or by mail at ${address}.`] },
++    ],
++  },
++  terms: {
++    title: "Terms of Use",
++    intro: `These terms describe use of the ${merchant.brandName} website operated by ${merchant.legalName}.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Current website experience", paragraphs: [
++        "The site lets visitors browse projects, review catalog information, select available variants, and keep selections in a browser-local cart.",
++        "The current site does not accept orders, collect payment information, process payments, or create a purchase contract. Adding an item to the cart is not an order or acceptance of an order.",
++      ] },
++      { heading: "Catalog information", paragraphs: ["We aim to present catalog descriptions, images, prices, currency, variants, and availability accurately. Information may be corrected or updated, and a cart selection does not reserve an item."] },
++      { heading: "Acceptable use", paragraphs: ["Use the site lawfully and do not interfere with its operation, attempt unauthorized access, or misuse its content. Product names, text, images, and site design may be protected by applicable intellectual-property laws."] },
++      { heading: "Contact and governing location", paragraphs: [`${merchant.legalName} is a ${merchant.entityForm.toLowerCase()} organized in ${merchant.jurisdiction}. Questions may be directed to ${merchant.phone} or ${address}.`] },
++    ],
++  },
++  shipping: {
++    title: "Shipping Policy",
++    intro: `${merchant.legalName} serves customers in the ${country}. This site currently provides browsing and a browser-local cart, but does not accept orders or payments.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Service area", paragraphs: [`Shipping under this policy is limited to addresses in the ${country}. No international shipping is offered.`] },
++      { heading: "Shipping information", paragraphs: [
++        "The on-page checkout calculates and displays a browser-local Ground shipping estimate: $7.95 when the cart subtotal is below $75, and Free at or above $75.",
++        "This estimate is not a carrier quote, shipment booking, fulfillment commitment, or externally created order. It does not provide a fulfillment schedule or delivery date, and adding a project to the cart does not begin fulfillment or shipping.",
++      ] },
++      { heading: "Delays and cancellation", paragraphs: ["If an accepted order cannot be shipped within the promised time, we will seek consent to the delay or offer cancellation and a prompt refund where required by applicable law. We do not guarantee carrier or delivery timing."] },
++      { heading: "Questions", paragraphs: [`Shipping questions may be directed to ${merchant.legalName} at ${merchant.phone} or ${address}.`] },
++    ],
++  },
++  refund: {
++    title: "Returns and Refunds",
++    intro: `This policy explains the return rules of ${merchant.legalName} for customers in the ${country}.`,
++    effectiveDate: merchant.policyEffectiveDate,
++    sections: [
++      { heading: "Return window", paragraphs: [`Contact us within ${returnWindow} to request a return. Call ${merchant.phone} or write to ${address} with information identifying the item and the reason for the request.`] },
++      { heading: "Change-of-mind returns", paragraphs: [`A change-of-mind item must be unused, unopened, and in original condition. ${customerReturnShipping}`, "Do not send an item until return instructions and the return address have been confirmed."] },
++      { heading: "Damaged, defective, or incorrect items", paragraphs: [`Contact us within ${returnWindow} if an item is damaged, defective, or incorrect. Provide enough information to review the issue. ${merchantErrorShipping}`] },
++      { heading: "Review and refunds", paragraphs: ["Eligibility is reviewed after the returned item and relevant information are received. If a refund is approved, we will communicate the available refund method. This policy does not promise a specific carrier, inspection, bank-posting, or refund-completion time."] },
++    ],
++  },
++};
++
++export const faqContent: FAQEntry[] = [
++  { question: "Who are these projects for?", answer: `${merchant.brandName} offers creative projects for adults.` },
++  { question: "Where do you serve customers?", answer: `Service is limited to the ${country}. International shipping is not offered.` },
++  { question: "How can I explore the collection?", answer: "Browse all projects or use the category, skill level, price, currency, and search filters on the shop page." },
++  { question: "Can I choose a project variant?", answer: "When verified options are available, the product page shows the variants you can select before adding the project to your cart." },
++  { question: "What currency is shown?", answer: "Catalog prices are shown in the currency selected in the shop controls. The current site does not accept or process payments." },
++  { question: "Will my cart be saved?", answer: "Cart selections are stored in your browser on this device. Clearing the cart or browser storage removes them, and they may not appear on another device or browser." },
++  { question: "How long do I have to request a return?", answer: `Contact us within ${returnWindow}. Change-of-mind items must be unused, unopened, and in original condition.` },
++  { question: "Who pays return shipping?", answer: `${customerReturnShipping} ${merchantErrorShipping}` },
++  { question: "How can I contact you?", answer: `Call ${merchant.phone} or write to ${merchant.legalName}, ${address}.` },
++  { question: "How do I report an accessibility problem?", answer: `Call ${merchant.phone} or write to ${address}. Please identify the page or feature and describe the difficulty.` },
++];
+diff --git a/src/lib/visitor-copy.test.ts b/src/lib/visitor-copy.test.ts
+index 97ec84f..b5df583 100644
+--- a/src/lib/visitor-copy.test.ts
++++ b/src/lib/visitor-copy.test.ts
+@@ -181,11 +181,39 @@ describe("visitor copy", () => {
+     expect(container.textContent).not.toMatch(/project time|material filters/i);
+   });
+ 
+   it.each(["privacy", "terms", "shipping", "refund"])("keeps the %s policy informational", async (policy) => {
+     const page = await PolicyPage({ params: Promise.resolve({ policy }) });
+     const { container } = render(page);
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.textContent).not.toMatch(/processing time|return(?:ed)? within 30 days|insert the|before launch|when connected|live (?:site|service|policy|checkout|order)/i);
+     expect(container.textContent).not.toMatch(/Quiet Nature/i);
+   });
++
++  it.each([
++    ["privacy", "Privacy Policy"],
++    ["terms", "Terms of Use"],
++    ["shipping", "Shipping Policy"],
++    ["refund", "Returns and Refunds"],
++  ])("renders the complete %s policy", async (policy, heading) => {
++    const page = await PolicyPage({ params: Promise.resolve({ policy }) });
++    const { container } = render(page);
++
++    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
++    expect(container).toHaveTextContent("Effective July 13, 2026");
++    expect(container).toHaveTextContent("LEANGEL VONIX INC");
++    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    assertEnglishVisitorCopy(container.textContent ?? "");
++  });
++
++  it.each([
++    ["FAQ", React.createElement(FAQPage), "Frequently asked questions"],
++    ["accessibility", React.createElement(AccessibilityPage), "Accessibility statement"],
++  ])("renders complete %s customer information", (_name, page, heading) => {
++    const { container } = render(page);
++    expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
++    expect(container).toHaveTextContent("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(screen.getByRole("link", { name: "654-654-9889" })).toHaveAttribute("href", "tel:+16546549889");
++    assertEnglishVisitorCopy(container.textContent ?? "");
++  });
+ });

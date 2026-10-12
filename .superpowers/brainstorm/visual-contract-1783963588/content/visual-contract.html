@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEANGEL VONIX — Product discovery contract</title>
+  <style>
+    :root{--cream:#f7f3eb;--paper:#eee8dd;--forest:#24483a;--ink:#242624;--muted:#716d65;--line:#d7d0c5;--apricot:#d99370}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+    main{max-width:1440px;margin:auto;padding:38px 48px 64px}h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1{font-size:48px;margin:8px 0 10px}h2{font-size:30px;margin:0 0 10px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);font-weight:700}.intro{max-width:820px;color:var(--muted);line-height:1.6}
+    .compare{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;margin:32px 0}.panel{border:1px solid var(--line);background:#fff;padding:18px}.panel-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:14px}.current{height:680px;overflow:hidden;background:var(--paper)}.current img{width:100%;display:block}
+    .proposal{background:#fbf8f2;padding:22px}.product-top{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}.media{position:relative;background:#efeee9}.media>img{width:100%;height:410px;object-fit:contain;display:block}.larger{position:absolute;right:14px;bottom:14px;border:1px solid var(--forest);background:rgba(247,243,235,.96);color:var(--forest);min-height:44px;padding:0 16px;font-size:10px;font-weight:700;letter-spacing:.08em}.ledger{border-left:1px solid var(--line);padding-left:24px}.price{display:flex;justify-content:space-between;font-size:24px}.availability{font-size:9px;letter-spacing:.12em;color:var(--forest)}.cta{display:block;width:100%;border:0;background:var(--forest);color:white;min-height:48px;margin:18px 0;font-weight:700}.copy{font-family:Georgia,serif;font-size:18px;line-height:1.45;border-top:1px solid var(--line);padding-top:18px}.more{border-top:1px solid var(--line);margin-top:34px;padding-top:28px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card img{width:100%;aspect-ratio:1;object-fit:cover}.card .cat{font-size:9px;letter-spacing:.12em;color:var(--forest);margin-top:9px}.card h3{font-size:16px;line-height:1.15;margin:5px 0}.card .state{font-size:11px;border-top:1px solid var(--line);padding-top:8px}
+    .approaches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0}.approach{border:1px solid var(--line);padding:18px;background:#fff}.approach.recommended{border:2px solid var(--forest)}.approach h3{font-size:21px;margin:7px 0}.approach p{font-size:13px;line-height:1.5;color:var(--muted)}.tag{font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--forest)}
+    .decision{background:var(--forest);color:white;padding:26px;margin-top:28px}.decision h2{color:white}.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.option{border:1px solid rgba(255,255,255,.5);padding:16px;cursor:pointer}.option.selected{outline:3px solid var(--apricot)}.option strong{display:block;margin-bottom:5px}.option span{font-size:13px;color:#e7e1d8}
+    @media(max-width:900px){main{padding:24px 18px}.compare,.product-top{grid-template-columns:1fr}.current{height:430px}.approaches{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.options{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Product Design checkpoint</p>
+  <h1>Keep the Workshop Ledger. Add only what the task needs.</h1>
+  <p class="intro">Fresh desktop and mobile captures show a clear purchase hierarchy, canonical image, and intact footer. The gaps are specific: visitors cannot enlarge the image, and the journey ends immediately after the product narrative. The recommended contract fills those gaps without changing palette, typography, purchase hierarchy, catalog facts, or card behavior.</p>
+
+  <section class="compare">
+    <div class="panel"><div class="panel-label">Current production export</div><div class="current"><img src="current-desktop.png" alt="Current product detail page"></div></div>
+    <div class="panel proposal"><div class="panel-label">Recommended placement</div>
+      <div class="product-top">
+        <div class="media"><img src="crochet-mini-crochet-embellishment.jpg" alt="Mini Crochet embellishment"><button class="larger">VIEW LARGER IMAGE</button></div>
+        <div class="ledger"><div class="price"><strong>$9.90</strong><span class="availability">AVAILABLE</span></div><button class="cta">ADD TO CART · $9.90</button><p class="eyebrow">Product reference &nbsp; PAT0974</p><p class="copy">The existing source-backed product narrative and disclosure rows stay exactly where they are.</p></div>
+      </div>
+      <div class="more"><p class="eyebrow">Continue browsing</p><h2>More in Crochet</h2><div class="cards">
+        <article class="card"><img src="crochet-the-mandala-coasters-crochet-kit.jpg" alt="Mandala coasters"><p class="cat">Crochet</p><h3>The Mandala Coasters Crochet Kit</h3><p class="state">Canonical price · existing card action</p></article>
+        <article class="card"><img src="crochet-the-peaceful-plant-pots-crochet-kit.jpg" alt="Peaceful plant pots"><p class="cat">Crochet</p><h3>The Peaceful Plant Pots Crochet Kit</h3><p class="state">Canonical price · existing card action</p></article>
+        <article class="card"><img src="crochet-the-contemplative-cushion-crochet-kit.jpg" alt="Contemplative cushion"><p class="cat">Crochet</p><h3>The Contemplative Cushion Crochet Kit</h3><p class="state">Canonical price · existing card action</p></article>
+        <article class="card"><img src="crochet-the-comforting-blanket-crochet-kit.jpg" alt="Comforting blanket"><p class="cat">Crochet</p><h3>The Comforting Blanket Crochet Kit</h3><p class="state">Canonical price · existing card action</p></article>
+      </div></div>
+    </div>
+  </section>
+
+  <section><p class="eyebrow">Approaches considered</p><div class="approaches">
+    <div class="approach recommended"><span class="tag">Recommended</span><h3>Overlay trigger + inline grid</h3><p>A 44px image trigger is easy to find without moving the ledger. Four existing cards create a truthful continuation after the complete Workshop Ledger.</p></div>
+    <div class="approach"><span class="tag">Alternative</span><h3>Caption-row trigger</h3><p>Clear in text, but it adds height beside a tall image and weakens the image/ledger top alignment on smaller screens.</p></div>
+    <div class="approach"><span class="tag">Rejected</span><h3>Whole-image click + carousel</h3><p>The click target is too implicit, and a carousel suggests alternate gallery assets that the canonical catalog does not provide.</p></div>
+  </section>
+
+  <section class="decision"><h2>Approve the narrow contract?</h2><p>Implementation would use the installed Phosphor ArrowsOut/X icons, a focus-trapped full-viewport dialog reusing the same canonical image, and exactly four deterministic same-category ProductCard items.</p><div class="options">
+    <div class="option" data-choice="approve" onclick="toggleSelect(this)"><strong>Approve recommended contract</strong><span>Proceed to the written spec, then strict RED/GREEN implementation.</span></div>
+    <div class="option" data-choice="changes" onclick="toggleSelect(this)"><strong>Needs changes</strong><span>Tell me what placement, density, or interaction should change.</span></div>
+  </div></section>
+</main>
+</body>
+</html>

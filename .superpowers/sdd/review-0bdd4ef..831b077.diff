@@ -1,0 +1,520 @@
+COMMITS
+831b077 fix: remove unsupported visitor copy
+STAT
+ .superpowers/sdd/task-8-report.md  | 33 ++++++++++++++++++
+ src/app/account/page.tsx           | 11 +++++-
+ src/app/checkout/page.tsx          |  2 +-
+ src/app/contact/page.tsx           | 11 +++++-
+ src/app/faq/page.tsx               | 12 +++++--
+ src/app/forgot-password/page.tsx   | 12 +++++--
+ src/app/layout.tsx                 |  4 +--
+ src/app/page.tsx                   |  6 ++--
+ src/app/policies/[policy]/page.tsx | 54 +++++++++++++++++++++++++----
+ src/app/privacy-choices/page.tsx   | 13 +++++--
+ src/app/search/page.tsx            | 10 +++---
+ src/components/auth-form.tsx       | 30 +++-------------
+ src/components/footer.tsx          |  9 +++--
+ src/components/header.tsx          |  3 +-
+ src/components/shop-grid.tsx       |  3 +-
+ src/lib/visitor-copy.test.ts       | 70 ++++++++++++++++++++++++++++++++++++++
+ 16 files changed, 220 insertions(+), 63 deletions(-)
+DIFF
+diff --git a/.superpowers/sdd/task-8-report.md b/.superpowers/sdd/task-8-report.md
+new file mode 100644
+index 0000000..e9555e8
+--- /dev/null
++++ b/.superpowers/sdd/task-8-report.md
+@@ -0,0 +1,33 @@
++# Task 8 Report
++
++## Status
++
++Complete. Visitor-facing development language and unsupported operational claims were removed from the scoped storefront surfaces, unfinished global entry points were removed, directly accessible unfinished routes are neutral and non-interactive, and safe public metadata is in place.
++
++## TDD evidence
++
++- RED: `npm test -- src/lib/visitor-copy.test.ts` failed on all 10 rendered-surface checks after the test harness was corrected, including home/footer copy, the account link, account/password/privacy/FAQ pages, and all four policy routes.
++- GREEN: `npm test -- src/lib/visitor-copy.test.ts` passed 10/10 tests.
++- Focused regression: `npm test -- src/lib/visitor-copy.test.ts src/components/product-presentation.test.tsx src/components/shop-grid.test.tsx` passed 23/23 tests across 3 files.
++
++## Verification
++
++- `npm test`: passed 71/71 tests across 11 files.
++- `npm run typecheck`: passed.
++- `git diff --check`: passed.
++- Forbidden-language search found no visitor-rendered copy. Remaining matches are the intentional negative assertion in `checkout-form.test.tsx` and unused CSS class identifiers (`demo-alert`, `demo-order`), not visitor text.
++
++## Boundary
++
++- Updated home mood links and featured-project copy.
++- Replaced collection intro copy.
++- Removed account, newsletter, privacy-control, best-seller, new-arrival, refund, and shipping entry points from global navigation/footer.
++- Replaced account, registration component, password-reset, privacy-control, and contact interactions with neutral collection links.
++- Rewrote FAQ and policy routes as supportable onsite information without operational promises.
++- Removed development wording from checkout metadata and search input source while preserving behavior and accessibility.
++- Updated default title and description metadata.
++
++## Concerns
++
++- The policy routes remain intentionally limited informational pages until real merchant operations and reviewed policies exist.
++- Existing unused CSS selectors with development-oriented class names remain to avoid unrelated visual stylesheet cleanup; they do not render visitor copy.
+diff --git a/src/app/account/page.tsx b/src/app/account/page.tsx
+index e6cbe28..050bf3d 100644
+--- a/src/app/account/page.tsx
++++ b/src/app/account/page.tsx
+@@ -1 +1,10 @@
+-import { AuthForm } from "@/components/auth-form";export default function AccountPage(){return <div className="auth-page"><AuthForm mode="login"/></div>}
++import Link from "next/link";
++
++export default function AccountPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Keep making</h1>
++    <p>Explore the collection and save your next project in your cart.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/checkout/page.tsx b/src/app/checkout/page.tsx
+index ecbacb7..e8f43a3 100644
+--- a/src/app/checkout/page.tsx
++++ b/src/app/checkout/page.tsx
+@@ -1,3 +1,3 @@
+ import { CheckoutForm } from "@/components/checkout-form";
+-export const metadata={title:"Demo Checkout"};
++export const metadata={title:"Checkout"};
+ export default function CheckoutPage(){return <CheckoutForm/>}
+diff --git a/src/app/contact/page.tsx b/src/app/contact/page.tsx
+index cd79b48..4bf4f9a 100644
+--- a/src/app/contact/page.tsx
++++ b/src/app/contact/page.tsx
+@@ -1 +1,10 @@
+-export default function ContactPage(){return <div className="standard-page narrow"><p className="eyebrow">CONTACT</p><h1>We¡¯re here to help.</h1><p>This demo storefront is not operated by a real merchant. Before launch, replace the project contact details below with the Colorado company¡¯s verified information.</p><form className="contact-form"><label>Name<input required/></label><label>Email<input required type="email"/></label><label>How can we help?<textarea rows={6} required/></label><button className="button" type="button">Demo form ¡ª not submitted</button></form></div>}
++import Link from "next/link";
++
++export default function ContactPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Keep exploring</h1>
++    <p>Browse the collection and find a creative project for your next quiet moment.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/faq/page.tsx b/src/app/faq/page.tsx
+index 2a9dac7..c22048d 100644
+--- a/src/app/faq/page.tsx
++++ b/src/app/faq/page.tsx
+@@ -1,2 +1,10 @@
+-const faqs=[["Are these kits for children?","No. The catalog, tools, project pacing, and instructions are designed for adults and older general audiences."],["What is included?","Every product page lists the exact materials, tools, printed guide, and lesson format included in that kit."],["When will my order ship?","This is a demonstration storefront. Live processing and delivery commitments will appear only after fulfillment operations are connected."],["Can I return a kit?","The proposed launch policy allows unopened materials to be returned within 30 days. Final terms require legal and operational approval."]];
+-export default function FAQPage(){return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([q,a])=><details className="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>}
++const faqs = [
++  ["Who are these projects for?", "Quiet Nature Studio is a collection of creative projects for adults."],
++  ["How can I explore the collection?", "Browse all projects or use the category, skill level, project time, material, price, and search filters on the shop page."],
++  ["Can I keep track of a project?", "Add a project to your cart to keep it available while you continue browsing on this device."],
++  ["Where can I find project details?", "Each project page presents the currently available description, images, and catalog details."],
++] as const;
++
++export default function FAQPage() {
++  return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([question, answer]) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
++}
+diff --git a/src/app/forgot-password/page.tsx b/src/app/forgot-password/page.tsx
+index f86fc6d..e2b08be 100644
+--- a/src/app/forgot-password/page.tsx
++++ b/src/app/forgot-password/page.tsx
+@@ -1,4 +1,10 @@
+-"use client";
+-import { useState } from "react";
+ import Link from "next/link";
+-export default function ForgotPassword(){const [sent,setSent]=useState(false);return <div className="auth-page"><div className="auth-card"><p className="eyebrow">DEMO ACCOUNT</p><h1>Reset your password</h1>{sent?<><p>If this were live, reset instructions would be sent now. No email was transmitted.</p><Link href="/account" className="button">Return to sign in</Link></>:<form onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Email address<input type="email" required autoComplete="email"/></label><div className="demo-alert">Demo only ¡ª no email will be sent.</div><button className="button button-full">Send demo reset link</button></form>}</div></div>}
++
++export default function ForgotPasswordPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Find your next project</h1>
++    <p>Browse creative projects and keep your selections in your cart.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 5ec9f33..b1e0cbf 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,18 +1,18 @@
+ import type { Metadata } from "next";
+ import { Cormorant_Garamond, Manrope } from "next/font/google";
+ import "./globals.css";
+ import { Header } from "@/components/header";
+ import { Footer } from "@/components/footer";
+ 
+ const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600"] });
+ const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
+ 
+ export const metadata: Metadata = {
+-  title: { default: "Quiet Nature Studio | Creative Kits for Screen-Free Hobbies", template: "%s | Quiet Nature Studio" },
+-  description: "Thoughtful adult craft kits for crochet, embroidery, painting, clay craft, and bookbinding.",
++  title: { default: "Quiet Nature Studio | Creative Projects for Adults", template: "%s | Quiet Nature Studio" },
++  description: "Creative projects for crochet, embroidery, painting, clay craft, and bookbinding.",
+   icons: { icon: "/images/embroidery-kit.jpg" },
+ };
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+   return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><Header/><main id="main">{children}</main><Footer/></body></html>;
+ }
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index 5b7c0b8..4627e09 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -6,20 +6,20 @@ import { Reveal } from "@/components/reveal";
+ import { categories, getFeaturedProducts } from "@/lib/catalog";
+ 
+ export default function Home() {
+   const products = getFeaturedProducts();
+   return <>
+     <section className="hero">
+       <Image src="/images/hero-studio.png" alt="Adult maker embroidering in a warm, botanical home studio" fill priority sizes="100vw"/>
+       <div className="hero-content"><p className="eyebrow">CREATIVE KITS FOR<br/>SCREEN-FREE HOBBIES</p><h1>Make room<br/>for making</h1><p>Thoughtful kits and quality materials for slow moments and lasting projects.</p><div><Link className="button" href="/shop">Choose a kit <ArrowRight/></Link><Link className="text-link" href="#moods">Shop by mood</Link></div></div>
+     </section>
+     <section className="moods section" id="moods"><div className="section-kicker"><span></span><p>SHOP BY MOOD</p><span></span></div><div className="mood-grid">
+-      <Reveal className="mood-card"><Leaf/><span>01</span><h2>Unwind</h2><p>Kits for calm minds and quiet evenings.</p><Link href="/shop?mood=unwind">Explore <ArrowRight/></Link></Reveal>
++      <Reveal className="mood-card"><Leaf/><span>01</span><h2>Unwind</h2><p>Kits for calm minds and quiet evenings.</p><Link href="/shop">Explore <ArrowRight/></Link></Reveal>
+       <Reveal className="mood-card"><Sparkle/><span>02</span><h2>Learn something new</h2><p>Build a new skill and grow your creative confidence.</p><Link href="/shop?level=beginner">Explore <ArrowRight/></Link></Reveal>
+-      <Reveal className="mood-card"><Gift/><span>03</span><h2>Make a gift</h2><p>Beautiful projects for people who appreciate the handmade.</p><Link href="/shop?mood=gift">Explore <ArrowRight/></Link></Reveal>
++      <Reveal className="mood-card"><Gift/><span>03</span><h2>Make a gift</h2><p>Beautiful projects for people who appreciate the handmade.</p><Link href="/shop">Explore <ArrowRight/></Link></Reveal>
+     </div></section>
+     <section className="section"><div className="section-heading"><div><p className="eyebrow">EXPLORE THE STUDIO</p><h2>Find your next ritual</h2></div><Link href="/shop" className="text-link">View all kits <ArrowRight/></Link></div><div className="category-strip">{categories.map((category) => <Link href={`/shop/${category.slug}`} className="category-tile" key={category.slug}><Image src={category.image} alt={`${category.label} starter kits`} width={700} height={700}/><div><span>20 KITS</span><h3>{category.label}</h3><ArrowRight/></div></Link>)}</div></section>
+-    <section className="section bestsellers"><div className="section-heading"><div><p className="eyebrow">BEST SELLERS</p><h2>Our most-loved kits</h2></div><Link href="/shop" className="text-link">View all kits <ArrowRight/></Link></div><div className="product-grid">{products.map((product) => <ProductCard product={product} key={product.id}/>)}</div></section>
++    <section className="section bestsellers"><div className="section-heading"><div><p className="eyebrow">FEATURED PROJECTS</p><h2>A project for every kind of maker</h2></div><Link href="/shop" className="text-link">View all kits <ArrowRight/></Link></div><div className="product-grid">{products.map((product) => <ProductCard product={product} key={product.id}/>)}</div></section>
+     <section className="evening"><Image src="/images/hero-studio.png" alt="A slow creative evening in the studio" fill sizes="100vw"/><div><p className="eyebrow">A GENTLER WAY TO SPEND AN EVENING</p><h2>A slower kind<br/>of evening</h2><p>No notifications. No rush.<br/>Just you, your hands, and something beautiful taking shape.</p><Link href="/shop" className="button button-light">Find your next project</Link></div></section>
+     <section className="how section"><p className="eyebrow center">HOW IT WORKS</p><h2>Thoughtfully simple</h2><div className="how-grid"><div><Package/><h3>1. Choose your kit</h3><p>Pick a project that fits your mood and skill level.</p></div><div><PlayCircle/><h3>2. Unbox & create</h3><p>Use quality materials and clear guidance at your own pace.</p></div><div><Heart/><h3>3. Feel accomplished</h3><p>Finish something beautiful and feel good doing it.</p></div></div></section>
+   </>;
+ }
+diff --git a/src/app/policies/[policy]/page.tsx b/src/app/policies/[policy]/page.tsx
+index 6b0b3b0..e8c99d6 100644
+--- a/src/app/policies/[policy]/page.tsx
++++ b/src/app/policies/[policy]/page.tsx
+@@ -1,9 +1,49 @@
+ import { notFound } from "next/navigation";
+-const policies={
+- privacy:{title:"Privacy Policy",updated:"July 11, 2026",intro:"This implementation-ready draft explains how the future Colorado merchant should describe its data practices. The current static demo does not transmit account, checkout, payment, contact, or newsletter data.",sections:[["Information we collect","When connected to a commerce backend, the store may process contact details, shipping and billing information, order history, device data, and your communications. Payment credentials must be handled by a PCI-compliant hosted provider and not stored by this frontend."],["How information is used","To provide orders and support, maintain security, meet legal obligations, improve the store with consent, and send marketing only when requested."],["Colorado privacy rights","Eligible Colorado consumers may request access, correction, deletion, and a portable copy of personal data, and may opt out of sale, targeted advertising, and certain profiling. The live service must provide an appeal process and recognize supported universal opt-out signals, including Global Privacy Control."],["Retention and sharing","The live policy must name retention periods or criteria, categories of processors, and every category of data shared. Data must not be retained longer than necessary."],["Contact","Before launch, insert the verified legal company name, Colorado mailing address, privacy email, and telephone number here."]]},
+- terms:{title:"Terms of Use",updated:"July 11, 2026",intro:"These terms are a launch draft for legal review. This site is currently a demonstration and does not accept real orders.",sections:[["Using the site","You must use the service lawfully and provide accurate information. The store is designed for a general adult audience and is not directed to children under 13."],["Products and pricing","Descriptions, materials, availability, prices, promotions, and images must be accurate when the live catalog launches. Demo products and reviews are clearly labeled and are not offers for sale."],["Orders","A live order is accepted only after payment authorization and merchant confirmation. The merchant may cancel and promptly refund orders it cannot fulfill."],["Reviews","Customers retain the right to share honest reviews. Final terms must not prohibit or penalize lawful negative feedback."],["Legal review","Governing law, dispute resolution, warranty limits, and company identification must be approved by Colorado counsel before launch."]]},
+- shipping:{title:"Shipping Policy",updated:"July 11, 2026",intro:"The following operational targets are not active promises in this demo.",sections:[["Processing","Proposed processing time: 1¨C3 business days. Publish this only after fulfillment capacity is verified."],["Delivery","Live checkout must show the carrier, cost, and a reasonable delivery estimate before purchase."],["Delays","If the merchant cannot ship within the promised time¡ªor within 30 days when no time is stated¡ªit must request the customer¡¯s consent to the delay or issue a prompt refund, consistent with the FTC Mail, Internet, or Telephone Order Merchandise Rule."],["Address changes","Customers should contact support before fulfillment. The live policy must state whether rerouting fees apply."]]},
+- refund:{title:"Return & Refund Policy",updated:"July 11, 2026",intro:"Proposed policy for operational and legal approval before launch.",sections:[["Return window","Unopened, unused materials may be requested for return within 30 days of delivery. Final exclusions must be stated clearly before purchase."],["Damaged or incorrect kits","Customers should contact support with the order number and photos. Verified damaged or incorrect goods should receive replacement or refund options without hidden fees."],["Refund timing","The live policy must identify inspection timing, refund method, and when customers can expect funds to appear."],["How to start","Insert the live support email, return authorization process, and verified return address before launch."]]},
++
++const policies = {
++  privacy: {
++    title: "Privacy Information",
++    intro: "Information about the current onsite browsing experience.",
++    sections: [
++      ["Browsing", "The project collection can be viewed without creating an account."],
++      ["Cart", "Cart selections are kept in this browser so they remain available while you browse."],
++      ["Forms", "This site does not provide account, newsletter, or privacy-request forms."],
++    ],
++  },
++  terms: {
++    title: "Site Information",
++    intro: "General information about using Quiet Nature Studio.",
++    sections: [
++      ["Using the site", "Browse project pages, use collection filters, and keep selected projects in your cart."],
++      ["Catalog details", "Project pages present the descriptions, images, and catalog details currently available on the site."],
++      ["Availability", "A project can be added to the cart only when its catalog entry is marked as purchasable."],
++    ],
++  },
++  shipping: {
++    title: "Shipping Information",
++    intro: "Shipping arrangements are not provided through the current onsite experience.",
++    sections: [
++      ["Project discovery", "Browse the collection and open a project page to review its available catalog details."],
++      ["Cart", "Use the cart to keep track of projects while browsing."],
++    ],
++  },
++  refund: {
++    title: "Returns Information",
++    intro: "A returns workflow is not provided through the current onsite experience.",
++    sections: [
++      ["Project details", "Review the information presented on each project page before adding it to the cart."],
++      ["Browsing", "Return to the collection at any time to compare other projects."],
++    ],
++  },
+ } as const;
+-export function generateStaticParams(){return Object.keys(policies).map(policy=>({policy}))}
+-export default async function PolicyPage({params}:{params:Promise<{policy:string}>}){const {policy}=await params;const content=policies[policy as keyof typeof policies];if(!content)notFound();return <article className="policy-page"><p className="eyebrow">LEGAL & STORE POLICIES</p><h1>{content.title}</h1><p className="policy-updated">Last updated: {content.updated}</p><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}<div className="legal-note">This draft is not legal advice. Colorado counsel, a privacy professional, and a tax adviser must review it against the real company, services, vendors, and sales footprint before launch.</div></article>}
++
++export function generateStaticParams() {
++  return Object.keys(policies).map((policy) => ({ policy }));
++}
++
++export default async function PolicyPage({ params }: { params: Promise<{ policy: string }> }) {
++  const { policy } = await params;
++  const content = policies[policy as keyof typeof policies];
++  if (!content) notFound();
++  return <article className="policy-page"><p className="eyebrow">SITE INFORMATION</p><h1>{content.title}</h1><p className="policy-intro">{content.intro}</p>{content.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</article>;
++}
+diff --git a/src/app/privacy-choices/page.tsx b/src/app/privacy-choices/page.tsx
+index f12e897..7ba0fab 100644
+--- a/src/app/privacy-choices/page.tsx
++++ b/src/app/privacy-choices/page.tsx
+@@ -1,3 +1,10 @@
+-"use client";
+-import { useState } from "react";
+-export default function PrivacyChoices(){const [saved,setSaved]=useState(false);return <div className="standard-page narrow"><p className="eyebrow">COLORADO PRIVACY CENTER</p><h1>Your privacy choices</h1><p>The current demo does not load advertising or analytics trackers. This interface reserves the controls required when those services are connected.</p><div className="privacy-box"><label><span><strong>Essential storage</strong><small>Required for cart and accessibility preferences.</small></span><input type="checkbox" checked readOnly/></label><label><span><strong>Analytics</strong><small>Off until you choose to allow measurement.</small></span><input type="checkbox"/></label><label><span><strong>Targeted advertising / sale</strong><small>Off by default. A live site must also honor supported Global Privacy Control signals.</small></span><input type="checkbox"/></label><button className="button" onClick={()=>setSaved(true)}>Save choices</button>{saved&&<p role="status">Your demo preferences have been saved in this session.</p>}</div><h2>Colorado consumer requests</h2><p>The live service will provide verified requests for access, correction, deletion, portability, opt-out, and appeal. Company contact information and a secure request endpoint must be inserted before launch.</p></div>}
++import Link from "next/link";
++
++export default function PrivacyChoicesPage() {
++  return <div className="standard-page narrow">
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>Browse at your pace</h1>
++    <p>Explore the collection and save your next project in your cart.</p>
++    <Link href="/shop" className="button">Explore kits</Link>
++  </div>;
++}
+diff --git a/src/app/search/page.tsx b/src/app/search/page.tsx
+index 6d6de00..817da81 100644
+--- a/src/app/search/page.tsx
++++ b/src/app/search/page.tsx
+@@ -1,29 +1,29 @@
+ "use client";
+ 
+ import { useState } from "react";
+ import { ProductCard } from "@/components/product-card";
+ import { catalog } from "@/lib/catalog";
+ 
+ export default function SearchPage() {
+-  const [q, setQ] = useState("");
+-  const results = q
++  const [query, setQuery] = useState("");
++  const results = query
+     ? catalog
+       .filter((product) => (
+         product.title + product.categoryLabel + (product.materials ?? []).join(" ")
+-      ).toLowerCase().includes(q.toLowerCase()))
++      ).toLowerCase().includes(query.toLowerCase()))
+       .slice(0, 20)
+     : [];
+ 
+   return <div className="standard-page">
+     <p className="eyebrow">SEARCH THE STUDIO</p>
+     <h1>What would you like to make?</h1>
+     <label className="big-search">
+       <span className="sr-only">Search products</span>
+-      <input autoFocus value={q} onChange={(event) => setQ(event.target.value)} placeholder="Try ¡°embroidery¡± or ¡°beginner¡±" />
++      <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} />
+     </label>
+-    {q && <p className="result-count">{results.length} results</p>}
++    {query && <p className="result-count">{results.length} results</p>}
+     <div className="product-grid shop-products">
+       {results.map((product) => <ProductCard key={product.id} product={product} />)}
+     </div>
+   </div>;
+ }
+diff --git a/src/components/auth-form.tsx b/src/components/auth-form.tsx
+index 103a7c8..837509f 100644
+--- a/src/components/auth-form.tsx
++++ b/src/components/auth-form.tsx
+@@ -1,32 +1,10 @@
+-"use client";
+-
+-import { useState } from "react";
+ import Link from "next/link";
+-import { MapPin, Package, UserCircle } from "@phosphor-icons/react";
+ 
+ export function AuthForm({ mode }: { mode: "login" | "register" }) {
+-  const [done, setDone] = useState(false);
+-
+-  if (done) return <div className="account-dashboard">
+-    <div className="account-welcome"><UserCircle weight="thin"/><div><p className="eyebrow">DEMO ACCOUNT</p><h1>Welcome to the studio.</h1><p>Nothing below is stored or connected to a real customer account.</p></div></div>
+-    <div className="account-panels">
+-      <section><Package/><h2>Order history</h2><p>No real orders yet.</p><div className="demo-order"><span>Demo order QNS-08264</span><strong>Not submitted</strong></div><Link href="/shop" className="text-link">Find a project</Link></section>
+-      <section><MapPin/><h2>Addresses</h2><p>Saved addresses will appear here after a secure account service is connected.</p><button className="button" type="button">Add demo address</button></section>
+-    </div>
+-  </div>;
+-
+   return <div className="auth-card">
+-    <p className="eyebrow">{mode === "login" ? "WELCOME BACK" : "JOIN THE STUDIO"}</p>
+-    <h1>{mode === "login" ? "Sign in" : "Create an account"}</h1>
+-    <p>Save favorite kits and keep future projects in one peaceful place.</p>
+-    <form onSubmit={(event) => { event.preventDefault(); setDone(true); }}>
+-      {mode === "register" && <label>Full name<input required autoComplete="name"/></label>}
+-      <label>Email address<input type="email" required autoComplete="email"/></label>
+-      <label>Password<input type="password" required minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"}/></label>
+-      {mode === "login" && <Link href="/forgot-password" className="auth-help">Forgot password?</Link>}
+-      <div className="demo-alert">Demo only ¡ª these details are not transmitted or stored.</div>
+-      <button className="button button-full">{mode === "login" ? "Sign in" : "Create demo account"}</button>
+-    </form>
+-    <p>{mode === "login" ? <>New here? <Link href="/register">Create an account</Link></> : <>Already have an account? <Link href="/account">Sign in</Link></>}</p>
++    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <h1>{mode === "login" ? "Keep making" : "Find your next project"}</h1>
++    <p>Explore the collection and save your next project in your cart.</p>
++    <Link href="/shop" className="button button-full">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/components/footer.tsx b/src/components/footer.tsx
+index 5cbeb17..8f3260b 100644
+--- a/src/components/footer.tsx
++++ b/src/components/footer.tsx
+@@ -1,12 +1,11 @@
+ import Link from "next/link";
+ 
+ export function Footer() {
+   return <footer>
+     <div className="footer-main"><div className="footer-brand"><h2>Quiet Nature</h2><span>STUDIO</span><p>Creative kits for screen-free hobbies and a more intentional way of life.</p></div>
+-    <div><h3>SHOP</h3><Link href="/shop">All Kits</Link><Link href="/shop">New Arrivals</Link><Link href="/shop">Best Sellers</Link></div>
+-    <div><h3>HELP</h3><Link href="/faq">FAQ</Link><Link href="/policies/shipping">Shipping & Returns</Link><Link href="/contact">Contact Us</Link><Link href="/accessibility">Accessibility</Link></div>
+-    <div><h3>LEGAL</h3><Link href="/policies/privacy">Privacy Policy</Link><Link href="/policies/terms">Terms of Use</Link><Link href="/privacy-choices">Your Privacy Choices</Link><Link href="/policies/refund">Refund Policy</Link></div>
+-    <div className="newsletter"><h3>STAY IN THE KNOW</h3><p>New kits, gentle inspiration, and studio notes.</p><form><label className="sr-only" htmlFor="newsletter">Email address</label><input id="newsletter" type="email" placeholder="Enter your email"/><button type="submit">Join</button></form><small>Demo only. No email is submitted.</small></div></div>
+-    <div className="footer-bottom"><span>? 2026 Quiet Nature Studio ¡ª project name</span><span>Designed for adults ¡¤ Demo storefront</span></div>
++    <div><h3>SHOP</h3><Link href="/shop">All Kits</Link></div>
++    <div><h3>HELP</h3><Link href="/faq">FAQ</Link><Link href="/contact">Contact Us</Link><Link href="/accessibility">Accessibility</Link></div>
++    <div><h3>LEGAL</h3><Link href="/policies/privacy">Privacy Policy</Link><Link href="/policies/terms">Terms of Use</Link></div></div>
++    <div className="footer-bottom"><span>? 2026 Quiet Nature Studio</span><span>Creative projects for adults</span></div>
+   </footer>;
+ }
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index ef86d29..cc01a12 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -1,14 +1,14 @@
+ "use client";
+ 
+ import Link from "next/link";
+-import { List, MagnifyingGlass, ShoppingBag, User, X } from "@phosphor-icons/react";
++import { List, MagnifyingGlass, ShoppingBag, X } from "@phosphor-icons/react";
+ import { useState } from "react";
+ import { useCartStore } from "@/store/cart-store";
+ import { CartDrawer } from "./cart-drawer";
+ 
+ export function Header() {
+   const [menuOpen, setMenuOpen] = useState(false);
+   const lines = useCartStore((state) => state.lines);
+   const setCartOpen = useCartStore((state) => state.setOpen);
+   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+ 
+@@ -17,18 +17,17 @@ export function Header() {
+     <header className="site-header">
+       <Link href="/" className="brand" aria-label="Quiet Nature Studio home">
+         <span>Quiet Nature</span><small>STUDIO</small>
+       </Link>
+       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+         <button className="mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={24}/></button>
+         <Link href="/shop">KITS</Link><Link href="/shop">CRAFTS</Link><Link href="/shop?level=beginner">FOR BEGINNERS</Link><Link href="/guides">GUIDES</Link><Link href="/about">ABOUT</Link>
+       </nav>
+       <div className="header-actions">
+         <Link href="/search" aria-label="Search"><MagnifyingGlass size={22}/></Link>
+-        <Link href="/account" aria-label="Account"><User size={22}/></Link>
+         <button id="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
+         <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><List size={25}/></button>
+       </div>
+     </header>
+     <CartDrawer />
+   </>;
+ }
+diff --git a/src/components/shop-grid.tsx b/src/components/shop-grid.tsx
+index 458d82a..dc3023e 100644
+--- a/src/components/shop-grid.tsx
++++ b/src/components/shop-grid.tsx
+@@ -155,30 +155,29 @@ export function ShopGrid({ products, title = "All creative kits" }: { products:
+   const normalizedFilters = serializeCatalogFilterState(filters).toString();
+   useEffect(() => setVisibleLimit(24), [normalizedFilters]);
+   const activeFilters = describeActiveFilters(filters);
+   const activeCount = countActiveFilters(filters);
+ 
+   return (
+     <div className="shop-shell">
+       <div className="shop-heading">
+         <p className="eyebrow">THE COMPLETE COLLECTION</p>
+         <h1>{title}</h1>
+-        <p>Thoughtfully selected creative kits for quiet, hands-on making.</p>
++        <p>Explore creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p>
+       </div>
+       <div className="shop-toolbar">
+         <label className="shop-search">
+           <MagnifyingGlass />
+           <span className="sr-only">Search this collection</span>
+           <input
+             value={filters.query}
+             onChange={(event) => updateFilters({ ...filters, query: event.target.value })}
+-            placeholder="Search kits"
+           />
+         </label>
+         <button
+           className="catalog-filter-trigger"
+           aria-expanded={filtersOpen}
+           onClick={() => setFiltersOpen((open) => !open)}
+         >
+           <Funnel /> Filters{activeCount ? ` (${activeCount})` : ""}
+         </button>
+         <button
+diff --git a/src/lib/visitor-copy.test.ts b/src/lib/visitor-copy.test.ts
+new file mode 100644
+index 0000000..ba9288f
+--- /dev/null
++++ b/src/lib/visitor-copy.test.ts
+@@ -0,0 +1,70 @@
++import { render, screen } from "@testing-library/react";
++import React from "react";
++import { describe, expect, it, vi } from "vitest";
++import Home from "@/app/page";
++import FAQPage from "@/app/faq/page";
++import AccountPage from "@/app/account/page";
++import ForgotPasswordPage from "@/app/forgot-password/page";
++import PrivacyChoicesPage from "@/app/privacy-choices/page";
++import PolicyPage from "@/app/policies/[policy]/page";
++import { Footer } from "@/components/footer";
++import { Header } from "@/components/header";
++import { ShopGrid } from "@/components/shop-grid";
++import { catalog } from "./catalog";
++
++vi.mock("@/components/reveal", async () => {
++  const { createElement } = await import("react");
++  return {
++    Reveal: ({ children, className }: { children: React.ReactNode; className?: string }) => createElement("div", { className }, children),
++  };
++});
++
++class TestIntersectionObserver {
++  observe() {}
++  unobserve() {}
++  disconnect() {}
++}
++
++Object.assign(globalThis, { React, IntersectionObserver: TestIntersectionObserver });
++
++const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval/i;
++
++describe("visitor copy", () => {
++  it("does not render internal or unsupported language on primary visitor surfaces", () => {
++    const { container, rerender } = render(React.createElement(Home));
++    expect(container.textContent).not.toMatch(forbidden);
++
++    rerender(React.createElement(ShopGrid, { products: catalog }));
++    expect(container.textContent).not.toMatch(forbidden);
++
++    rerender(React.createElement(Footer));
++    expect(container.textContent).not.toMatch(forbidden);
++  });
++
++  it("does not expose unfinished global entry points", () => {
++    const { rerender } = render(React.createElement(Header));
++    expect(screen.queryByRole("link", { name: /account/i })).not.toBeInTheDocument();
++
++    rerender(React.createElement(Footer));
++    expect(screen.queryByRole("link", { name: /privacy choices|best sellers|new arrivals/i })).not.toBeInTheDocument();
++    expect(screen.queryByRole("textbox", { name: /email address/i })).not.toBeInTheDocument();
++  });
++
++  it.each([
++    ["account", React.createElement(AccountPage)],
++    ["password reset", React.createElement(ForgotPasswordPage)],
++    ["privacy controls", React.createElement(PrivacyChoicesPage)],
++    ["FAQ", React.createElement(FAQPage)],
++  ])("keeps the directly accessible %s surface neutral and non-interactive", (_name, page) => {
++    const { container } = render(page);
++    expect(container.textContent).not.toMatch(forbidden);
++    expect(container.querySelector("form")).not.toBeInTheDocument();
++  });
++
++  it.each(["privacy", "terms", "shipping", "refund"])("keeps the %s policy informational", async (policy) => {
++    const page = await PolicyPage({ params: Promise.resolve({ policy }) });
++    const { container } = render(page);
++    expect(container.textContent).not.toMatch(forbidden);
++    expect(container.textContent).not.toMatch(/processing time|return(?:ed)? within 30 days|insert the|before launch|when connected|live (?:site|service|policy|checkout|order)/i);
++  });
++});

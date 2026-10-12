@@ -1,0 +1,298 @@
+# Review package: e536f40..HEAD
+
+## Commits
+910188f fix: tolerate denied browser storage
+
+## Files changed
+ .superpowers/sdd/final-review-fix-report.md | 14 ++++++++++++
+ src/components/checkout-form.test.tsx       | 23 ++++++++++++++++++-
+ src/components/checkout-form.tsx            | 34 ++++++++++++++++++++++++-----
+ src/store/cart-store.test.ts                | 22 ++++++++++++++++++-
+ src/store/cart-store.ts                     |  6 ++++-
+ 5 files changed, 91 insertions(+), 8 deletions(-)
+
+## Diff
+diff --git a/.superpowers/sdd/final-review-fix-report.md b/.superpowers/sdd/final-review-fix-report.md
+index b3c5d96..96aaf88 100644
+--- a/.superpowers/sdd/final-review-fix-report.md
++++ b/.superpowers/sdd/final-review-fix-report.md
+@@ -58,10 +58,24 @@ Scope: Important and Minor findings from the final LEANGEL VONIX whole-range rev
+ - `git diff --check` — exit 0; only line-ending notices were emitted by Git on Windows.
+ - `git status --short` — intended code, tests, QA docs, and screenshots only; `.playwright-cli/` and `test-results/` remain preserved and untracked.
+ 
+ ## Self-review and concerns
+ 
+ - Raw product catalog and sourcing evidence were not modified.
+ - Untracked `.playwright-cli/` and `test-results/` remain preserved and unstaged.
+ - Territories were intentionally omitted because neither the approved design nor merchant configuration authorizes them.
+ - Confirmation remains deliberately aggregate and browser-local; no item SKU is exposed in confirmation metadata because there is no external order/payment context, while checkout receives and reconciles SKU-bearing cart lines.
+ - Legal and operational counsel review remains an internal prerequisite before treating policy text as final legal advice.
++
++## Storage-denial follow-up (2026-07-13)
++
++- Legacy `localStorage` cleanup is now best-effort: both a denied `localStorage` getter and a throwing `removeItem` are contained, so importing the cart store remains safe.
++- Checkout session reads, writes, and cleanup are now best-effort. A denied `sessionStorage` implementation no longer prevents the form from rendering or a successful in-memory confirmation from appearing.
++- TDD RED: `npm test -- src/store/cart-store.test.ts src/components/checkout-form.test.tsx` failed in the two new denial scenarios (2 failed, 13 passed) before the implementation change.
++- TDD GREEN: the same focused command passed after the implementation change (15/15), then passed 16/16 after adding explicit getter-denial coverage requested by focused review.
++- Full unit suite (run once as requested): `npm test` passed 14 files and 149 tests before the additional getter-only regression was added; that additional test passed in the final focused 16/16 run.
++- `npm run typecheck` passed.
++- `npm run build` passed and generated 126/126 static pages.
++- `git diff --check` passed; Git emitted only Windows line-ending notices.
++- Playwright was intentionally skipped because the production change only catches denied storage APIs and does not alter rendered output; the component regression exercises render, valid form submission, and confirmation under denied session persistence.
++- Focused review found no runtime logic issues. Its Important test-typing finding was corrected, and its Minor getter-coverage note was addressed with a dedicated import regression.
++- Untracked `.playwright-cli/` and `test-results/` remain preserved and unstaged.
+diff --git a/src/components/checkout-form.test.tsx b/src/components/checkout-form.test.tsx
+index a5a5829..4d10721 100644
+--- a/src/components/checkout-form.test.tsx
++++ b/src/components/checkout-form.test.tsx
+@@ -33,21 +33,24 @@ function fillValidCheckoutFields(region = "WA") {
+   fireEvent.change(screen.getByRole("combobox", { name: "State" }), { target: { value: region } });
+   fireEvent.change(screen.getByRole("textbox", { name: "ZIP code" }), { target: { value: "80301" } });
+ }
+ 
+ describe("CheckoutForm", () => {
+   beforeEach(() => {
+     Object.assign(globalThis, { React });
+     sessionStorage.clear();
+     seedUsdCart();
+   });
+-  afterEach(cleanup);
++  afterEach(() => {
++    cleanup();
++    vi.restoreAllMocks();
++  });
+ 
+   it("focuses the first invalid field and renders associated errors", async () => {
+     render(<CheckoutForm />);
+     fireEvent.click(screen.getByRole("button", { name: /place order/i }));
+ 
+     expect(await screen.findByText("Enter a valid email address.")).toBeInTheDocument();
+     expect(screen.getByRole("textbox", { name: "Email" })).toHaveFocus();
+     expect(screen.getByRole("textbox", { name: "Email" })).toHaveAttribute("aria-describedby", "checkout-email-error");
+   });
+ 
+@@ -110,11 +113,29 @@ describe("CheckoutForm", () => {
+     expect(within(state).getAllByRole("option")).toHaveLength(52);
+   });
+ 
+   it("removes stale legacy confirmation storage without restoring it", () => {
+     useCartStore.setState({ lines: [], open: false, message: null });
+     sessionStorage.setItem("qns-checkout-confirmation", JSON.stringify({ id: "QNS-1234ABCD" }));
+     render(<CheckoutForm />);
+     expect(sessionStorage.getItem("qns-checkout-confirmation")).toBeNull();
+     expect(screen.queryByRole("heading", { name: "Order confirmed" })).not.toBeInTheDocument();
+   });
++
++  it("renders and confirms when session storage access is denied", async () => {
++    vi.spyOn(Storage.prototype, "getItem").mockImplementation(function denySessionRead(this: Storage, _key: string) {
++      if (this === sessionStorage) throw new DOMException("denied", "SecurityError");
++      return null;
++    });
++    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function denySessionWrite(this: Storage, _key: string, _value: string) {
++      if (this === sessionStorage) throw new DOMException("denied", "SecurityError");
++    });
++    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(function denySessionRemoval(this: Storage, _key: string) {
++      if (this === sessionStorage) throw new DOMException("denied", "SecurityError");
++    });
++
++    expect(() => render(<CheckoutForm />)).not.toThrow();
++    fillValidCheckoutFields();
++    fireEvent.click(screen.getByRole("button", { name: /place order/i }));
++    expect(await screen.findByRole("heading", { name: "Order confirmed" })).toBeInTheDocument();
++  });
+ });
+diff --git a/src/components/checkout-form.tsx b/src/components/checkout-form.tsx
+index 1c4e690..366cfd8 100644
+--- a/src/components/checkout-form.tsx
++++ b/src/components/checkout-form.tsx
+@@ -6,20 +6,44 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
+ import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout } from "@/lib/checkout";
+ import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib/checkout";
+ import { commerce } from "@/lib/commerce";
+ import { useCartStore } from "@/store/cart-store";
+ import { merchant } from "@/config/merchant";
+ import { US_STATES_AND_DC } from "@/config/us-states";
+ 
+ const CONFIRMATION_STORAGE_KEY = "leangel-vonix-checkout-confirmation";
+ const LEGACY_CONFIRMATION_STORAGE_KEY = "qns-checkout-confirmation";
+ 
++function readSessionValue(key: string): string | null {
++  try {
++    return typeof globalThis === "undefined" ? null : globalThis.sessionStorage?.getItem(key) ?? null;
++  } catch {
++    return null;
++  }
++}
++
++function writeSessionValue(key: string, value: string): void {
++  try {
++    if (typeof globalThis !== "undefined") globalThis.sessionStorage?.setItem(key, value);
++  } catch {
++    // Confirmation remains available in component state when persistence is denied.
++  }
++}
++
++function removeSessionValue(key: string): void {
++  try {
++    if (typeof globalThis !== "undefined") globalThis.sessionStorage?.removeItem(key);
++  } catch {
++    // Cleanup is best-effort in privacy-restricted browser contexts.
++  }
++}
++
+ const initialFields: CheckoutFields = {
+   email: "",
+   firstName: "",
+   lastName: "",
+   address: "",
+   city: "",
+   region: "",
+   postalCode: "",
+ };
+ 
+@@ -36,29 +60,29 @@ export function CheckoutForm() {
+   const [errors, setErrors] = useState<CheckoutErrors>({});
+   const [confirmation, setConfirmation] = useState<CheckoutConfirmation | null>(null);
+   const [isSubmitting, setIsSubmitting] = useState(false);
+   const [submitError, setSubmitError] = useState("");
+   const submittingRef = useRef(false);
+   const submitErrorRef = useRef<HTMLDivElement>(null);
+   const refs = useRef<Partial<Record<keyof CheckoutFields, HTMLInputElement | HTMLSelectElement | null>>>({});
+   const quote = lines.length ? createCheckoutQuote(lines) : null;
+ 
+   useEffect(() => {
+-    sessionStorage.removeItem(LEGACY_CONFIRMATION_STORAGE_KEY);
+-    const stored = sessionStorage.getItem(CONFIRMATION_STORAGE_KEY);
++    removeSessionValue(LEGACY_CONFIRMATION_STORAGE_KEY);
++    const stored = readSessionValue(CONFIRMATION_STORAGE_KEY);
+     if (lines.length) {
+-      if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
++      if (stored) removeSessionValue(CONFIRMATION_STORAGE_KEY);
+       return;
+     }
+     const parsed = parseCheckoutConfirmation(stored);
+     if (parsed) setConfirmation(parsed);
+-    else if (stored) sessionStorage.removeItem(CONFIRMATION_STORAGE_KEY);
++    else if (stored) removeSessionValue(CONFIRMATION_STORAGE_KEY);
+   }, [lines.length]);
+ 
+   useEffect(() => {
+     if (submitError) submitErrorRef.current?.focus();
+   }, [submitError]);
+ 
+   const updateField = (field: keyof CheckoutFields, value: string) => {
+     setFields((current) => ({ ...current, [field]: value }));
+   };
+ 
+@@ -71,21 +95,21 @@ export function CheckoutForm() {
+     if (firstInvalid) {
+       refs.current[firstInvalid]?.focus();
+       return;
+     }
+     if (!quote || !lines.length) return;
+     submittingRef.current = true;
+     setIsSubmitting(true);
+     setSubmitError("");
+     try {
+       const result = await commerce.submitCheckout({ fields, lines, quote });
+-      sessionStorage.setItem(CONFIRMATION_STORAGE_KEY, JSON.stringify(result));
++      writeSessionValue(CONFIRMATION_STORAGE_KEY, JSON.stringify(result));
+       clear();
+       setConfirmation(result);
+     } catch {
+       setSubmitError("We couldn't confirm your order. Please review your details and try again.");
+     } finally {
+       submittingRef.current = false;
+       setIsSubmitting(false);
+     }
+   };
+ 
+diff --git a/src/store/cart-store.test.ts b/src/store/cart-store.test.ts
+index b91cf73..bd2043a 100644
+--- a/src/store/cart-store.test.ts
++++ b/src/store/cart-store.test.ts
+@@ -1,11 +1,11 @@
+-import { describe, expect, it } from "vitest";
++import { afterEach, describe, expect, it, vi } from "vitest";
+ import { cartSubtotal } from "@/lib/cart";
+ import { clearLegacyCartStorage, mergeCartPersistedState, migrateCartPersistedState, useCartStore } from "./cart-store";
+ import { catalog } from "@/lib/catalog";
+ import type { CartLine } from "@/lib/types";
+ 
+ const current: { lines: CartLine[]; open: boolean; message: null } = {
+   lines: [],
+   open: false,
+   message: null,
+ };
+@@ -16,20 +16,40 @@ const line = {
+   productHandle: "starter",
+   title: "Starter kit",
+   variantTitle: "Sage",
+   price: 39.99,
+   currencyCode: "USD",
+   image: "/test.jpg",
+   quantity: 1,
+ };
+ 
+ describe("cart persistence", () => {
++  afterEach(() => vi.restoreAllMocks());
++
++  it("keeps cart-store import safe when legacy localStorage cleanup is denied", async () => {
++    vi.resetModules();
++    vi.spyOn(Storage.prototype, "removeItem").mockImplementation(function denyLegacyCart(this: Storage, key: string) {
++      if (this === localStorage && key === "qns-cart") throw new DOMException("denied", "SecurityError");
++    });
++
++    await expect(import("./cart-store")).resolves.toHaveProperty("useCartStore");
++  });
++
++  it("keeps cart-store import safe when localStorage access is denied", async () => {
++    vi.resetModules();
++    vi.spyOn(globalThis, "localStorage", "get").mockImplementation(() => {
++      throw new DOMException("denied", "SecurityError");
++    });
++
++    await expect(import("./cart-store")).resolves.toHaveProperty("useCartStore");
++  });
++
+   it("removes the stale legacy cart namespace", () => {
+     localStorage.setItem("qns-cart", JSON.stringify({ state: { lines: [line] } }));
+     clearLegacyCartStorage();
+     expect(localStorage.getItem("qns-cart")).toBeNull();
+   });
+   it("drops legacy lines without recoverable currency on version mismatch", () => {
+     const legacy = { lines: [{ ...line, currencyCode: undefined }] };
+     expect(migrateCartPersistedState(legacy, 1)).toEqual({ lines: [] });
+   });
+ 
+diff --git a/src/store/cart-store.ts b/src/store/cart-store.ts
+index 0aaa1f4..d7174db 100644
+--- a/src/store/cart-store.ts
++++ b/src/store/cart-store.ts
+@@ -16,21 +16,25 @@ interface CartState {
+   updateQuantity: (variantId: string, quantity: number) => void;
+   setOpen: (open: boolean) => void;
+   clearMessage: () => void;
+   clear: () => void;
+ }
+ 
+ const CART_STORAGE_KEY = "leangel-vonix-cart";
+ const LEGACY_CART_STORAGE_KEY = "qns-cart";
+ 
+ export function clearLegacyCartStorage(): void {
+-  if (typeof localStorage !== "undefined") localStorage.removeItem(LEGACY_CART_STORAGE_KEY);
++  try {
++    if (typeof globalThis !== "undefined") globalThis.localStorage?.removeItem(LEGACY_CART_STORAGE_KEY);
++  } catch {
++    // Storage may be unavailable in privacy-restricted browser contexts.
++  }
+ }
+ 
+ clearLegacyCartStorage();
+ 
+ export function migrateCartPersistedState(_persisted: unknown, _version: number): { lines: CartLine[] } {
+   return { lines: [] };
+ }
+ 
+ export function mergeCartPersistedState<T extends { lines: CartLine[] }>(persisted: unknown, current: T): T {
+   const saved = persisted as { lines?: unknown } | null;

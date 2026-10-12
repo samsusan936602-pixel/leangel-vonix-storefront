@@ -1,0 +1,174 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - link "LEANGEL VONIX home" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=f1e6]:
+      - link "KITS" [ref=f1e7] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f1e8] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f1e9] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f1e10] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f1e11] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f1e12]:
+      - link "Search" [ref=f1e13] [cursor=pointer]:
+        - /url: /search
+      - button "Cart with 0 items" [ref=f1e16] [cursor=pointer]
+  - main [ref=f1e19]:
+    - generic [ref=f1e20]:
+      - generic [ref=f1e21]:
+        - navigation "Breadcrumb" [ref=f1e22]:
+          - link "Shop" [ref=f1e23] [cursor=pointer]:
+            - /url: /shop
+          - generic [ref=f1e24]: /
+          - link "Crochet" [ref=f1e25] [cursor=pointer]:
+            - /url: /shop/crochet
+          - generic [ref=f1e26]: /
+          - generic [ref=f1e27]: The Mandala Coasters Crochet Kit
+        - paragraph [ref=f1e28]: Crochet
+        - heading "The Mandala Coasters Crochet Kit" [level=1] [ref=f1e29]
+      - generic [ref=f1e30]:
+        - generic [ref=f1e32]:
+          - img "The Mandala Coasters Crochet Kit" [ref=f1e33]
+          - button "View larger image" [ref=f1e34] [cursor=pointer]
+        - region "Product purchase information" [ref=f1e38]:
+          - generic [ref=f1e39]:
+            - generic [ref=f1e40]:
+              - paragraph [ref=f1e41]: $16.49
+              - paragraph [ref=f1e42]: Available
+            - button "Add to cart · $16.49" [ref=f1e44] [cursor=pointer]
+            - paragraph [ref=f1e45]:
+              - strong [ref=f1e46]: Product reference
+              - generic [ref=f1e47]: CR100K
+          - generic [ref=f1e48]:
+            - paragraph [ref=f1e49]: A beginner-friendly crochet kit for making eight mandala coasters in approximately 12 hours.
+            - generic [ref=f1e50]:
+              - generic [ref=f1e51]:
+                - strong [ref=f1e52]: Skill level
+                - text: beginner
+              - generic [ref=f1e53]:
+                - strong [ref=f1e54]: Project time
+                - text: 12 hours
+            - group "Included" [ref=f1e55]
+            - group "Materials" [ref=f1e57]
+            - group "Shipping and returns" [ref=f1e59]
+    - region [ref=f1e61]:
+      - heading "More in Crochet" [level=2] [ref=f1e63]
+      - generic [ref=f1e64]:
+        - article [ref=f1e65]:
+          - generic [ref=f1e66]:
+            - link [ref=f1e67] [cursor=pointer]:
+              - /url: /products/crochet-the-peaceful-plant-pots-crochet-kit
+              - img "The Peaceful Plant Pots Crochet Kit" [ref=f1e68]
+            - button "Quick add" [ref=f1e69] [cursor=pointer]
+          - generic [ref=f1e70]:
+            - generic [ref=f1e71]: Crochet
+            - generic [ref=f1e72]: 12 hours
+          - link [ref=f1e73] [cursor=pointer]:
+            - /url: /products/crochet-the-peaceful-plant-pots-crochet-kit
+            - heading "The Peaceful Plant Pots Crochet Kit" [level=3] [ref=f1e74]
+          - generic [ref=f1e75]:
+            - strong [ref=f1e76]: $16.49
+            - generic [ref=f1e77]: Available
+        - article [ref=f1e78]:
+          - generic [ref=f1e79]:
+            - link [ref=f1e80] [cursor=pointer]:
+              - /url: /products/crochet-the-contemplative-cushion-crochet-kit
+              - img "The Contemplative Cushion Crochet Kit" [ref=f1e81]
+            - button "Quick add" [ref=f1e82] [cursor=pointer]
+          - generic [ref=f1e83]:
+            - generic [ref=f1e84]: Crochet
+            - generic [ref=f1e85]: 12 hours
+          - link [ref=f1e86] [cursor=pointer]:
+            - /url: /products/crochet-the-contemplative-cushion-crochet-kit
+            - heading "The Contemplative Cushion Crochet Kit" [level=3] [ref=f1e87]
+          - generic [ref=f1e88]:
+            - strong [ref=f1e89]: $21.99
+            - generic [ref=f1e90]: Available
+        - article [ref=f1e91]:
+          - generic [ref=f1e92]:
+            - link [ref=f1e93] [cursor=pointer]:
+              - /url: /products/crochet-the-comforting-blanket-crochet-kit
+              - img "The Comforting Blanket Crochet Kit" [ref=f1e94]
+            - button "Quick add" [ref=f1e95] [cursor=pointer]
+          - generic [ref=f1e96]: Crochet
+          - link [ref=f1e98] [cursor=pointer]:
+            - /url: /products/crochet-the-comforting-blanket-crochet-kit
+            - heading "The Comforting Blanket Crochet Kit" [level=3] [ref=f1e99]
+          - generic [ref=f1e100]:
+            - strong [ref=f1e101]: $38.50
+            - generic [ref=f1e102]: Available
+        - article [ref=f1e103]:
+          - generic [ref=f1e104]:
+            - link [ref=f1e105] [cursor=pointer]:
+              - /url: /products/crochet-inhale-mat-coasters
+              - img "Inhale Mat & Coasters" [ref=f1e106]
+            - button "Quick add" [ref=f1e107] [cursor=pointer]
+          - generic [ref=f1e108]: Crochet
+          - link [ref=f1e110] [cursor=pointer]:
+            - /url: /products/crochet-inhale-mat-coasters
+            - heading "Inhale Mat & Coasters" [level=3] [ref=f1e111]
+          - generic [ref=f1e112]:
+            - strong [ref=f1e113]: $21.99
+            - generic [ref=f1e114]: Available
+  - contentinfo [ref=f1e115]:
+    - generic [ref=f1e116]:
+      - generic [ref=f1e117]:
+        - heading "LEANGEL VONIX" [level=2] [ref=f1e118]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=f1e119]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=f1e120]:
+        - heading "Shop" [level=3] [ref=f1e121]
+        - link "All Products" [ref=f1e122] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=f1e123] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=f1e124] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=f1e125] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=f1e126] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=f1e127] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=f1e128]:
+        - heading "Customer Care" [level=3] [ref=f1e129]
+        - link "Contact" [ref=f1e130] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=f1e131] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=f1e132] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=f1e133] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=f1e134] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=f1e135]:
+        - heading "Legal" [level=3] [ref=f1e136]
+        - link "Privacy Policy" [ref=f1e137] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=f1e138] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=f1e139] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=f1e140]:
+        - heading "Company" [level=3] [ref=f1e141]
+        - link "About LEANGEL VONIX" [ref=f1e142] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=f1e143]: LEANGEL VONIX INC
+        - generic [ref=f1e144]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f1e145] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=f1e146]: Serving the United States.
+    - generic [ref=f1e147]:
+      - generic [ref=f1e148]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=f1e149]:
+        - generic [ref=f1e151]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=f1e163]: Creative projects for adults
+  - alert [ref=f1e164]

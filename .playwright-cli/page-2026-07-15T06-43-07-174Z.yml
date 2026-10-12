@@ -1,0 +1,163 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - link "LEANGEL VONIX home" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=f1e6]:
+      - link "KITS" [ref=f1e7] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=f1e8] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=f1e9] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=f1e10] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=f1e11] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=f1e12]:
+      - link "Search" [ref=f1e13] [cursor=pointer]:
+        - /url: /search
+      - button "Cart with 0 items" [ref=f1e16] [cursor=pointer]
+  - main [ref=f1e19]:
+    - generic [ref=f1e20]:
+      - generic [ref=f1e21]:
+        - navigation "Breadcrumb" [ref=f1e22]:
+          - link "Shop" [ref=f1e23] [cursor=pointer]:
+            - /url: /shop
+          - generic [ref=f1e24]: /
+          - link "Clay Craft" [ref=f1e25] [cursor=pointer]:
+            - /url: /shop/clay
+          - generic [ref=f1e26]: /
+          - generic [ref=f1e27]: Sculpd Pottery Kit
+        - paragraph [ref=f1e28]: Clay Craft
+        - heading "Sculpd Pottery Kit" [level=1] [ref=f1e29]
+      - generic [ref=f1e30]:
+        - generic [ref=f1e32]:
+          - img "Sculpd Pottery Kit" [ref=f1e33]
+          - button "View larger image" [ref=f1e34] [cursor=pointer]
+        - region "Product purchase information" [ref=f1e38]:
+          - generic [ref=f1e39]:
+            - generic [ref=f1e40]:
+              - paragraph [ref=f1e41]: $75.00
+              - paragraph [ref=f1e42]: Available
+            - button "Add to cart · $75.00" [ref=f1e44] [cursor=pointer]
+            - paragraph [ref=f1e45]:
+              - strong [ref=f1e46]: Product reference
+              - generic [ref=f1e47]: clay-8a3ec0211a
+          - generic [ref=f1e48]:
+            - paragraph [ref=f1e49]: An air-dry pottery kit with four pounds of clay, forming tools, finishing supplies, and a beginner guide.
+            - group "Included" [ref=f1e50]
+            - group "Materials" [ref=f1e52]
+            - group "Shipping and returns" [ref=f1e54]
+    - region [ref=f1e56]:
+      - heading "More in Clay Craft" [level=2] [ref=f1e58]
+      - generic [ref=f1e59]:
+        - article [ref=f1e60]:
+          - generic [ref=f1e61]:
+            - link [ref=f1e62] [cursor=pointer]:
+              - /url: /products/clay-sculpd-candle-making-kit
+              - img "Sculpd Candle Making Kit" [ref=f1e63]
+            - button "Quick add" [ref=f1e64] [cursor=pointer]
+          - generic [ref=f1e65]: Clay Craft
+          - link [ref=f1e67] [cursor=pointer]:
+            - /url: /products/clay-sculpd-candle-making-kit
+            - heading "Sculpd Candle Making Kit" [level=3] [ref=f1e68]
+          - generic [ref=f1e69]:
+            - strong [ref=f1e70]: $75.00
+            - generic [ref=f1e71]: Available
+        - article [ref=f1e72]:
+          - generic [ref=f1e73]:
+            - link [ref=f1e74] [cursor=pointer]:
+              - /url: /products/clay-group-bundles
+              - img "Group Bundles" [ref=f1e75]
+            - button "Quick add" [ref=f1e76] [cursor=pointer]
+          - generic [ref=f1e77]: Clay Craft
+          - link [ref=f1e79] [cursor=pointer]:
+            - /url: /products/clay-group-bundles
+            - heading "Group Bundles" [level=3] [ref=f1e80]
+          - generic [ref=f1e81]:
+            - strong [ref=f1e82]: $139.00
+            - generic [ref=f1e83]: Available
+        - article [ref=f1e84]:
+          - generic [ref=f1e85]:
+            - link [ref=f1e86] [cursor=pointer]:
+              - /url: /products/clay-ultimate-pottery-bundle
+              - img "Ultimate Pottery Bundle" [ref=f1e87]
+            - button "Quick add" [ref=f1e88] [cursor=pointer]
+          - generic [ref=f1e89]: Clay Craft
+          - link [ref=f1e91] [cursor=pointer]:
+            - /url: /products/clay-ultimate-pottery-bundle
+            - heading "Ultimate Pottery Bundle" [level=3] [ref=f1e92]
+          - generic [ref=f1e93]:
+            - strong [ref=f1e94]: $119.00
+            - generic [ref=f1e95]: Available
+        - article [ref=f1e96]:
+          - generic [ref=f1e97]:
+            - link [ref=f1e98] [cursor=pointer]:
+              - /url: /products/clay-clay-letter-stamp-sets
+              - img "Clay Letter Stamp Sets" [ref=f1e99]
+            - button "Quick add" [ref=f1e100] [cursor=pointer]
+          - generic [ref=f1e101]: Clay Craft
+          - link [ref=f1e103] [cursor=pointer]:
+            - /url: /products/clay-clay-letter-stamp-sets
+            - heading "Clay Letter Stamp Sets" [level=3] [ref=f1e104]
+          - generic [ref=f1e105]:
+            - strong [ref=f1e106]: $25.00
+            - generic [ref=f1e107]: Available
+  - contentinfo [ref=f1e108]:
+    - generic [ref=f1e109]:
+      - generic [ref=f1e110]:
+        - heading "LEANGEL VONIX" [level=2] [ref=f1e111]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=f1e112]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=f1e113]:
+        - heading "Shop" [level=3] [ref=f1e114]
+        - link "All Products" [ref=f1e115] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=f1e116] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=f1e117] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=f1e118] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=f1e119] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=f1e120] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=f1e121]:
+        - heading "Customer Care" [level=3] [ref=f1e122]
+        - link "Contact" [ref=f1e123] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=f1e124] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=f1e125] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=f1e126] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=f1e127] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=f1e128]:
+        - heading "Legal" [level=3] [ref=f1e129]
+        - link "Privacy Policy" [ref=f1e130] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=f1e131] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=f1e132] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=f1e133]:
+        - heading "Company" [level=3] [ref=f1e134]
+        - link "About LEANGEL VONIX" [ref=f1e135] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=f1e136]: LEANGEL VONIX INC
+        - generic [ref=f1e137]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=f1e138] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=f1e139]: Serving the United States.
+    - generic [ref=f1e140]:
+      - generic [ref=f1e141]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=f1e142]:
+        - generic [ref=f1e144]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=f1e156]: Creative projects for adults
+  - alert [ref=f1e157]

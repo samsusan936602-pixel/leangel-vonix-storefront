@@ -1,0 +1,638 @@
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "LEANGEL VONIX home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=e6]:
+      - link "KITS" [ref=e7] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=e8] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=e9] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=e10] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=e11] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=e12]:
+      - link "Search" [ref=e13] [cursor=pointer]:
+        - /url: /search
+      - button "Cart with 0 items" [ref=e16] [cursor=pointer]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - paragraph [ref=e22]: THE COMPLETE COLLECTION
+        - heading "All creative kits" [level=1] [ref=e23]
+        - paragraph [ref=e24]: Shop creative kits across crochet, embroidery, painting, clay craft, and bookbinding.
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e29]: Search this collection
+          - textbox "Search this collection" [ref=e30]
+        - button "Filters" [expanded] [active] [ref=e31] [cursor=pointer]
+        - generic [ref=e34]:
+          - text: Sort by
+          - combobox "Sort by" [ref=e35]:
+            - option "Featured" [selected]
+            - 'option "Price: low to high"'
+            - 'option "Price: high to low"'
+        - generic [ref=e36]:
+          - text: Currency
+          - combobox "Catalog currency" [ref=e37]:
+            - option "USD" [selected]
+            - option "AUD"
+      - generic [ref=e373]:
+        - group "Category" [ref=e374]:
+          - generic [ref=e376] [cursor=pointer]:
+            - checkbox "Crochet" [ref=e377]
+            - generic [ref=e378]: Crochet
+            - generic [ref=e379]: "20"
+          - generic [ref=e380] [cursor=pointer]:
+            - checkbox "Embroidery" [ref=e381]
+            - generic [ref=e382]: Embroidery
+            - generic [ref=e383]: "20"
+          - generic [ref=e384] [cursor=pointer]:
+            - checkbox "Painting" [ref=e385]
+            - generic [ref=e386]: Painting
+            - generic [ref=e387]: "20"
+          - generic [ref=e388] [cursor=pointer]:
+            - checkbox "Clay Craft" [ref=e389]
+            - generic [ref=e390]: Clay Craft
+            - generic [ref=e391]: "17"
+          - generic [ref=e392] [cursor=pointer]:
+            - checkbox "Bookbinding" [ref=e393]
+            - generic [ref=e394]: Bookbinding
+            - generic [ref=e395]: "20"
+        - group "Price (USD)" [ref=e396]:
+          - generic [ref=e398] [cursor=pointer]:
+            - checkbox "Under $40, 63 results" [ref=e399]
+            - generic [ref=e400]: Under $40
+            - generic [ref=e401]: "63"
+          - generic [ref=e402] [cursor=pointer]:
+            - checkbox "$40–59.99, 4 results" [ref=e403]
+            - generic [ref=e404]: $40–59.99
+            - generic [ref=e405]: "4"
+          - generic [ref=e406] [cursor=pointer]:
+            - checkbox "$60+, 15 results" [ref=e407]
+            - generic [ref=e408]: $60+
+            - generic [ref=e409]: "15"
+        - group "Skill level" [ref=e410]:
+          - generic [ref=e412] [cursor=pointer]:
+            - checkbox "Beginner" [ref=e413]
+            - generic [ref=e414]: Beginner
+            - generic [ref=e415]: "38"
+          - generic [ref=e416] [cursor=pointer]:
+            - checkbox "Intermediate" [ref=e417]
+            - generic [ref=e418]: Intermediate
+            - generic [ref=e419]: "16"
+        - group "Project time" [ref=e420]:
+          - generic [ref=e422] [cursor=pointer]:
+            - checkbox "Up to 6 hours" [ref=e423]
+            - generic [ref=e424]: Up to 6 hours
+            - generic [ref=e425]: "1"
+          - generic [ref=e426] [cursor=pointer]:
+            - checkbox "11+ hours" [ref=e427]
+            - generic [ref=e428]: 11+ hours
+            - generic [ref=e429]: "3"
+        - group "Material" [ref=e430]:
+          - generic [ref=e432] [cursor=pointer]:
+            - checkbox "100% acrylic Knitty 6 yarn" [ref=e433]
+            - generic [ref=e434]: 100% acrylic Knitty 6 yarn
+            - generic [ref=e435]: "2"
+          - generic [ref=e436] [cursor=pointer]:
+            - checkbox "100% cotton" [ref=e437]
+            - generic [ref=e438]: 100% cotton
+            - generic [ref=e439]: "4"
+          - generic [ref=e440] [cursor=pointer]:
+            - checkbox "100% cotton acid-free paper" [ref=e441]
+            - generic [ref=e442]: 100% cotton acid-free paper
+            - generic [ref=e443]: "7"
+          - generic [ref=e444] [cursor=pointer]:
+            - checkbox "100% cotton Baby Cotton yarn" [ref=e445]
+            - generic [ref=e446]: 100% cotton Baby Cotton yarn
+            - generic [ref=e447]: "1"
+          - generic [ref=e448] [cursor=pointer]:
+            - checkbox "100% cotton Happy Cotton yarn" [ref=e449]
+            - generic [ref=e450]: 100% cotton Happy Cotton yarn
+            - generic [ref=e451]: "1"
+          - generic [ref=e452] [cursor=pointer]:
+            - checkbox "100% cotton preprinted fabric" [ref=e453]
+            - generic [ref=e454]: 100% cotton preprinted fabric
+            - generic [ref=e455]: "1"
+          - generic [ref=e456] [cursor=pointer]:
+            - checkbox "Acrylic paint" [ref=e457]
+            - generic [ref=e458]: Acrylic paint
+            - generic [ref=e459]: "8"
+          - generic [ref=e460] [cursor=pointer]:
+            - checkbox "Air-dry clay" [ref=e461]
+            - generic [ref=e462]: Air-dry clay
+            - generic [ref=e463]: "1"
+          - generic [ref=e464] [cursor=pointer]:
+            - checkbox "Baltic birch" [ref=e465]
+            - generic [ref=e466]: Baltic birch
+            - generic [ref=e467]: "1"
+          - generic [ref=e468] [cursor=pointer]:
+            - checkbox "Baltic birch plywood" [ref=e469]
+            - generic [ref=e470]: Baltic birch plywood
+            - generic [ref=e471]: "2"
+          - generic [ref=e472] [cursor=pointer]:
+            - checkbox "Birch wood handles" [ref=e473]
+            - generic [ref=e474]: Birch wood handles
+            - generic [ref=e475]: "1"
+          - generic [ref=e476] [cursor=pointer]:
+            - checkbox "Blue cotton fabric" [ref=e477]
+            - generic [ref=e478]: Blue cotton fabric
+            - generic [ref=e479]: "1"
+          - generic [ref=e480] [cursor=pointer]:
+            - checkbox "Bookbinding paper" [ref=e481]
+            - generic [ref=e482]: Bookbinding paper
+            - generic [ref=e483]: "1"
+          - generic [ref=e484] [cursor=pointer]:
+            - checkbox "Brass" [ref=e485]
+            - generic [ref=e486]: Brass
+            - generic [ref=e487]: "1"
+          - generic [ref=e488] [cursor=pointer]:
+            - checkbox "Cotton fabric" [ref=e489]
+            - generic [ref=e490]: Cotton fabric
+            - generic [ref=e491]: "3"
+          - generic [ref=e492] [cursor=pointer]:
+            - checkbox "DMC Magic Paper" [ref=e493]
+            - generic [ref=e494]: DMC Magic Paper
+            - generic [ref=e495]: "1"
+          - generic [ref=e496] [cursor=pointer]:
+            - checkbox "DMC Natura Just Cotton yarn" [ref=e497]
+            - generic [ref=e498]: DMC Natura Just Cotton yarn
+            - generic [ref=e499]: "3"
+          - generic [ref=e500] [cursor=pointer]:
+            - checkbox "DMC Pearl Cotton" [ref=e501]
+            - generic [ref=e502]: DMC Pearl Cotton
+            - generic [ref=e503]: "4"
+          - generic [ref=e504] [cursor=pointer]:
+            - checkbox "DMC Pearl Cotton size 3" [ref=e505]
+            - generic [ref=e506]: DMC Pearl Cotton size 3
+            - generic [ref=e507]: "2"
+          - generic [ref=e508] [cursor=pointer]:
+            - checkbox "DMC Pearl Cotton size 5" [ref=e509]
+            - generic [ref=e510]: DMC Pearl Cotton size 5
+            - generic [ref=e511]: "1"
+          - generic [ref=e512] [cursor=pointer]:
+            - checkbox "DMC Six-Strand Embroidery Floss" [ref=e513]
+            - generic [ref=e514]: DMC Six-Strand Embroidery Floss
+            - generic [ref=e515]: "15"
+          - generic [ref=e516] [cursor=pointer]:
+            - checkbox "DMC Soft Cotton" [ref=e517]
+            - generic [ref=e518]: DMC Soft Cotton
+            - generic [ref=e519]: "4"
+          - generic [ref=e520] [cursor=pointer]:
+            - checkbox "Drop-forged steel" [ref=e521]
+            - generic [ref=e522]: Drop-forged steel
+            - generic [ref=e523]: "1"
+          - generic [ref=e524] [cursor=pointer]:
+            - 'checkbox "Eco Vita 4 yarn: 80% recycled cotton and 20% polyester" [ref=e525]'
+            - generic [ref=e526]: "Eco Vita 4 yarn: 80% recycled cotton and 20% polyester"
+            - generic [ref=e527]: "1"
+          - generic [ref=e528] [cursor=pointer]:
+            - checkbox "Gum arabic" [ref=e529]
+            - generic [ref=e530]: Gum arabic
+            - generic [ref=e531]: "8"
+          - generic [ref=e532] [cursor=pointer]:
+            - checkbox "Hardwood" [ref=e533]
+            - generic [ref=e534]: Hardwood
+            - generic [ref=e535]: "1"
+          - generic [ref=e536] [cursor=pointer]:
+            - checkbox "Natural bone" [ref=e537]
+            - generic [ref=e538]: Natural bone
+            - generic [ref=e539]: "1"
+          - generic [ref=e540] [cursor=pointer]:
+            - checkbox "Natural hardwood" [ref=e541]
+            - generic [ref=e542]: Natural hardwood
+            - generic [ref=e543]: "1"
+          - generic [ref=e544] [cursor=pointer]:
+            - checkbox "New England maple hardwood" [ref=e545]
+            - generic [ref=e546]: New England maple hardwood
+            - generic [ref=e547]: "1"
+          - generic [ref=e548] [cursor=pointer]:
+            - checkbox "Nickel-plated brass ferrules" [ref=e549]
+            - generic [ref=e550]: Nickel-plated brass ferrules
+            - generic [ref=e551]: "1"
+          - generic [ref=e552] [cursor=pointer]:
+            - checkbox "Non-toxic colored air-dry clay" [ref=e553]
+            - generic [ref=e554]: Non-toxic colored air-dry clay
+            - generic [ref=e555]: "1"
+          - generic [ref=e556] [cursor=pointer]:
+            - checkbox "Non-toxic premium air-dry clay" [ref=e557]
+            - generic [ref=e558]: Non-toxic premium air-dry clay
+            - generic [ref=e559]: "2"
+          - generic [ref=e560] [cursor=pointer]:
+            - checkbox "Non-toxic premium white air-dry clay" [ref=e561]
+            - generic [ref=e562]: Non-toxic premium white air-dry clay
+            - generic [ref=e563]: "1"
+          - generic [ref=e564] [cursor=pointer]:
+            - checkbox "Non-toxic soy wax" [ref=e565]
+            - generic [ref=e566]: Non-toxic soy wax
+            - generic [ref=e567]: "1"
+          - generic [ref=e568] [cursor=pointer]:
+            - checkbox "Non-toxic stone-colored air-dry clay" [ref=e569]
+            - generic [ref=e570]: Non-toxic stone-colored air-dry clay
+            - generic [ref=e571]: "1"
+          - generic [ref=e572] [cursor=pointer]:
+            - checkbox "Peony rose fragrance oil" [ref=e573]
+            - generic [ref=e574]: Peony rose fragrance oil
+            - generic [ref=e575]: "1"
+          - generic [ref=e576] [cursor=pointer]:
+            - checkbox "Pink cotton fabric" [ref=e577]
+            - generic [ref=e578]: Pink cotton fabric
+            - generic [ref=e579]: "1"
+          - generic [ref=e580] [cursor=pointer]:
+            - checkbox "Premium air-dry clay" [ref=e581]
+            - generic [ref=e582]: Premium air-dry clay
+            - generic [ref=e583]: "7"
+          - generic [ref=e584] [cursor=pointer]:
+            - checkbox "Preprinted cotton fabric" [ref=e585]
+            - generic [ref=e586]: Preprinted cotton fabric
+            - generic [ref=e587]: "1"
+          - generic [ref=e588] [cursor=pointer]:
+            - checkbox "Sand-colored cotton fabric" [ref=e589]
+            - generic [ref=e590]: Sand-colored cotton fabric
+            - generic [ref=e591]: "1"
+          - generic [ref=e592] [cursor=pointer]:
+            - checkbox "Synthetic squirrel hair" [ref=e593]
+            - generic [ref=e594]: Synthetic squirrel hair
+            - generic [ref=e595]: "1"
+          - generic [ref=e596] [cursor=pointer]:
+            - checkbox "Unwaxed unbleached linen" [ref=e597]
+            - generic [ref=e598]: Unwaxed unbleached linen
+            - generic [ref=e599]: "1"
+          - generic [ref=e600] [cursor=pointer]:
+            - checkbox "Water-resistant pottery varnish" [ref=e601]
+            - generic [ref=e602]: Water-resistant pottery varnish
+            - generic [ref=e603]: "1"
+          - generic [ref=e604] [cursor=pointer]:
+            - checkbox "Watercolor paper" [ref=e605]
+            - generic [ref=e606]: Watercolor paper
+            - generic [ref=e607]: "1"
+          - generic [ref=e608] [cursor=pointer]:
+            - checkbox "Watercolor pigments" [ref=e609]
+            - generic [ref=e610]: Watercolor pigments
+            - generic [ref=e611]: "12"
+          - generic [ref=e612] [cursor=pointer]:
+            - checkbox "Yellow cotton fabric" [ref=e613]
+            - generic [ref=e614]: Yellow cotton fabric
+            - generic [ref=e615]: "1"
+      - paragraph [ref=e38]: 97 thoughtfully curated kits
+      - generic [ref=e39]:
+        - article [ref=e40]:
+          - generic [ref=e41]:
+            - link [ref=e42] [cursor=pointer]:
+              - /url: /products/crochet-the-mandala-coasters-crochet-kit
+              - img "The Mandala Coasters Crochet Kit" [ref=e43]
+            - button "Quick add" [ref=e44] [cursor=pointer]
+          - generic [ref=e45]:
+            - generic [ref=e46]: Crochet
+            - generic [ref=e47]: 12 hours
+          - link [ref=e48] [cursor=pointer]:
+            - /url: /products/crochet-the-mandala-coasters-crochet-kit
+            - heading "The Mandala Coasters Crochet Kit" [level=3] [ref=e49]
+          - generic [ref=e50]:
+            - strong [ref=e51]: $16.49
+            - generic [ref=e52]: Available
+        - article [ref=e53]:
+          - generic [ref=e54]:
+            - link [ref=e55] [cursor=pointer]:
+              - /url: /products/crochet-the-peaceful-plant-pots-crochet-kit
+              - img "The Peaceful Plant Pots Crochet Kit" [ref=e56]
+            - button "Quick add" [ref=e57] [cursor=pointer]
+          - generic [ref=e58]:
+            - generic [ref=e59]: Crochet
+            - generic [ref=e60]: 12 hours
+          - link [ref=e61] [cursor=pointer]:
+            - /url: /products/crochet-the-peaceful-plant-pots-crochet-kit
+            - heading "The Peaceful Plant Pots Crochet Kit" [level=3] [ref=e62]
+          - generic [ref=e63]:
+            - strong [ref=e64]: $16.49
+            - generic [ref=e65]: Available
+        - article [ref=e66]:
+          - generic [ref=e67]:
+            - link [ref=e68] [cursor=pointer]:
+              - /url: /products/crochet-the-contemplative-cushion-crochet-kit
+              - img "The Contemplative Cushion Crochet Kit" [ref=e69]
+            - button "Quick add" [ref=e70] [cursor=pointer]
+          - generic [ref=e71]:
+            - generic [ref=e72]: Crochet
+            - generic [ref=e73]: 12 hours
+          - link [ref=e74] [cursor=pointer]:
+            - /url: /products/crochet-the-contemplative-cushion-crochet-kit
+            - heading "The Contemplative Cushion Crochet Kit" [level=3] [ref=e75]
+          - generic [ref=e76]:
+            - strong [ref=e77]: $21.99
+            - generic [ref=e78]: Available
+        - article [ref=e79]:
+          - generic [ref=e80]:
+            - link [ref=e81] [cursor=pointer]:
+              - /url: /products/crochet-the-comforting-blanket-crochet-kit
+              - img "The Comforting Blanket Crochet Kit" [ref=e82]
+            - button "Quick add" [ref=e83] [cursor=pointer]
+          - generic [ref=e84]: Crochet
+          - link [ref=e86] [cursor=pointer]:
+            - /url: /products/crochet-the-comforting-blanket-crochet-kit
+            - heading "The Comforting Blanket Crochet Kit" [level=3] [ref=e87]
+          - generic [ref=e88]:
+            - strong [ref=e89]: $38.50
+            - generic [ref=e90]: Available
+        - article [ref=e91]:
+          - generic [ref=e92]:
+            - link [ref=e93] [cursor=pointer]:
+              - /url: /products/crochet-inhale-mat-coasters
+              - img "Inhale Mat & Coasters" [ref=e94]
+            - button "Quick add" [ref=e95] [cursor=pointer]
+          - generic [ref=e96]: Crochet
+          - link [ref=e98] [cursor=pointer]:
+            - /url: /products/crochet-inhale-mat-coasters
+            - heading "Inhale Mat & Coasters" [level=3] [ref=e99]
+          - generic [ref=e100]:
+            - strong [ref=e101]: $21.99
+            - generic [ref=e102]: Available
+        - article [ref=e103]:
+          - generic [ref=e104]:
+            - link [ref=e105] [cursor=pointer]:
+              - /url: /products/crochet-amigurumi-rabbit
+              - img "Amigurumi Rabbit" [ref=e106]
+            - button "Quick add" [ref=e107] [cursor=pointer]
+          - generic [ref=e108]: Crochet
+          - link [ref=e110] [cursor=pointer]:
+            - /url: /products/crochet-amigurumi-rabbit
+            - heading "Amigurumi Rabbit" [level=3] [ref=e111]
+          - generic [ref=e112]:
+            - strong [ref=e113]: $9.90
+            - generic [ref=e114]: Available
+        - article [ref=e115]:
+          - generic [ref=e116]:
+            - link [ref=e117] [cursor=pointer]:
+              - /url: /products/crochet-mini-crochet-embellishment
+              - img "Mini Crochet embellishment" [ref=e118]
+            - button "Quick add" [ref=e119] [cursor=pointer]
+          - generic [ref=e120]: Crochet
+          - link [ref=e122] [cursor=pointer]:
+            - /url: /products/crochet-mini-crochet-embellishment
+            - heading "Mini Crochet embellishment" [level=3] [ref=e123]
+          - generic [ref=e124]:
+            - strong [ref=e125]: $9.90
+            - generic [ref=e126]: Available
+        - article [ref=e127]:
+          - generic [ref=e128]:
+            - link [ref=e129] [cursor=pointer]:
+              - /url: /products/crochet-whale
+              - img "Whale" [ref=e130]
+            - button "Quick add" [ref=e131] [cursor=pointer]
+          - generic [ref=e132]: Crochet
+          - link [ref=e134] [cursor=pointer]:
+            - /url: /products/crochet-whale
+            - heading "Whale" [level=3] [ref=e135]
+          - generic [ref=e136]:
+            - strong [ref=e137]: $9.90
+            - generic [ref=e138]: Available
+        - article [ref=e139]:
+          - generic [ref=e140]:
+            - link [ref=e141] [cursor=pointer]:
+              - /url: /products/crochet-koala
+              - img "Koala" [ref=e142]
+            - button "Quick add" [ref=e143] [cursor=pointer]
+          - generic [ref=e144]: Crochet
+          - link [ref=e146] [cursor=pointer]:
+            - /url: /products/crochet-koala
+            - heading "Koala" [level=3] [ref=e147]
+          - generic [ref=e148]:
+            - strong [ref=e149]: $9.90
+            - generic [ref=e150]: Available
+        - article [ref=e151]:
+          - link [ref=e153] [cursor=pointer]:
+            - /url: /products/crochet-victoria-sponge
+            - img "Victoria Sponge" [ref=e154]
+          - generic [ref=e155]: Crochet
+          - link [ref=e157] [cursor=pointer]:
+            - /url: /products/crochet-victoria-sponge
+            - heading "Victoria Sponge" [level=3] [ref=e158]
+          - generic [ref=e159]:
+            - strong [ref=e160]: $9.90
+            - generic [ref=e161]: Currently unavailable
+        - article [ref=e162]:
+          - link [ref=e164] [cursor=pointer]:
+            - /url: /products/crochet-teacup
+            - img "Teacup" [ref=e165]
+          - generic [ref=e166]: Crochet
+          - link [ref=e168] [cursor=pointer]:
+            - /url: /products/crochet-teacup
+            - heading "Teacup" [level=3] [ref=e169]
+          - generic [ref=e170]:
+            - strong [ref=e171]: $9.90
+            - generic [ref=e172]: Currently unavailable
+        - article [ref=e173]:
+          - link [ref=e175] [cursor=pointer]:
+            - /url: /products/crochet-strawberry
+            - img "Strawberry" [ref=e176]
+          - generic [ref=e177]: Crochet
+          - link [ref=e179] [cursor=pointer]:
+            - /url: /products/crochet-strawberry
+            - heading "Strawberry" [level=3] [ref=e180]
+          - generic [ref=e181]:
+            - strong [ref=e182]: $9.90
+            - generic [ref=e183]: Currently unavailable
+        - article [ref=e184]:
+          - link [ref=e186] [cursor=pointer]:
+            - /url: /products/crochet-guard
+            - img "Guard" [ref=e187]
+          - generic [ref=e188]: Crochet
+          - link [ref=e190] [cursor=pointer]:
+            - /url: /products/crochet-guard
+            - heading "Guard" [level=3] [ref=e191]
+          - generic [ref=e192]:
+            - strong [ref=e193]: $9.90
+            - generic [ref=e194]: Currently unavailable
+        - article [ref=e195]:
+          - link [ref=e197] [cursor=pointer]:
+            - /url: /products/crochet-crown
+            - img "Crown" [ref=e198]
+          - generic [ref=e199]: Crochet
+          - link [ref=e201] [cursor=pointer]:
+            - /url: /products/crochet-crown
+            - heading "Crown" [level=3] [ref=e202]
+          - generic [ref=e203]:
+            - strong [ref=e204]: $9.90
+            - generic [ref=e205]: Currently unavailable
+        - article [ref=e206]:
+          - link [ref=e208] [cursor=pointer]:
+            - /url: /products/crochet-corgi
+            - img "Corgi" [ref=e209]
+          - generic [ref=e210]: Crochet
+          - link [ref=e212] [cursor=pointer]:
+            - /url: /products/crochet-corgi
+            - heading "Corgi" [level=3] [ref=e213]
+          - generic [ref=e214]:
+            - strong [ref=e215]: $9.90
+            - generic [ref=e216]: Currently unavailable
+        - article [ref=e217]:
+          - generic [ref=e218]:
+            - link [ref=e219] [cursor=pointer]:
+              - /url: /products/crochet-reusable-face-pads-easy-crochet-pattern
+              - img "Reusable Face Pads Easy Crochet Pattern" [ref=e220]
+            - button "Quick add" [ref=e221] [cursor=pointer]
+          - generic [ref=e222]: Crochet
+          - link [ref=e224] [cursor=pointer]:
+            - /url: /products/crochet-reusable-face-pads-easy-crochet-pattern
+            - heading "Reusable Face Pads Easy Crochet Pattern" [level=3] [ref=e225]
+          - generic [ref=e226]:
+            - strong [ref=e227]: $9.90
+            - generic [ref=e228]: Available
+        - article [ref=e229]:
+          - generic [ref=e230]:
+            - link [ref=e231] [cursor=pointer]:
+              - /url: /products/crochet-crochet-sponge-easy-crochet-pattern
+              - img "Crochet Sponge Easy Crochet Pattern" [ref=e232]
+            - button "Quick add" [ref=e233] [cursor=pointer]
+          - generic [ref=e234]: Crochet
+          - link [ref=e236] [cursor=pointer]:
+            - /url: /products/crochet-crochet-sponge-easy-crochet-pattern
+            - heading "Crochet Sponge Easy Crochet Pattern" [level=3] [ref=e237]
+          - generic [ref=e238]:
+            - strong [ref=e239]: $9.90
+            - generic [ref=e240]: Available
+        - article [ref=e241]:
+          - generic [ref=e242]:
+            - link [ref=e243] [cursor=pointer]:
+              - /url: /products/crochet-crochet-soap-saver-easy-crochet-pattern
+              - img "Crochet Soap Saver Easy Crochet Pattern" [ref=e244]
+            - button "Quick add" [ref=e245] [cursor=pointer]
+          - generic [ref=e246]: Crochet
+          - link [ref=e248] [cursor=pointer]:
+            - /url: /products/crochet-crochet-soap-saver-easy-crochet-pattern
+            - heading "Crochet Soap Saver Easy Crochet Pattern" [level=3] [ref=e249]
+          - generic [ref=e250]:
+            - strong [ref=e251]: $9.90
+            - generic [ref=e252]: Available
+        - article [ref=e253]:
+          - generic [ref=e254]:
+            - link [ref=e255] [cursor=pointer]:
+              - /url: /products/crochet-lily-intermediate-crochet-pattern
+              - img "Lily Intermediate Crochet Pattern" [ref=e256]
+            - button "Quick add" [ref=e257] [cursor=pointer]
+          - generic [ref=e258]: Crochet
+          - link [ref=e260] [cursor=pointer]:
+            - /url: /products/crochet-lily-intermediate-crochet-pattern
+            - heading "Lily Intermediate Crochet Pattern" [level=3] [ref=e261]
+          - generic [ref=e262]:
+            - strong [ref=e263]: $9.90
+            - generic [ref=e264]: Available
+        - article [ref=e265]:
+          - generic [ref=e266]:
+            - link [ref=e267] [cursor=pointer]:
+              - /url: /products/crochet-rose-intermediate-crochet-pattern
+              - img "Rose Intermediate Crochet Pattern" [ref=e268]
+            - button "Quick add" [ref=e269] [cursor=pointer]
+          - generic [ref=e270]: Crochet
+          - link [ref=e272] [cursor=pointer]:
+            - /url: /products/crochet-rose-intermediate-crochet-pattern
+            - heading "Rose Intermediate Crochet Pattern" [level=3] [ref=e273]
+          - generic [ref=e274]:
+            - strong [ref=e275]: $9.90
+            - generic [ref=e276]: Available
+        - article [ref=e277]:
+          - link [ref=e279] [cursor=pointer]:
+            - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+            - img "Cactus Collection Magic Paper Embroidery Kit" [ref=e280]
+          - generic [ref=e281]: Embroidery
+          - link [ref=e283] [cursor=pointer]:
+            - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+            - heading "Cactus Collection Magic Paper Embroidery Kit" [level=3] [ref=e284]
+          - generic [ref=e285]:
+            - strong [ref=e286]: $3.50
+            - generic [ref=e287]: Currently unavailable
+        - article [ref=e288]:
+          - link [ref=e290] [cursor=pointer]:
+            - /url: /products/embroidery-dmc-design-collective-hiedra-embroidery-kit
+            - 'img "DMC Design Collective: Hiedra Embroidery kit" [ref=e291]'
+          - generic [ref=e292]: Embroidery
+          - link [ref=e294] [cursor=pointer]:
+            - /url: /products/embroidery-dmc-design-collective-hiedra-embroidery-kit
+            - 'heading "DMC Design Collective: Hiedra Embroidery kit" [level=3] [ref=e295]'
+          - generic [ref=e296]:
+            - strong [ref=e297]: $16.00
+            - generic [ref=e298]: Currently unavailable
+        - article [ref=e299]:
+          - link [ref=e301] [cursor=pointer]:
+            - /url: /products/embroidery-bicycle
+            - img "Bicycle" [ref=e302]
+          - generic [ref=e303]: Embroidery
+          - link [ref=e305] [cursor=pointer]:
+            - /url: /products/embroidery-bicycle
+            - heading "Bicycle" [level=3] [ref=e306]
+          - generic [ref=e307]:
+            - strong [ref=e308]: $16.49
+            - generic [ref=e309]: Currently unavailable
+        - article [ref=e310]:
+          - link [ref=e312] [cursor=pointer]:
+            - /url: /products/embroidery-love-flowers-intermediate-embroidery-kit
+            - img "Love Flowers Intermediate Embroidery Kit" [ref=e313]
+          - generic [ref=e314]: Embroidery
+          - link [ref=e316] [cursor=pointer]:
+            - /url: /products/embroidery-love-flowers-intermediate-embroidery-kit
+            - heading "Love Flowers Intermediate Embroidery Kit" [level=3] [ref=e317]
+          - generic [ref=e318]:
+            - strong [ref=e319]: $21.99
+            - generic [ref=e320]: Currently unavailable
+      - button "Load more" [ref=e321] [cursor=pointer]
+  - contentinfo [ref=e322]:
+    - generic [ref=e323]:
+      - generic [ref=e324]:
+        - heading "LEANGEL VONIX" [level=2] [ref=e325]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=e326]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=e327]:
+        - heading "Shop" [level=3] [ref=e328]
+        - link "All Products" [ref=e329] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=e330] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=e331] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=e332] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=e333] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=e334] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=e335]:
+        - heading "Customer Care" [level=3] [ref=e336]
+        - link "Contact" [ref=e337] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=e338] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=e339] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=e340] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=e341] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=e342]:
+        - heading "Legal" [level=3] [ref=e343]
+        - link "Privacy Policy" [ref=e344] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Privacy Choices" [ref=e345] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Terms of Use" [ref=e346] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=e347]:
+        - heading "Company" [level=3] [ref=e348]
+        - link "About LEANGEL VONIX" [ref=e349] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=e350]: LEANGEL VONIX INC
+        - generic [ref=e351]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=e352] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=e353]: Serving the United States.
+    - generic [ref=e354]:
+      - generic [ref=e355]: © 2026 LEANGEL VONIX INC. All rights reserved.
+      - group "Accepted payments" [ref=e356]:
+        - generic [ref=e358]: Visa, Mastercard, American Express, PayPal, and Apple Pay
+      - generic [ref=e370]: Creative projects for adults
+  - alert [ref=e371]

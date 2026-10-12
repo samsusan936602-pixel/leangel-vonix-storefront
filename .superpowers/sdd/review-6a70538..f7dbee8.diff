@@ -1,0 +1,302 @@
+COMMITS
+f7dbee8 feat: make cart currency safe
+STAT
+ .superpowers/sdd/task-4-report.md | 37 +++++++++++++++++++++++++++++
+ src/app/cart/page.tsx             | 23 ++++++++++++++++--
+ src/lib/cart.test.ts              | 47 ++++++++++++++++++++++++++++++-------
+ src/lib/cart.ts                   | 38 ++++++++++++++++++++++++++----
+ src/lib/types.ts                  |  1 +
+ src/store/cart-store.ts           | 49 ++++++++++++++++++++++++++++-----------
+ 6 files changed, 168 insertions(+), 27 deletions(-)
+DIFF
+diff --git a/.superpowers/sdd/task-4-report.md b/.superpowers/sdd/task-4-report.md
+new file mode 100644
+index 0000000..5af0e27
+--- /dev/null
++++ b/.superpowers/sdd/task-4-report.md
+@@ -0,0 +1,37 @@
++# Task 4 Report: Currency-Safe Cart State and Persistence
++
++## Status
++
++Implemented the approved Task 4 boundary only.
++
++## Changes
++
++- Added `CartLine.currencyCode` and currency-safe pure cart operations.
++- Added explicit add results, restored-line validation, cart currency discovery, and mixed-currency subtotal rejection.
++- Updated the persisted Zustand store to version 2 with validated migration, non-persisted UI state, purchasability checks, boolean add results, message handling, and line removal.
++- Updated the cart page to use a single `Intl.NumberFormat`, accessible quantity labels, and explicit removal.
++
++## TDD Evidence
++
++RED command: `npm test -- src/lib/cart.test.ts`
++
++- Exit code: 1
++- Result: 4 intended failures, 1 pass.
++- Intended failures confirmed the old array return shape, acceptance of mixed currencies, missing `validateCartLines`, and mixed-currency subtotal calculation.
++
++GREEN command: `npm test -- src/lib/cart.test.ts src/lib/catalog-public.test.ts`
++
++- Exit code: 0
++- Result: 2 files passed, 9 tests passed.
++
++## Verification
++
++- `npm run typecheck`: exit 0.
++- `npm test`: exit 0; 6 files passed, 46 tests passed.
++- `git diff --check`: exit 0 (Git emitted only the repository's LF-to-CRLF working-copy warnings).
++
++## Boundary and Concerns
++
++- No Task 5 drawer focus or cart error UI work was started.
++- No dependency or external-service changes were made.
++- `.playwright-cli/` and `test-results/` remain untracked and are excluded from the task commit.
+diff --git a/src/app/cart/page.tsx b/src/app/cart/page.tsx
+index b151eb7..453ce8e 100644
+--- a/src/app/cart/page.tsx
++++ b/src/app/cart/page.tsx
+@@ -1,7 +1,26 @@
+ "use client";
++
+ import Image from "next/image";
+ import Link from "next/link";
+ import { Minus, Plus } from "@phosphor-icons/react";
+-import { cartSubtotal } from "@/lib/cart";
++import { cartCurrency, cartSubtotal } from "@/lib/cart";
+ import { useCartStore } from "@/store/cart-store";
+-export default function CartPage(){const {lines,updateQuantity}=useCartStore();const subtotal=cartSubtotal(lines);return <div className="standard-page cart-page"><p className="eyebrow">YOUR CREATIVE PLANS</p><h1>Your cart</h1>{!lines.length?<div className="no-results"><h2>Make room for something new</h2><p>Your cart is empty.</p><Link href="/shop" className="button">Explore kits</Link></div>:<div className="cart-layout"><div>{lines.map(line=><div className="cart-page-line" key={line.variantId}><Image src={line.image} alt="" width={160} height={160}/><div><h2>{line.title}</h2><p>{line.variantTitle}</p><div className="line-controls"><button onClick={()=>updateQuantity(line.variantId,line.quantity-1)}><Minus/></button><span>{line.quantity}</span><button onClick={()=>updateQuantity(line.variantId,line.quantity+1)}><Plus/></button></div></div><strong>${(line.price*line.quantity).toFixed(2)}</strong></div>)}</div><aside className="order-card"><h2>Order summary</h2><div><span>Subtotal</span><strong>${subtotal.toFixed(2)}</strong></div><div><span>Shipping</span><span>Calculated next</span></div><p>Taxes are an estimate until a live commerce backend is connected.</p><Link href="/checkout" className="button button-full">Checkout</Link></aside></div>}</div>}
++
++export default function CartPage() {
++  const { lines, removeLine, updateQuantity } = useCartStore();
++  const currency = cartCurrency(lines);
++  const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency: currency ?? "USD" });
++  const subtotal = cartSubtotal(lines);
++
++  return <div className="standard-page cart-page">
++    <p className="eyebrow">YOUR CREATIVE PLANS</p><h1>Your cart</h1>
++    {!lines.length ? <div className="no-results"><h2>Make room for something new</h2><p>Your cart is empty.</p><Link href="/shop" className="button">Explore kits</Link></div> :
++      <div className="cart-layout"><div>{lines.map((line) => <div className="cart-page-line" key={line.variantId}>
++        <Image src={line.image} alt="" width={160} height={160}/><div><h2>{line.title}</h2><p>{line.variantTitle}</p>
++          <div className="line-controls"><button aria-label={`Decrease quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity - 1)}><Minus/></button><span>{line.quantity}</span><button aria-label={`Increase quantity of ${line.title}`} onClick={() => updateQuantity(line.variantId, line.quantity + 1)}><Plus/></button></div>
++          <button onClick={() => removeLine(line.variantId)}>Remove</button>
++        </div><strong>{formatter.format(line.price * line.quantity)}</strong></div>)}</div>
++        <aside className="order-card"><h2>Order summary</h2><div><span>Subtotal</span><strong>{formatter.format(subtotal)}</strong></div><div><span>Shipping</span><span>Calculated next</span></div><p>Taxes are an estimate until a live commerce backend is connected.</p><Link href="/checkout" className="button button-full">Checkout</Link></aside>
++      </div>}
++  </div>;
++}
+diff --git a/src/lib/cart.test.ts b/src/lib/cart.test.ts
+index f9ddc88..1eabd51 100644
+--- a/src/lib/cart.test.ts
++++ b/src/lib/cart.test.ts
+@@ -1,18 +1,49 @@
+ import { describe, expect, it } from "vitest";
+-import { addCartItem, cartSubtotal, updateCartItem } from "./cart";
++import { addCartItem, cartSubtotal, updateCartItem, validateCartLines } from "./cart";
++
++const line = {
++  variantId: "v-1",
++  productHandle: "starter",
++  title: "Starter kit",
++  variantTitle: "Sage",
++  price: 39.99,
++  currencyCode: "USD",
++  image: "/test.jpg",
++  quantity: 1,
++};
+ 
+ describe("cart", () => {
+   it("merges the same variant and calculates subtotal", () => {
+-    const item = { variantId: "v-1", productHandle: "starter", title: "Starter kit", variantTitle: "Sage", price: 39.99, image: "/test.jpg" };
++    const { quantity: _quantity, ...item } = line;
+     const once = addCartItem([], item, 1);
+-    const twice = addCartItem(once, item, 2);
+-    expect(twice).toHaveLength(1);
+-    expect(twice[0].quantity).toBe(3);
+-    expect(cartSubtotal(twice)).toBe(119.97);
++    expect(once.ok).toBe(true);
++    const twice = addCartItem(once.lines, item, 2);
++    expect(twice.lines).toHaveLength(1);
++    expect(twice.lines[0].quantity).toBe(3);
++    expect(cartSubtotal(twice.lines)).toBe(119.97);
+   });
+ 
+   it("removes an item when quantity becomes zero", () => {
+-    const item = { variantId: "v-1", productHandle: "starter", title: "Starter kit", variantTitle: "Sage", price: 39.99, image: "/test.jpg", quantity: 1 };
+-    expect(updateCartItem([item], "v-1", 0)).toEqual([]);
++    expect(updateCartItem([line], "v-1", 0)).toEqual([]);
++  });
++
++  it("rejects a product in a different currency from the cart", () => {
++    const usd = { ...line, currencyCode: "USD" };
++    const aud = { ...line, variantId: "aud", currencyCode: "AUD" };
++    expect(addCartItem([usd], aud)).toEqual({ ok: false, reason: "currency-mismatch", lines: [usd] });
++  });
++
++  it("drops malformed restored lines", () => {
++    expect(validateCartLines([
++      { ...line, quantity: 1, currencyCode: "USD" },
++      { ...line, variantId: "bad", quantity: 0, currencyCode: "USD" },
++    ])).toHaveLength(1);
++  });
++
++  it("never totals mixed currencies", () => {
++    expect(() => cartSubtotal([
++      { ...line, currencyCode: "USD" },
++      { ...line, variantId: "aud", currencyCode: "AUD" },
++    ])).toThrow("Mixed currencies cannot be totaled");
+   });
+ });
+diff --git a/src/lib/cart.ts b/src/lib/cart.ts
+index c35e367..41c1f66 100644
+--- a/src/lib/cart.ts
++++ b/src/lib/cart.ts
+@@ -1,20 +1,50 @@
+ import type { CartLine } from "./types";
+ 
+ type NewCartLine = Omit<CartLine, "quantity">;
+ 
+-export function addCartItem(lines: CartLine[], item: NewCartLine, quantity = 1): CartLine[] {
++export type AddCartItemResult =
++  | { ok: true; lines: CartLine[] }
++  | { ok: false; reason: "currency-mismatch"; lines: CartLine[] };
++
++export function cartCurrency(lines: CartLine[]): string | null {
++  return lines[0]?.currencyCode ?? null;
++}
++
++export function validateCartLines(value: unknown): CartLine[] {
++  if (!Array.isArray(value)) return [];
++  return value.filter((line): line is CartLine => Boolean(
++    line && typeof line === "object" &&
++    typeof line.variantId === "string" &&
++    typeof line.productHandle === "string" &&
++    typeof line.title === "string" &&
++    typeof line.variantTitle === "string" &&
++    typeof line.image === "string" &&
++    typeof line.price === "number" && Number.isFinite(line.price) && line.price >= 0 &&
++    typeof line.currencyCode === "string" && /^[A-Z]{3}$/.test(line.currencyCode) &&
++    Number.isInteger(line.quantity) && line.quantity > 0,
++  ));
++}
++
++export function addCartItem(lines: CartLine[], item: NewCartLine, quantity = 1): AddCartItemResult {
++  const currency = cartCurrency(lines);
++  if (currency && currency !== item.currencyCode) {
++    return { ok: false, reason: "currency-mismatch", lines };
++  }
+   const existing = lines.find((line) => line.variantId === item.variantId);
+-  if (!existing) return [...lines, { ...item, quantity }];
+-  return lines.map((line) =>
++  if (!existing) return { ok: true, lines: [...lines, { ...item, quantity }] };
++  return { ok: true, lines: lines.map((line) =>
+     line.variantId === item.variantId ? { ...line, quantity: line.quantity + quantity } : line,
+-  );
++  ) };
+ }
+ 
+ export function updateCartItem(lines: CartLine[], variantId: string, quantity: number): CartLine[] {
+   if (quantity <= 0) return lines.filter((line) => line.variantId !== variantId);
+   return lines.map((line) => (line.variantId === variantId ? { ...line, quantity } : line));
+ }
+ 
+ export function cartSubtotal(lines: CartLine[]): number {
++  if (new Set(lines.map((line) => line.currencyCode)).size > 1) {
++    throw new Error("Mixed currencies cannot be totaled");
++  }
+   return Number(lines.reduce((sum, line) => sum + line.price * line.quantity, 0).toFixed(2));
+ }
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 999e680..a849991 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -53,13 +53,14 @@ export interface CatalogProduct extends Omit<Product, "availability" | "skillLev
+     fetchedAt: string;
+   };
+ }
+ 
+ export interface CartLine {
+   variantId: string;
+   productHandle: string;
+   title: string;
+   variantTitle: string;
+   price: number;
++  currencyCode: string;
+   image: string;
+   quantity: number;
+ }
+diff --git a/src/store/cart-store.ts b/src/store/cart-store.ts
+index 2606d87..02bd894 100644
+--- a/src/store/cart-store.ts
++++ b/src/store/cart-store.ts
+@@ -1,34 +1,57 @@
+ "use client";
+ 
+ import { create } from "zustand";
+ import { persist } from "zustand/middleware";
+-import { addCartItem, updateCartItem } from "@/lib/cart";
++import { addCartItem, updateCartItem, validateCartLines } from "@/lib/cart";
++import { canAddToCart } from "@/lib/catalog-public";
+ import type { CartLine, Product } from "@/lib/types";
+ 
+ interface CartState {
+   lines: CartLine[];
+   open: boolean;
+-  addProduct: (product: Product) => void;
++  message: "currency-mismatch" | null;
++  addProduct: (product: Product) => boolean;
++  removeLine: (variantId: string) => void;
+   updateQuantity: (variantId: string, quantity: number) => void;
+   setOpen: (open: boolean) => void;
++  clearMessage: () => void;
+   clear: () => void;
+ }
+ 
+-export const useCartStore = create<CartState>()(persist((set) => ({
++export const useCartStore = create<CartState>()(persist((set, get) => ({
+   lines: [],
+   open: false,
+-  addProduct: (product) => set((state) => ({
+-    lines: addCartItem(state.lines, {
+-      variantId: product.variants[0].id,
++  message: null,
++  addProduct: (product) => {
++    if (!canAddToCart(product)) return false;
++    const variant = product.variants[0];
++    const result = addCartItem(get().lines, {
++      variantId: variant.id,
+       productHandle: product.handle,
+       title: product.title,
+-      variantTitle: product.variants[0].title,
+-      price: product.variants[0].price.amount,
++      variantTitle: variant.title,
++      price: variant.price.amount,
++      currencyCode: variant.price.currencyCode,
+       image: product.image,
+-    }),
+-    open: true,
+-  })),
++    });
++    if (!result.ok) {
++      set({ message: result.reason });
++      return false;
++    }
++    set({ lines: result.lines, open: true, message: null });
++    return true;
++  },
++  removeLine: (variantId) => set((state) => ({ lines: state.lines.filter((line) => line.variantId !== variantId) })),
+   updateQuantity: (variantId, quantity) => set((state) => ({ lines: updateCartItem(state.lines, variantId, quantity) })),
+   setOpen: (open) => set({ open }),
+-  clear: () => set({ lines: [] }),
+-}), { name: "qns-cart", partialize: (state) => ({ lines: state.lines }) }));
++  clearMessage: () => set({ message: null }),
++  clear: () => set({ lines: [], message: null }),
++}), {
++  name: "qns-cart",
++  version: 2,
++  partialize: (state) => ({ lines: state.lines }),
++  merge: (persisted, current) => {
++    const saved = persisted as { lines?: unknown } | null;
++    return { ...current, lines: validateCartLines(saved?.lines) };
++  },
++}));

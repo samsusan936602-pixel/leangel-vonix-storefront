@@ -1,0 +1,153 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "Quiet Nature Studio home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: Quiet Nature
+      - generic [ref=e6]: STUDIO
+    - navigation "Main navigation" [ref=e7]:
+      - link "KITS" [ref=e8] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=e9] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=e10] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=e11] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=e12] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=e13]:
+      - link "Search" [ref=e14] [cursor=pointer]:
+        - /url: /search
+      - link "Account" [ref=e17] [cursor=pointer]:
+        - /url: /account
+      - button "Cart with 1 items" [ref=e240] [cursor=pointer]:
+        - generic [ref=e241]: "1"
+  - main [ref=e23]:
+    - generic [ref=e271]:
+      - generic [ref=e272]:
+        - link "Quiet Nature STUDIO" [ref=e273] [cursor=pointer]:
+          - /url: /
+          - text: Quiet Nature
+          - generic [ref=e274]: STUDIO
+        - generic [ref=e275]: Demo checkout — information stays in this browser and is not submitted.
+        - generic [ref=e278]:
+          - group "Contact" [ref=e279]:
+            - generic [ref=e281]:
+              - text: Email
+              - textbox "Email" [ref=e282]
+            - generic [ref=e283]:
+              - checkbox "Email me occasional studio notes (optional)" [ref=e284]
+              - text: Email me occasional studio notes (optional)
+          - group "Delivery" [ref=e285]:
+            - generic [ref=e287]:
+              - generic [ref=e288]:
+                - text: First name
+                - textbox "First name" [ref=e289]
+              - generic [ref=e290]:
+                - text: Last name
+                - textbox "Last name" [ref=e291]
+              - generic [ref=e292]:
+                - text: Address
+                - textbox "Address" [ref=e293]
+              - generic [ref=e294]:
+                - text: City
+                - textbox "City" [ref=e295]
+              - generic [ref=e296]:
+                - text: State
+                - combobox "State" [ref=e297]:
+                  - option "Colorado" [selected]
+                  - option "California"
+                  - option "New York"
+              - generic [ref=e298]:
+                - text: ZIP code
+                - textbox "ZIP code" [ref=e299]
+          - group "Shipping method" [ref=e300]:
+            - generic [ref=e302]:
+              - radio "Ground shipping Estimated 4–7 business days $7.95" [checked] [ref=e303]
+              - generic [ref=e304]:
+                - text: Ground shipping
+                - generic [ref=e305]: Estimated 4–7 business days
+              - strong [ref=e306]: $7.95
+          - group "Payment demonstration" [ref=e307]:
+            - generic [ref=e312]:
+              - strong [ref=e313]: Secure payment placeholder
+              - paragraph [ref=e314]: Card fields are intentionally disabled until a PCI-compliant hosted checkout is connected.
+          - generic [ref=e315]:
+            - checkbox "I understand this is a demo and agree to the Terms and Privacy Policy ." [ref=e316]
+            - text: I understand this is a demo and agree to the
+            - link "Terms" [ref=e317] [cursor=pointer]:
+              - /url: /policies/terms
+            - text: and
+            - link "Privacy Policy" [ref=e318] [cursor=pointer]:
+              - /url: /policies/privacy
+            - text: .
+          - button "Place demo order · $24.92" [ref=e319] [cursor=pointer]
+      - complementary [ref=e320]:
+        - heading "Order summary" [level=2] [ref=e321]
+        - generic [ref=e322]:
+          - generic [ref=e323]:
+            - text: The Mandala Coasters Crochet Kit
+            - generic [ref=e324]: Default · Qty 1
+          - strong [ref=e325]: $16.49
+        - generic [ref=e326]:
+          - paragraph [ref=e327]:
+            - generic [ref=e328]: Subtotal
+            - strong [ref=e329]: $16.49
+          - paragraph [ref=e330]:
+            - generic [ref=e331]: Shipping
+            - strong [ref=e332]: $7.95
+          - paragraph [ref=e333]:
+            - generic [ref=e334]: Estimated Colorado state tax
+            - strong [ref=e335]: $0.48
+          - paragraph [ref=e336]:
+            - generic [ref=e337]: Total
+            - strong [ref=e338]: $24.92
+  - contentinfo [ref=e207]:
+    - generic [ref=e208]:
+      - generic [ref=e209]:
+        - heading "Quiet Nature" [level=2] [ref=e210]
+        - text: STUDIO
+        - paragraph [ref=e211]: Creative kits for screen-free hobbies and a more intentional way of life.
+      - generic [ref=e212]:
+        - heading "SHOP" [level=3] [ref=e213]
+        - link "All Kits" [ref=e214] [cursor=pointer]:
+          - /url: /shop
+        - link "New Arrivals" [ref=e215] [cursor=pointer]:
+          - /url: /shop
+        - link "Best Sellers" [ref=e216] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e217]:
+        - heading "HELP" [level=3] [ref=e218]
+        - link "FAQ" [ref=e219] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping & Returns" [ref=e220] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Contact Us" [ref=e221] [cursor=pointer]:
+          - /url: /contact
+        - link "Accessibility" [ref=e222] [cursor=pointer]:
+          - /url: /accessibility
+      - generic [ref=e223]:
+        - heading "LEGAL" [level=3] [ref=e224]
+        - link "Privacy Policy" [ref=e225] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Terms of Use" [ref=e226] [cursor=pointer]:
+          - /url: /policies/terms
+        - link "Your Privacy Choices" [ref=e227] [cursor=pointer]:
+          - /url: /privacy-choices
+        - link "Refund Policy" [ref=e228] [cursor=pointer]:
+          - /url: /policies/refund
+      - generic [ref=e229]:
+        - heading "STAY IN THE KNOW" [level=3] [ref=e230]
+        - paragraph [ref=e231]: New kits, gentle inspiration, and studio notes.
+        - generic [ref=e232]:
+          - generic [ref=e233]: Email address
+          - textbox "Email address" [ref=e234]:
+            - /placeholder: Enter your email
+          - button "Join" [ref=e235] [cursor=pointer]
+        - text: Demo only. No email is submitted.
+    - generic [ref=e236]:
+      - generic [ref=e237]: © 2026 Quiet Nature Studio — project name
+      - generic [ref=e238]: Designed for adults · Demo storefront
+  - alert [ref=e239]: Demo Checkout | Quiet Nature Studio

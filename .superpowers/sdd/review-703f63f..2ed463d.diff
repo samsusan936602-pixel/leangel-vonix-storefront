@@ -1,0 +1,510 @@
+# Review package: 703f63fd2eab626acdadfe08590aeb8db6a4baf4..HEAD
+
+## Commits
+2ed463d fix: complete LEANGEL VONIX brand migration
+7289411 feat: centralize LEANGEL VONIX merchant identity
+
+## Files changed
+ src/app/about/page.tsx             |  3 ++-
+ src/app/account/page.tsx           |  3 ++-
+ src/app/contact/page.tsx           |  3 ++-
+ src/app/faq/page.tsx               |  4 ++-
+ src/app/forgot-password/page.tsx   |  3 ++-
+ src/app/layout.tsx                 |  3 ++-
+ src/app/policies/[policy]/page.tsx |  3 ++-
+ src/app/privacy-choices/page.tsx   |  3 ++-
+ src/components/auth-form.tsx       |  3 ++-
+ src/components/checkout-form.tsx   |  5 ++--
+ src/components/footer.tsx          |  5 ++--
+ src/components/header.tsx          |  5 ++--
+ src/config/merchant.test.ts        | 23 +++++++++++++++++
+ src/config/merchant.ts             | 52 ++++++++++++++++++++++++++++++++++++++
+ src/lib/visitor-copy.test.ts       | 22 +++++++++++++++-
+ 15 files changed, 124 insertions(+), 16 deletions(-)
+
+## Diff
+diff --git a/src/app/about/page.tsx b/src/app/about/page.tsx
+index 93eb4f9..fe57e8f 100644
+--- a/src/app/about/page.tsx
++++ b/src/app/about/page.tsx
+@@ -1,2 +1,3 @@
+ import Image from "next/image";
+-export default function AboutPage(){return <div className="story-page"><section><p className="eyebrow">OUR STORY</p><h1>Less scrolling.<br/>More making.</h1><p>Quiet Nature Studio is a concept for adults who want to rediscover the satisfaction of making something by hand. Each kit is designed to make the first step feel clear, inviting, and genuinely restorative.</p></section><Image src="/images/hero-studio.png" alt="Adult maker working in a calm home studio" width={1000} height={800}/></div>}
++import { merchant } from "@/config/merchant";
++export default function AboutPage(){return <div className="story-page"><section><p className="eyebrow">OUR STORY</p><h1>Less scrolling.<br/>More making.</h1><p>{merchant.brandName} is a concept for adults who want to rediscover the satisfaction of making something by hand. Each kit is designed to make the first step feel clear, inviting, and genuinely restorative.</p></section><Image src="/images/hero-studio.png" alt="Adult maker working in a calm home studio" width={1000} height={800}/></div>}
+diff --git a/src/app/account/page.tsx b/src/app/account/page.tsx
+index 050bf3d..4151d3c 100644
+--- a/src/app/account/page.tsx
++++ b/src/app/account/page.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export default function AccountPage() {
+   return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>Keep making</h1>
+     <p>Explore the collection and save your next project in your cart.</p>
+     <Link href="/shop" className="button">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/app/contact/page.tsx b/src/app/contact/page.tsx
+index 4bf4f9a..ae7a903 100644
+--- a/src/app/contact/page.tsx
++++ b/src/app/contact/page.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export default function ContactPage() {
+   return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>Keep exploring</h1>
+     <p>Browse the collection and find a creative project for your next quiet moment.</p>
+     <Link href="/shop" className="button">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/app/faq/page.tsx b/src/app/faq/page.tsx
+index c71908d..75bcee3 100644
+--- a/src/app/faq/page.tsx
++++ b/src/app/faq/page.tsx
+@@ -1,10 +1,12 @@
++import { merchant } from "@/config/merchant";
++
+ const faqs = [
+-  ["Who are these projects for?", "Quiet Nature Studio is a collection of creative projects for adults."],
++  ["Who are these projects for?", `${merchant.brandName} is a collection of creative projects for adults.`],
+   ["How can I explore the collection?", "Browse all projects or use the category, skill level, price, currency, and search filters on the shop page."],
+   ["Can I keep track of a project?", "Add a project to your cart to keep it available while you continue browsing on this device."],
+   ["Where can I find project details?", "Each project page presents the currently available description, images, and catalog details."],
+ ] as const;
+ 
+ export default function FAQPage() {
+   return <div className="standard-page narrow"><p className="eyebrow">HELP</p><h1>Frequently asked questions</h1>{faqs.map(([question, answer]) => <details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
+ }
+diff --git a/src/app/forgot-password/page.tsx b/src/app/forgot-password/page.tsx
+index e2b08be..fc94d71 100644
+--- a/src/app/forgot-password/page.tsx
++++ b/src/app/forgot-password/page.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export default function ForgotPasswordPage() {
+   return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>Find your next project</h1>
+     <p>Browse creative projects and keep your selections in your cart.</p>
+     <Link href="/shop" className="button">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index b1e0cbf..55aa795 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,18 +1,19 @@
+ import type { Metadata } from "next";
+ import { Cormorant_Garamond, Manrope } from "next/font/google";
+ import "./globals.css";
+ import { Header } from "@/components/header";
+ import { Footer } from "@/components/footer";
++import { merchant } from "@/config/merchant";
+ 
+ const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600"] });
+ const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
+ 
+ export const metadata: Metadata = {
+-  title: { default: "Quiet Nature Studio | Creative Projects for Adults", template: "%s | Quiet Nature Studio" },
++  title: { default: `${merchant.brandName} | Creative Projects for Adults`, template: `%s | ${merchant.brandName}` },
+   description: "Creative projects for crochet, embroidery, painting, clay craft, and bookbinding.",
+   icons: { icon: "/images/embroidery-kit.jpg" },
+ };
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+   return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><Header/><main id="main">{children}</main><Footer/></body></html>;
+ }
+diff --git a/src/app/policies/[policy]/page.tsx b/src/app/policies/[policy]/page.tsx
+index e8c99d6..335e33d 100644
+--- a/src/app/policies/[policy]/page.tsx
++++ b/src/app/policies/[policy]/page.tsx
+@@ -1,25 +1,26 @@
+ import { notFound } from "next/navigation";
++import { merchant } from "@/config/merchant";
+ 
+ const policies = {
+   privacy: {
+     title: "Privacy Information",
+     intro: "Information about the current onsite browsing experience.",
+     sections: [
+       ["Browsing", "The project collection can be viewed without creating an account."],
+       ["Cart", "Cart selections are kept in this browser so they remain available while you browse."],
+       ["Forms", "This site does not provide account, newsletter, or privacy-request forms."],
+     ],
+   },
+   terms: {
+     title: "Site Information",
+-    intro: "General information about using Quiet Nature Studio.",
++    intro: `General information about using ${merchant.brandName}.`,
+     sections: [
+       ["Using the site", "Browse project pages, use collection filters, and keep selected projects in your cart."],
+       ["Catalog details", "Project pages present the descriptions, images, and catalog details currently available on the site."],
+       ["Availability", "A project can be added to the cart only when its catalog entry is marked as purchasable."],
+     ],
+   },
+   shipping: {
+     title: "Shipping Information",
+     intro: "Shipping arrangements are not provided through the current onsite experience.",
+     sections: [
+diff --git a/src/app/privacy-choices/page.tsx b/src/app/privacy-choices/page.tsx
+index 7ba0fab..d61e243 100644
+--- a/src/app/privacy-choices/page.tsx
++++ b/src/app/privacy-choices/page.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export default function PrivacyChoicesPage() {
+   return <div className="standard-page narrow">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>Browse at your pace</h1>
+     <p>Explore the collection and save your next project in your cart.</p>
+     <Link href="/shop" className="button">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/components/auth-form.tsx b/src/components/auth-form.tsx
+index 837509f..aa09a58 100644
+--- a/src/components/auth-form.tsx
++++ b/src/components/auth-form.tsx
+@@ -1,10 +1,11 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export function AuthForm({ mode }: { mode: "login" | "register" }) {
+   return <div className="auth-card">
+-    <p className="eyebrow">QUIET NATURE STUDIO</p>
++    <p className="eyebrow">{merchant.brandName}</p>
+     <h1>{mode === "login" ? "Keep making" : "Find your next project"}</h1>
+     <p>Explore the collection and save your next project in your cart.</p>
+     <Link href="/shop" className="button button-full">Explore kits</Link>
+   </div>;
+ }
+diff --git a/src/components/checkout-form.tsx b/src/components/checkout-form.tsx
+index b35941c..b6b659e 100644
+--- a/src/components/checkout-form.tsx
++++ b/src/components/checkout-form.tsx
+@@ -1,19 +1,20 @@
+ "use client";
+ 
+ import Link from "next/link";
+ import { CheckCircle } from "@phosphor-icons/react";
+ import { useEffect, useRef, useState, type FormEvent } from "react";
+ import { createCheckoutQuote, parseCheckoutConfirmation, validateCheckout } from "@/lib/checkout";
+ import type { CheckoutConfirmation, CheckoutErrors, CheckoutFields } from "@/lib/checkout";
+ import { commerce } from "@/lib/commerce";
+ import { useCartStore } from "@/store/cart-store";
++import { merchant } from "@/config/merchant";
+ 
+ const initialFields: CheckoutFields = {
+   email: "",
+   firstName: "",
+   lastName: "",
+   address: "",
+   city: "",
+   region: "",
+   postalCode: "",
+ };
+@@ -89,29 +90,29 @@ export function CheckoutForm() {
+ 
+   const errorFor = (field: keyof CheckoutFields) => errors[field]
+     ? <p id={`checkout-${field}-error`} className="field-error">{errors[field]}</p>
+     : null;
+ 
+   if (confirmation) {
+     return <section className="checkout-success">
+       <CheckCircle weight="thin" />
+       <p className="eyebrow">ORDER {confirmation.id}</p>
+       <h1>Order confirmed</h1>
+-      <p>Your order summary is ready.</p>
++      <p>Your {merchant.brandName} order summary is ready.</p>
+       <p>{confirmation.itemCount} items · {formatMoney(confirmation.total, confirmation.currencyCode)}</p>
+       <Link href="/" className="button">Return home</Link>
+     </section>;
+   }
+ 
+   return <div className="checkout-shell">
+     <section className="checkout-form">
+-      <Link href="/" className="checkout-brand">Quiet Nature <small>STUDIO</small></Link>
++      <Link href="/" className="checkout-brand">{merchant.brandName}</Link>
+       <form noValidate onSubmit={handleSubmit}>
+         {submitError && <div ref={submitErrorRef} className="checkout-submit-error" role="alert" tabIndex={-1}>{submitError}</div>}
+         <fieldset>
+           <legend>Contact</legend>
+           <label htmlFor="checkout-email">Email</label>
+           <input id="checkout-email" ref={(element) => { refs.current.email = element; }} type="email" autoComplete="email" {...fieldProps("email")} />
+           {errorFor("email")}
+         </fieldset>
+         <fieldset>
+           <legend>Delivery</legend>
+diff --git a/src/components/footer.tsx b/src/components/footer.tsx
+index 042a6ba..b7cdb18 100644
+--- a/src/components/footer.tsx
++++ b/src/components/footer.tsx
+@@ -1,11 +1,12 @@
+ import Link from "next/link";
++import { merchant } from "@/config/merchant";
+ 
+ export function Footer() {
+   return <footer>
+-    <div className="footer-main"><div className="footer-brand"><h2>Quiet Nature</h2><span>STUDIO</span><p>Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p></div>
++    <div className="footer-main"><div className="footer-brand"><h2>{merchant.brandName}</h2><span>{merchant.legalName}</span><p>Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.</p></div>
+     <div><h3>SHOP</h3><Link href="/shop">All Kits</Link></div>
+     <div><h3>HELP</h3><Link href="/faq">FAQ</Link><Link href="/contact">Contact Us</Link><Link href="/accessibility">Accessibility</Link></div>
+     <div><h3>LEGAL</h3><Link href="/policies/privacy">Privacy Policy</Link><Link href="/policies/terms">Terms of Use</Link></div></div>
+-    <div className="footer-bottom"><span>{"\u00A9"} 2026 Quiet Nature Studio</span><span>Creative projects for adults</span></div>
++    <div className="footer-bottom"><span>{"\u00A9"} 2026 {merchant.brandName}</span><span>Creative projects for adults</span></div>
+   </footer>;
+ }
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index cc01a12..2fbced9 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -1,29 +1,30 @@
+ "use client";
+ 
+ import Link from "next/link";
+ import { List, MagnifyingGlass, ShoppingBag, X } from "@phosphor-icons/react";
+ import { useState } from "react";
+ import { useCartStore } from "@/store/cart-store";
+ import { CartDrawer } from "./cart-drawer";
++import { merchant } from "@/config/merchant";
+ 
+ export function Header() {
+   const [menuOpen, setMenuOpen] = useState(false);
+   const lines = useCartStore((state) => state.lines);
+   const setCartOpen = useCartStore((state) => state.setOpen);
+   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+ 
+   return <>
+     <a href="#main" className="skip-link">Skip to content</a>
+     <header className="site-header">
+-      <Link href="/" className="brand" aria-label="Quiet Nature Studio home">
+-        <span>Quiet Nature</span><small>STUDIO</small>
++      <Link href="/" className="brand" aria-label={`${merchant.brandName} home`}>
++        <span>{merchant.brandName}</span>
+       </Link>
+       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+         <button className="mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={24}/></button>
+         <Link href="/shop">KITS</Link><Link href="/shop">CRAFTS</Link><Link href="/shop?level=beginner">FOR BEGINNERS</Link><Link href="/guides">GUIDES</Link><Link href="/about">ABOUT</Link>
+       </nav>
+       <div className="header-actions">
+         <Link href="/search" aria-label="Search"><MagnifyingGlass size={22}/></Link>
+         <button id="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Cart with ${count} items`}><ShoppingBag size={23}/>{count > 0 && <span>{count}</span>}</button>
+         <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><List size={25}/></button>
+       </div>
+diff --git a/src/config/merchant.test.ts b/src/config/merchant.test.ts
+new file mode 100644
+index 0000000..89a6252
+--- /dev/null
++++ b/src/config/merchant.test.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from "vitest";
++import { formatMerchantAddress, merchant, merchantPhoneHref } from "./merchant";
++
++describe("merchant configuration", () => {
++  it("contains the verified public merchant facts", () => {
++    expect(merchant).toMatchObject({
++      brandName: "LEANGEL VONIX",
++      legalName: "LEANGEL VONIX INC",
++      jurisdiction: "Colorado",
++      phone: "654-654-9889",
++      serviceCountries: ["United States"],
++      returnWindowDays: 7,
++      supportEmail: null,
++      supportHours: null,
++    });
++    expect(formatMerchantAddress()).toBe("909 Nocturne Dr, Salt Lake City, UT 84116, United States");
++    expect(merchantPhoneHref()).toBe("tel:+16546549889");
++  });
++
++  it("never contains internal identity or banking fields", () => {
++    expect(JSON.stringify(merchant)).not.toMatch(/driver|license|bank|routing|account|entity.?id/i);
++  });
++});
+diff --git a/src/config/merchant.ts b/src/config/merchant.ts
+new file mode 100644
+index 0000000..9f1fdbb
+--- /dev/null
++++ b/src/config/merchant.ts
+@@ -0,0 +1,52 @@
++export interface MerchantConfig {
++  brandName: string;
++  legalName: string;
++  entityForm: "Corporation";
++  jurisdiction: "Colorado";
++  address: {
++    street: string;
++    city: string;
++    region: string;
++    postalCode: string;
++    country: "United States";
++  };
++  phone: string;
++  supportEmail: string | null;
++  supportHours: string | null;
++  serviceCountries: readonly ["United States"];
++  returnWindowDays: 7;
++  changeOfMindReturnShipping: "customer";
++  merchantErrorReturnShipping: "merchant";
++  policyEffectiveDate: "July 13, 2026";
++}
++
++export const merchant: MerchantConfig = {
++  brandName: "LEANGEL VONIX",
++  legalName: "LEANGEL VONIX INC",
++  entityForm: "Corporation",
++  jurisdiction: "Colorado",
++  address: {
++    street: "909 Nocturne Dr",
++    city: "Salt Lake City",
++    region: "UT",
++    postalCode: "84116",
++    country: "United States",
++  },
++  phone: "654-654-9889",
++  supportEmail: null,
++  supportHours: null,
++  serviceCountries: ["United States"],
++  returnWindowDays: 7,
++  changeOfMindReturnShipping: "customer",
++  merchantErrorReturnShipping: "merchant",
++  policyEffectiveDate: "July 13, 2026",
++};
++
++export function formatMerchantAddress(): string {
++  const { street, city, region, postalCode, country } = merchant.address;
++  return `${street}, ${city}, ${region} ${postalCode}, ${country}`;
++}
++
++export function merchantPhoneHref(): string {
++  return `tel:+1${merchant.phone.replace(/\D/g, "")}`;
++}
+diff --git a/src/lib/visitor-copy.test.ts b/src/lib/visitor-copy.test.ts
+index fbd123e..5743fcf 100644
+--- a/src/lib/visitor-copy.test.ts
++++ b/src/lib/visitor-copy.test.ts
+@@ -1,90 +1,110 @@
+ import { cleanup, render, screen } from "@testing-library/react";
+ import React from "react";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import Home from "@/app/page";
++import AboutPage from "@/app/about/page";
++import { metadata } from "@/app/layout";
+ import FAQPage from "@/app/faq/page";
+ import AccountPage from "@/app/account/page";
+ import ForgotPasswordPage from "@/app/forgot-password/page";
+ import PrivacyChoicesPage from "@/app/privacy-choices/page";
+ import ContactPage from "@/app/contact/page";
+ import RegisterPage from "@/app/register/page";
+ import AccessibilityPage from "@/app/accessibility/page";
+ import CartPage from "@/app/cart/page";
+ import PolicyPage from "@/app/policies/[policy]/page";
+ import { Footer } from "@/components/footer";
+ import { Header } from "@/components/header";
+ import { ShopGrid } from "@/components/shop-grid";
+ import { catalog } from "./catalog";
+ 
++vi.mock("next/font/google", () => ({
++  Cormorant_Garamond: () => ({ variable: "--font-display" }),
++  Manrope: () => ({ variable: "--font-sans" }),
++}));
++
+ vi.mock("@/components/reveal", async () => {
+   const { createElement } = await import("react");
+   return {
+     Reveal: ({ children, className }: { children: React.ReactNode; className?: string }) => createElement("div", { className }, children),
+   };
+ });
+ 
+ class TestIntersectionObserver {
+   observe() {}
+   unobserve() {}
+   disconnect() {}
+ }
+ 
+ Object.assign(globalThis, { React, IntersectionObserver: TestIntersectionObserver });
+ afterEach(cleanup);
+ 
+ const forbidden = /demo|pre-launch|pending license|usage permission|placeholder|future service|original product(?: page)?|best sellers|most-loved|proposed (?:launch )?policy|legal (?:and operational )?approval/i;
+ const unsupportedClaims = /thoughtful kits and quality materials|use quality materials and clear guidance|screen-free hobbies and a more intentional way of life/i;
+ 
+ describe("visitor copy", () => {
++  it("uses LEANGEL VONIX branding and omits the old public brand", () => {
++    const { container } = render(React.createElement(React.Fragment, null, React.createElement(Header), React.createElement(Footer)));
++    expect(container).toHaveTextContent("LEANGEL VONIX");
++    expect(container.textContent).not.toMatch(/Quiet Nature/i);
++    expect(metadata.title).toEqual({
++      default: "LEANGEL VONIX | Creative Projects for Adults",
++      template: "%s | LEANGEL VONIX",
++    });
++  });
++
+   it("does not render internal or unsupported language on primary visitor surfaces", () => {
+     const { container, rerender } = render(React.createElement(Home));
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.textContent).not.toMatch(unsupportedClaims);
+ 
+     rerender(React.createElement(ShopGrid, { products: catalog }));
+     expect(container.textContent).not.toMatch(forbidden);
+ 
+     rerender(React.createElement(Footer));
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.textContent).not.toMatch(unsupportedClaims);
+-    expect(container).toHaveTextContent("© 2026 Quiet Nature Studio");
++    expect(container).toHaveTextContent("© 2026 LEANGEL VONIX");
+   });
+ 
+   it("does not expose unfinished global entry points", () => {
+     const { rerender } = render(React.createElement(Header));
+     expect(screen.queryByRole("link", { name: /account/i })).not.toBeInTheDocument();
+ 
+     rerender(React.createElement(Footer));
+     expect(screen.queryByRole("link", { name: /privacy choices|best sellers|new arrivals/i })).not.toBeInTheDocument();
+     expect(screen.queryByRole("textbox", { name: /email address/i })).not.toBeInTheDocument();
+   });
+ 
+   it.each([
+     ["account", React.createElement(AccountPage)],
+     ["password reset", React.createElement(ForgotPasswordPage)],
+     ["privacy controls", React.createElement(PrivacyChoicesPage)],
+     ["contact", React.createElement(ContactPage)],
+     ["registration", React.createElement(RegisterPage)],
+     ["FAQ", React.createElement(FAQPage)],
+     ["accessibility", React.createElement(AccessibilityPage)],
+     ["cart", React.createElement(CartPage)],
++    ["about", React.createElement(AboutPage)],
+   ])("keeps the directly accessible %s surface neutral and non-interactive", (_name, page) => {
+     const { container } = render(page);
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.querySelector("form")).not.toBeInTheDocument();
+     expect(container.textContent).not.toMatch(/before launch|backend|taxes calculated/i);
++    expect(container.textContent).not.toMatch(/Quiet Nature/i);
+   });
+ 
+   it("describes only filters supported by the current collection", () => {
+     const { container } = render(React.createElement(FAQPage));
+     expect(container).toHaveTextContent(/category, skill level, price, currency, and search filters/i);
+     expect(container.textContent).not.toMatch(/project time|material filters/i);
+   });
+ 
+   it.each(["privacy", "terms", "shipping", "refund"])("keeps the %s policy informational", async (policy) => {
+     const page = await PolicyPage({ params: Promise.resolve({ policy }) });
+     const { container } = render(page);
+     expect(container.textContent).not.toMatch(forbidden);
+     expect(container.textContent).not.toMatch(/processing time|return(?:ed)? within 30 days|insert the|before launch|when connected|live (?:site|service|policy|checkout|order)/i);
++    expect(container.textContent).not.toMatch(/Quiet Nature/i);
+   });
+ });

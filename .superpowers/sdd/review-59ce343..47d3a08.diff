@@ -1,0 +1,596 @@
+COMMITS
+47d3a08 feat: add currency-safe dynamic catalog filters
+STAT
+ src/app/globals.css               |  2 ++
+ src/components/shop-grid.test.tsx | 29 +++++++++++++++++++---
+ src/components/shop-grid.tsx      | 52 ++++++++++++++++++++++++++++++---------
+ src/lib/catalog-filters.test.ts   | 43 ++++++++++++++++++++++++++++++++
+ src/lib/catalog-filters.ts        | 40 ++++++++++++++++++++++++++++--
+ 5 files changed, 150 insertions(+), 16 deletions(-)
+DIFF
+diff --git a/src/app/globals.css b/src/app/globals.css
+index b6a123c..0cfd071 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -16,10 +16,12 @@
+ .category-tile:after{inset:auto 0 0;height:34%;background:rgba(20,30,24,.72)}
+ @media(min-width:1001px){.hero{height:680px;min-height:680px;max-height:680px}}
+ @media(max-width:1000px){.hero:after{background:rgba(243,238,228,.15)}}
+ @media(max-width:640px){.hero:after{background:rgba(243,238,228,.28)}.hero-content{padding:28px;margin:0 18px;background:rgba(243,238,228,.94)}}
+ .auth-help{font-size:11px;text-decoration:underline;width:max-content}.account-dashboard{width:min(900px,100%);background:var(--cream);padding:55px}.account-welcome{display:flex;gap:25px;align-items:center}.account-welcome>svg{width:72px;height:72px;color:var(--forest)}.account-welcome h1{font-family:var(--font-display);font-size:54px;font-weight:400;margin:0}.account-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}.account-panels section{border:1px solid #d7cfc2;padding:30px}.account-panels section>svg{width:34px;height:34px;color:var(--forest)}.account-panels h2{font-size:30px;margin:16px 0}.account-panels p{line-height:1.7}.demo-order{display:flex;justify-content:space-between;background:var(--parchment);padding:14px;margin:20px 0;font-size:11px}.demo-order strong{color:var(--apricot)}
+ @media(max-width:640px){.account-dashboard{padding:35px 22px}.account-welcome{align-items:flex-start}.account-welcome h1{font-size:42px}.account-panels{grid-template-columns:1fr}.demo-order{flex-direction:column;gap:6px}}
+ 
+ /* Catalog filters */
+ .catalog-filter-trigger,.catalog-filter-mobile-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--forest);background:transparent;color:var(--forest);font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-trigger svg,.catalog-filter-mobile-trigger svg{width:17px;height:17px}.catalog-filter-mobile-trigger{display:none}.catalog-filter-panel{margin:-1px 0 24px;padding:26px;background:var(--parchment);border:1px solid #d6cfc3}.catalog-filter-groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}.catalog-filter-groups fieldset{min-width:0;margin:0;padding:0;border:0}.catalog-filter-groups legend{margin-bottom:14px;color:var(--forest);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.catalog-filter-groups label{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:11px;line-height:1.45;cursor:pointer}.catalog-filter-groups input{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:var(--forest)}.catalog-filter-chips{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}.catalog-filter-chip,.catalog-filter-clear{min-height:36px;padding:7px 11px;border:1px solid rgba(36,72,58,.45);background:transparent;color:var(--forest);font-size:10px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.catalog-filter-clear{border-color:transparent;text-decoration:underline;text-underline-offset:4px}.catalog-filter-mobile-shell{position:fixed;inset:0;z-index:150}.catalog-filter-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,27,22,.55);cursor:pointer}.catalog-filter-drawer{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(360px,92vw);height:100dvh;background:var(--cream);border-left:1px solid #d6cfc3;box-shadow:-12px 0 34px rgba(20,27,22,.16)}.catalog-filter-drawer-header{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:22px;border-bottom:1px solid #d6cfc3}.catalog-filter-drawer-header h2{font-size:34px}.catalog-filter-drawer-header button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer}.catalog-filter-drawer-header svg{width:22px;height:22px}.catalog-filter-drawer-body{flex:1;min-height:0;overflow-y:auto;padding:24px 22px}.catalog-filter-drawer .catalog-filter-groups{grid-template-columns:1fr;gap:26px}.catalog-filter-drawer-actions{position:sticky;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:10px;flex:0 0 auto;padding:16px 22px;background:var(--parchment);border-top:1px solid #d6cfc3}.catalog-filter-drawer-actions>*{min-height:44px}.catalog-filter-apply{width:100%;padding:12px 16px}
+ @media(max-width:640px){.shop-toolbar{display:grid;grid-template-columns:1fr auto;gap:12px 10px}.shop-search{grid-column:1/-1;width:100%;min-height:44px}.shop-toolbar label:last-child{grid-column:1;margin:0;min-height:44px}.shop-toolbar select{min-height:44px}.catalog-filter-trigger{display:none}.catalog-filter-mobile-trigger{display:inline-flex;grid-column:2;grid-row:2;min-height:44px}.catalog-filter-panel{display:none}.catalog-filter-groups label{min-height:44px;align-items:center}.catalog-filter-groups input{width:19px;height:19px}.catalog-filter-chip,.catalog-filter-clear{min-height:44px}}
++.catalog-currency{display:flex;align-items:center;gap:10px}.catalog-load-more{display:flex;margin:48px auto 0}.catalog-facet-count{margin-left:auto;color:#777;font-size:10px}
++@media(max-width:640px){.catalog-currency{grid-column:1/-1;grid-row:3;min-width:0}.catalog-currency select{max-width:100%}}
+diff --git a/src/components/shop-grid.test.tsx b/src/components/shop-grid.test.tsx
+index 31c0cfb..4270227 100644
+--- a/src/components/shop-grid.test.tsx
++++ b/src/components/shop-grid.test.tsx
+@@ -13,37 +13,60 @@ describe("ShopGrid catalog filters", () => {
+   afterEach(cleanup);
+ 
+   it("restores supported filters from the URL", () => {
+     window.history.replaceState({}, "", "/shop?category=bookbinding&level=beginner");
+     render(<ShopGrid products={catalog} />);
+     expect(screen.getByRole("checkbox", { name: "Bookbinding" })).toBeChecked();
+     expect(screen.getByRole("checkbox", { name: "Beginner" })).toBeChecked();
+     expect(screen.getByText(/thoughtfully curated kits$/i)).toBeInTheDocument();
+   });
+ 
++  it("shows only data-backed facets and loads products in batches", () => {
++    render(<ShopGrid products={catalog} />);
++    fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
++    expect(screen.queryByText("Project time")).not.toBeInTheDocument();
++    expect(screen.queryByText("Material")).not.toBeInTheDocument();
++    expect(screen.getAllByRole("article")).toHaveLength(24);
++    fireEvent.click(screen.getByRole("button", { name: /load more/i }));
++    expect(screen.getAllByRole("article")).toHaveLength(48);
++  });
++
++  it("selects a currency before price filtering", () => {
++    render(<ShopGrid products={catalog} />);
++    fireEvent.change(screen.getByRole("combobox", { name: /currency/i }), { target: { value: "AUD" } });
++    expect(window.location.search).toContain("currency=AUD");
++    expect(screen.getByText("3 thoughtfully curated kits")).toBeInTheDocument();
++  });
++
++  it("shows data-backed facet result counts", () => {
++    render(<ShopGrid products={catalog} />);
++    fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
++    expect(screen.getAllByText("20", { selector: ".catalog-facet-count" }).length).toBeGreaterThan(0);
++  });
++
+   it("updates results, chips, and the URL", () => {
+     render(<ShopGrid products={catalog} />);
+     fireEvent.click(screen.getByRole("button", { name: /^filters/i }));
+     fireEvent.click(screen.getByRole("checkbox", { name: "Bookbinding" }));
+     expect(screen.getByRole("button", { name: "Remove Bookbinding filter" })).toBeInTheDocument();
+-    expect(window.location.search).toBe("?category=bookbinding");
++    expect(window.location.search).toBe("?currency=USD&category=bookbinding");
+     expect(screen.queryByText("Soft Sage Coasters Kit")).not.toBeInTheDocument();
+   });
+ 
+   it("clears all filters from the empty state", () => {
+     render(<ShopGrid products={catalog} />);
+     fireEvent.change(screen.getByRole("textbox", { name: "Search this collection" }), {
+       target: { value: "no-product-has-this-name" },
+     });
+     fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
+-    expect(window.location.search).toBe("");
+-    expect(screen.getByText("100 thoughtfully curated kits")).toBeInTheDocument();
++    expect(window.location.search).toBe("?currency=USD");
++    expect(screen.getByText("97 thoughtfully curated kits")).toBeInTheDocument();
+   });
+ 
+   it("closes the mobile filter dialog with Escape and restores trigger focus", () => {
+     render(<ShopGrid products={catalog} />);
+     const trigger = screen.getByRole("button", { name: "Open mobile filters" });
+     trigger.focus();
+     fireEvent.click(trigger);
+     expect(screen.getByRole("dialog", { name: "Filter kits" })).toBeInTheDocument();
+ 
+     fireEvent.keyDown(document, { key: "Escape" });
+diff --git a/src/components/shop-grid.tsx b/src/components/shop-grid.tsx
+index 9e5edc9..59ccb88 100644
+--- a/src/components/shop-grid.tsx
++++ b/src/components/shop-grid.tsx
+@@ -1,82 +1,94 @@
+ "use client";
+ 
+ import React, { useEffect, useMemo, useRef, useState } from "react";
+ import { Funnel, MagnifyingGlass, X } from "@phosphor-icons/react";
+ import { ProductCard } from "./product-card";
+ import {
+-  catalogFilterOptions,
+   countActiveFilters,
+   describeActiveFilters,
+   emptyCatalogFilterState,
+   filterAndSortProducts,
++  getAvailableFilterOptions,
++  getFacetCounts,
+   parseCatalogFilterState,
+   serializeCatalogFilterState,
+   type CatalogFilterState,
+   type CatalogSort,
+   type FilterGroupKey,
+ } from "@/lib/catalog-filters";
++import { getCatalogCurrencies } from "@/lib/catalog-public";
+ import type { Product } from "@/lib/types";
+ 
+ function FilterGroups({
+   filters,
+   onToggle,
++  options,
++  counts,
+ }: {
+   filters: CatalogFilterState;
+   onToggle: (group: FilterGroupKey, value: string) => void;
++  options: ReturnType<typeof getAvailableFilterOptions>;
++  counts: ReturnType<typeof getFacetCounts>;
+ }) {
+   const labels: Record<FilterGroupKey, string> = {
+     categories: "Category",
+     prices: "Price",
+     levels: "Skill level",
+     times: "Project time",
+     materials: "Material",
+   };
+ 
+   return (
+     <div className="catalog-filter-groups">
+-      {(Object.keys(catalogFilterOptions) as FilterGroupKey[]).map((group) => (
++      {(Object.keys(options) as FilterGroupKey[]).filter((group) => options[group].length).map((group) => (
+         <fieldset key={group}>
+           <legend>{labels[group]}</legend>
+-          {(catalogFilterOptions[group] as readonly { value: string; label: string }[]).map((option) => (
++          {(options[group] as readonly { value: string; label: string }[]).map((option) => (
+             <label key={option.value}>
+               <input
+                 type="checkbox"
++                aria-label={option.label}
+                 checked={(filters[group] as string[]).includes(option.value)}
+                 onChange={() => onToggle(group, option.value)}
+               />
+               <span>{option.label}</span>
++              <span className="catalog-facet-count">{counts[group][option.value]}</span>
+             </label>
+           ))}
+         </fieldset>
+       ))}
+     </div>
+   );
+ }
+ 
+ export function ShopGrid({ products, title = "All creative kits" }: { products: Product[]; title?: string }) {
++  const currencies = useMemo(() => getCatalogCurrencies(products), [products]);
++  const options = useMemo(() => getAvailableFilterOptions(products), [products]);
+   const [filters, setFilters] = useState<CatalogFilterState>(emptyCatalogFilterState);
++  const [visibleLimit, setVisibleLimit] = useState(24);
+   const [filtersOpen, setFiltersOpen] = useState(false);
+   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+   const drawerRef = useRef<HTMLDivElement>(null);
+ 
+   useEffect(() => {
+     const syncFromLocation = () => {
+       const next = parseCatalogFilterState(new URLSearchParams(window.location.search));
++      if (!next.currency && currencies.length > 1) next.currency = currencies[0];
+       setFilters(next);
+       if (countActiveFilters(next)) setFiltersOpen(true);
+     };
+     syncFromLocation();
+     window.addEventListener("popstate", syncFromLocation);
+     return () => window.removeEventListener("popstate", syncFromLocation);
+-  }, []);
++  }, [currencies]);
+ 
+   useEffect(() => {
+     if (!mobileFiltersOpen) return;
+     const previousOverflow = document.body.style.overflow;
+     const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+     const drawer = drawerRef.current;
+     const focusable = () => Array.from(drawer?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
+     document.body.style.overflow = "hidden";
+     focusable()[0]?.focus();
+ 
+@@ -117,31 +129,38 @@ export function ShopGrid({ products, title = "All creative kits" }: { products:
+ 
+   const toggleFilter = (group: FilterGroupKey, value: string) => {
+     const current = filters[group] as string[];
+     const rawNext = {
+       ...filters,
+       [group]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
+     } as CatalogFilterState;
+     updateFilters(rawNext);
+   };
+ 
+-  const clearAll = () => updateFilters(emptyCatalogFilterState);
+-  const visible = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
++  const clearAll = () => updateFilters({
++    ...emptyCatalogFilterState,
++    currency: filters.currency || (currencies.length > 1 ? currencies[0] : ""),
++  });
++  const filtered = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
++  const visible = filtered.slice(0, visibleLimit);
++  const counts = useMemo(() => getFacetCounts(products, filters), [products, filters]);
++  const normalizedFilters = serializeCatalogFilterState(filters).toString();
++  useEffect(() => setVisibleLimit(24), [normalizedFilters]);
+   const activeFilters = describeActiveFilters(filters);
+   const activeCount = countActiveFilters(filters);
+ 
+   return (
+     <div className="shop-shell">
+       <div className="shop-heading">
+         <p className="eyebrow">THE COMPLETE COLLECTION</p>
+         <h1>{title}</h1>
+-        <p>Real products gathered from public maker listings, with source details preserved for review before launch.</p>
++        <p>Thoughtfully selected creative kits for quiet, hands-on making.</p>
+       </div>
+       <div className="shop-toolbar">
+         <label className="shop-search">
+           <MagnifyingGlass />
+           <span className="sr-only">Search this collection</span>
+           <input
+             value={filters.query}
+             onChange={(event) => updateFilters({ ...filters, query: event.target.value })}
+             placeholder="Search kits"
+           />
+@@ -166,24 +185,32 @@ export function ShopGrid({ products, title = "All creative kits" }: { products:
+           Sort by
+           <select
+             value={filters.sort}
+             onChange={(event) => updateFilters({ ...filters, sort: event.target.value as CatalogSort })}
+           >
+             <option value="featured">Featured</option>
+             <option value="price-low">Price: low to high</option>
+             <option value="price-high">Price: high to low</option>
+           </select>
+         </label>
++        {currencies.length > 1 && (
++          <label className="catalog-currency">
++            Currency
++            <select aria-label="Catalog currency" value={filters.currency} onChange={(event) => updateFilters({ ...filters, currency: event.target.value, prices: [] })}>
++              {currencies.map((currency) => <option key={currency}>{currency}</option>)}
++            </select>
++          </label>
++        )}
+       </div>
+       {filtersOpen && (
+         <div className="catalog-filter-panel">
+-          <FilterGroups filters={filters} onToggle={toggleFilter} />
++          <FilterGroups filters={filters} onToggle={toggleFilter} options={options} counts={counts} />
+         </div>
+       )}
+       {mobileFiltersOpen && (
+         <div className="catalog-filter-mobile-shell">
+           <button
+             className="catalog-filter-backdrop"
+             aria-label="Close filters"
+             onClick={() => setMobileFiltersOpen(false)}
+           />
+           <div
+@@ -191,51 +218,54 @@ export function ShopGrid({ products, title = "All creative kits" }: { products:
+             className="catalog-filter-drawer"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Filter kits"
+           >
+             <div className="catalog-filter-drawer-header">
+               <h2>Filter kits</h2>
+               <button aria-label="Close filters" onClick={() => setMobileFiltersOpen(false)}><X /></button>
+             </div>
+             <div className="catalog-filter-drawer-body">
+-              <FilterGroups filters={filters} onToggle={toggleFilter} />
++              <FilterGroups filters={filters} onToggle={toggleFilter} options={options} counts={counts} />
+             </div>
+             <div className="catalog-filter-drawer-actions">
+               <button className="catalog-filter-clear" onClick={clearAll}>Clear</button>
+               <button className="button catalog-filter-apply" onClick={() => setMobileFiltersOpen(false)}>
+-                Show {visible.length} {visible.length === 1 ? "kit" : "kits"}
++                Show {filtered.length} {filtered.length === 1 ? "kit" : "kits"}
+               </button>
+             </div>
+           </div>
+         </div>
+       )}
+       {activeFilters.length > 0 && (
+         <div className="catalog-filter-chips" aria-label="Active filters">
+           {activeFilters.map(({ group, value, label }) => (
+             <button
+               key={`${group}-${value}`}
+               className="catalog-filter-chip"
+               aria-label={`Remove ${label} filter`}
+               onClick={() => toggleFilter(group, value)}
+             >
+               {label} ¡Á
+             </button>
+           ))}
+           <button className="catalog-filter-clear" onClick={clearAll}>Clear all</button>
+         </div>
+       )}
+-      <p className="result-count" aria-live="polite">{visible.length} thoughtfully curated kits</p>
++      <p className="result-count" aria-live="polite">{filtered.length} thoughtfully curated kits</p>
+       {visible.length ? (
+         <div className="product-grid shop-products">
+           {visible.map((product) => <ProductCard key={product.id} product={product} />)}
+         </div>
+       ) : (
+         <div className="no-results">
+           <h2>No kits found</h2>
+           <p>Try a broader search or clear the selected filters.</p>
+           <button className="button" onClick={clearAll}>Clear all filters</button>
+         </div>
+       )}
++      {visibleLimit < filtered.length && (
++        <button className="button catalog-load-more" onClick={() => setVisibleLimit((limit) => limit + 24)}>Load more</button>
++      )}
+     </div>
+   );
+ }
+diff --git a/src/lib/catalog-filters.test.ts b/src/lib/catalog-filters.test.ts
+index e334213..6837245 100644
+--- a/src/lib/catalog-filters.test.ts
++++ b/src/lib/catalog-filters.test.ts
+@@ -1,53 +1,96 @@
+ import { describe, expect, it } from "vitest";
+ import { catalog } from "./catalog";
+ import {
+   emptyCatalogFilterState,
+   filterAndSortProducts,
++  getAvailableFilterOptions,
++  getFacetCounts,
+   parseCatalogFilterState,
+   serializeCatalogFilterState,
+ } from "./catalog-filters";
+ 
+ describe("catalog filter query state", () => {
+   it("parses supported values and ignores unknown values", () => {
+     const state = parseCatalogFilterState(
+       new URLSearchParams(
+         "q=journal&category=bookbinding,unknown&price=60-plus&level=beginner&time=7-to-10&material=archival-paper&sort=price-high",
+       ),
+     );
+ 
+     expect(state).toEqual({
+       query: "journal",
++      currency: "",
+       categories: ["bookbinding"],
+       prices: ["60-plus"],
+       levels: ["beginner"],
+       times: ["7-to-10"],
+       materials: ["archival-paper"],
+       sort: "price-high",
+     });
+   });
+ 
++  it("round-trips a selected currency", () => {
++    const state = parseCatalogFilterState(new URLSearchParams("currency=AUD"));
++    expect(state.currency).toBe("AUD");
++    expect(serializeCatalogFilterState(state).toString()).toBe("currency=AUD");
++  });
++
+   it("serializes values in stable catalog order and omits defaults", () => {
+     const query = serializeCatalogFilterState({
+       ...emptyCatalogFilterState,
+       categories: ["bookbinding", "crochet"],
+       prices: ["60-plus", "under-40"],
+       levels: ["confident-beginner", "beginner"],
+     });
+ 
+     expect(query.toString()).toBe(
+       "category=crochet%2Cbookbinding&price=under-40%2C60-plus&level=beginner%2Cconfident-beginner",
+     );
+   });
+ });
+ 
+ describe("catalog filtering", () => {
++  it("does not match products with unknown time to a time range", () => {
++    const product = { ...catalog[0], projectHours: undefined };
++    expect(filterAndSortProducts([product], {
++      ...emptyCatalogFilterState,
++      times: ["up-to-6"],
++    })).toEqual([]);
++  });
++
++  it("filters and sorts prices only inside the selected currency", () => {
++    const usd = { ...catalog[0], id: "usd", variants: [{ ...catalog[0].variants[0], price: { amount: 50, currencyCode: "USD" } }] };
++    const aud = { ...catalog[1], id: "aud", variants: [{ ...catalog[1].variants[0], price: { amount: 10, currencyCode: "AUD" } }] };
++    const result = filterAndSortProducts([usd, aud], {
++      ...emptyCatalogFilterState,
++      currency: "USD",
++      sort: "price-low",
++    });
++    expect(result.map((product) => product.id)).toEqual(["usd"]);
++  });
++
++  it("omits filter groups that have no catalog values", () => {
++    const options = getAvailableFilterOptions(catalog);
++    expect(options.materials).toEqual([]);
++    expect(options.times).toEqual([]);
++  });
++
++  it("counts each facet against the other active filters", () => {
++    const counts = getFacetCounts(catalog, {
++      ...emptyCatalogFilterState,
++      categories: ["bookbinding"],
++    });
++    expect(counts.categories.bookbinding).toBe(20);
++    expect(counts.categories.crochet).toBe(20);
++    expect(counts.levels.beginner).toBeGreaterThan(0);
++  });
+   it("handles products with omitted optional visitor facts", () => {
+     const product = {
+       ...catalog[0],
+       skillLevel: undefined,
+       projectHours: undefined,
+       materials: undefined,
+     };
+ 
+     expect(filterAndSortProducts([product], emptyCatalogFilterState)).toEqual([product]);
+     expect(filterAndSortProducts([product], {
+diff --git a/src/lib/catalog-filters.ts b/src/lib/catalog-filters.ts
+index 6200480..15b924b 100644
+--- a/src/lib/catalog-filters.ts
++++ b/src/lib/catalog-filters.ts
+@@ -1,20 +1,21 @@
+ import type { CraftCategory, Product } from "./types";
+ 
+ export type PriceFilter = "under-40" | "40-60" | "60-plus";
+ export type TimeFilter = "up-to-6" | "7-to-10" | "11-plus";
+ export type SkillFilter = NonNullable<Product["skillLevel"]>;
+ export type CatalogSort = "featured" | "price-low" | "price-high";
+ export type FilterGroupKey = "categories" | "prices" | "levels" | "times" | "materials";
+ 
+ export interface CatalogFilterState {
+   query: string;
++  currency: string;
+   categories: CraftCategory[];
+   prices: PriceFilter[];
+   levels: SkillFilter[];
+   times: TimeFilter[];
+   materials: string[];
+   sort: CatalogSort;
+ }
+ 
+ type FilterOption<T extends string> = { value: T; label: string };
+ 
+@@ -51,99 +52,134 @@ const materialOptions: FilterOption<string>[] = [
+ export const catalogFilterOptions = {
+   categories: categoryOptions,
+   prices: priceOptions,
+   levels: levelOptions,
+   times: timeOptions,
+   materials: materialOptions,
+ } as const;
+ 
+ export const emptyCatalogFilterState: CatalogFilterState = {
+   query: "",
++  currency: "",
+   categories: [],
+   prices: [],
+   levels: [],
+   times: [],
+   materials: [],
+   sort: "featured",
+ };
+ 
+ const readSupported = <T extends string>(raw: string | null, options: readonly FilterOption<T>[]): T[] => {
+   const requested = new Set((raw ?? "").split(",").filter(Boolean));
+   return options.map(({ value }) => value).filter((value) => requested.has(value));
+ };
+ 
+ export function parseCatalogFilterState(params: URLSearchParams): CatalogFilterState {
+   const sort = params.get("sort");
+   return {
+     query: (params.get("q") ?? "").trim(),
++    currency: (params.get("currency") ?? "").trim().toUpperCase(),
+     categories: readSupported(params.get("category"), categoryOptions),
+     prices: readSupported(params.get("price"), priceOptions),
+     levels: readSupported(params.get("level"), levelOptions),
+     times: readSupported(params.get("time"), timeOptions),
+     materials: readSupported(params.get("material"), materialOptions),
+     sort: sort === "price-low" || sort === "price-high" ? sort : "featured",
+   };
+ }
+ 
+ export function serializeCatalogFilterState(state: CatalogFilterState): URLSearchParams {
+   const normalized = parseCatalogFilterState(new URLSearchParams({
+     q: state.query,
++    currency: state.currency,
+     category: state.categories.join(","),
+     price: state.prices.join(","),
+     level: state.levels.join(","),
+     time: state.times.join(","),
+     material: state.materials.join(","),
+     sort: state.sort,
+   }));
+   const params = new URLSearchParams();
+   if (normalized.query) params.set("q", normalized.query);
++  if (normalized.currency) params.set("currency", normalized.currency);
+   if (normalized.categories.length) params.set("category", normalized.categories.join(","));
+   if (normalized.prices.length) params.set("price", normalized.prices.join(","));
+   if (normalized.levels.length) params.set("level", normalized.levels.join(","));
+   if (normalized.times.length) params.set("time", normalized.times.join(","));
+   if (normalized.materials.length) params.set("material", normalized.materials.join(","));
+   if (normalized.sort !== "featured") params.set("sort", normalized.sort);
+   return params;
+ }
+ 
+ const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+-const lowerProjectHours = (value: string) => Number.parseInt(value.match(/\d+/)?.[0] ?? "0", 10);
++const lowerProjectHours = (value?: string): number | null => {
++  if (!value) return null;
++  const match = value.match(/\d+/);
++  return match ? Number.parseInt(match[0], 10) : null;
++};
+ 
+ const matchesPrice = (price: number, filter: PriceFilter) =>
+   filter === "under-40" ? price < 40 : filter === "40-60" ? price >= 40 && price < 60 : price >= 60;
+ const matchesTime = (hours: number, filter: TimeFilter) =>
+   filter === "up-to-6" ? hours <= 6 : filter === "7-to-10" ? hours >= 7 && hours <= 10 : hours >= 11;
+ 
+ export function filterAndSortProducts(products: Product[], state: CatalogFilterState): Product[] {
+   const query = state.query.toLowerCase();
+   const result = products.filter((product) => {
+     const price = product.variants[0]?.price.amount;
++    const currency = product.variants[0]?.price.currencyCode;
+     const materialSlugs = (product.materials ?? []).map(slugify);
+     const projectHours = product.projectHours;
+     return (
+       (!query || `${product.title} ${product.description} ${product.categoryLabel}`.toLowerCase().includes(query)) &&
++      (!state.currency || currency === state.currency) &&
+       (!state.categories.length || state.categories.includes(product.category)) &&
+       (!state.prices.length || (price !== undefined && state.prices.some((filter) => matchesPrice(price, filter)))) &&
+       (!state.levels.length || (product.skillLevel !== undefined && state.levels.includes(product.skillLevel))) &&
+-      (!state.times.length || (projectHours !== undefined && state.times.some((filter) => matchesTime(lowerProjectHours(projectHours), filter)))) &&
++      (!state.times.length || (lowerProjectHours(projectHours) !== null && state.times.some((filter) => matchesTime(lowerProjectHours(projectHours)!, filter)))) &&
+       (!state.materials.length || state.materials.some((material) => materialSlugs.includes(material)))
+     );
+   });
+   if (state.sort === "price-low") {
+     return [...result].sort((a, b) => a.variants[0].price.amount - b.variants[0].price.amount);
+   }
+   if (state.sort === "price-high") {
+     return [...result].sort((a, b) => b.variants[0].price.amount - a.variants[0].price.amount);
+   }
+   return result;
+ }
+ 
++export function getAvailableFilterOptions(products: Product[]) {
++  const categories = new Set(products.map((product) => product.category));
++  const levels = new Set(products.flatMap((product) => product.skillLevel ? [product.skillLevel] : []));
++  const materials = new Set(products.flatMap((product) => product.materials ?? []).map(slugify));
++  const hasTime = products.some((product) => lowerProjectHours(product.projectHours) !== null);
++  return {
++    categories: categoryOptions.filter((option) => categories.has(option.value)),
++    prices: products.length ? priceOptions : [],
++    levels: levelOptions.filter((option) => levels.has(option.value)),
++    times: hasTime ? timeOptions : [],
++    materials: materialOptions.filter((option) => materials.has(option.value)),
++  };
++}
++
++export function getFacetCounts(products: Product[], state: CatalogFilterState) {
++  return (Object.keys(catalogFilterOptions) as FilterGroupKey[]).reduce((groups, group) => {
++    const base = { ...state, [group]: [] } as CatalogFilterState;
++    groups[group] = Object.fromEntries(catalogFilterOptions[group].map((option) => [
++      option.value,
++      filterAndSortProducts(products, { ...base, [group]: [option.value] } as CatalogFilterState).length,
++    ]));
++    return groups;
++  }, {} as Record<FilterGroupKey, Record<string, number>>);
++}
++
+ export function countActiveFilters(state: CatalogFilterState): number {
+   return state.categories.length + state.prices.length + state.levels.length + state.times.length + state.materials.length;
+ }
+ 
+ export function describeActiveFilters(state: CatalogFilterState) {
+   return (Object.keys(catalogFilterOptions) as FilterGroupKey[]).flatMap((group) =>
+     catalogFilterOptions[group]
+       .filter((option) => (state[group] as string[]).includes(option.value))
+       .map((option) => ({ group, value: option.value, label: option.label })),
+   );

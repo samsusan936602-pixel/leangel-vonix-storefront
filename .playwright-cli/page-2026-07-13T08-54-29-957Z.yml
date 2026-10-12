@@ -1,0 +1,226 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "LEANGEL VONIX home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: LEANGEL VONIX
+    - navigation "Main navigation" [ref=e6]:
+      - link "KITS" [ref=e7] [cursor=pointer]:
+        - /url: /shop
+      - link "CRAFTS" [ref=e8] [cursor=pointer]:
+        - /url: /shop
+      - link "FOR BEGINNERS" [ref=e9] [cursor=pointer]:
+        - /url: /shop?level=beginner
+      - link "GUIDES" [ref=e10] [cursor=pointer]:
+        - /url: /guides
+      - link "ABOUT" [ref=e11] [cursor=pointer]:
+        - /url: /about
+    - generic [ref=e12]:
+      - link "Search" [ref=e13] [cursor=pointer]:
+        - /url: /search
+      - button "Cart with 0 items" [ref=e16] [cursor=pointer]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - img "Adult maker embroidering in a warm, botanical home studio" [ref=e21]
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: CREATIVE KITS FORSCREEN-FREE HOBBIES
+        - heading "Make room for making" [level=1] [ref=e24]: Make roomfor making
+        - paragraph [ref=e25]: Browse creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+        - generic [ref=e26]:
+          - link "Choose a kit" [ref=e27] [cursor=pointer]:
+            - /url: /shop
+          - link "Shop by mood" [ref=e30] [cursor=pointer]:
+            - /url: "#moods"
+    - generic [ref=e31]:
+      - paragraph [ref=e34]: SHOP BY MOOD
+      - generic [ref=e36]:
+        - generic [ref=e37]:
+          - generic [ref=e40]: "01"
+          - heading "Unwind" [level=2] [ref=e41]
+          - paragraph [ref=e42]: Kits for calm minds and quiet evenings.
+          - link "Explore" [ref=e43] [cursor=pointer]:
+            - /url: /shop
+        - generic [ref=e46]:
+          - generic [ref=e49]: "02"
+          - heading "Learn something new" [level=2] [ref=e50]
+          - paragraph [ref=e51]: Build a new skill and grow your creative confidence.
+          - link "Explore" [ref=e52] [cursor=pointer]:
+            - /url: /shop?level=beginner
+        - generic [ref=e55]:
+          - generic [ref=e58]: "03"
+          - heading "Make a gift" [level=2] [ref=e59]
+          - paragraph [ref=e60]: Beautiful projects for people who appreciate the handmade.
+          - link "Explore" [ref=e61] [cursor=pointer]:
+            - /url: /shop
+    - generic [ref=e64]:
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - paragraph [ref=e67]: EXPLORE THE STUDIO
+          - heading "Find your next ritual" [level=2] [ref=e68]
+        - link "View all kits" [ref=e69] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e72]:
+        - link [ref=e73] [cursor=pointer]:
+          - /url: /shop/crochet
+          - img "Crochet starter kits" [ref=e74]
+          - generic [ref=e75]:
+            - text: 20 KITS
+            - heading "Crochet" [level=3] [ref=e76]
+        - link [ref=e79] [cursor=pointer]:
+          - /url: /shop/embroidery
+          - img "Embroidery starter kits" [ref=e80]
+          - generic [ref=e81]:
+            - text: 20 KITS
+            - heading "Embroidery" [level=3] [ref=e82]
+        - link [ref=e85] [cursor=pointer]:
+          - /url: /shop/painting
+          - img "Painting starter kits" [ref=e86]
+          - generic [ref=e87]:
+            - text: 20 KITS
+            - heading "Painting" [level=3] [ref=e88]
+        - link [ref=e91] [cursor=pointer]:
+          - /url: /shop/clay
+          - img "Clay Craft starter kits" [ref=e92]
+          - generic [ref=e93]:
+            - text: 20 KITS
+            - heading "Clay Craft" [level=3] [ref=e94]
+        - link [ref=e97] [cursor=pointer]:
+          - /url: /shop/bookbinding
+          - img "Bookbinding starter kits" [ref=e98]
+          - generic [ref=e99]:
+            - text: 20 KITS
+            - heading "Bookbinding" [level=3] [ref=e100]
+    - generic [ref=e103]:
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - paragraph [ref=e106]: FEATURED PROJECTS
+          - heading "A project for every kind of maker" [level=2] [ref=e107]
+        - link "View all kits" [ref=e108] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e111]:
+        - article [ref=e112]:
+          - generic [ref=e113]:
+            - link [ref=e114] [cursor=pointer]:
+              - /url: /products/crochet-the-mandala-coasters-crochet-kit
+              - img "The Mandala Coasters Crochet Kit" [ref=e115]
+            - button "Quick add" [ref=e116] [cursor=pointer]
+          - generic [ref=e117]: Crochet
+          - link [ref=e119] [cursor=pointer]:
+            - /url: /products/crochet-the-mandala-coasters-crochet-kit
+            - heading "The Mandala Coasters Crochet Kit" [level=3] [ref=e120]
+          - strong [ref=e121]: $16.49
+        - article [ref=e122]:
+          - link [ref=e124] [cursor=pointer]:
+            - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+            - img "Cactus Collection Magic Paper Embroidery Kit" [ref=e125]
+          - generic [ref=e126]: Embroidery
+          - link [ref=e128] [cursor=pointer]:
+            - /url: /products/embroidery-cactus-collection-magic-paper-embroidery-kit
+            - heading "Cactus Collection Magic Paper Embroidery Kit" [level=3] [ref=e129]
+          - strong [ref=e130]: Unavailable
+        - article [ref=e131]:
+          - generic [ref=e132]:
+            - link [ref=e133] [cursor=pointer]:
+              - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-artist-grade-24-vivid-colors-with-p
+              - img "Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [ref=e134]
+            - button "Quick add" [ref=e135] [cursor=pointer]
+          - generic [ref=e136]: Painting
+          - link [ref=e138] [cursor=pointer]:
+            - /url: /products/painting-paul-rubens-professional-watercolor-paint-set-artist-grade-24-vivid-colors-with-p
+            - heading "Paul Rubens Professional Watercolor Paint Set Artist Grade, 24 Vivid Colors with Portable Metal Box for Artists, Beginners, Hobbyists, Students" [level=3] [ref=e139]
+          - strong [ref=e140]: $39.99
+        - article [ref=e141]:
+          - generic [ref=e142]:
+            - link [ref=e143] [cursor=pointer]:
+              - /url: /products/clay-sculpd-pottery-kit
+              - img "Sculpd Pottery Kit" [ref=e144]
+            - button "Quick add" [ref=e145] [cursor=pointer]
+          - generic [ref=e146]: Clay Craft
+          - link [ref=e148] [cursor=pointer]:
+            - /url: /products/clay-sculpd-pottery-kit
+            - heading "Sculpd Pottery Kit" [level=3] [ref=e149]
+          - strong [ref=e150]: $75.00
+        - article [ref=e151]:
+          - generic [ref=e152]:
+            - link [ref=e153] [cursor=pointer]:
+              - /url: /products/bookbinding-basic-bookbinding
+              - img "Basic Bookbinding" [ref=e154]
+            - button "Quick add" [ref=e155] [cursor=pointer]
+          - generic [ref=e156]: Bookbinding
+          - link [ref=e158] [cursor=pointer]:
+            - /url: /products/bookbinding-basic-bookbinding
+            - heading "Basic Bookbinding" [level=3] [ref=e159]
+          - strong [ref=e160]: $8.95
+    - generic [ref=e161]:
+      - img "A slow creative evening in the studio" [ref=e162]
+      - generic [ref=e163]:
+        - paragraph [ref=e164]: A GENTLER WAY TO SPEND AN EVENING
+        - heading "A slower kind of evening" [level=2] [ref=e165]: A slower kindof evening
+        - paragraph [ref=e166]: No notifications. No rush.Just you, your hands, and something beautiful taking shape.
+        - link "Find your next project" [ref=e167] [cursor=pointer]:
+          - /url: /shop
+    - generic [ref=e168]:
+      - paragraph [ref=e169]: HOW IT WORKS
+      - heading "Thoughtfully simple" [level=2] [ref=e170]
+      - generic [ref=e171]:
+        - generic [ref=e172]:
+          - heading "1. Choose your kit" [level=3] [ref=e175]
+          - paragraph [ref=e176]: Pick a project that fits your mood and skill level.
+        - generic [ref=e177]:
+          - heading "2. Explore the details" [level=3] [ref=e180]
+          - paragraph [ref=e181]: Review the project information and make at your own pace.
+        - generic [ref=e182]:
+          - heading "3. Feel accomplished" [level=3] [ref=e185]
+          - paragraph [ref=e186]: Finish something beautiful and feel good doing it.
+  - contentinfo [ref=e187]:
+    - generic [ref=e188]:
+      - generic [ref=e189]:
+        - heading "LEANGEL VONIX" [level=2] [ref=e190]
+        - text: LEANGEL VONIX INC
+        - paragraph [ref=e191]: Creative projects across crochet, embroidery, painting, clay craft, and bookbinding.
+      - navigation [ref=e192]:
+        - heading "Shop" [level=3] [ref=e193]
+        - link "All Products" [ref=e194] [cursor=pointer]:
+          - /url: /shop
+        - link "Crochet" [ref=e195] [cursor=pointer]:
+          - /url: /shop/crochet
+        - link "Embroidery" [ref=e196] [cursor=pointer]:
+          - /url: /shop/embroidery
+        - link "Painting" [ref=e197] [cursor=pointer]:
+          - /url: /shop/painting
+        - link "Clay Craft" [ref=e198] [cursor=pointer]:
+          - /url: /shop/clay
+        - link "Bookbinding" [ref=e199] [cursor=pointer]:
+          - /url: /shop/bookbinding
+      - navigation [ref=e200]:
+        - heading "Customer Care" [level=3] [ref=e201]
+        - link "Contact" [ref=e202] [cursor=pointer]:
+          - /url: /contact
+        - link "Frequently Asked Questions" [ref=e203] [cursor=pointer]:
+          - /url: /faq
+        - link "Shipping Policy" [ref=e204] [cursor=pointer]:
+          - /url: /policies/shipping
+        - link "Returns and Refunds" [ref=e205] [cursor=pointer]:
+          - /url: /policies/refund
+        - link "Accessibility Statement" [ref=e206] [cursor=pointer]:
+          - /url: /accessibility
+      - navigation [ref=e207]:
+        - heading "Legal" [level=3] [ref=e208]
+        - link "Privacy Policy" [ref=e209] [cursor=pointer]:
+          - /url: /policies/privacy
+        - link "Terms of Use" [ref=e210] [cursor=pointer]:
+          - /url: /policies/terms
+      - navigation [ref=e211]:
+        - heading "Company" [level=3] [ref=e212]
+        - link "About LEANGEL VONIX" [ref=e213] [cursor=pointer]:
+          - /url: /about
+        - generic [ref=e214]: LEANGEL VONIX INC
+        - generic [ref=e215]: 909 Nocturne Dr, Salt Lake City, UT 84116, United States
+        - link "654-654-9889" [ref=e216] [cursor=pointer]:
+          - /url: tel:+16546549889
+        - generic [ref=e217]: Serving the United States.
+    - generic [ref=e218]:
+      - generic [ref=e219]: © 2026 LEANGEL VONIX
+      - generic [ref=e220]: Creative projects for adults
+  - alert [ref=e221]
